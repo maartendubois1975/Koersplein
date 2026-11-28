@@ -105,3 +105,13 @@ const active = await approvedCompanyUniverse();
 assert.equal(active.reduce((n, market) => n + market.shares.length, 0), 899);
 assert(!active.some(row => row.mic === 'XOSL'));
 console.log('244 unique Oslo issuer identities; exact RomReal registration bridge; operational admission remains blocked PASS');
+
+const sparseReport = JSON.parse(await fs.readFile('data/retained-history-review.json', 'utf8'));
+const sparse = sparseReport.companies.find(row => row.symbol === 'MLAGI');
+const sparseDocument = JSON.parse(await fs.readFile('data/history/' + sparse.storageKey + '.json', 'utf8'));
+const sparseBars = tradedHistoryRows(sparseDocument.bars).bars.filter(bar => bar.date <= sparse.lastCompleteDate);
+assert.equal(sparseBars.length, 44);
+const sparseChart = buildChartModel(sparseBars, '1M');
+assert.deepEqual(sparseChart.filtered.map(bar => bar.date), ['2026-10-19']);
+assert(sparseChart.x('2026-10-19') > sparseChart.pad.left, 'A single trade is centered');
+console.log('Actual AG3I observations: 44 full-history points, one in the selected month PASS');

@@ -16,15 +16,32 @@ const hash = raw => createHash('sha256').update(raw).digest('hex');
 const optional = async file => { try { return JSON.parse(await fs.readFile(file, 'utf8')); }
   catch (error) { if (error.code === 'ENOENT') return null; throw error; } };
 
+export async function loadRetainedHistoryEvidence(review, root = '.') {
+  const raw = await fs.readFile(resolve(root, review.evidenceFile));
+  if (hash(raw) !== review.evidenceSha256) throw Error('RETAINED_EVIDENCE_CHANGED');
+  const proof = JSON.parse(gunzipSync(raw));
+  if (review.manifestSha256 && hash(proof.manifestRaw) !== review.manifestSha256) throw Error('RETAINED_MANIFEST_CHANGED');
+  return proof;
+}
+
+export function retainedHistorySource(source, identity, currency) {
+  if (!source || source.url !== 'https://koersplein.maarten-dubois1975.workers.dev/api/history/' + source.storageId ||
+      hash(source.raw) !== source.sha256) throw Error('RETAINED_SOURCE_CHANGED');
+  const doc = JSON.parse(source.raw);
+  doc.coverage.records ??= doc.coverage.recordCount;
+  const rows = validateHistoryDocument(doc, { ...identity, isin: source.storageId });
+  if (doc.instrument.currency !== currency) throw Error('RETAINED_CURRENCY_OR_DATE_MISMATCH');
+  const coverage = { startDate: rows[0].date, endDate: rows.at(-1).date };
+  return { doc, rows, checked: inspectDailyBarIntegrity(doc, coverage) };
+}
+
 // Reuse the owner's existing retained store, never a newly licensed provider.
 // Original source bytes remain in the immutable proof, including excluded rows.
 export async function reviewRetainedHistory(review, { dataDir = 'data', root = '.', now = new Date() } = {}) {
   if (review.schemaVersion !== 1 || review.scope !== 'EXISTING_APPROVED_STORE_ONLY' || !Array.isArray(review.companies) ||
       !Number.isFinite(Date.parse(review.observedAt)) || new Date(review.observedAt) > now) throw Error('INVALID_RETAINED_REVIEW');
-  const raw = await fs.readFile(resolve(root, review.evidenceFile));
-  if (hash(raw) !== review.evidenceSha256) throw Error('RETAINED_EVIDENCE_CHANGED');
-  const proof = JSON.parse(gunzipSync(raw)), manifest = JSON.parse(proof.manifestRaw);
-  if (hash(proof.manifestRaw) !== review.manifestSha256) throw Error('RETAINED_MANIFEST_CHANGED');
+  if (!/^[a-f0-9]{64}$/.test(review.manifestSha256 ?? '')) throw Error('RETAINED_MANIFEST_CHANGED');
+  const proof = await loadRetainedHistoryEvidence(review, root), manifest = JSON.parse(proof.manifestRaw);
   const catalog = (await approvedCompanyUniverse()).find(row => row.mic === review.market);
   if (!catalog) throw Error('RETAINED_MARKET_NOT_ADMITTED');
   const companies = [], writes = [], seen = new Set();
@@ -36,11 +53,8 @@ export async function reviewRetainedHistory(review, { dataDir = 'data', root = '
     const storageId = manifestResolver(manifest, identity.mic)({ ...share, ...identity });
     if (!storageId) { companies.push({ ...identity, status: 'NO_RETAINED_MANIFEST_IDENTITY', completeOhlcv: 0 }); continue; }
     const source = proof.documents.find(row => row.storageId === storageId);
-    if (!source || source.url !== 'https://koersplein.maarten-dubois1975.workers.dev/api/history/' + storageId || hash(source.raw) !== source.sha256) throw Error('RETAINED_SOURCE_CHANGED');
-    const doc = JSON.parse(source.raw); doc.coverage.records ??= doc.coverage.recordCount;
-    const rows = validateHistoryDocument(doc, { ...identity, isin: storageId });
-    if (doc.instrument.currency !== currency || rows.at(-1).date > latestClosedSession(catalog.mic, now)) throw Error('RETAINED_CURRENCY_OR_DATE_MISMATCH');
-    const checked = inspectDailyBarIntegrity(doc, { startDate: rows[0].date, endDate: rows.at(-1).date });
+    const { doc, rows, checked } = retainedHistorySource(source, identity, currency);
+    if (rows.at(-1).date > latestClosedSession(catalog.mic, now)) throw Error('RETAINED_CURRENCY_OR_DATE_MISMATCH');
     const latest = await optional(join(dataDir, 'daily-session-' + catalog.mic + '.json'));
     const state = latest?.results.find(row => row.isin === identity.isin && row.mic === identity.mic);
     if (state?.evidence?.lastTradeDate && checked.bars.some(bar => bar.date > state.evidence.lastTradeDate)) throw Error('RETAINED_LAST_EXECUTED_DATE_CONFLICT');

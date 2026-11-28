@@ -390,3 +390,24 @@ nog niet uitgevoerde geplande publicatie worden in de oplevering apart benoemd.
 Actieve registers 899, prijsbronnen, modelregels, main, productie en Cloudflare
 ongewijzigd. Geen handmatige deployment of nieuwe dienst. Ontwerp, grenzen,
 bronbesluit en rollback: [Parijs en Oslo](PARIS_OSLO_EVIDENCE_BLOCK_2026-11-28.md).
+
+## 2026-11-28 — Parijse testpublicatie en browseracceptatie
+
+Uitgangspunt aac779e. De bestaande Render-build kan 54 gecontroleerd herstelde
+Parijse reeksen uit de centrale historie projecteren. Aanwezige ruwe koersdagen
+zijn vergeleken met bewaard bronbewijs. De replay van 36.479 werkelijke
+observaties deed nul koersbronverzoeken. Een ontbrekende rij, verkeerde valuta,
+gewijzigde bronhash of prijs-/volumeconflict laat de eerdere publicatiemap intact.
+
+Oslo en Milaan gebruiken hun centrale voorvertoningsstatus voor navigatie.
+Chromium controleerde de vijf actieve beurslijsten, beide voorvertoningen zonder
+koersaanvragen, de herstelde AG3I-grafiek en drie Parijse nulvolumegevallen.
+De grafiek houdt de gekozen periode aan en ondersteunt toetsenbordnavigatie.
+De 899 actieve registeridentiteiten, bestaande koersbestanden en bevroren
+voorspellingen zijn behouden.
+
+Dagrun 46051751395 archiveerde alle vijf sessies van 27 november. De Render-job
+miste de Render-sleutel. De bestaande publicatieautomatisering bevestigde
+vervolgens dat de geteste SHA 3bf81b7 achterliep op de werkbranch. Render
+diende bij controle nog b3e2cb2 uit. Geen handmatige dagrun of deployment.
+Zie [testpublicatie en browseracceptatie](TEST_HISTORY_BROWSER_BLOCK_2026-11-28.md).

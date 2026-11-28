@@ -7,6 +7,11 @@ export async function browserMarkets(legacy,load){
   ? [{...contract.navigation,mic,id:contract.navigation.code,status:'available',state:'COMPLETE',sharesData:contract.file}]
   : []);
  const byMic=new Map(legacy.map(market=>[market.mic,market]));
+ for(const [mic,contract] of Object.entries(contracts.catalogPreviews||{})){
+  if(!contract.navigation)continue;
+  byMic.set(mic,{...byMic.get(mic),...contract.navigation,mic,id:contract.navigation.code,
+   status:'available',state:'CATALOG_PREVIEW',sharesData:contract.file});
+ }
  for(const market of reviewed)byMic.set(market.mic,market);
  return [...byMic.values()];
 }

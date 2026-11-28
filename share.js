@@ -40,6 +40,11 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
  }
  try{
   let h,storageId,dailyHistory=null,resolvedSourceDays=0;
+  const expectedCurrency=share.currency||market.currency||'EUR';
+  const readBars=(document,historyIsin)=>{
+   if(document?.instrument?.currency!==expectedCurrency)throw Error('Valuta van koershistorie wijkt af');
+   return validateHistoryDocument(document,{isin:historyIsin,mic,symbol:share.symbol||share.ticker});
+  };
   try{dailyHistory=await load(dailyHistoryPath(share,market.mic));}catch(error){if(!String(error.message).includes('HTTP 404'))throw error;}
   try{
    if(mic==='XAMS'){
@@ -68,15 +73,15 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
   if(dailyHistory&&h!==dailyHistory){
    // Merge the new daily tail with the verified legacy identity; a short tail must not hide old history.
    if(h.coverage?.recordCount!=null&&h.coverage.records==null)h.coverage.records=h.coverage.recordCount;
-   const oldBars=validateHistoryDocument(h,{...share,isin:storageId,mic,symbol:share.symbol||share.ticker});
-   const tail=validateHistoryDocument(dailyHistory,{...share,mic,symbol:share.symbol||share.ticker});
+   const oldBars=readBars(h,storageId);
+   const tail=readBars(dailyHistory,share.isin);
    const reviews=await load('data/history-chart-resolutions.json').catch(()=>null);
    const review=reviews?.schemaVersion===1?reviews.instruments?.[mic+':'+share.isin]:null;
    const merged=mergeChartHistoryBars(oldBars,tail,{identity:{isin:share.isin,mic,symbol:share.symbol||share.ticker},review,onResolution:()=>resolvedSourceDays++});
    h={...h,bars:merged,coverage:{...h.coverage,records:merged.length,firstDate:merged[0].date,lastDate:merged.at(-1).date}};
   }
   if(h.coverage?.recordCount!=null&&h.coverage.records==null)h.coverage.records=h.coverage.recordCount;
-  const validated=validateHistoryDocument(h,{...share,isin:storageId,mic,symbol:share.symbol||share.ticker});
+  const validated=readBars(h,storageId);
   const executed=tradedHistoryRows(h.bars),dates=new Set(executed.bars.map(bar=>bar.date));
   const bars=validated.filter(bar=>dates.has(bar.date));
   if(!bars.length)throw Error('De opgeslagen reeks bevat geen complete handelsdagen met positief volume');
@@ -104,7 +109,6 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
   }
   const p=document.createElement('p');p.className='history-source';p.textContent=`${bars.length.toLocaleString('nl-NL')} opgeslagen dagrecords (structurele broncontrole) · ${first.date} t/m ${last.date}`;historyState.append(p);
   if(executed.excluded){const note=document.createElement('p');note.className='history-source';note.textContent=`${executed.excluded.toLocaleString('nl-NL')} referentie- of onvolledige bronregels niet als handelsdagen getekend. De oorspronkelijke brongegevens blijven bewaard.`;historyState.append(note);}
-  const previous=bars.length>1?bars.at(-2):null;
   // Suppress a latest close-to-close percentage if a discontinuity is not verified.
   const change=latestCloseChange(bars,amsterdamQuality);
   const lastDiscontinuity=Boolean(change.reason);
