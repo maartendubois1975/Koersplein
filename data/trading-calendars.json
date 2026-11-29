@@ -2,10 +2,32 @@
   "version": 1,
   "source": "https://www.euronext.com/en/trading/trading-hours-holidays",
   "verifiedAt": "2026-11-17",
-  "markets": {"XAMS":"euronext-cash","XBRU":"euronext-cash","XPAR":"euronext-cash","XDUB":"euronext-dublin-cash","XLIS":"euronext-lisbon-cash","XMIL":"euronext-milan-cash","XOSL":"euronext-oslo-cash"},
+  "markets": {
+    "XAMS": "euronext-cash",
+    "XBRU": "euronext-cash",
+    "XPAR": "euronext-cash",
+    "XDUB": "euronext-dublin-cash",
+    "XLIS": "euronext-lisbon-cash",
+    "XMIL": "euronext-milan-cash",
+    "XOSL": "euronext-oslo-cash"
+  },
   "segments": {
-    "ALXB":"XBRU","MLXB":"XBRU","ALXP":"XPAR","XMLI":"XPAR","MTAA":"XMIL","EXGM":"XMIL","MERK":"XOSL","XOAS":"XOSL",
-    "ALXL":"XLIS","ENXL":"XLIS","XMSM":"XDUB","XESM":"XDUB","XATL":"XDUB","XACD":"XDUB","FNSE":"XSTO","SSME":"XSTO"
+    "ALXB": "XBRU",
+    "MLXB": "XBRU",
+    "ALXP": "XPAR",
+    "XMLI": "XPAR",
+    "MTAA": "XMIL",
+    "EXGM": "XMIL",
+    "MERK": "XOSL",
+    "XOAS": "XOSL",
+    "ALXL": "XLIS",
+    "ENXL": "XLIS",
+    "XMSM": "XDUB",
+    "XESM": "XDUB",
+    "XATL": "XDUB",
+    "XACD": "XDUB",
+    "FNSE": "XSTO",
+    "SSME": "XSTO"
   },
   "calendars": {
     "euronext-milan-cash": {
@@ -13,8 +35,43 @@
       "finalizedAfter": "18:15",
       "note": "Official cash calendar. Trading After Hours restrictions do not close the cash session.",
       "years": {
-        "2026": {"closed":["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-12-24","2026-12-25","2026-12-31"],"halfDays":[]},
-        "2027": {"closed":["2027-01-01","2027-03-26","2027-03-29"],"halfDays":["2027-12-24","2027-12-31"]}
+        "2025": {
+          "closed": [
+            "2025-01-01",
+            "2025-04-18",
+            "2025-04-21",
+            "2025-05-01",
+            "2025-08-15",
+            "2025-12-24",
+            "2025-12-25",
+            "2025-12-26",
+            "2025-12-31"
+          ],
+          "halfDays": []
+        },
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": []
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-26",
+            "2027-03-29"
+          ],
+          "halfDays": [
+            "2027-12-24",
+            "2027-12-31"
+          ]
+        }
       }
     },
     "euronext-oslo-cash": {
@@ -22,8 +79,56 @@
       "finalizedAfter": "17:15",
       "note": "Conservative local collection boundary after the Oslo cash session, including half days.",
       "years": {
-        "2026": {"closed":["2026-01-01","2026-04-02","2026-04-03","2026-04-06","2026-05-01","2026-05-14","2026-05-25","2026-12-24","2026-12-25","2026-12-31"],"halfDays":["2026-04-01"]},
-        "2027": {"closed":["2027-01-01","2027-03-25","2027-03-26","2027-03-29","2027-05-06","2027-05-17","2027-12-24","2027-12-31"],"halfDays":["2027-03-24"]}
+        "2025": {
+          "closed": [
+            "2025-01-01",
+            "2025-04-17",
+            "2025-04-18",
+            "2025-04-21",
+            "2025-05-01",
+            "2025-05-29",
+            "2025-06-09",
+            "2025-12-24",
+            "2025-12-25",
+            "2025-12-26",
+            "2025-12-31"
+          ],
+          "halfDays": [
+            "2025-04-16"
+          ]
+        },
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-04-02",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-05-14",
+            "2026-05-25",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [
+            "2026-04-01"
+          ]
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-25",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-06",
+            "2027-05-17",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": [
+            "2027-03-24"
+          ]
+        }
       }
     },
     "euronext-lisbon-cash": {
@@ -31,8 +136,30 @@
       "finalizedAfter": "18:15",
       "note": "Conservative local collection boundary after the closing auction and valuation. Half days use the same boundary.",
       "years": {
-        "2026": {"closed":["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-12-25"],"halfDays":["2026-12-24","2026-12-31"]},
-        "2027": {"closed":["2027-01-01","2027-03-26","2027-03-29"],"halfDays":["2027-12-24","2027-12-31"]}
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-12-25"
+          ],
+          "halfDays": [
+            "2026-12-24",
+            "2026-12-31"
+          ]
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-26",
+            "2027-03-29"
+          ],
+          "halfDays": [
+            "2027-12-24",
+            "2027-12-31"
+          ]
+        }
       }
     },
     "euronext-dublin-cash": {
@@ -40,8 +167,35 @@
       "finalizedAfter": "18:15",
       "note": "Conservative Dublin local collection boundary after the observed equity valuation close. Use the same boundary on half days.",
       "years": {
-        "2026": {"closed":["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-05-04","2026-12-25","2026-12-28"],"halfDays":["2026-12-24","2026-12-31"]},
-        "2027": {"closed":["2027-01-01","2027-03-26","2027-03-29","2027-05-03","2027-12-27","2027-12-28"],"halfDays":["2027-12-24","2027-12-31"]}
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-05-04",
+            "2026-12-25",
+            "2026-12-28"
+          ],
+          "halfDays": [
+            "2026-12-24",
+            "2026-12-31"
+          ]
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-03",
+            "2027-12-27",
+            "2027-12-28"
+          ],
+          "halfDays": [
+            "2027-12-24",
+            "2027-12-31"
+          ]
+        }
       }
     },
     "euronext-cash": {
@@ -49,9 +203,44 @@
       "finalizedAfter": "18:15",
       "note": "Conservative collection boundary after closing auctions, trading-at-last and valuation publication. Half days also use this boundary until the importer runs later in the evening.",
       "years": {
-        "2025": {"closed":["2025-01-01","2025-04-18","2025-04-21","2025-05-01","2025-12-25","2025-12-26"],"halfDays":["2025-12-24","2025-12-31"]},
-        "2026": {"closed":["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-12-25"],"halfDays":["2026-12-24","2026-12-31"]},
-        "2027": {"closed":["2027-01-01","2027-03-26","2027-03-29"],"halfDays":["2027-12-24","2027-12-31"]}
+        "2025": {
+          "closed": [
+            "2025-01-01",
+            "2025-04-18",
+            "2025-04-21",
+            "2025-05-01",
+            "2025-12-25",
+            "2025-12-26"
+          ],
+          "halfDays": [
+            "2025-12-24",
+            "2025-12-31"
+          ]
+        },
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-12-25"
+          ],
+          "halfDays": [
+            "2026-12-24",
+            "2026-12-31"
+          ]
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-26",
+            "2027-03-29"
+          ],
+          "halfDays": [
+            "2027-12-24",
+            "2027-12-31"
+          ]
+        }
       }
     }
   }
