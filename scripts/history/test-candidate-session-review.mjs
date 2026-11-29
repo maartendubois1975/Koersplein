@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { reviewCandidateSession } from './candidate-session-review.mjs';
+import { archiveApprovedSessions } from '../cloudflare/archive-approved-session.mjs';
+import { publishTestHistory } from './publish-test-history.mjs';
+const read = file => fs.readFile(file).then(JSON.parse);
+const now = new Date('2026-11-29T12:00:00Z');
+const root = await fs.mkdtemp(join(os.tmpdir(), 'candidate-source-chain-'));
+try {
+  for (const [market, name, catalogFile, expected] of [
+    ['XOSL', 'oslo', 'research/oslo/2026-11-28/candidate-companies.json', { TRADED: 233, NO_TRADES: 11 }],
+    ['XMIL', 'milan', 'research/milan/2026-11-26/approved-companies.json', { TRADED: 313, NO_TRADES: 45, SESSION_UNVERIFIED: 2 }],
+  ]) {
+    const base = 'research/connection/2026-11-29/' + name;
+    const proof = await read(base + '/provenance.json');
+    for (const [file, hash] of Object.entries(proof.files)) {
+      assert.equal(createHash('sha256').update(await fs.readFile(base + '/' + file)).digest('hex'), hash, file);
+    }
+    const catalog = await read(catalogFile), tape = await read(base + '/trade-audit.json');
+    const evidence = JSON.parse(gunzipSync(await fs.readFile(base + '/official-source.json.gz')));
+    const result = await reviewCandidateSession(catalog, evidence, tape, { now });
+    assert.deepEqual(result.snapshot.counts, expected);
+    assert.equal(result.summary.publicationApproved, false);
+    const stored = await read(base + '/summary.json');
+    for (const [key, value] of Object.entries(result.summary)) assert.deepEqual(value, stored[key], key);
+    const inputDir = join(root, market, 'input'), dataDir = join(root, market, 'data');
+    const historyDir = join(dataDir, 'history');
+    await fs.mkdir(inputDir, { recursive: true }); await fs.mkdir(historyDir, { recursive: true });
+    await fs.writeFile(join(inputDir, 'daily-session-' + market + '.json'), JSON.stringify(result.snapshot));
+    const options = { inputDir, dataDir, markets: [market], loadCatalog: async () => catalog };
+    const archived = await archiveApprovedSessions(options);
+    assert.deepEqual(archived.errors, []); assert.deepEqual(archived.conflicts, []);
+    const file = join(dataDir, 'daily-session-' + market + '.json');
+    const saved = await fs.readFile(file, 'utf8');
+    await archiveApprovedSessions(options); assert.equal(await fs.readFile(file, 'utf8'), saved);
+    const projected = await publishTestHistory({ markets: [{ ...catalog, canonicalHistoryOnly: true }], historyDir,
+      outputDir: join(root, market, 'public'), now, fetchImpl() { throw Error('NETWORK_FORBIDDEN'); } });
+    assert.equal(projected[market], expected.TRADED);
+    const sample = result.snapshot.results.find(row => row.status === 'TRADED');
+    const chart = await read(join(root, market, 'public', sample.mic + ':' + sample.isin + '.json'));
+    assert.equal(chart.bars.length, 1); assert.equal(chart.bars[0].date, evidence.session);
+    for (const [mutate, error] of [
+      [e => { e.results[0].raw += ' '; }, /SOURCE_BYTES_CHANGED/],
+      [e => { e.results[0].currency = 'USD'; }, /IDENTITY_MISMATCH/],
+      [e => { e.results[0].quote.retrievedAt = 'invalid'; }, /QUOTE_IDENTITY_MISMATCH/],
+      [e => { e.results[0].rows = []; }, /SOURCE_PROJECTION_CHANGED/],
+    ]) {
+      const changed = structuredClone(evidence); mutate(changed);
+      await assert.rejects(reviewCandidateSession(catalog, changed, tape, { now }), error);
+    }
+    const contracts = await read('data/company-register-contracts.json');
+    assert.equal(contracts.markets[market], undefined);
+    assert.equal(stored.retainedHistory.firstListingCoverageVerified, false);
+    console.log(market + ': complete source→collector→archive→chart replay, idempotency, source integrity and non-activation PASS');
+  }
+} finally { await fs.rm(root, { recursive: true, force: true }); }
+const phase = await read('data/development-phase.json');
+assert.equal(phase.researchEnabled, false);
+const workflow = await fs.readFile('.github/workflows/approved-daily-session.yml', 'utf8');
+assert(workflow.includes("needs.register.outputs.research_enabled == 'true'"));
+const { auditEuronextFile } = await import('../audit/audit-euronext-trade-file.mjs');
+const catalog = await read('research/oslo/2026-11-28/candidate-companies.json');
+const tapeSample = (await fs.readFile('research/connection/2026-11-29/oslo/trade-sample.csv', 'utf8')).split('\n');
+const sample = await auditEuronextFile(tapeSample, catalog.shares, '2026-11-27', 'XOSL', { listingDetails: true });
+assert.deepEqual(Object.keys(sample.venues).sort(), ['MERK', 'XOAS', 'XOSL']);
+assert(sample.eligibleRows > 0); assert.equal(sample.unqualifiedRows, 0);
+for (const row of sample.listings) {
+  assert.equal(row.finalIntervalVwap, null); assert.equal(row.finalIntervalVolume, 0);
+  assert.deepEqual(row.closingPhasePrices, []);
+}
+console.log('Actual Oslo trade sample covers all three venues without Milan closing rules PASS');

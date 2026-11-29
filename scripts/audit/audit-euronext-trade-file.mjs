@@ -27,7 +27,10 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
     (share.primaryMic || share.mic || parentMic) + ':' + share.isin, share,
   ]));
   if (!catalog.size || catalog.size !== shares.length) throw Error('INVALID_EURONEXT_TAPE_REGISTER');
-  if (listingDetails && shares.some(share => !['MTAA', 'EXGM'].includes(share.primaryMic || share.mic || parentMic))) throw Error('DETAILS_REQUIRE_MILAN_SESSION_DEFINITION');
+  const listingMics = shares.map(share => share.primaryMic || share.mic || parentMic);
+  const milan = listingMics.every(mic => ['MTAA', 'EXGM'].includes(mic));
+  const oslo = listingMics.every(mic => ['XOSL', 'MERK', 'XOAS'].includes(mic));
+  if (listingDetails && !milan && !oslo) throw Error('DETAILS_REQUIRE_REVIEWED_MARKET_FAMILY');
   const dates = {}, venues = {}, mechanisms = {};
   const observed = new Set(), book = new Set(), details = new Map();
   const ids = new Map();
@@ -93,12 +96,12 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
         else if (order(trade) === order(entry.last)) entry.lastCandidatePrices.add(value);
         entry.high = entry.high == null ? value : Math.max(entry.high, value);
         entry.low = entry.low == null ? value : Math.min(entry.low, value);
-        if (timestamp >= finalInterval && timestamp < continuousEnd) {
+        if (milan && timestamp >= finalInterval && timestamp < continuousEnd) {
           entry.finalIntervalValue += value * units;
           entry.finalIntervalVolume += units;
         }
         const auctionEnd = continuousEnd.slice(0, 14) + '36:00';
-        if (timestamp >= continuousEnd && timestamp < auctionEnd) entry.closingPhasePrices.add(value);
+        if (milan && timestamp >= continuousEnd && timestamp < auctionEnd) entry.closingPhasePrices.add(value);
       }
     }
     eligibleRows++;

@@ -23,7 +23,7 @@ assert.deepEqual(membershipContract, {
   identitySha256: milanEvidence.identitySha256,
   navigation: { code: 'milan', name: 'Milaan', country: 'IT', currency: 'EUR' },
 });
-assert.equal(sourceReview.file, '../research/admission/2026-11-27/milan-session-readiness.json');
+assert.equal(sourceReview.file, '../research/connection/2026-11-29/milan/summary.json');
 assert.equal(createHash('sha256').update(await readFile(new URL('../../data/' + sourceReview.file, import.meta.url))).digest('hex'), sourceReview.sha256);
 assert(!contracts.markets.XMIL, 'Preview must stay outside public raw-price archiving');
 for (const [catalog, expectedCount, identitySha256] of [

@@ -116,23 +116,40 @@
     "XOSL": {
       "status": "APPROVED",
       "catalogSource": "Euronext Live official Oslo equity directory (XOSL + MERK + XOAS)",
-      "historySources": [
-        {
-          "provider": "yahoo-chart",
-          "role": "PRIMARY",
-          "note": "Volledige preflight: 294/294 instrumenten met gratis historie."
-        },
+      "officialDailyProvider": "euronext-live",
+      "dailySources": [
         {
           "provider": "euronext-live",
-          "role": "FALLBACK",
-          "note": "Officiële fallback dekte 0 extra instrumenten in preflight."
+          "role": "PRIMARY",
+          "note": "2026-11-27 complete selected-register replay: 244 identities, 233 traded, 11 corroborated no-trade. Technical evidence only."
+        }
+      ],
+      "historySources": [
+        {
+          "provider": "euronext-live",
+          "role": "PRIMARY",
+          "note": "Official source route. Retained coverage separately audited for 238/244 identities. First-listing completeness remains unverified."
+        },
+        {
+          "provider": "yahoo-chart",
+          "role": "CANDIDATE_PUBLIC",
+          "note": "Legacy 294-symbol preflight is not admission evidence for the selected 244 issuers."
         }
       ],
       "discovery": {
-        "testedDifficultSymbols": 20,
-        "testedFullCatalog": 294,
-        "coverageRatio": 1,
-        "note": "Source-first volledige catalogusaudit vóór eerste backfill; minimaal 90% per Oslo-segment en 95% gecombineerd vereist."
+        "testedFullCatalog": 244,
+        "reviewedOn": "2026-11-29",
+        "note": "Exact selected register and currency checked. Public archive/display permission remains unconfirmed."
+      },
+      "publication": {
+        "euronext-live": {
+          "free": null,
+          "publicArchive": null,
+          "publicDisplay": null,
+          "evidenceUrl": "https://www.euronext.com/sites/default/files/stld/terms_and_conditions_for_delayed_data.pdf",
+          "decision": "UNCONFIRMED_FOR_HISTORICAL_AJAX",
+          "decisionFile": "docs/MILAN_OSLO_CONNECTION_2026-11-29.md"
+        }
       }
     },
     "XLIS": {

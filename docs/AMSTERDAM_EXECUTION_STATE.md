@@ -434,3 +434,44 @@ De echte 899-bedrijvenreplay en negatieve controles zijn uitgevoerd. De zes
 onbevestigde dagkoersen blijven expliciet onbevestigd. De volledige regressie,
 uiteindelijke GitHub-CI en live acceptatie worden in de oplevering afzonderlijk
 vastgesteld. Zie [testpublicatie](TEST_PUBLICATION_2026-11-29.md).
+
+## Milaan/Oslo verbindingsblok — 2026-11-29
+
+Approved branch remains `consolidation-20261116`. Baseline d727df1 was verified
+live on the existing test service. Main, production and Cloudflare are excluded.
+
+Implemented complete 27-Nov source review for 604 candidate companies. Oslo:
+233 actual traded sessions and 11 corroborated no-trade sessions, no unresolved
+source comparisons. Milan: 313 accepted traded sessions, 45 confirmed no-trade,
+two explicitly withheld comparisons (UCG volume and SOM dark/book low).
+Preserved official reference-close differences without replacement by last trade.
+The shared CSV auditor now supports Oslo, without Milan closing/VWAP rules.
+Selected Oslo source routing replaces obsolete 294-symbol technical evidence.
+
+Audited existing retained history read-only: Oslo 238/244 identities and 690893
+complete observed days, Milan 356/360 and 1080014 days. Ten identities remain
+unmapped. No claim of first-listing completeness or new bulk public import.
+Source evidence, hashes, per-company coverage and replay outputs are retained
+in `research/connection/2026-11-29`. Reusable fetch/review/audit commands and
+network-free 604-company source→collector→archive→chart acceptance are included.
+
+Catalog previews now show a searchable three-column company register. Operational
+status reports show new source comparisons and retained coverage. The MARKET_DATA
+phase skips scheduled prediction processing while daily prices/archive/test
+publication continue. Frozen predictions and all five 899-company operational
+contracts remain unchanged.
+
+Local validation passed: npm test, history:test including posthistory:test,
+codebase audit (zero errors, one source-diversity legacy-evidence warning for
+Oslo), all research test programs, Paris selection check (664 included).
+New acceptance covers source integrity rejection, exact currencies, malformed
+quote times, immutable/idempotent archives, one-point charts and all three Oslo
+trade-file segments. Updated renderer tests verify three preview columns.
+CI and deployment of this block must be recorded from their actual results.
+
+Remaining admission: scope of free publication for historical AJAX/retained
+provider data, first-listing dates and uncovered history, Milan's two remaining
+session differences. MiFID delayed trade files have their own conditional free
+reuse rules and must not be conflated with historical AJAX terms. See
+`docs/MILAN_OSLO_CONNECTION_2026-11-29.md` for primary sources and exact results.
+Rollback software to d727df1 does not alter append-only price archives.

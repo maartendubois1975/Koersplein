@@ -30,6 +30,7 @@ jobs:
       markets: ${{ steps.register.outputs.markets }}
       reference_session: ${{ steps.register.outputs.reference_session }}
       source_commit: ${{ steps.register.outputs.source_commit }}
+      research_enabled: ${{ steps.register.outputs.research_enabled }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +46,10 @@ jobs:
           import {approvedCompanyUniverse} from './scripts/history/company-register.mjs';
           import {latestClosedSession} from './scripts/history/trading-calendar.mjs';
           import {execFileSync} from 'node:child_process';
+          import fs from 'node:fs';
+          const phase=JSON.parse(fs.readFileSync('data/development-phase.json','utf8'));
+          if(phase.schemaVersion!==1||typeof phase.researchEnabled!=='boolean')throw Error('INVALID_DEVELOPMENT_PHASE');
+          console.log('research_enabled='+phase.researchEnabled);
           const now=new Date();
           // Scheduled GitHub runs may start hours late or after local midnight.
           // Always select the latest fully closed approved market session; the
@@ -154,7 +159,7 @@ jobs:
           JS
   research-development:
     needs: [register, archive-development]
-    if: always() && needs.archive-development.result == 'success'
+    if: always() && needs.archive-development.result == 'success' && needs.register.outputs.research_enabled == 'true'
     permissions:
       contents: write
     runs-on: ubuntu-latest

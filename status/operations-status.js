@@ -195,6 +195,7 @@ async function start() {
           ...(Number.isFinite(row.sourceReview.noTradeConfirmed) ? [show(row.sourceReview.noTradeConfirmed) +
             ' bevestigde dagen zonder handel · ' + show(row.sourceReview.unconfirmed) + ' onbevestigd · ' +
             show(row.sourceReview.issuerIdentities) + ' bevestigde uitgeveridentiteiten'] : [])] : []),
+        ...(row.sourceReview?.retainedHistory ? ['Bestaande historie · ' + show(row.sourceReview.retainedHistory.withCompleteObservations) + '/' + show(row.sourceReview.retainedHistory.companies) + ' bedrijven · ' + show(row.sourceReview.retainedHistory.completeDays) + ' volledige koersdagen. Dekking vanaf eerste notering nog niet bewezen.'] : []),
         ...(row.sourceReviewError ? ['Bronproef niet bruikbaar · ' + row.sourceReviewError] : []),
       ],
     )));

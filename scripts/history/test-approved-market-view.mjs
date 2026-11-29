@@ -73,6 +73,9 @@ for(const [mic,contract] of Object.entries(contracts.catalogPreviews)){
  const results=previewNodes.get('#share-groups')?.innerHTML||'';
  assert.equal((results.match(/class="share-link"/g)||[]).length,contract.expectedCount);
  assert.match(previewNodes.get('#market-meta').textContent,/Koersdata in voorbereiding/);
+ assert.equal((results.match(/<th>/g)||[]).length,3);
+ assert.doesNotMatch(results,/<th>(Opening|Slot|Status)<\/th>/);
+ assert.match(results,/Bedrijvenregister/);
  const previewCard=navigation.split('<a ').find(part=>part.includes(mic+'</small>'));
  assert(previewCard.includes(contract.expectedCount+' aandelen · Koersdata in voorbereiding'));
  assert.doesNotMatch(previewCard,/class="market-card active"/);

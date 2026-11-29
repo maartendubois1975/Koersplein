@@ -1,0 +1,93 @@
+import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
+import { pathToFileURL } from 'node:url';
+import { validateCompanyCatalog } from './company-register.mjs';
+import { latestClosedSession } from './trading-calendar.mjs';
+import { collectApprovedSession } from '../cloudflare/approved-daily-session.mjs';
+import { parseEuronextHistoryRows, decodeEuronextBody, corroboratedEuronextNoTrade } from './providers/euronext-live.mjs';
+import { reconcileTradeDetails } from '../audit/reconcile-euronext-trade-details.mjs';
+
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const contracts = JSON.parse(await fs.readFile(new URL('../../data/company-register-contracts.json', import.meta.url)));
+
+export async function reviewCandidateSession(catalog, evidence, tape, { now = new Date() } = {}) {
+  const market = catalog.mic, contract = contracts.catalogPreviews?.[market];
+  if (!contract) throw Error('CANDIDATE_REGISTER_REQUIRED');
+  validateCompanyCatalog(catalog, contract);
+  if (evidence.market !== market || evidence.session !== tape.session ||
+      evidence.session > latestClosedSession(market, now) ||
+      !Number.isFinite(Date.parse(evidence.observedAt)) || new Date(evidence.observedAt) > now ||
+      evidence.results.length !== catalog.shares.length) throw Error('CANDIDATE_SESSION_CONTEXT_MISMATCH');
+  const byIsin = new Map();
+  const official = [];
+  for (const source of evidence.results) {
+    const share = catalog.shares.find(row => row.isin === source.isin);
+    if (!share || byIsin.has(source.isin) || source.symbol !== share.symbol ||
+        source.mic !== share.primaryMic || source.currency !== share.currency) throw Error('CANDIDATE_SOURCE_IDENTITY_MISMATCH');
+    byIsin.set(source.isin, source);
+    if (source.error) { official.push({ ...share, mic: share.primaryMic, bar: null }); continue; }
+    const expectedUrl = 'https://live.euronext.com/en/ajax/getHistoricalPricePopup/' + share.isin + '-' + share.primaryMic;
+    if (source.sourceUrl !== expectedUrl || hash(source.raw) !== source.sourceSha256) throw Error('CANDIDATE_SOURCE_BYTES_CHANGED');
+    const quote = source.quote;
+    if (!quote?.identityMatch || quote.currency !== share.currency ||
+        quote.sourceUrl !== 'https://live.euronext.com/en/ajax/getDetailedQuote/' + share.isin + '-' + share.primaryMic ||
+        !/^[a-f0-9]{64}$/.test(quote.sourceSha256) || !Number.isFinite(Date.parse(quote.retrievedAt)) || new Date(quote.retrievedAt) > now) {
+      throw Error('CANDIDATE_QUOTE_IDENTITY_MISMATCH');
+    }
+    const rows = parseEuronextHistoryRows(decodeEuronextBody(source.raw), { includePriceDefinitions: true });
+    if (JSON.stringify(rows) !== JSON.stringify(source.rows)) throw Error('CANDIDATE_SOURCE_PROJECTION_CHANGED');
+    const selected = rows.filter(bar => bar.date === evidence.session);
+    if (selected.length > 1) throw Error('CANDIDATE_AMBIGUOUS_SESSION_ROWS');
+    official.push({ ...share, mic: share.primaryMic, bar: selected[0] ?? null });
+  }
+  const review = reconcileTradeDetails(tape, official);
+  const reviewed = new Map(review.listings.map(row => [row.isin, row]));
+  const sourceRegistry = { markets: { [market]: { status: 'APPROVED', officialDailyProvider: 'euronext-live',
+    dailySources: [{ provider: 'euronext-live', role: 'PRIMARY' }] } } };
+  const snapshot = await collectApprovedSession({
+    market, session: evidence.session, catalog, now, sourceRegistry,
+    registry: { async fetchDaily() { throw Error('REVIEW_HAS_NO_UNREVIEWED_SOURCE_FALLBACK'); } },
+    official: async instrument => {
+      const source = byIsin.get(instrument.isin), row = reviewed.get(instrument.isin);
+      const common = { date: evidence.session, provider: 'euronext-live', sourceUrl: source.sourceUrl };
+      if (source.error) return { ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_SOURCE_ERROR' };
+      if (corroboratedEuronextNoTrade(source.quote, row.official, evidence.session, source.quote.retrievedAt) && !row.trades) {
+        return { ...common, status: 'NO_TRADES', verification: 'OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION',
+          lastTradeDate: source.quote.lastTradeDate, quoteSourceUrl: source.quote.sourceUrl,
+          quoteSha256: source.quote.sourceSha256 };
+      }
+      if (!row.executionMatches || !row.volumeMatches) return {
+        ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED',
+      };
+      const bar = Object.fromEntries(['date', 'open', 'high', 'low', 'close', 'volume'].map(field => [field, row.official[field]]));
+      return { ...common, status: 'TRADED', bar };
+    },
+  });
+  const summary = {
+    schemaVersion: 1, scope: 'CANDIDATE_SOURCE_REPLAY', market, session: evidence.session,
+    approved: catalog.shares.length, observed: review.observed, volumeMatches: review.volumeMatches,
+    lastTradeMatches: review.lastTradeMatches, referenceCloseDifferences: review.referenceCloseDifferences,
+    definitionUnresolved: review.definitionUnresolved,
+    noTradeConfirmed: snapshot.counts.NO_TRADES ?? 0, unconfirmed: snapshot.counts.SESSION_UNVERIFIED ?? 0,
+    issuerIdentities: new Set(catalog.shares.map(share => share.issuerId)).size,
+    sourceErrors: evidence.results.filter(row => row.error).length,
+    sourceRows: tape.eligibleRows, identitiesVerified: evidence.results.filter(row => row.quote?.identityMatch).length,
+    publicationApproved: false,
+  };
+  return { snapshot, summary, listings: review.listings };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [catalogFile, evidenceFile, tapeFile, outputDir] = process.argv.slice(2);
+  if (!outputDir?.startsWith('research/')) throw Error('CANDIDATE_REVIEW_RESEARCH_OUTPUT_REQUIRED');
+  const raw = await fs.readFile(evidenceFile);
+  const evidence = JSON.parse(evidenceFile.endsWith('.gz') ? gunzipSync(raw) : raw);
+  const catalog = JSON.parse(await fs.readFile(catalogFile));
+  const tape = JSON.parse(await fs.readFile(tapeFile));
+  const result = await reviewCandidateSession(catalog, evidence, tape);
+  result.summary.evidenceSha256 = hash(raw);
+  await fs.mkdir(outputDir, { recursive: true });
+  for (const key of ['snapshot', 'summary', 'listings']) await fs.writeFile(outputDir + '/' + key + '.json', JSON.stringify(result[key], null, 2) + '\n');
+  console.log(JSON.stringify(result.summary));
+}
