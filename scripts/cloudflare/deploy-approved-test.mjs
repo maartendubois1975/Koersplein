@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-export const TEST_SERVICE='srv-dajuqaek1f9s739gu8kg',DEVELOPMENT_BRANCH='consolidation-20261116';
-const TEST_URL='https://koersplein-test.onrender.com';
+import { TEST_SERVICE, DEVELOPMENT_BRANCH, TEST_URL, verifyPublicationEvidence } from '../history/test-publication.mjs';
+export { TEST_SERVICE, DEVELOPMENT_BRANCH, TEST_URL };
 export async function deployApprovedTest({apiKey,commitSha,branch=DEVELOPMENT_BRANCH,fetchImpl=globalThis.fetch,wait=ms=>new Promise(r=>setTimeout(r,ms))}={}){
  if(branch!==DEVELOPMENT_BRANCH)throw Error('REFUSE_NON_DEVELOPMENT_DEPLOY');
  if(!apiKey)return {status:'BLOCKED_CREDENTIAL_ABSENT',serviceId:TEST_SERVICE,branch,productionChanged:false};
@@ -34,8 +34,18 @@ export async function deployApprovedTest({apiKey,commitSha,branch=DEVELOPMENT_BR
  throw Error('RENDER_TEST_DEPLOY_TIMEOUT');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- let report;try{report=await deployApprovedTest({apiKey:process.env.RENDER_API_KEY,commitSha:process.env.TEST_COMMIT_SHA,branch:process.env.TEST_BRANCH});}catch(error){report={status:'FAILED',error:error.message,productionChanged:false};process.exitCode=1;}
+ let report;
+ try {
+  const proof = JSON.parse(await fs.readFile('research/output/test-publication-evidence.json', 'utf8'));
+  await verifyPublicationEvidence(proof);
+  if (proof.commit !== process.env.TEST_COMMIT_SHA) throw Error('PUBLICATION_DEPLOY_COMMIT_MISMATCH');
+  report = await deployApprovedTest({apiKey:process.env.RENDER_API_KEY,commitSha:process.env.TEST_COMMIT_SHA,branch:process.env.TEST_BRANCH});
+  if (report.status === 'BLOCKED_CREDENTIAL_ABSENT') report = {
+   ...report, status: 'READY_FOR_RENDER_CONNECTOR', commit: proof.commit,
+   evidenceFile: 'research/output/test-publication-evidence.json',
+  };
+ } catch(error) {report={status:'FAILED',error:error.message,productionChanged:false};process.exitCode=1;}
  await fs.mkdir('research/output',{recursive:true});await fs.writeFile('research/output/test-deployment.json',JSON.stringify(report,null,2)+'\n');
- if(report.status!=='LIVE')process.exitCode=1;
+ if(!['LIVE','READY_FOR_RENDER_CONNECTOR'].includes(report.status))process.exitCode=1;
  console.log(JSON.stringify(report));if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,'\nTest deployment: '+report.status+'; production unchanged.\n');
 }

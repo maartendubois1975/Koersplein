@@ -27,8 +27,12 @@ jobs:
           for test in scripts/research/test-*.mjs; do node "$test"; done
       - name: Verify retained Paris research selection
         run: node scripts/research/export-paris-company-review.mjs --check
+      - name: Record exact-commit test publication readiness after all regressions
+        run: node scripts/history/test-publication.mjs --output=research/output/test-publication-evidence.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: approved-regression-evidence
-          path: research/output/architecture-inventory.json
+          path: |
+            research/output/architecture-inventory.json
+            research/output/test-publication-evidence.json

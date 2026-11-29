@@ -411,3 +411,26 @@ miste de Render-sleutel. De bestaande publicatieautomatisering bevestigde
 vervolgens dat de geteste SHA 3bf81b7 achterliep op de werkbranch. Render
 diende bij controle nog b3e2cb2 uit. Geen handmatige dagrun of deployment.
 Zie [testpublicatie en browseracceptatie](TEST_HISTORY_BROWSER_BLOCK_2026-11-28.md).
+
+## 2026-11-29 — testpublicatie los van de eerdere dagcommit
+
+Basis 2357741. Eén gedeelde controle valideert alle contractmarkten, de nieuwste
+afgesloten sessies volgens hun eigen kalender, identiteiten, tellingen,
+dagpointer versus archief en de opgeslagen prijzen voor alle verhandelde rijen.
+Zij legt commit en bronhashes vast. Beide bestaande workflows gebruiken dit
+bewijs. Een latere softwarecommit kan na de volledige regressie zelfstandig
+publicatiebewijs krijgen. De Render-build controleert dezelfde voorwaarden
+vóór en na de historische projectie.
+
+De bestaande publicatietaak gebruikt voortaan het bewijs van de actuele
+geslaagde regressie en volgt één gecontroleerde Render-deployment. Bij een
+ontbrekende GitHub-sleutel geeft de dagworkflow haar gecontroleerde versie
+expliciet over aan deze taak. De bestaande planning blijft dinsdag t/m zaterdag
+om 07.30 uur Nederlandse tijd. Er is geen sleutel uit de koppeling gehaald.
+De Render-dashboardroute vroeg om aanmelding; de bestaande koppeling kan de
+publicatie uitvoeren. Automatische Render-deploys blijven uit.
+
+De echte 899-bedrijvenreplay en negatieve controles zijn uitgevoerd. De zes
+onbevestigde dagkoersen blijven expliciet onbevestigd. De volledige regressie,
+uiteindelijke GitHub-CI en live acceptatie worden in de oplevering afzonderlijk
+vastgesteld. Zie [testpublicatie](TEST_PUBLICATION_2026-11-29.md).

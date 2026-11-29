@@ -210,6 +210,7 @@ jobs:
         run: |
           npm test
           npm run history:test
+          node scripts/history/test-publication.mjs --require-ready --output=research/output/test-publication-evidence.json
       - name: Deploy the exact validated development commit to the existing test service only
         run: |
           export TEST_COMMIT_SHA="$(git rev-parse HEAD)"
@@ -221,4 +222,6 @@ jobs:
         if: always()
         with:
           name: test-deployment-evidence
-          path: research/output/test-deployment.json
+          path: |
+            research/output/test-deployment.json
+            research/output/test-publication-evidence.json
