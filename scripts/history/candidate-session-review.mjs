@@ -6,6 +6,7 @@ import { validateCompanyCatalog } from './company-register.mjs';
 import { latestClosedSession } from './trading-calendar.mjs';
 import { collectApprovedSession } from '../cloudflare/approved-daily-session.mjs';
 import { parseEuronextHistoryRows, decodeEuronextBody, corroboratedEuronextNoTrade } from './providers/euronext-live.mjs';
+import { loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
 import { reconcileTradeDetails } from '../audit/reconcile-euronext-trade-details.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -15,6 +16,11 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
   const market = catalog.mic, contract = contracts.catalogPreviews?.[market];
   if (!contract) throw Error('CANDIDATE_REGISTER_REQUIRED');
   validateCompanyCatalog(catalog, contract);
+  const boundaries = await loadCandidateListingBoundaries();
+  for (const share of catalog.shares) {
+    const event = boundaries.events.find(row => row.isin === share.isin && row.mic === share.primaryMic);
+    if (event && evidence.session < event.startDate) throw Error('CANDIDATE_SESSION_BEFORE_CURRENT_LISTING');
+  }
   if (evidence.market !== market || evidence.session !== tape.session ||
       evidence.session > latestClosedSession(market, now) ||
       !Number.isFinite(Date.parse(evidence.observedAt)) || new Date(evidence.observedAt) > now ||

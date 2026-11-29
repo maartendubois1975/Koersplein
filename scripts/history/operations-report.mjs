@@ -197,7 +197,7 @@ export async function operationsReport({ dataDir = 'data', now = new Date(), com
         const evidence = JSON.parse(raw);
         if (evidence.approved !== catalog?.shares.length || !validSessionDate(evidence.session)) throw Error('SOURCE_REVIEW_IDENTITY_MISMATCH');
         sourceReview = Object.fromEntries(['session', 'approved', 'observed', 'volumeMatches', 'lastTradeMatches',
-          'referenceCloseDifferences', 'definitionUnresolved', 'noTradeConfirmed', 'unconfirmed', 'issuerIdentities', 'retainedHistory'].map(key => [key, evidence[key]]));
+          'referenceCloseDifferences', 'definitionUnresolved', 'noTradeConfirmed', 'unconfirmed', 'issuerIdentities', 'retainedHistory', 'listingHistoryReview'].map(key => [key, evidence[key]]));
       } catch (error) { sourceReviewError = error.message; }
     }
     previews.push({ mic, companies: catalog?.shares?.length ?? null, expectedCompanies: contract.expectedCount,

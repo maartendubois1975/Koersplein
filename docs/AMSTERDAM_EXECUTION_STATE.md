@@ -475,3 +475,40 @@ session differences. MiFID delayed trade files have their own conditional free
 reuse rules and must not be conflated with historical AJAX terms. See
 `docs/MILAN_OSLO_CONNECTION_2026-11-29.md` for primary sources and exact results.
 Rollback software to d727df1 does not alter append-only price archives.
+
+## Huidige noteringshistorie van tien ontbrekende koppelingen — 2026-11-29
+
+Baseline 188772b was verified live on test deployment dep-dc5rliei0phs73esj61g,
+with successful regression 46229974427. The automatic task's latest recorded
+result only rechecked that version and made no new code changes. This interactive
+block resumes its first missing-history work item on consolidation-20261116.
+
+Recovered and replayed official current-identity history for all ten previously
+unmapped candidates: 196 complete candles, nine fully covered current listing
+windows. Orange Media has 19 candles, four independently corroborated recent
+no-trade dates and twenty older unresolved sessions. No inference from zero volume
+or missing candles alone. Full issuer lifetime is not certified.
+
+Primary notices distinguish five new listings, two segment transfers, two
+ISIN changes on split/consolidation and Cadeler's new parent. Sealed reviewed
+boundaries protect against accepting 1649 returned source rows before the current
+identity began. Source bytes, parsings and official primary notices are retained
+in research/connection/2026-11-29/listing-history. No predecessor adjustment or
+price concatenation is admitted. The shared candidate daily review rejects a
+session before a reviewed identity start. Ten histories replay through the
+central archive and chart projection in temporary storage, idempotently.
+
+The status report separately exposes this additional research coverage. Existing
+594 retained identity mappings remain an inventory of unchanged original storage;
+the recovered ten are not silently counted as canonical public imports. Five
+active markets/899 companies, frozen predictions, main, production and Cloudflare
+remain unchanged. Remaining work: five predecessor chains, twenty OMG dates,
+pre-2026 Milan/Oslo calendars, full lifetime coverage, historical publication
+scope and two Milan execution comparisons. See LISTING_HISTORY_BOUNDARIES_2026-11-29.md.
+
+Local npm test, history:test, all research tests and Paris selection check passed.
+Code audit passed with zero errors and one existing Oslo source-diversity warning.
+After adding optional raw quote retention, targeted provider/history and both
+candidate source-chain regressions passed. CI and deployment must still be
+verified for the resulting exact commit before calling this block published. Rollback of this software to 188772b does not
+alter existing append-only operational histories.

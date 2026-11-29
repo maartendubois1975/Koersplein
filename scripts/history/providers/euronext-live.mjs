@@ -132,9 +132,9 @@ export function corroboratedEuronextNoTrade(header,row,date,snapshotAt){
  const observed=String(snapshotAt||'').slice(0,10),lag=(Date.parse(observed)-Date.parse(date))/86400000;
  return Boolean(header.identityMatch&&header.lastTradeDate&&header.lastTradeDate<date&&Number.isInteger(lag)&&lag>=0&&lag<=7&&row?.date===date&&row.volume===0&&row.open===null&&row.high===null&&row.low===null&&row.close>0);
 }
-export async function euronextQuoteSnapshot(instrument,signal){
+export async function euronextQuoteSnapshot(instrument,signal,{retainRaw=false}={}){
  const sourceUrl='https://live.euronext.com/en/ajax/getDetailedQuote/'+instrument.isin+'-'+euronextProviderMic(instrument.mic);
  const response=await fetch(sourceUrl,{signal});if(!response.ok)throw Error('Euronext quote HTTP '+response.status);
  const raw=await response.text(),html=decodeEuronextBody(raw);
- return {...parseEuronextQuoteHeader(html,instrument),sourceUrl,retrievedAt:new Date().toISOString(),sourceSha256:createHash('sha256').update(raw).digest('hex')};
+ return {...parseEuronextQuoteHeader(html,instrument),sourceUrl,retrievedAt:new Date().toISOString(),sourceSha256:createHash('sha256').update(raw).digest('hex'),...(retainRaw?{raw}: {})};
 }

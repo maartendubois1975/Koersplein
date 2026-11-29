@@ -1,0 +1,79 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import os from 'node:os';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { buildCandidateListingHistory, reviewListingHistory, candidateListingHistoryDir, loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
+import { reviewCandidateSession } from './candidate-session-review.mjs';
+import { appendHistoryDocument, archiveApprovedSessions } from '../cloudflare/archive-approved-session.mjs';
+import { publishTestHistory } from './publish-test-history.mjs';
+const read = file => fs.readFile(file).then(JSON.parse);
+const now = new Date('2026-11-29T12:00:00Z');
+const report = await buildCandidateListingHistory({ now });
+assert.deepEqual(report, await read(candidateListingHistoryDir + '/review.json'));
+assert.equal(report.companies, 10); assert.equal(report.completeDays, 196);
+assert.equal(report.quarantinedRows, 1649); assert.equal(report.currentWindowsCovered, 9);
+assert.equal(report.requiresPredecessorHistory, 5);
+const events = (await read(candidateListingHistoryDir + '/boundaries.json')).events;
+const root = await fs.mkdtemp(join(os.tmpdir(), 'listing-history-'));
+try {
+ for (const [market, name, file] of [['XOSL','oslo','research/oslo/2026-11-28/candidate-companies.json'],
+   ['XMIL','milan','research/milan/2026-11-26/approved-companies.json']]) {
+  const full = await read(file), rows = report.results.filter(r => full.shares.some(s => s.isin === r.isin));
+  const catalog = { ...full, shares: full.shares.filter(s => rows.some(r => r.isin === s.isin)) };
+  const dataDir = join(root, market, 'data'), inputDir = join(root, market, 'input'), historyDir = join(dataDir, 'history');
+  await fs.mkdir(historyDir, { recursive: true }); await fs.mkdir(inputDir, { recursive: true });
+  for (const row of rows) {
+   assert(row.bars.every(bar => bar.date >= row.startDate));
+   assert.equal(row.issuerLifetimeComplete, false); assert.equal(row.publicationApproved, false);
+   const share = catalog.shares.find(s => s.isin === row.isin);
+   const identity = { ...share, mic: row.mic, storageKey: row.mic + ':' + row.isin };
+   const first = appendHistoryDocument(null, identity, row.currency, row.bars, {
+     provider: { name: 'euronext-live', role: 'candidate-listing-review', metadata: { backfillComplete: false } } });
+   assert.deepEqual(first.conflicts, []);
+   const again = appendHistoryDocument(first.document, identity, row.currency, row.bars);
+   assert.equal(again.added, 0); assert.deepEqual(again.document, first.document);
+   await fs.writeFile(join(historyDir, identity.storageKey + '.json'), JSON.stringify(first.document));
+   const event = events.find(e => e.isin === row.isin);
+   const source = JSON.parse(gunzipSync(await fs.readFile(candidateListingHistoryDir + '/' + row.isin + '-' + row.mic + '.json.gz')));
+   const tampered = structuredClone(source); tampered.raw += ' ';
+   assert.throws(() => reviewListingHistory(share, tampered, event, { now }), /SOURCE_CHANGED/);
+   assert.throws(() => reviewListingHistory({ ...share, primaryMic: 'XAMS' }, source, event, { now }), /IDENTITY_MISMATCH/);
+   assert.throws(() => reviewListingHistory(share, { ...source, adjusted: 'Y' }, event, { now }), /WINDOW_MISMATCH/);
+   const alteredQuote = structuredClone(source); alteredQuote.quote.lastTradeDate = '2026-01-01';
+   assert.throws(() => reviewListingHistory(share, alteredQuote, event, { now }), /QUOTE_PROJECTION_CHANGED/);
+   alteredQuote.quote.raw += ' ';
+   assert.throws(() => reviewListingHistory(share, alteredQuote, event, { now }), /QUOTE_BYTES_CHANGED/);
+  }
+  const prior = await read('research/connection/2026-11-29/' + name + '/snapshot.json');
+  const snapshot = { ...prior, results: prior.results.filter(r => catalog.shares.some(s => s.isin === r.isin)) };
+  snapshot.counts = {}; for (const r of snapshot.results) snapshot.counts[r.status] = (snapshot.counts[r.status] || 0) + 1;
+  await fs.writeFile(join(inputDir, 'daily-session-' + market + '.json'), JSON.stringify(snapshot));
+  const options = { dataDir, inputDir, markets: [market], loadCatalog: async () => catalog };
+  const archived = await archiveApprovedSessions(options); assert.deepEqual(archived.errors, []); assert.deepEqual(archived.conflicts, []);
+  const saved = await fs.readFile(join(dataDir, 'daily-session-' + market + '.json'), 'utf8');
+  await archiveApprovedSessions(options); assert.equal(await fs.readFile(join(dataDir, 'daily-session-' + market + '.json'), 'utf8'), saved);
+  const projected = await publishTestHistory({ markets: [{ ...catalog, canonicalHistoryOnly: true }], historyDir,
+    outputDir: join(root, market, 'public'), now, fetchImpl() { throw Error('NO_NETWORK'); } });
+  assert.equal(projected[market], rows.length);
+  for (const row of rows) {
+   const chart = await read(join(root, market, 'public', row.mic + ':' + row.isin + '.json'));
+   assert(chart.bars.every(bar => bar.date >= row.startDate)); assert.equal(chart.bars.length, row.bars.length);
+  }
+  const evidence = JSON.parse(gunzipSync(await fs.readFile('research/connection/2026-11-29/' + name + '/official-source.json.gz')));
+  evidence.session = '2026-10-16';
+  await assert.rejects(reviewCandidateSession(full, evidence, { session: evidence.session }, { now }), /BEFORE_CURRENT_LISTING/);
+ }
+} finally { await fs.rm(root, { recursive: true, force: true }); }
+const alteredRoot = await fs.mkdtemp(join(os.tmpdir(), 'listing-boundary-proof-'));
+try {
+ await fs.mkdir(join(alteredRoot, 'data')); await fs.mkdir(join(alteredRoot, candidateListingHistoryDir), { recursive: true });
+ await fs.copyFile('data/company-register-contracts.json', join(alteredRoot, 'data/company-register-contracts.json'));
+ const changed = await read(candidateListingHistoryDir + '/boundaries.json'); changed.events[0].startDate = '2026-01-01';
+ await fs.writeFile(join(alteredRoot, candidateListingHistoryDir, 'boundaries.json'), JSON.stringify(changed));
+ await assert.rejects(loadCandidateListingBoundaries(alteredRoot), /BOUNDARY_REVIEW_CHANGED/);
+} finally { await fs.rm(alteredRoot, { recursive: true, force: true }); }
+const omg = report.results.find(r => r.symbol === 'OMG');
+assert.equal(omg.noTradeDates.length, 4); assert.equal(omg.missingSessions.length, 20);
+assert(!omg.currentWindowCovered);
+console.log('Ten real listing histories: 196 days, 1649 quarantined predecessor/reference rows, nine current windows, 4 proved no-trade/20 unknown dates, immutable archive→chart replay PASS');

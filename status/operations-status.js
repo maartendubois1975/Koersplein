@@ -196,6 +196,7 @@ async function start() {
             ' bevestigde dagen zonder handel · ' + show(row.sourceReview.unconfirmed) + ' onbevestigd · ' +
             show(row.sourceReview.issuerIdentities) + ' bevestigde uitgeveridentiteiten'] : [])] : []),
         ...(row.sourceReview?.retainedHistory ? ['Bestaande historie · ' + show(row.sourceReview.retainedHistory.withCompleteObservations) + '/' + show(row.sourceReview.retainedHistory.companies) + ' bedrijven · ' + show(row.sourceReview.retainedHistory.completeDays) + ' volledige koersdagen. Dekking vanaf eerste notering nog niet bewezen.'] : []),
+        ...(row.sourceReview?.listingHistoryReview ? ['Aanvullende bronhistorie · ' + show(row.sourceReview.listingHistoryReview.companies) + ' huidige noteringen · ' + show(row.sourceReview.listingHistoryReview.completeDays) + ' koersdagen · ' + show(row.sourceReview.listingHistoryReview.currentWindowsCovered) + ' huidige noteringsvensters gedekt · ' + show(row.sourceReview.listingHistoryReview.missingSessions) + ' beursdagen nog onbevestigd. Voorgangerhistorie blijft afzonderlijk te onderzoeken.'] : []),
         ...(row.sourceReviewError ? ['Bronproef niet bruikbaar · ' + row.sourceReviewError] : []),
       ],
     )));

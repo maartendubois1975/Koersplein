@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": false,
+  "events": [
+    {
+      "symbol": "HEDER",
+      "isin": "NO0013774166",
+      "mic": "XOSL",
+      "startDate": "2026-11-26",
+      "type": "NEW_LISTING",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": false,
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/heder-bank-lists-euronext",
+      "sourceSha256": "ee1c5cfea76710fa2b6bbd8758e3d322a3846a8e167ca666831e8a594d249cc9",
+      "sourceFile": "HEDER-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:10.842Z"
+    },
+    {
+      "symbol": "CDLR",
+      "isin": "GB00BN49H029",
+      "mic": "XOSL",
+      "startDate": "2026-11-05",
+      "type": "NEW_PARENT",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": true,
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/cadeler-plc-lists-euronext",
+      "sourceSha256": "ab7ef9d603a5a599466b813f94f86ef3ec83d40cae60576fe72c541ab424ebc5",
+      "sourceFile": "CDLR-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:11.309Z",
+      "note": "Danish parent replaced by UK parent. Predecessor ISIN not admitted by this review."
+    },
+    {
+      "symbol": "CTUS",
+      "isin": "KYG203121077",
+      "mic": "MERK",
+      "startDate": "2026-11-18",
+      "type": "NEW_LISTING",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": false,
+      "sourceUrl": "https://live.euronext.com/en/ipo-showcase/cetus-maritime-holdings-limited",
+      "sourceSha256": "64ed4ed196e943b8bf9a0380787b8fcd192a91ba44c2ebd6db71cf4b4772fbf8",
+      "sourceFile": "CTUS-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:14.618Z"
+    },
+    {
+      "symbol": "CAPT",
+      "isin": "MHY1096C1093",
+      "mic": "XOSL",
+      "startDate": "2026-11-25",
+      "type": "SEGMENT_TRANSFER",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": true,
+      "sourceUrl": "https://www.capitaltankers.com/content/press-releases/59-capital-tankers-corp-transfer-to-euronext-oslo-bors",
+      "sourceSha256": "3617069c6463ea445da83af2d34a2261c1ae42a783118099a242903dcfc1aeee",
+      "sourceFile": "CAPT-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:19.110Z",
+      "predecessor": {
+        "isin": "MHY1096C1093",
+        "mic": "MERK"
+      }
+    },
+    {
+      "symbol": "OUTLT",
+      "isin": "NO0013757500",
+      "mic": "XOSL",
+      "startDate": "2026-09-24",
+      "type": "NEW_LISTING",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": false,
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/outlet-group-lists-euronext",
+      "sourceSha256": "5b48d3029982aae526db6e6435caed5db9197315607f25332e6c2fa2a634e821",
+      "sourceFile": "OUTLT-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:24.196Z"
+    },
+    {
+      "symbol": "VLCC",
+      "isin": "SGXZ33616145",
+      "mic": "MERK",
+      "startDate": "2026-10-05",
+      "type": "NEW_LISTING",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": false,
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/volare-shipping-ltd-lists-euronext-growth",
+      "sourceSha256": "31c5d4fb0780853404ddafc784e92640967b20ea772892cf4837e7d158dde227",
+      "sourceFile": "VLCC-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:24.684Z"
+    },
+    {
+      "symbol": "ITD",
+      "isin": "IT0005337818",
+      "mic": "MTAA",
+      "startDate": "2026-11-23",
+      "type": "SEGMENT_TRANSFER",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": true,
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/intred-transfers-euronext-star-milan",
+      "sourceSha256": "e1a9a3f7512829332895e1aead476fd67b3a84fcc7c4f4a18276af6c6d43dbc5",
+      "sourceFile": "ITD-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:25.147Z",
+      "predecessor": {
+        "isin": "IT0005337818",
+        "mic": "EXGM"
+      }
+    },
+    {
+      "symbol": "MTVFR",
+      "isin": "FR001401B312",
+      "mic": "EXGM",
+      "startDate": "2026-10-26",
+      "type": "REVERSE_SPLIT",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": true,
+      "sourceUrl": "https://www.fr.mondotvgroup.com/comunicati-stampa-2026.html",
+      "sourceSha256": "d91d97cc623aa2d6015f1608a354d6871119931a1aa060871f2a681989aaaad0",
+      "sourceFile": "MTVFR-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:29.317Z",
+      "predecessor": {
+        "isin": "FR0014011ND8",
+        "mic": "EXGM"
+      }
+    },
+    {
+      "symbol": "ADV",
+      "isin": "IT0005735722",
+      "mic": "EXGM",
+      "startDate": "2026-10-19",
+      "type": "SPLIT",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": true,
+      "sourceUrl": "https://www.emarketstorage.it/sites/default/files/comunicati/2026-10/20261013_190556.pdf",
+      "sourceSha256": "44da5042006a0c236212c5782d76736561b789b31015d285b159ccc3a8d656ba",
+      "sourceFile": "ADV-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:34.591Z",
+      "predecessor": {
+        "isin": "IT0005607715",
+        "mic": "EXGM"
+      }
+    },
+    {
+      "symbol": "OMG",
+      "isin": "IT0005733040",
+      "mic": "EXGM",
+      "startDate": "2026-09-30",
+      "type": "NEW_LISTING",
+      "scope": "CURRENT_LISTING_IDENTITY",
+      "requiresPredecessorHistory": false,
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/orange-media-group-lists-euronext",
+      "sourceSha256": "9e89477c44d10fb37cdb74dc4b8601ac41ae64f41058226ca2e98985aad88d7a",
+      "sourceFile": "OMG-listing-source.bin.gz",
+      "observedAt": "2026-11-29T06:46:38.717Z"
+    }
+  ]
+}
