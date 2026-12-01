@@ -34,6 +34,18 @@
       "publicHistoricalArchive": "NOT_ESTABLISHED",
       "officialDailyOHLCV": "PRODUCT_OFFERS_DAILY_SUMMARIES",
       "evidence": ["https://www.euronext.com/en/products-services/nexthistory"]
+    },
+    {
+      "source": "EuroCTP consolidated equity tape",
+      "researchAccess": "COMPOSITE_CATALOG_VISIBLE_TERMS_REQUIRED_FOR_MARKET_DATA",
+      "publicDailyDisplay": "PUBLIC_DISPLAY_LICENCE_REQUIRED_IN_PUBLISHED_POLICY",
+      "publicHistoricalArchive": "FREE_PERMISSION_NOT_ESTABLISHED",
+      "officialDailyOHLCV": "TARGET_VENUE_DATED_ROWS_NOT_VERIFIED",
+      "evidence": [
+        "https://www.esma.europa.eu/esmas-activities/markets-and-infrastructure/consolidated-tape-providers",
+        "https://www.euroctp.eu/en/instrumental?isin=IT0005733040&mic=YYYY&currency=EUR",
+        "https://cdn.auth.euroctp.eu/EuroCTP_Market_Data_Policy.pdf#page=8"
+      ]
     }
   ]
 }

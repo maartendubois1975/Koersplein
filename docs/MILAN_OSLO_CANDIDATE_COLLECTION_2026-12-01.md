@@ -31,6 +31,25 @@ De oudere, bewaarde bronbestanden bevatten alleen de geprojecteerde
 quote en staan daarom in het bewijs met nul oorspronkelijke quotes.
 Nieuwe innames bewaren die oorspronkelijke respons wel.
 
+## Opeenvolgende sessies doorrekenen
+
+Geef per handelsdag de bewaarde `official.json.gz` en `trade.zip` door aan
+`candidate-admission-window.mjs`. Een eerdere `trade-audit.json` kan ook
+worden gebruikt. Geef een bestaande beursbevestiging zo nodig mee als
+derde veld bij die sessie.
+
+```sh
+node scripts/history/candidate-admission-window.mjs CATALOG \
+  DAG1/official.json.gz,DAG1/trade.zip DAG2/official.json.gz,DAG2/trade.zip
+```
+
+De proef van 27 en 30 november combineerde bewaarde JSON-audits voor de
+eerste sessie met privé opgeslagen ZIP-bestanden voor de tweede. De tijdelijke
+historie gaf 623 grafiekpunten voor Milaan en 472 voor Oslo, zonder
+onbevestigde kandidaatstatus op die twee dagen. Een ZIP van 30 november
+bij officieel bewijs voor 27 november werd geweigerd. De proef schrijft
+geen grafiekbestanden naar de testsite.
+
 ## Historische pistes
 
 Borsa Italiana stelt per instrument een officiële daglijst beschikbaar.
@@ -51,3 +70,12 @@ twintig Orange Media-sessies houden hun eerdere status. De nieuwe
 verzamelroute is geschikt om zulke hiaten bij toekomstige sessies te
 verminderen. De bestaande bronrechtencontrole blijft de publicatie bepalen.
 [Euronext oude notering](https://live.euronext.com/en/product/equities/MHY1096C1093-MERK/company-information)
+
+EuroCTP vermeldt beide ISIN's in de samengestelde instrumentcatalogus.
+Bij Orange Media vereist de detailpagina aanvaarding van voorwaarden
+voordat de koersgegevens zichtbaar worden. Zonder die stap is er geen
+nieuw gedateerd segmentbewijs aangetroffen. Het gepubliceerde beleid
+beschrijft een licentie voor openbare weergave en sluit herdistributie
+van de historische bestanden aan eindgebruikers uit onder de standaard
+dataovereenkomst. Kosteloze openbare herpublicatie is niet vastgesteld.
+[EuroCTP-beleid, §§ 4.7–4.8](https://cdn.auth.euroctp.eu/EuroCTP_Market_Data_Policy.pdf#page=8)

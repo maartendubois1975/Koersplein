@@ -10,6 +10,11 @@ bestanden buiten GitHub, hergebruikt invoer en geeft per markt het resultaat.
 Offlinereplay reproduceerde de 604 gevallen van 30 november. Nieuw quote-
 bewijs wordt ook uit de ruwe respons gecontroleerd. Voor de oudere Orange
 Media- en Capital Tankers-gaten is aanvullend gedateerd beursbewijs vereist.
+De meerdaagse replay accepteert de bewaarde ZIP nu rechtstreeks. Met de
+oude audit van 27 november en de ZIP van 30 november reproduceerde zij
+623 grafiekpunten voor Milaan en 472 voor Oslo. Een verkeerd gedateerde
+ZIP werd geweigerd. EuroCTP leverde een samengestelde instrumentvermelding,
+zonder bevestigd segmentbewijs of kosteloze openbare herpublicatierechten.
 
 
 Milaan en Oslo zijn voor 27 en 30 november door de kandidaatketen van

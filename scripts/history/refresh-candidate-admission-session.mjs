@@ -1,16 +1,14 @@
 import fs from 'node:fs/promises';
-import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { parseArgs, promisify } from 'node:util';
+import { parseArgs } from 'node:util';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { auditEuronextFile } from '../audit/audit-euronext-trade-file.mjs';
+import { auditEuronextTapeZip } from '../audit/audit-euronext-trade-file.mjs';
 import { validSessionDate } from '../../daily-session-view.mjs';
 import { candidateSessionMarkets, fetchCandidateSessionEvidence } from './fetch-candidate-session-evidence.mjs';
 import { reviewCandidateSession } from './candidate-session-review.mjs';
 import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
 
-const run = promisify(execFile);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = file => fs.readFile(file).catch(error => {
   if (error.code !== 'ENOENT') throw error;
@@ -59,7 +57,7 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout) {
   const savedTape = await read(tapeFile);
   if (!savedTape && options.offline) throw Error('CANDIDATE_SAVED_TAPE_MISSING ' + session);
   const tapeScratch = savedTape ? null : await fs.mkdtemp(join(folder, '.capture-'));
-  let tapeBytes = savedTape, csv, tape;
+  let tapeBytes = savedTape, csvSha256, tape;
   try {
     let tapePath = tapeFile;
     if (!savedTape) {
@@ -70,11 +68,7 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout) {
       tapePath = join(tapeScratch, 'trade.zip');
       await fs.writeFile(tapePath, tapeBytes, { mode: 0o600 });
     }
-    ({ stdout: csv } = await run('unzip', ['-p', tapePath, 'Trades_Equities.csv'], {
-      encoding: 'buffer', maxBuffer: 128 * 1024 * 1024, timeout: 35000,
-    }));
-    tape = await auditEuronextFile(csv.toString('utf8').split(/\r?\n/), catalog.shares, session, market, { listingDetails: true });
-    if (Object.keys(tape.dates).some(date => date !== session)) throw Error('CANDIDATE_TAPE_MIXED_SESSIONS');
+    ({ tape, csvSha256 } = await auditEuronextTapeZip(tapePath, catalog, session));
     if (!savedTape) await saveNew(tapeFile, tapeBytes);
   } finally { if (tapeScratch) await fs.rm(tapeScratch, { recursive: true, force: true }); }
 
@@ -89,7 +83,7 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout) {
   const { summary, snapshot } = await reviewCandidateSession(catalog, evidence, tape, { now: new Date() });
   return { market, session, status: 'REVIEWED', counts: snapshot.counts, tapeRows: summary.sourceRows,
     identityChecks: summary.identitiesVerified, publicationApproved: false, provenance: {
-      tapeZipSha256: digest(tapeBytes), tapeCsvSha256: digest(csv), officialSha256: digest(officialBytes),
+      tapeZipSha256: digest(tapeBytes), tapeCsvSha256: csvSha256, officialSha256: digest(officialBytes),
       entriesWithRawQuote: evidence.results.filter(row => typeof row.quote?.raw === 'string').length,
     } };
 }

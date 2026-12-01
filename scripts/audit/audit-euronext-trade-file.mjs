@@ -1,8 +1,13 @@
+import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
 import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 import { validSessionDate } from '../../daily-session-view.mjs';
+
+const run = promisify(execFile);
 
 const fields = ['TradingDateTime', 'MifidInstrumentID', 'MifidPrice', 'MifidQuantity',
   'MifidPriceNotation', 'MifidCurrency', 'Venue', 'MmtMarketMechanism',
@@ -120,6 +125,15 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
       ...entry, lastCandidatePrices: [...lastCandidatePrices].sort((a, b) => a - b), finalIntervalVolume, finalIntervalVwap: finalIntervalVolume ? finalIntervalValue / finalIntervalVolume : null,
       closingPhasePrices: [...closingPhasePrices].sort((a, b) => a - b),
     })).sort((a, b) => (a.mic + a.isin).localeCompare(b.mic + b.isin)) } : {}) };
+}
+
+export async function auditEuronextTapeZip(filename, catalog, session) {
+  const { stdout: csv } = await run('unzip', ['-p', filename, 'Trades_Equities.csv'], {
+    encoding: 'buffer', maxBuffer: 128 * 1024 * 1024, timeout: 35000,
+  });
+  const tape = await auditEuronextFile(csv.toString('utf8').split(/\r?\n/), catalog.shares, session, catalog.mic, { listingDetails: true });
+  if (Object.keys(tape.dates).some(date => date !== session)) throw Error('CANDIDATE_TAPE_MIXED_SESSIONS');
+  return { tape, csvSha256: createHash('sha256').update(csv).digest('hex') };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

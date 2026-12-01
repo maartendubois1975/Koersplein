@@ -1,9 +1,10 @@
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { auditEuronextTapeZip } from '../audit/audit-euronext-trade-file.mjs';
 import { archiveApprovedSessions } from '../cloudflare/archive-approved-session.mjs';
 import { reviewCandidateSession } from './candidate-session-review.mjs';
 import { publishTestHistory } from './publish-test-history.mjs';
@@ -75,17 +76,29 @@ export async function replayCandidateAdmissionWindow(catalog, inputs, { now = ne
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [catalogFile, ...sourceArgs] = process.argv.slice(2);
   if (!catalogFile || sourceArgs.length < 2) {
-    throw Error('Usage: node scripts/history/candidate-admission-window.mjs CATALOG OFFICIAL_GZ,TAPE_JSON[,EXCHANGE_REVIEW] ...');
+    throw Error('Usage: node scripts/history/candidate-admission-window.mjs CATALOG OFFICIAL_GZ,TAPE_JSON_OR_ZIP[,EXCHANGE_REVIEW] ...');
   }
+  const catalog = await read(catalogFile);
   const inputs = await Promise.all(sourceArgs.map(async source => {
     const [officialFile, tapeFile, exchangeFile] = source.split(',');
     const [officialBytes, tapeBytes, exchangeBytes] = await Promise.all([
       fs.readFile(officialFile), fs.readFile(tapeFile), exchangeFile ? fs.readFile(exchangeFile) : null,
     ]);
-    return { evidence: JSON.parse(gunzipSync(officialBytes)), tape: JSON.parse(tapeBytes),
-      exchangeReview: exchangeBytes ? JSON.parse(exchangeBytes) : null,
-      hashes: { official: sha256(officialBytes), tapeAudit: sha256(tapeBytes),
-        ...(exchangeBytes ? { exchangeReview: sha256(exchangeBytes) } : {}) } };
+    const evidence = JSON.parse(gunzipSync(officialBytes));
+    const hashes = { official: sha256(officialBytes) };
+    let tape;
+    if (tapeFile.endsWith('.zip')) {
+      const audited = await auditEuronextTapeZip(resolve(tapeFile), catalog, evidence.session);
+      tape = audited.tape;
+      hashes.tapeZip = sha256(tapeBytes);
+      hashes.rawTapeCsv = audited.csvSha256;
+      hashes.tapeAudit = sha256(JSON.stringify(tape, null, 2) + '\n');
+    } else {
+      tape = JSON.parse(tapeBytes);
+      hashes.tapeAudit = sha256(tapeBytes);
+    }
+    if (exchangeBytes) hashes.exchangeReview = sha256(exchangeBytes);
+    return { evidence, tape, exchangeReview: exchangeBytes ? JSON.parse(exchangeBytes) : null, hashes };
   }));
-  console.log(JSON.stringify(await replayCandidateAdmissionWindow(await read(catalogFile), inputs), null, 2));
+  console.log(JSON.stringify(await replayCandidateAdmissionWindow(catalog, inputs), null, 2));
 }
