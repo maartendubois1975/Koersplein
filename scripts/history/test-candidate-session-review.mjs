@@ -53,6 +53,19 @@ try {
       await assert.rejects(reviewCandidateSession(catalog, changed, tape, { now }), error);
     }
     if (market === 'XMIL') {
+      const instrumentSource = JSON.parse(gunzipSync(await fs.readFile(
+        'research/connection/2026-11-29/listing-history/IT0005733040-EXGM.json.gz',
+      )));
+      const withRawQuote = structuredClone(evidence);
+      const orange = withRawQuote.results.find(row => row.isin === 'IT0005733040');
+      orange.quote = instrumentSource.quote;
+      const rawCheck = await reviewCandidateSession(catalog, withRawQuote, tape, { now });
+      assert.equal(rawCheck.snapshot.results.find(row => row.isin === orange.isin).status, 'NO_TRADES');
+      const changedQuote = structuredClone(withRawQuote);
+      changedQuote.results.find(row => row.isin === orange.isin).quote.lastTradeDate = '2026-11-20';
+      await assert.rejects(reviewCandidateSession(catalog, changedQuote, tape, { now }), /QUOTE_PROJECTION_CHANGED/);
+      orange.quote.raw += ' ';
+      await assert.rejects(reviewCandidateSession(catalog, withRawQuote, tape, { now }), /QUOTE_BYTES_CHANGED/);
       const exchangeReview = await read(base + '/exchange-corroboration.json');
       const corroborated = await reviewCandidateSession(catalog, evidence, tape, { now, exchangeReview });
       assert.deepEqual(corroborated.snapshot.counts, { TRADED: 315, NO_TRADES: 45 });

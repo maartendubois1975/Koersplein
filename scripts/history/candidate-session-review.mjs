@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { validateCompanyCatalog } from './company-register.mjs';
 import { latestClosedSession } from './trading-calendar.mjs';
 import { collectApprovedSession } from '../cloudflare/approved-daily-session.mjs';
-import { parseEuronextHistoryRows, decodeEuronextBody, corroboratedEuronextNoTrade } from './providers/euronext-live.mjs';
+import { parseEuronextHistoryRows, decodeEuronextBody, corroboratedEuronextNoTrade, parseEuronextQuoteHeader } from './providers/euronext-live.mjs';
 import { loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
 import { reconcileTradeDetails } from '../audit/reconcile-euronext-trade-details.mjs';
 
@@ -40,6 +40,11 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
         quote.sourceUrl !== 'https://live.euronext.com/en/ajax/getDetailedQuote/' + share.isin + '-' + share.primaryMic ||
         !/^[a-f0-9]{64}$/.test(quote.sourceSha256) || !Number.isFinite(Date.parse(quote.retrievedAt)) || new Date(quote.retrievedAt) > now) {
       throw Error('CANDIDATE_QUOTE_IDENTITY_MISMATCH');
+    }
+    if (quote.raw !== undefined) {
+      if (typeof quote.raw !== 'string' || hash(quote.raw) !== quote.sourceSha256) throw Error('CANDIDATE_QUOTE_BYTES_CHANGED');
+      const projected = parseEuronextQuoteHeader(decodeEuronextBody(quote.raw), { ...share, mic: share.primaryMic });
+      if (Object.entries(projected).some(([field, value]) => quote[field] !== value)) throw Error('CANDIDATE_QUOTE_PROJECTION_CHANGED');
     }
     const rows = parseEuronextHistoryRows(decodeEuronextBody(source.raw), { includePriceDefinitions: true });
     if (JSON.stringify(rows) !== JSON.stringify(source.rows)) throw Error('CANDIDATE_SOURCE_PROJECTION_CHANGED');

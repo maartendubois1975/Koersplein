@@ -1,32 +1,54 @@
 import fs from 'node:fs/promises';
-import {gzipSync} from 'node:zlib';
-import {createHash} from 'node:crypto';
-const root=process.cwd();
-const [session,outputDir]=process.argv.slice(2);
-const {validSessionDate}=await import('../../daily-session-view.mjs');
-const {latestClosedSession}=await import('./trading-calendar.mjs');
-if (!validSessionDate(session) || !outputDir?.startsWith('research/')) throw Error('Usage: node scripts/history/fetch-candidate-session-evidence.mjs YYYY-MM-DD research/OUTPUT');
-await fs.mkdir(outputDir,{recursive:true});
-const {decodeEuronextBody,parseEuronextHistoryRows,euronextQuoteSnapshot}=await import(root+'/scripts/history/providers/euronext-live.mjs');
-const {mapConcurrent}=await import(root+'/scripts/cloudflare/europe-run-policy.mjs');
-const sha=x=>createHash('sha256').update(x).digest('hex');
-for(const [mic,file] of [['XOSL','research/oslo/2026-11-28/candidate-companies.json'],['XMIL','research/milan/2026-11-26/approved-companies.json']]){
- if(session>latestClosedSession(mic,new Date()))throw Error('CANDIDATE_SESSION_NOT_CLOSED');
- const catalog=JSON.parse(await fs.readFile(root+'/'+file,'utf8')), results=[];
- await mapConcurrent(catalog.shares,6,async share=>{
-  const key=share.isin+'-'+share.primaryMic,url='https://live.euronext.com/en/ajax/getHistoricalPricePopup/'+key;
-  try {
-   const [response,quote]=await Promise.all([
-    fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest'},body:new URLSearchParams({adjusted:'N',startdate:session,enddate:session,nbSession:'100000'}),signal:AbortSignal.timeout(25000)}),
-    euronextQuoteSnapshot({...share,mic:share.primaryMic},AbortSignal.timeout(25000))
-   ]);
-   if(!response.ok)throw Error('HTTP_'+response.status);
-   const raw=await response.text(),rows=parseEuronextHistoryRows(decodeEuronextBody(raw),{includePriceDefinitions:true});
-   results.push({...share,mic:share.primaryMic,sourceUrl:url,raw,sourceSha256:sha(raw),quote,rows});
-  }catch(e){results.push({...share,mic:share.primaryMic,error:e.message});}
-  if(results.length%40===0)console.log(mic,results.length+'/'+catalog.shares.length);
- });
- results.sort((a,b)=>a.isin.localeCompare(b.isin));
- await fs.writeFile(outputDir+'/'+mic+'-official.json.gz',gzipSync(JSON.stringify({market:mic,session,observedAt:new Date().toISOString(),results})));
- console.log('finished',mic,results.length,'errors',results.filter(x=>x.error).length,'identity',results.filter(x=>x.quote?.identityMatch).length);
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { validSessionDate } from '../../daily-session-view.mjs';
+import { mapConcurrent } from '../cloudflare/europe-run-policy.mjs';
+import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
+import { decodeEuronextBody, euronextQuoteSnapshot, parseEuronextHistoryRows } from './providers/euronext-live.mjs';
+
+export const candidateSessionMarkets = {
+  XOSL: { segment: 'OSL', catalogFile: 'research/oslo/2026-11-28/candidate-companies.json' },
+  XMIL: { segment: 'MIL', catalogFile: 'research/milan/2026-11-26/approved-companies.json' },
+};
+
+export async function fetchCandidateSessionEvidence(catalog, session, { retainQuote = false } = {}) {
+  const market = catalog.mic;
+  if (!sessionCalendar(market, session).open || session > latestClosedSession(market)) throw Error('CANDIDATE_SESSION_NOT_CLOSED');
+  const results = [];
+  await mapConcurrent(catalog.shares, 6, async share => {
+    const instrument = { ...share, mic: share.primaryMic };
+    const sourceUrl = 'https://live.euronext.com/en/ajax/getHistoricalPricePopup/' + share.isin + '-' + share.primaryMic;
+    try {
+      const [response, quote] = await Promise.all([
+        fetch(sourceUrl, { method: 'POST', headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest',
+        }, body: new URLSearchParams({ adjusted: 'N', startdate: session, enddate: session, nbSession: '100000' }),
+        signal: AbortSignal.timeout(25000) }),
+        euronextQuoteSnapshot(instrument, AbortSignal.timeout(25000), { retainRaw: retainQuote }),
+      ]);
+      if (!response.ok) throw Error('HTTP_' + response.status);
+      const raw = await response.text();
+      const rows = parseEuronextHistoryRows(decodeEuronextBody(raw), { includePriceDefinitions: true });
+      results.push({ ...instrument, sourceUrl, raw, sourceSha256: createHash('sha256').update(raw).digest('hex'), quote, rows });
+    } catch (error) {
+      results.push({ ...instrument, error: error.message });
+    }
+  });
+  return { market, session, observedAt: new Date().toISOString(), results: results.sort((a, b) => a.isin.localeCompare(b.isin)) };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [session, outputDir] = process.argv.slice(2);
+  if (!validSessionDate(session) || !outputDir?.startsWith('research/')) {
+    throw Error('Usage: node scripts/history/fetch-candidate-session-evidence.mjs YYYY-MM-DD research/OUTPUT');
+  }
+  await fs.mkdir(outputDir, { recursive: true });
+  for (const [mic, { catalogFile }] of Object.entries(candidateSessionMarkets)) {
+    const result = await fetchCandidateSessionEvidence(JSON.parse(await fs.readFile(catalogFile)), session);
+    await fs.writeFile(join(outputDir, mic + '-official.json.gz'), gzipSync(JSON.stringify(result)));
+    console.log('finished', mic, result.results.length, 'errors', result.results.filter(row => row.error).length,
+      'identity', result.results.filter(row => row.quote?.identityMatch).length);
+  }
 }

@@ -2,6 +2,16 @@
 
 ## Actueel checkpoint — 1 december 2026
 
+Testdeploy cdef53e werd live geverifieerd met de twee kandidaatproeven en
+exacte dagbestanden voor de 899 actieve ondernemingen. De volgende
+kandidaatsessie kan met één bron- en reviewcommando worden verzameld.
+De [verzamelroute](MILAN_OSLO_CANDIDATE_COLLECTION_2026-12-01.md) bewaart ruwe
+bestanden buiten GitHub, hergebruikt invoer en geeft per markt het resultaat.
+Offlinereplay reproduceerde de 604 gevallen van 30 november. Nieuw quote-
+bewijs wordt ook uit de ruwe respons gecontroleerd. Voor de oudere Orange
+Media- en Capital Tankers-gaten is aanvullend gedateerd beursbewijs vereist.
+
+
 Milaan en Oslo zijn voor 27 en 30 november door de kandidaatketen van
 bron tot tijdelijke grafiek gereplayed. Op 30 november classificeert
 Milaan 308 als verhandeld en 52 zonder handel. Oslo classificeert 239

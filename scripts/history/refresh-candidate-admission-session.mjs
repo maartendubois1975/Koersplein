@@ -1,0 +1,117 @@
+import fs from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { parseArgs, promisify } from 'node:util';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { auditEuronextFile } from '../audit/audit-euronext-trade-file.mjs';
+import { validSessionDate } from '../../daily-session-view.mjs';
+import { candidateSessionMarkets, fetchCandidateSessionEvidence } from './fetch-candidate-session-evidence.mjs';
+import { reviewCandidateSession } from './candidate-session-review.mjs';
+import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
+
+const run = promisify(execFile);
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const read = file => fs.readFile(file).catch(error => {
+  if (error.code !== 'ENOENT') throw error;
+  return null;
+});
+
+function requireOutsideCheckout(checkout, directory) {
+  const child = relative(checkout, directory);
+  if (!isAbsolute(child) && child !== '..' && !child.startsWith('..' + sep)) {
+    throw Error('CANDIDATE_EVIDENCE_DIRECTORY_MUST_BE_OUTSIDE_CHECKOUT');
+  }
+}
+
+async function saveNew(file, bytes) {
+  const scratch = await fs.mkdtemp(file + '.tmp-');
+  try {
+    const temp = join(scratch, 'evidence');
+    await fs.writeFile(temp, bytes, { mode: 0o600 });
+    await fs.link(temp, file);
+  } finally { await fs.rm(scratch, { recursive: true, force: true }); }
+}
+
+function localDay(timeZone, now) {
+  const values = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(now).map(p => [p.type, p.value]));
+  return [values.year, values.month, values.day].join('-');
+}
+
+async function refreshMarket(market, config, options, evidenceRoot, checkout) {
+  const now = new Date();
+  const latest = latestClosedSession(market, now);
+  const session = options.session ?? latest;
+  const calendar = sessionCalendar(market, session);
+  if (!calendar.open || session > latest) throw Error('CANDIDATE_SESSION_NOT_CLOSED');
+  if (session !== latest && !options.offline) throw Error('CANDIDATE_OLDER_SESSION_REQUIRES_SAVED_TAPE');
+
+  const catalog = JSON.parse(await fs.readFile(config.catalogFile));
+  const folder = join(evidenceRoot, session, market);
+  await fs.mkdir(folder, { recursive: true, mode: 0o700 });
+  requireOutsideCheckout(checkout, await fs.realpath(folder));
+  const tapeFile = join(folder, 'trade.zip'), officialFile = join(folder, 'official.json.gz');
+  const mode = session === localDay(calendar.timezone, now) ? 'CURRENT_TRADING_DAY' : 'PREVIOUS_TRADING_DAY';
+  const tapeUrl = 'https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/' + mode + '/' + config.segment;
+
+  const savedTape = await read(tapeFile);
+  if (!savedTape && options.offline) throw Error('CANDIDATE_SAVED_TAPE_MISSING ' + session);
+  const tapeScratch = savedTape ? null : await fs.mkdtemp(join(folder, '.capture-'));
+  let tapeBytes = savedTape, csv, tape;
+  try {
+    let tapePath = tapeFile;
+    if (!savedTape) {
+      const response = await fetch(tapeUrl, { signal: AbortSignal.timeout(75000) });
+      if (!response.ok) throw Error('CANDIDATE_TAPE_HTTP_' + response.status);
+      tapeBytes = Buffer.from(await response.arrayBuffer());
+      if (!tapeBytes.subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 0x03, 0x04]))) throw Error('CANDIDATE_TAPE_ZIP_REQUIRED');
+      tapePath = join(tapeScratch, 'trade.zip');
+      await fs.writeFile(tapePath, tapeBytes, { mode: 0o600 });
+    }
+    ({ stdout: csv } = await run('unzip', ['-p', tapePath, 'Trades_Equities.csv'], {
+      encoding: 'buffer', maxBuffer: 128 * 1024 * 1024, timeout: 35000,
+    }));
+    tape = await auditEuronextFile(csv.toString('utf8').split(/\r?\n/), catalog.shares, session, market, { listingDetails: true });
+    if (Object.keys(tape.dates).some(date => date !== session)) throw Error('CANDIDATE_TAPE_MIXED_SESSIONS');
+    if (!savedTape) await saveNew(tapeFile, tapeBytes);
+  } finally { if (tapeScratch) await fs.rm(tapeScratch, { recursive: true, force: true }); }
+
+  let officialBytes = await read(officialFile);
+  if (!officialBytes) {
+    if (options.offline) throw Error('CANDIDATE_SAVED_OFFICIAL_SOURCE_MISSING ' + session);
+    const evidence = await fetchCandidateSessionEvidence(catalog, session, { retainQuote: true });
+    officialBytes = gzipSync(JSON.stringify(evidence));
+    await saveNew(officialFile, officialBytes);
+  }
+  const evidence = JSON.parse(gunzipSync(officialBytes));
+  const { summary, snapshot } = await reviewCandidateSession(catalog, evidence, tape, { now: new Date() });
+  return { market, session, status: 'REVIEWED', counts: snapshot.counts, tapeRows: summary.sourceRows,
+    identityChecks: summary.identitiesVerified, publicationApproved: false, provenance: {
+      tapeZipSha256: digest(tapeBytes), tapeCsvSha256: digest(csv), officialSha256: digest(officialBytes),
+      entriesWithRawQuote: evidence.results.filter(row => typeof row.quote?.raw === 'string').length,
+    } };
+}
+
+const { values } = parseArgs({ options: {
+  output: { type: 'string' }, session: { type: 'string' }, market: { type: 'string' }, offline: { type: 'boolean' },
+} });
+if (!values.output || (values.session && !validSessionDate(values.session)) ||
+    (values.market && !Object.hasOwn(candidateSessionMarkets, values.market))) {
+  throw Error('Usage: node scripts/history/refresh-candidate-admission-session.mjs --output /outside/checkout [--session YYYY-MM-DD] [--market XMIL|XOSL] [--offline]');
+}
+const checkout = await fs.realpath(new URL('../../', import.meta.url));
+const destination = resolve(values.output);
+requireOutsideCheckout(checkout, destination);
+await fs.mkdir(destination, { recursive: true, mode: 0o700 });
+const evidenceRoot = await fs.realpath(destination);
+requireOutsideCheckout(checkout, evidenceRoot);
+const reports = [];
+for (const [market, config] of Object.entries(candidateSessionMarkets)) {
+  if (values.market && values.market !== market) continue;
+  try { reports.push(await refreshMarket(market, config, values, evidenceRoot, checkout)); }
+  catch (error) { reports.push({ market, status: 'BLOCKED', reason: error.message }); }
+}
+console.log(JSON.stringify({ scope: 'CANDIDATE_SESSION_RESEARCH', reports }, null, 2));
+if (reports.some(report => report.status === 'BLOCKED')) process.exitCode = 1;
