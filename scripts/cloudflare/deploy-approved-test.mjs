@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-import { TEST_SERVICE, DEVELOPMENT_BRANCH, TEST_URL, verifyPublicationEvidence, verifyPublishedTest } from '../history/test-publication.mjs';
+import { TEST_SERVICE, DEVELOPMENT_BRANCH, TEST_URL, TEST_COMMIT_PIN, verifyPublicationEvidence, verifyPublishedTest } from '../history/test-publication.mjs';
 export { TEST_SERVICE, DEVELOPMENT_BRANCH, TEST_URL };
 export async function deployApprovedTest({apiKey,commitSha,branch=DEVELOPMENT_BRANCH,fetchImpl=globalThis.fetch,wait=ms=>new Promise(r=>setTimeout(r,ms))}={}){
  if(branch!==DEVELOPMENT_BRANCH)throw Error('REFUSE_NON_DEVELOPMENT_DEPLOY');
@@ -15,9 +15,13 @@ export async function deployApprovedTest({apiKey,commitSha,branch=DEVELOPMENT_BR
  }
  const recent=await request('/deploys?limit=20');
  if(!Array.isArray(recent))throw Error('RENDER_TEST_DEPLOY_LIST_INVALID');
- let deploy=recent.map(entry=>entry.deploy||entry).find(entry=>entry.commit?.id===commitSha&&
-  ['live','created','build_in_progress','pre_deploy_in_progress','update_in_progress'].includes(entry.status));
+ const deployments = recent.map(entry => entry.deploy || entry);
+ const building = ['created', 'build_in_progress', 'pre_deploy_in_progress', 'update_in_progress'];
+ let deploy = deployments.find(entry => entry.commit?.id === commitSha &&
+   (entry.status === 'live' || building.includes(entry.status)));
  if(!deploy){
+  if (deployments.some(entry => building.includes(entry.status))) throw Error('RENDER_TEST_ANOTHER_COMMIT_BUILDING');
+  await request('/env-vars/' + TEST_COMMIT_PIN, 'PUT', { value: commitSha });
   const created=await request('/deploys','POST',{commitId:commitSha,clearCache:'do_not_clear'});
   deploy=created.deploy||created;
  }

@@ -12,6 +12,14 @@ import { mergeChartHistoryBars, validateHistoryDocument } from '../../chart.js';
 export const TEST_SERVICE = 'srv-dajuqaek1f9s739gu8kg';
 export const DEVELOPMENT_BRANCH = 'consolidation-20261116';
 export const TEST_URL = 'https://koersplein-test.onrender.com';
+export const TEST_COMMIT_PIN = 'KOERSPLEIN_TEST_COMMIT_SHA';
+
+export function verifyRenderBuildCommit(commit, env = process.env) {
+  if (env.RENDER_GIT_BRANCH !== DEVELOPMENT_BRANCH) throw Error('REFUSE_NON_DEVELOPMENT_TEST_BUILD');
+  const expected = env[TEST_COMMIT_PIN];
+  if (!/^[a-f0-9]{40}$/.test(expected || '')) throw Error('PUBLICATION_RENDER_COMMIT_PIN_REQUIRED');
+  if (expected !== commit || env.RENDER_GIT_COMMIT !== commit) throw Error('PUBLICATION_BUILD_COMMIT_MISMATCH');
+}
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 async function read(file) {
@@ -116,13 +124,12 @@ export async function verifyPublishedTest(evidence, { fetchImpl = globalThis.fet
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (process.argv.includes('--render-build')) {
-    if (process.env.RENDER_SERVICE_ID !== TEST_SERVICE) process.exit(0);
-    if (process.env.RENDER_GIT_BRANCH !== DEVELOPMENT_BRANCH) throw Error('REFUSE_NON_DEVELOPMENT_TEST_BUILD');
-  }
+  const renderBuild = process.argv.includes('--render-build');
+  if (renderBuild && process.env.RENDER_SERVICE_ID !== TEST_SERVICE) process.exit(0);
   const input = process.argv.indexOf('--verify');
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-  if (process.env.RENDER_GIT_COMMIT && process.env.RENDER_GIT_COMMIT !== commit) throw Error('PUBLICATION_BUILD_COMMIT_MISMATCH');
+  if (renderBuild) verifyRenderBuildCommit(commit);
+  else if (process.env.RENDER_GIT_COMMIT && process.env.RENDER_GIT_COMMIT !== commit) throw Error('PUBLICATION_BUILD_COMMIT_MISMATCH');
   const evidence = input === -1 ? await publicationEvidence({ commit }) :
     await read(process.argv[input + 1]).then(({ document }) => verifyPublicationEvidence(document, { commit }));
   const output = process.argv.find(arg => arg.startsWith('--output='))?.slice('--output='.length);

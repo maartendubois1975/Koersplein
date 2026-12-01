@@ -2,6 +2,18 @@
 
 ## Actueel checkpoint — 1 december 2026
 
+De bestaande Render-testbuild vereist de vooraf gevalideerde SHA in
+`KOERSPLEIN_TEST_COMMIT_SHA`. Alleen het bestaande testservice-ID wordt gebruikt.
+De GitHub-deployjob stelt bij gebruik van haar Render-sleutel dezelfde waarde
+in vóór haar deploy op exacte SHA. De centrale ontwikkelopdracht kan bij een
+ontbrekende sleutel de waarde via de bestaande Render-koppeling samenvoegen
+met de serviceomgeving en daarna de bestaande deployment starten. Bij een
+gewijzigde branch-head stopt de opdracht. Bij een gewijzigde checkout-SHA stopt
+de build vóór publicatie. Het bestaande markt- en hashbewijs blijft vereist.
+
+De eerdere volledige regressie [46576895013](https://github.com/maartendubois1975/Koersplein/actions/runs/46576895013)
+gaf READY voor b0bfe93. Voor iedere volgende versie geldt haar eigen CI-bewijs.
+
 Werkbranch `consolidation-20261116`. De laatste geplande dagrun vóór dit blok,
 [46487674292](https://github.com/maartendubois1975/Koersplein/actions/runs/46487674292),
 archiveerde 30 november voor Amsterdam, Brussel, Parijs, Dublin en Lissabon
@@ -27,7 +39,7 @@ Oslo 2021 is toegevoegd aan de bestaande handelskalender. Milaan en Oslo
 blijven kandidaatmarkten. Zie [bronnen, aantallen en open werk](MILAN_OSLO_PREDECESSORS_2026-12-01.md).
 
 Hervat met exact-commit publicatie van het eerst passende volledige bewijs
-via een Render-route die de SHA vastzet. Voor Milaan/Oslo kan tegelijk het
+via de hierboven beschreven Render-publicatie. Voor Milaan/Oslo kan tegelijk het
 volgende onafhankelijke inhoudelijke blok door: zoek voorganger-specifieke
 bronidentiteit voor CAPT/ITD en gebruik Euronext sluitings- en transactieberichten
 om UCG, SOM en de 20 OMG-dagen afzonderlijk te beoordelen. Laat de 899 actieve

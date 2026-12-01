@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
-import { publicationEvidence, verifyPublicationEvidence, verifyPublishedTest } from './test-publication.mjs';
+import { publicationEvidence, verifyPublicationEvidence, verifyPublishedTest, verifyRenderBuildCommit } from './test-publication.mjs';
 import { approvedCompanyUniverse, companyContracts } from './company-register.mjs';
 import { listingIdentity } from '../../daily-session-view.mjs';
 
@@ -131,3 +131,16 @@ try {
   assert(!cli.stderr.includes('unsettled top-level await'));
   console.log('Deployment CLI reports invalid publication input without circular import deadlock PASS');
 } finally { await fs.rm(root, { recursive: true, force: true }); }
+
+const pinned = 'b'.repeat(40);
+const render = {
+  RENDER_GIT_BRANCH: 'consolidation-20261116',
+  RENDER_GIT_COMMIT: pinned,
+  KOERSPLEIN_TEST_COMMIT_SHA: pinned,
+};
+assert.doesNotThrow(() => verifyRenderBuildCommit(pinned, render));
+assert.throws(() => verifyRenderBuildCommit(pinned, { ...render, KOERSPLEIN_TEST_COMMIT_SHA: undefined }), /PIN_REQUIRED/);
+assert.throws(() => verifyRenderBuildCommit('c'.repeat(40), { ...render, RENDER_GIT_COMMIT: 'c'.repeat(40) }), /COMMIT_MISMATCH/);
+assert.throws(() => verifyRenderBuildCommit(pinned, { ...render, RENDER_GIT_COMMIT: undefined }), /COMMIT_MISMATCH/);
+assert.throws(() => verifyRenderBuildCommit(pinned, { ...render, RENDER_GIT_BRANCH: 'main' }), /NON_DEVELOPMENT/);
+console.log('Render requires the exact pinned and checked-out development commit before publishing history');
