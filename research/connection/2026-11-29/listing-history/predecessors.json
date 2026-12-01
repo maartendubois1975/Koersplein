@@ -29,7 +29,18 @@
       "previousSymbol": "CAPT",
       "transitionSource": "https://www.euronext.com/en/about/media/euronext-press-releases/capital-tankers-lists-euronext",
       "retainedProbe": "MHY1096C1093-MERK",
-      "sourceSha256": "808c537c9722f684e191b7afab9c9e8d573edd7904b415ee2012d71825bf7c73"
+      "sourceSha256": "808c537c9722f684e191b7afab9c9e8d573edd7904b415ee2012d71825bf7c73",
+      "terminalSessionCorroboration": {
+        "date": "2026-11-24",
+        "kind": "SECONDARY_WITHOUT_MIC",
+        "sourceUrl": "https://it.investing.com/equities/capital-tankers-corp-historical-data",
+        "values": {
+          "open": 172,
+          "high": 172,
+          "low": 165.88,
+          "close": 169.76
+        }
+      }
     },
     {
       "symbol": "ITD",
@@ -41,7 +52,21 @@
       "previousSymbol": "ITD",
       "transitionSource": "https://www.euronext.com/en/about/media/euronext-press-releases/intred-transfers-euronext-star-milan",
       "retainedProbe": "IT0005337818-EXGM",
-      "sourceSha256": "0db243dec3cbb896726b1a518e5e1dbcb54a7808a61b8efa772080752f927280"
+      "sourceSha256": "0db243dec3cbb896726b1a518e5e1dbcb54a7808a61b8efa772080752f927280",
+      "terminalSessionCorroboration": {
+        "date": "2026-11-20",
+        "mic": "EXGM",
+        "kind": "PRIMARY_VENUE",
+        "sourceUrl": "https://www.borsaitaliana.it/borsa/azioni/euronext-growth-milan/scheda/IT0005337818-EXGM.html?lang=it",
+        "closeSourceUrl": "https://www.borsaitaliana.it/borsa/azioni/euronext-growth-milan/dati-completi.html?isin=IT0005337818&lang=it&mic=EXGM",
+        "values": {
+          "open": 8.64,
+          "high": 8.98,
+          "low": 8.5,
+          "close": 8.62,
+          "volume": 4404
+        }
+      }
     },
     {
       "symbol": "MTVFR",

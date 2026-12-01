@@ -137,6 +137,17 @@ export async function auditCandidatePredecessors({ root = '.' } = {}) {
     const within = rows.filter(bar => bar.date >= record.startDate && bar.date < event.startDate);
     const after = rows.length - before.length - within.length;
     const checked = tradedHistoryRows(within);
+    const terminal = record.terminalSessionCorroboration;
+    if (terminal) {
+      const bar = checked.bars.at(-1);
+      const fields = terminal.kind === 'PRIMARY_VENUE' ? ['open', 'high', 'low', 'close', 'volume'] : ['open', 'high', 'low', 'close'];
+      if (!bar || terminal.date !== bar.date || !['PRIMARY_VENUE', 'SECONDARY_WITHOUT_MIC'].includes(terminal.kind) ||
+          (terminal.kind === 'PRIMARY_VENUE' && terminal.mic !== record.mic) ||
+          !/^https:\/\//.test(terminal.sourceUrl) ||
+          !fields.every(field => Number.isFinite(terminal.values[field]) && terminal.values[field] === bar[field])) {
+        throw Error('PREDECESSOR_TERMINAL_SESSION_MISMATCH ' + record.symbol);
+      }
+    }
     return {
       symbol: record.symbol,
       firstListing: record.firstListing,
@@ -154,13 +165,32 @@ export async function auditCandidatePredecessors({ root = '.' } = {}) {
       quoteMatchesProbe: quote?.identityMatch === true,
       // Every retained probe is still insufficient for price admission.
       admittedDays: 0,
+      ...(terminal ? { terminalSessionCorroboration: terminal } : {}),
     };
   }));
+}
+
+export async function auditOrangeMediaGaps({ root = '.', now = new Date() } = {}) {
+  const review = JSON.parse(await fs.readFile(root + '/' + candidateListingHistoryDir + '/omg-missing-session-review.json'));
+  const { results } = await buildCandidateListingHistory({ root, now });
+  const result = results.find(row => row.isin === review.isin && row.mic === review.mic);
+  const corroborated = review.secondaryVolumeNotReported;
+  if (review.scope !== 'CANDIDATE_GAP_CORROBORATION' || review.publicationApproved !== false ||
+      result?.symbol !== 'OMG' || result.sourceSha256 !== review.officialSourceSha256 ||
+      new Set(corroborated).size !== corroborated.length ||
+      corroborated.some(date => !result.missingSessions.includes(date) || !result.incompleteDates.includes(date))) {
+    throw Error('ORANGE_MEDIA_GAP_REVIEW_MISMATCH');
+  }
+  return { symbol: result.symbol, missingSessions: result.missingSessions,
+    reportedWithoutVolumeByComparisonSource: corroborated, confirmedNoTradeDates: result.noTradeDates,
+    publicationApproved: false };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes('--predecessors')) {
     console.log(JSON.stringify(await auditCandidatePredecessors(), null, 2));
+  } else if (process.argv.includes('--orange-media-gaps')) {
+    console.log(JSON.stringify(await auditOrangeMediaGaps(), null, 2));
   } else {
     const report = await buildCandidateListingHistory();
     await fs.writeFile(candidateListingHistoryDir + '/review.json', JSON.stringify(report, null, 2) + '\n');

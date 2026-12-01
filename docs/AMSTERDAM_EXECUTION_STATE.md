@@ -2,6 +2,26 @@
 
 ## Actueel checkpoint — 1 december 2026
 
+De testsite publiceerde 541faef onder deployment dep-dc750us9v7es73adiu50.
+De volledige regressie [46577598476](https://github.com/maartendubois1975/Koersplein/actions/runs/46577598476)
+gaf voor die SHA READY. De live-controle bevestigde HISTORY_TEST_PASSED en
+exacte hashes voor alle vijf dagbestanden en 899 ondernemingen op 30 november.
+
+Vervolg kandidaatonderzoek: Borsa Italiana bevestigt het officiële volume
+van UniCredit en de officiële daglaagste van Somec op 27 november. De
+Milanese kandidaat-replay kan daarmee 315 handelswaarnemingen en 45
+bevestigde afwezige handelswaarnemingen verwerken. De twee tapeverschillen
+blijven gedocumenteerd. De primaire slotmomentopname bevestigt de laatste
+EXGM-rij van Intred. Capital Tankers kreeg secundaire prijsbevestiging voor
+de laatste voorgangerdatum, zonder eigen MERK-identiteit. De twintig
+Orange Media-hiaten blijven onbevestigd na vergelijking met een bron die
+geen volumes rapporteert. Zie [bronvergelijking](MILAN_OSLO_CANDIDATE_CROSSCHECK_2026-12-01.md).
+
+Pak hierna bewijzen op die een historische datum en voorgangersegment in
+de oorspronkelijke bron combineren, plus kosteloze archief- en
+herpublicatierechten. Alleen bewezen handelsstatussen mogen gaten in
+Orange Media afsluiten. De onderstaande oudere checkpointtekst is context.
+
 De bestaande Render-testbuild vereist de vooraf gevalideerde SHA in
 `KOERSPLEIN_TEST_COMMIT_SHA`. Alleen het bestaande testservice-ID wordt gebruikt.
 De GitHub-deployjob stelt bij gebruik van haar Render-sleutel dezelfde waarde

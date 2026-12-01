@@ -52,6 +52,40 @@ try {
       const changed = structuredClone(evidence); mutate(changed);
       await assert.rejects(reviewCandidateSession(catalog, changed, tape, { now }), error);
     }
+    if (market === 'XMIL') {
+      const exchangeReview = await read(base + '/exchange-corroboration.json');
+      const corroborated = await reviewCandidateSession(catalog, evidence, tape, { now, exchangeReview });
+      assert.deepEqual(corroborated.snapshot.counts, { TRADED: 315, NO_TRADES: 45 });
+      assert.equal(corroborated.summary.definitionUnresolved, 2);
+      assert.equal(corroborated.summary.unconfirmed, 0);
+      assert.equal(corroborated.summary.publicationApproved, false);
+      for (const listing of exchangeReview.listings) {
+        const original = corroborated.listings.find(row => row.isin === listing.isin);
+        const accepted = corroborated.snapshot.results.find(row => row.isin === listing.isin);
+        assert.equal(original.executionMatches, false);
+        assert.equal(accepted.status, 'TRADED');
+        for (const [field, value] of Object.entries(listing.values)) assert.equal(accepted.bar[field], value);
+      }
+      await fs.writeFile(join(inputDir, 'daily-session-XMIL.json'), JSON.stringify(corroborated.snapshot));
+      const savedCorroboration = await archiveApprovedSessions(options);
+      assert.deepEqual(savedCorroboration.errors, []);
+      assert.deepEqual(savedCorroboration.conflicts, []);
+      const extendedCharts = await publishTestHistory({
+        markets: [{ ...catalog, canonicalHistoryOnly: true }], historyDir, outputDir: join(root, market, 'public'),
+        now, fetchImpl() { throw Error('NETWORK_FORBIDDEN'); },
+      });
+      assert.equal(extendedCharts.XMIL, 315);
+      for (const change of [
+        review => { review.listings[0].values.volume++; },
+        review => { review.listings[0].sourceSha256 = 'a'.repeat(64); },
+        review => { review.listings[1].sourceUrl = review.listings[0].sourceUrl; },
+        review => { review.session = '2026-11-26'; },
+      ]) {
+        const review = structuredClone(exchangeReview); change(review);
+        await assert.rejects(reviewCandidateSession(catalog, evidence, tape, { now, exchangeReview: review }), /CANDIDATE_EXCHANGE_REVIEW_/);
+      }
+      console.log('Two same-session Borsa Italiana checks replay for Milan through the research archive and chart path');
+    }
     const contracts = await read('data/company-register-contracts.json');
     assert.equal(contracts.markets[market], undefined);
     assert.equal(stored.retainedHistory.firstListingCoverageVerified, false);
