@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-import { TEST_SERVICE, DEVELOPMENT_BRANCH, TEST_URL, verifyPublicationEvidence } from '../history/test-publication.mjs';
+import { TEST_SERVICE, DEVELOPMENT_BRANCH, TEST_URL, verifyPublicationEvidence, verifyPublishedTest } from '../history/test-publication.mjs';
 export { TEST_SERVICE, DEVELOPMENT_BRANCH, TEST_URL };
 export async function deployApprovedTest({apiKey,commitSha,branch=DEVELOPMENT_BRANCH,fetchImpl=globalThis.fetch,wait=ms=>new Promise(r=>setTimeout(r,ms))}={}){
  if(branch!==DEVELOPMENT_BRANCH)throw Error('REFUSE_NON_DEVELOPMENT_DEPLOY');
@@ -44,6 +44,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
    ...report, status: 'READY_FOR_RENDER_CONNECTOR', commit: proof.commit,
    evidenceFile: 'research/output/test-publication-evidence.json',
   };
+  if (report.status === 'LIVE') report.verification = await verifyPublishedTest(proof);
  } catch(error) {report={status:'FAILED',error:error.message,productionChanged:false};process.exitCode=1;}
  await fs.mkdir('research/output',{recursive:true});await fs.writeFile('research/output/test-deployment.json',JSON.stringify(report,null,2)+'\n');
  if(!['LIVE','READY_FOR_RENDER_CONNECTOR'].includes(report.status))process.exitCode=1;

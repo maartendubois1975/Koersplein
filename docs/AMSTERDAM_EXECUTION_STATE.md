@@ -1,4 +1,39 @@
-# Amsterdam — execution handoff
+# Koersplein ontwikkeloverdracht
+
+## Actueel checkpoint — 1 december 2026
+
+Werkbranch `consolidation-20261116`. De laatste geplande dagrun vóór dit blok,
+[46487674292](https://github.com/maartendubois1975/Koersplein/actions/runs/46487674292),
+archiveerde 30 november voor Amsterdam, Brussel, Parijs, Dublin en Lissabon
+in 4ad48a88. Samen 736 TRADED, 157 NO_TRADES en zes SESSION_UNVERIFIED.
+Die run gaf READY voor haar exacte archiefcommit en meldde
+READY_FOR_RENDER_CONNECTOR. GitHub Actions startte voor die token-push geen
+nieuwe pushregressie. Bij aanvang was Render live op 72ebcf19.
+
+De geplande dagrun gebruikt nu dezelfde volledige regressieworkflow als
+ontwikkelpushes. Zij selecteert de ontwikkelcommit na archivering, bewaart een
+bewijsartifact voor die SHA en gebruikt diezelfde SHA en datzelfde bewijs in
+de bestaande deployjob. Bij een concurrerende push speelt de bestaande
+archiver dezelfde collectie-artifacts begrensd opnieuw af tegen de nieuwe
+branch-head. Render-verificatie controleert de uitgegeven bestanden na livegang.
+Het bestaande schema op de default branch is behouden. CI en deployment van
+dit blok blijken uit de runs voor de resulterende commit.
+
+De vijf kandidaat-voorgangerketens zijn herleid tot primaire noterings- en
+overgangsbronnen. De herhaalbare audit classificeert 1.364 bruikbare
+OHLCV-waarnemingen als onderzoekskandidaten en laat er nul toe als
+voorgangerkoers. Voor Mondo TV France is een tweede ISIN-overgang vastgesteld.
+Oslo 2021 is toegevoegd aan de bestaande handelskalender. Milaan en Oslo
+blijven kandidaatmarkten. Zie [bronnen, aantallen en open werk](MILAN_OSLO_PREDECESSORS_2026-12-01.md).
+
+Hervat met exact-commit publicatie van het eerst passende volledige bewijs
+via een Render-route die de SHA vastzet. Voor Milaan/Oslo kan tegelijk het
+volgende onafhankelijke inhoudelijke blok door: zoek voorganger-specifieke
+bronidentiteit voor CAPT/ITD en gebruik Euronext sluitings- en transactieberichten
+om UCG, SOM en de 20 OMG-dagen afzonderlijk te beoordelen. Laat de 899 actieve
+registerregels en bevroren voorspellingen buiten de kandidaatwijzigingen.
+
+## Eerdere overdrachten
 
 Updated: 2026-10-30. This is a handoff, not a claim that the website is finished.
 

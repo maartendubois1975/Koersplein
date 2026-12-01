@@ -5,17 +5,35 @@ on:
   pull_request:
     branches: [consolidation-20261116]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      archived_commit:
+        description: Development commit selected after archiving
+        type: string
+        required: true
+    outputs:
+      validated_commit:
+        value: ${{ jobs.regression.outputs.commit }}
+      publication_status:
+        value: ${{ jobs.regression.outputs.publication_status }}
 permissions:
   contents: read
 concurrency:
-  group: approved-regression-${{ github.event.pull_request.number || github.ref }}
+  group: approved-regression-${{ inputs.archived_commit && 'daily' || 'change' }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   regression:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      commit: ${{ steps.revision.outputs.commit }}
+      publication_status: ${{ steps.publication.outputs.status }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.archived_commit || github.sha }}
+      - id: revision
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,7 +46,10 @@ jobs:
       - name: Verify retained Paris research selection
         run: node scripts/research/export-paris-company-review.mjs --check
       - name: Record exact-commit test publication readiness after all regressions
-        run: node scripts/history/test-publication.mjs --output=research/output/test-publication-evidence.json
+        id: publication
+        run: |
+          node scripts/history/test-publication.mjs --output=research/output/test-publication-evidence.json
+          echo "status=$(node -p "require('./research/output/test-publication-evidence.json').status")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

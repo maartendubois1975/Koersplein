@@ -98,8 +98,72 @@ export async function buildCandidateListingHistory({ root = '.', now = new Date(
     currentWindowsCovered: results.filter(r => r.currentWindowCovered).length,
     requiresPredecessorHistory: results.filter(r => r.requiresPredecessorHistory).length, results };
 }
+
+// Replay retained responses as evidence leads. A current quote or an endpoint
+// that spills into the successor's period cannot establish predecessor prices.
+export async function auditCandidatePredecessors({ root = '.' } = {}) {
+  const base = root + '/' + candidateListingHistoryDir;
+  const { events } = await loadCandidateListingBoundaries(root);
+  const review = JSON.parse(await fs.readFile(base + '/predecessors.json'));
+  const predecessors = review.predecessors;
+  const pending = events.filter(event => event.requiresPredecessorHistory);
+  if (review.schemaVersion !== 1 || review.publicationApproved !== false ||
+      predecessors.length !== pending.length ||
+      new Set(predecessors.map(record => record.symbol)).size !== pending.length) {
+    throw Error('INVALID_PREDECESSOR_REVIEW');
+  }
+  return Promise.all(predecessors.map(async record => {
+    const event = pending.find(item => item.symbol === record.symbol);
+    if (!event || !validSessionDate(record.firstListing) || !validSessionDate(record.startDate) ||
+        record.firstListing > record.startDate || record.startDate >= event.startDate ||
+        (event.predecessor && (event.predecessor.isin !== record.isin || event.predecessor.mic !== record.mic))) {
+      throw Error('INVALID_PREDECESSOR_BOUNDARY ' + record.symbol);
+    }
+    const previousKey = record.isin + '-' + record.mic;
+    const currentKey = event.isin + '-' + event.mic;
+    const key = record.retainedProbe;
+    if (key !== previousKey && key !== currentKey) throw Error('INVALID_PREDECESSOR_PROBE ' + record.symbol);
+    const source = JSON.parse(gunzipSync(await fs.readFile(base + '/' + key + '.json.gz')));
+    const { instrument, quote } = source;
+    if (instrument.isin + '-' + instrument.mic !== key || instrument.symbol !== event.symbol ||
+        source.adjusted !== 'N' || source.sourceSha256 !== record.sourceSha256 ||
+        hash(source.raw) !== record.sourceSha256 ||
+        source.sourceUrl !== 'https://live.euronext.com/en/ajax/getHistoricalPricePopup/' + key) {
+      throw Error('PREDECESSOR_SOURCE_CHANGED ' + record.symbol);
+    }
+    const rows = parseEuronextHistoryRows(decodeEuronextBody(source.raw));
+    if (JSON.stringify(rows) !== JSON.stringify(source.rows)) throw Error('PREDECESSOR_PROJECTION_CHANGED ' + record.symbol);
+    const before = rows.filter(bar => bar.date < record.startDate);
+    const within = rows.filter(bar => bar.date >= record.startDate && bar.date < event.startDate);
+    const after = rows.length - before.length - within.length;
+    const checked = tradedHistoryRows(within);
+    return {
+      symbol: record.symbol,
+      firstListing: record.firstListing,
+      predecessorKey: previousKey,
+      currentKey,
+      startDate: record.startDate,
+      endExclusive: event.startDate,
+      probeKey: key,
+      candidateDays: checked.bars.length,
+      firstCandidateDay: checked.bars[0]?.date ?? null,
+      lastCandidateDay: checked.bars.at(-1)?.date ?? null,
+      conflicts: checked.conflicts.length,
+      rowsBeforePredecessor: before.length,
+      rowsInSuccessorPeriod: after,
+      quoteMatchesProbe: quote?.identityMatch === true,
+      // Every retained probe is still insufficient for price admission.
+      admittedDays: 0,
+    };
+  }));
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const report = await buildCandidateListingHistory();
-  await fs.writeFile(candidateListingHistoryDir + '/review.json', JSON.stringify(report, null, 2) + '\n');
-  console.log(JSON.stringify({ ...report, results: report.results.map(({ bars, outsideIdentity, ...r }) => ({ ...r, bars: bars.length, outsideIdentity: outsideIdentity.length })) }));
+  if (process.argv.includes('--predecessors')) {
+    console.log(JSON.stringify(await auditCandidatePredecessors(), null, 2));
+  } else {
+    const report = await buildCandidateListingHistory();
+    await fs.writeFile(candidateListingHistoryDir + '/review.json', JSON.stringify(report, null, 2) + '\n');
+    console.log(JSON.stringify({ ...report, results: report.results.map(({ bars, outsideIdentity, ...r }) => ({ ...r, bars: bars.length, outsideIdentity: outsideIdentity.length })) }));
+  }
 }

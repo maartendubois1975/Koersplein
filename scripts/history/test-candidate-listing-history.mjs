@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import os from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { buildCandidateListingHistory, reviewListingHistory, candidateListingHistoryDir, loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
+import { auditCandidatePredecessors, buildCandidateListingHistory, reviewListingHistory, candidateListingHistoryDir, loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
+import { sessionCalendar } from './trading-calendar.mjs';
 import { reviewCandidateSession } from './candidate-session-review.mjs';
 import { appendHistoryDocument, archiveApprovedSessions } from '../cloudflare/archive-approved-session.mjs';
 import { publishTestHistory } from './publish-test-history.mjs';
@@ -77,3 +78,21 @@ const omg = report.results.find(r => r.symbol === 'OMG');
 assert.equal(omg.noTradeDates.length, 4); assert.equal(omg.missingSessions.length, 20);
 assert(!omg.currentWindowCovered);
 console.log('Ten real listing histories: 196 days, 1649 quarantined predecessor/reference rows, nine current windows, 4 proved no-trade/20 unknown dates, immutable archive→chart replay PASS');
+
+const predecessors = await auditCandidatePredecessors();
+assert.deepEqual(predecessors.map(({ symbol, candidateDays, rowsBeforePredecessor, rowsInSuccessorPeriod, quoteMatchesProbe }) =>
+  [symbol, candidateDays, rowsBeforePredecessor, rowsInSuccessorPeriod, quoteMatchesProbe]), [
+  ['CDLR', 0, 0, 17, true],
+  ['CAPT', 175, 1, 3, false],
+  ['ITD', 496, 0, 5, false],
+  ['MTVFR', 285, 174, 25, true],
+  ['ADV', 408, 0, 30, true],
+]);
+assert(predecessors.every(row => row.admittedDays === 0 && row.conflicts === 0));
+assert.equal(sessionCalendar('XOSL', '2021-03-31').halfDay, true);
+assert.equal(sessionCalendar('XOSL', '2021-04-01').open, false);
+assert.equal(sessionCalendar('XOSL', '2021-04-06').open, true);
+assert.equal(sessionCalendar('XOSL', '2021-12-31').open, false);
+assert.equal(sessionCalendar('EXGM', '2024-08-15').open, false);
+assert.equal(sessionCalendar('EXGM', '2024-08-16').open, true);
+console.log('Five predecessor boundaries, quarantined source rows, and historical Oslo/Milan session calendar PASS');

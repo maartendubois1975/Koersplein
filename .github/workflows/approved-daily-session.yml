@@ -105,17 +105,32 @@ jobs:
           pattern: daily-session-*
           merge-multiple: true
           path: research/output
-      - run: node scripts/cloudflare/archive-approved-session.mjs
-      - name: Preserve successful markets on the development branch
+      - name: Archive successful markets on the current development branch
         run: |
           git config user.name "Koersplein development"
           git config user.email "actions@users.noreply.github.com"
-          git add data/daily-session-*.json data/daily-sessions
-          git add -f data/history
-          if ! git diff --cached --quiet; then
+          for attempt in 1 2 3; do
+            base="$(git rev-parse HEAD)"
+            node scripts/cloudflare/archive-approved-session.mjs
+            git add data/daily-session-*.json data/daily-sessions
+            git add -f data/history
+            if git diff --cached --quiet; then
+              exit 0
+            fi
             git commit -m "Archive approved European completed sessions"
-            git push origin HEAD:consolidation-20261116
-          fi
+            if git push origin HEAD:consolidation-20261116; then
+              exit 0
+            fi
+
+            # Replay the same artifacts against the new head if a developer
+            # published changes during archiving. Never overwrite remote history.
+            git fetch --depth=1 origin consolidation-20261116
+            next="$(git rev-parse FETCH_HEAD)"
+            if [ "$next" = "$base" ] || [ "$attempt" = 3 ]; then
+              exit 1
+            fi
+            git checkout --detach "$next"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -199,23 +214,40 @@ jobs:
           path: |
             research/output/daily-opportunity-diagnostics.json
             research/output/forecast-input-refresh.json
+  select-regression-commit:
+    needs: [archive-development, research-development]
+    if: always() && needs.archive-development.result == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.revision.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: consolidation-20261116
+      - id: revision
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  regression:
+    needs: select-regression-commit
+    if: always() && needs.select-regression-commit.result == 'success'
+    uses: ./.github/workflows/approved-regression-check.yml
+    with:
+      archived_commit: ${{ needs.select-regression-commit.outputs.commit }}
   deploy-test:
-    needs: [archive-development, verify-daily, research-development]
-    if: always() && needs.verify-daily.result == 'success'
+    needs: [verify-daily, regression]
+    if: always() && needs.verify-daily.result == 'success' && needs.regression.result == 'success' && needs.regression.outputs.publication_status == 'READY'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: consolidation-20261116
+          ref: ${{ needs.regression.outputs.validated_commit }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate final stored data before any test deployment
-        run: |
-          npm test
-          npm run history:test
-          node scripts/history/test-publication.mjs --require-ready --output=research/output/test-publication-evidence.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: approved-regression-evidence
+          path: research/output
       - name: Deploy the exact validated development commit to the existing test service only
         run: |
           export TEST_COMMIT_SHA="$(git rev-parse HEAD)"
