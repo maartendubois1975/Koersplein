@@ -32,6 +32,15 @@ assert(nodes.get('market-info').textContent.includes('Unieke complete OHLCV-dage
 assert(nodes.get('market-info').textContent.includes('herpublicatierechten nog niet vastgelegd'));
 assert(nodes.get('previews').textContent.includes(report.previews[0].sourceReview.lastTradeMatches + ' laatste prijzen bevestigd'));
 assert(nodes.get('previews').textContent.includes('Herpublicatierechten niet bewezen'));
+for (const preview of report.previews) {
+  const window = preview.sourceReview.admissionWindow;
+  assert.equal(window.publicationApproved, false);
+  assert.deepEqual(window.sessions.map(row => row.session), ['2026-11-27', '2026-11-30']);
+  assert(window.sessions.every(row => row.traded + row.noTrade + row.unverified === preview.expectedCompanies));
+  assert.equal(window.chartPoints, window.sessions.reduce((sum, row) => sum + row.traded, 0));
+  assert(nodes.get('previews').textContent.includes('Toelatingsproef 2026-11-30 · ' + window.sessions[1].traded + ' verhandeld'));
+}
+
 assert(nodes.get('prediction-counts').textContent.includes(report.predictions.predictions + ' vooraf vastgelegde voorspellingen'));
 assert.equal(rows('forecast-readiness').length, report.markets.filter(market => market.forecastReadiness).length);
 assert.equal(rows('prediction-records').length, report.predictionRecords.length);

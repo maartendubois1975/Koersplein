@@ -36,5 +36,60 @@
     "requiresPredecessorHistory": 2,
     "issuerLifetimeComplete": false,
     "publicImportApproved": false
+  },
+  "admissionWindow": {
+    "schemaVersion": 1,
+    "scope": "CANDIDATE_ADMISSION_WINDOW",
+    "market": "XOSL",
+    "companies": 244,
+    "sessions": [
+      {
+        "session": "2026-11-27",
+        "traded": 233,
+        "noTrade": 11,
+        "unverified": 0,
+        "confirmedLastTrade": 233,
+        "matchingVolume": 233,
+        "distinctReferenceClose": 0,
+        "tapeRows": 118837,
+        "tapeObserved": 233,
+        "exchangeCorroborated": 0,
+        "ambiguousLastTradeOrder": 1,
+        "rawFieldDifferences": {
+          "close": 1
+        },
+        "unresolved": [],
+        "hashes": {
+          "official": "55bf3915a94488807fe899597746fe5aab9b5dc57914b11cd32d54905b00d985",
+          "tapeAudit": "26c3fed85e284cb5a4a6fa46c037bef81f0ed6a9138d33abacf79fd165e420ae"
+        }
+      },
+      {
+        "session": "2026-11-30",
+        "traded": 239,
+        "noTrade": 5,
+        "unverified": 0,
+        "confirmedLastTrade": 239,
+        "matchingVolume": 239,
+        "distinctReferenceClose": 0,
+        "tapeRows": 127305,
+        "tapeObserved": 239,
+        "exchangeCorroborated": 0,
+        "ambiguousLastTradeOrder": 2,
+        "rawFieldDifferences": {
+          "close": 2
+        },
+        "unresolved": [],
+        "hashes": {
+          "official": "6ef6deb50f1c7dc077fad540266cee4d5a381d63e41b3056ca5563c27d45f775",
+          "tapeAudit": "366410b572b05a4ef3c265acb7aaf2e6a576e686c5b9cf7bddf574912c143813",
+          "rawTapeCsv": "00177adc61fc47a7b96ddbd21ae6938a2554e09bb247c478d4837f0d676ec210"
+        },
+        "tapeSourceUrl": "https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/PREVIOUS_TRADING_DAY/OSL"
+      }
+    ],
+    "chartListings": 243,
+    "chartPoints": 472,
+    "publicationApproved": false
   }
 }

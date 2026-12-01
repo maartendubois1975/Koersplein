@@ -140,7 +140,8 @@ export async function auditCandidatePredecessors({ root = '.' } = {}) {
     const terminal = record.terminalSessionCorroboration;
     if (terminal) {
       const bar = checked.bars.at(-1);
-      const fields = terminal.kind === 'PRIMARY_VENUE' ? ['open', 'high', 'low', 'close', 'volume'] : ['open', 'high', 'low', 'close'];
+      const fields = ['open', 'high', 'low', 'close'];
+      if (terminal.kind === 'PRIMARY_VENUE' || Object.hasOwn(terminal.values, 'volume')) fields.push('volume');
       if (!bar || terminal.date !== bar.date || !['PRIMARY_VENUE', 'SECONDARY_WITHOUT_MIC'].includes(terminal.kind) ||
           (terminal.kind === 'PRIMARY_VENUE' && terminal.mic !== record.mic) ||
           !/^https:\/\//.test(terminal.sourceUrl) ||

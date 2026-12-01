@@ -36,5 +36,63 @@
     "requiresPredecessorHistory": 3,
     "issuerLifetimeComplete": false,
     "publicImportApproved": false
+  },
+  "admissionWindow": {
+    "schemaVersion": 1,
+    "scope": "CANDIDATE_ADMISSION_WINDOW",
+    "market": "XMIL",
+    "companies": 360,
+    "sessions": [
+      {
+        "session": "2026-11-27",
+        "traded": 315,
+        "noTrade": 45,
+        "unverified": 0,
+        "confirmedLastTrade": 315,
+        "matchingVolume": 314,
+        "distinctReferenceClose": 5,
+        "tapeRows": 186251,
+        "tapeObserved": 315,
+        "exchangeCorroborated": 2,
+        "ambiguousLastTradeOrder": 16,
+        "rawFieldDifferences": {
+          "close": 16,
+          "volume": 1,
+          "low": 1
+        },
+        "unresolved": [],
+        "hashes": {
+          "official": "a4f529763ad5eec995949794b12ebf413af3d31c51f717240abc4e692ac8357c",
+          "tapeAudit": "a205439a05352ed1e4aba3e9592d9108544f61b1a5249ef510de5014d6f184b7",
+          "exchangeReview": "e3de03348bcbbfcf8b75ee15818d018dfd50c360619806d356856b08be2b1de6"
+        }
+      },
+      {
+        "session": "2026-11-30",
+        "traded": 308,
+        "noTrade": 52,
+        "unverified": 0,
+        "confirmedLastTrade": 308,
+        "matchingVolume": 308,
+        "distinctReferenceClose": 3,
+        "tapeRows": 191402,
+        "tapeObserved": 308,
+        "exchangeCorroborated": 0,
+        "ambiguousLastTradeOrder": 7,
+        "rawFieldDifferences": {
+          "close": 10
+        },
+        "unresolved": [],
+        "hashes": {
+          "official": "cfb5949427c892c7c0fc7f82e6bac5ebc523ea6e144f705a967c52650a624226",
+          "tapeAudit": "cf0a491e119ce1547244f14b89bde1dee7b610c813f77b4ec195e171eade8a4b",
+          "rawTapeCsv": "df1bf95b60db2ba58f2d04311e77f1074ac3f0af26c804b7df4292a195b8c8cd"
+        },
+        "tapeSourceUrl": "https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/PREVIOUS_TRADING_DAY/MIL"
+      }
+    ],
+    "chartListings": 334,
+    "chartPoints": 623,
+    "publicationApproved": false
   }
 }

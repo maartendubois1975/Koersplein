@@ -195,6 +195,9 @@ async function start() {
           ...(Number.isFinite(row.sourceReview.noTradeConfirmed) ? [show(row.sourceReview.noTradeConfirmed) +
             ' bevestigde dagen zonder handel · ' + show(row.sourceReview.unconfirmed) + ' onbevestigd · ' +
             show(row.sourceReview.issuerIdentities) + ' bevestigde uitgeveridentiteiten'] : [])] : []),
+        ...(row.sourceReview?.admissionWindow?.sessions ?? []).map(session => 'Toelatingsproef ' +
+          session.session + ' · ' + show(session.traded) + ' verhandeld · ' + show(session.noTrade) +
+          ' geen handel · ' + show(session.unverified) + ' onbevestigd'),
         ...(row.sourceReview?.retainedHistory ? ['Bestaande historie · ' + show(row.sourceReview.retainedHistory.withCompleteObservations) + '/' + show(row.sourceReview.retainedHistory.companies) + ' bedrijven · ' + show(row.sourceReview.retainedHistory.completeDays) + ' volledige koersdagen. Dekking vanaf eerste notering nog niet bewezen.'] : []),
         ...(row.sourceReview?.listingHistoryReview ? ['Aanvullende bronhistorie · ' + show(row.sourceReview.listingHistoryReview.companies) + ' huidige noteringen · ' + show(row.sourceReview.listingHistoryReview.completeDays) + ' koersdagen · ' + show(row.sourceReview.listingHistoryReview.currentWindowsCovered) + ' huidige noteringsvensters gedekt · ' + show(row.sourceReview.listingHistoryReview.missingSessions) + ' beursdagen nog onbevestigd. Voorgangerhistorie blijft afzonderlijk te onderzoeken.'] : []),
         ...(row.sourceReviewError ? ['Bronproef niet bruikbaar · ' + row.sourceReviewError] : []),

@@ -103,5 +103,7 @@ assert.deepEqual(orangeGapAudit.missingSessions, omg.missingSessions);
 assert.deepEqual(orangeGapAudit.confirmedNoTradeDates, omg.noTradeDates);
 assert.equal(orangeGapAudit.publicationApproved, false);
 assert.equal(predecessors.find(row => row.symbol === 'ITD').terminalSessionCorroboration.kind, 'PRIMARY_VENUE');
-assert.equal(predecessors.find(row => row.symbol === 'CAPT').terminalSessionCorroboration.kind, 'SECONDARY_WITHOUT_MIC');
+const capitalTankers = predecessors.find(row => row.symbol === 'CAPT').terminalSessionCorroboration;
+assert.equal(capitalTankers.kind, 'SECONDARY_WITHOUT_MIC');
+assert.equal(capitalTankers.values.volume, 108214);
 console.log('Orange Media no-volume corroboration stays unconfirmed, predecessor terminal sessions retain source scope');

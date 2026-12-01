@@ -2,6 +2,20 @@
 
 ## Actueel checkpoint — 1 december 2026
 
+Milaan en Oslo zijn voor 27 en 30 november door de kandidaatketen van
+bron tot tijdelijke grafiek gereplayed. Op 30 november classificeert
+Milaan 308 als verhandeld en 52 zonder handel. Oslo classificeert 239
+als verhandeld en vijf zonder handel. Beide hebben nul onbevestigde
+kandidaten op die twee dagen. De nieuwe dagbronproeven en afzonderlijke
+rechtenbeslissingen staan in [de toelatingsproef](MILAN_OSLO_ADMISSION_WINDOW_2026-12-01.md).
+De technische status toont beide dagproeven. Nieuwe ruwe beursbestanden
+zijn uitsluitend voor de interne controle gebruikt.
+
+Hervat met de kosteloze toestemming voor een exacte broncombinatie en
+afzonderlijk historisch segmentbewijs. Nieuwe gecontroleerde sessies
+kunnen met dezelfde herhaalbare kandidaatketen worden verwerkt.
+
+
 De testsite publiceerde 541faef onder deployment dep-dc750us9v7es73adiu50.
 De volledige regressie [46577598476](https://github.com/maartendubois1975/Koersplein/actions/runs/46577598476)
 gaf voor die SHA READY. De live-controle bevestigde HISTORY_TEST_PASSED en

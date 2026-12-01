@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-01",
+  "markets": ["XMIL", "XOSL"],
+  "publicationApproved": false,
+  "sources": [
+    {
+      "source": "Euronext MiFIR delayed transaction files",
+      "researchAccess": "FREE_DELAYED_ACCESS",
+      "publicDailyDisplay": "CONDITIONAL_ROUTE_FOR_DELAYED_TRADE_DATA_ONLY",
+      "publicHistoricalArchive": "NOT_ESTABLISHED",
+      "officialDailyOHLCV": "INCOMPLETE_PRICE_DEFINITIONS",
+      "evidence": [
+        "https://marketdata.euronext.com/data-reporting-service/trades-file",
+        "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX%3A32025R1156",
+        "https://www.esma.europa.eu/print/pdf/node/203825"
+      ]
+    },
+    {
+      "source": "Euronext Live instrument history and quote endpoints",
+      "researchAccess": "VERIFIED_FREE_ACCESS",
+      "publicDailyDisplay": "NOT_ESTABLISHED",
+      "publicHistoricalArchive": "NOT_ESTABLISHED",
+      "officialDailyOHLCV": "VALIDATED_FOR_REVIEWED_IDS_AND_SESSIONS",
+      "evidence": [
+        "https://www.euronext.com/en/data/real-time-data/pricing-specs-agreements/market-data-pricing-policies",
+        "research/admission/2026-11-27/free-publication-decision.json"
+      ]
+    },
+    {
+      "source": "Euronext NextHistory",
+      "researchAccess": "LICENSED_PRODUCT_ROUTE",
+      "publicDailyDisplay": "NOT_ESTABLISHED",
+      "publicHistoricalArchive": "NOT_ESTABLISHED",
+      "officialDailyOHLCV": "PRODUCT_OFFERS_DAILY_SUMMARIES",
+      "evidence": ["https://www.euronext.com/en/products-services/nexthistory"]
+    }
+  ]
+}
