@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_DAILY_REVIEW",
+  "market": "XMIL",
+  "session": "2026-12-01",
+  "companies": 360,
+  "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+  "sourceCommit": "226eec07de0ef182c291763a42460c30fe2ab33d",
+  "review": {
+    "market": "XMIL",
+    "session": "2026-12-01",
+    "status": "REVIEWED",
+    "publicationApproved": false,
+    "counts": {
+      "TRADED": 308,
+      "NO_TRADES": 52,
+      "SESSION_UNVERIFIED": 0
+    },
+    "identityChecks": 360,
+    "tapeRows": 199883,
+    "provenance": {
+      "tapeZipSha256": "622f2cd9078523b5c006d35d9934b9580274a932e07d60ba563534cfc4dbe681",
+      "tapeCsvSha256": "c4574929a7037728b204be3c7c0d82b88e04747e4e574b069a84641a97ce0e69",
+      "officialSha256": "689fba407e65ca75a8ba434e0ba345c46bf52e03818cee2d606bdd5a2fd86492",
+      "entriesWithRawQuote": 360
+    },
+    "unresolved": [],
+    "darkExtremeCorroborated": [
+      {
+        "isin": "IT0003121677",
+        "mic": "MTAA",
+        "symbol": "CE",
+        "fields": [
+          "high"
+        ]
+      }
+    ],
+    "otherSessionNotices": [],
+    "cancelledTradeIds": [],
+    "tradeConflicts": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_DAILY_REVIEW",
+  "market": "XOSL",
+  "session": "2026-12-01",
+  "companies": 244,
+  "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+  "sourceCommit": "226eec07de0ef182c291763a42460c30fe2ab33d",
+  "review": {
+    "market": "XOSL",
+    "session": "2026-12-01",
+    "status": "REVIEWED",
+    "publicationApproved": false,
+    "counts": {
+      "TRADED": 230,
+      "NO_TRADES": 14,
+      "SESSION_UNVERIFIED": 0
+    },
+    "identityChecks": 244,
+    "tapeRows": 121799,
+    "provenance": {
+      "tapeZipSha256": "defb53656f4a90aebb28d52854605e34ba23680cad2ab1d9426af3f986e569ae",
+      "tapeCsvSha256": "8d275a6b0255e61c3cecec3f1a77afc74dbf8596f265f3eb2e252045648689ce",
+      "officialSha256": "f2843c31f64c2e0c9dcf5fb844aea0fc5e11f0f6a95fa99cc975bb00f3e1a1b8",
+      "entriesWithRawQuote": 244
+    },
+    "unresolved": [],
+    "darkExtremeCorroborated": [
+      {
+        "isin": "NO0003055501",
+        "mic": "XOSL",
+        "symbol": "NOD",
+        "fields": [
+          "low"
+        ]
+      }
+    ],
+    "otherSessionNotices": [
+      {
+        "isin": "GB00BN49H029",
+        "mic": "XOSL",
+        "executionDate": "2026-11-30",
+        "publicationDate": "2026-12-01",
+        "tradeId": "5DD1AA63",
+        "modification": "CANC"
+      }
+    ],
+    "cancelledTradeIds": [
+      {
+        "isin": "NO0013753343",
+        "mic": "XOSL",
+        "tradeId": "5DD1AA9I"
+      }
+    ],
+    "tradeConflicts": []
+  }
+}

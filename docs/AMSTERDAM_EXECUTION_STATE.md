@@ -13,6 +13,10 @@ enig en behoudt zijn eigen exacte-commit-bewijs. De optionele invoer
 `candidates_only` gebruikt dezelfde workflow voor alleen kandidaatwerk.
 Lokaal zijn npm test, audit:codebase, history:test, alle researchtests
 en de read-only Parijscontrole geslaagd. De code-audit had nul fouten.
+De normale collector en archief-CLI zijn lokaal uitgevoerd met softwarecommit
+226eec07de0ef182c291763a42460c30fe2ab33d. De bestaande, volledige beoordelingen
+voor 1 december zijn hergebruikt en vastgelegd in de twee nieuwe dagreviews.
+Alle 604 hebben een bevestigde dagstatus. Bronprijzen zijn niet opnieuw opgehaald.
 De daadwerkelijke geplande uitvoering van deze uitbreiding is nog niet
 bevestigd. Zie [uitvoering en gegevensgrenzen](MILAN_OSLO_CANDIDATE_COLLECTION_2026-12-01.md).
 
@@ -83,7 +87,8 @@ dagbestandhashes vast. Deze versie omvat de dark-poolreconciliatie, de verwerkin
 publicaties en de zes toegevoegde kalenderjaren. De kandidaatproeven
 blijven onderdeel van de toelatingscontrole.
 De centrale automatische opdracht is aangescherpt en gebruikt hetzelfde
-uurschema met timing_mode exact_schedule. De volgende uitvoering moet
+uurschema met timing_mode exact_schedule. Zij leest nu ook de blijvende
+kandidaatdagreviews en het candidate-regression-evidence artifact. De volgende uitvoering moet
 inhoudelijk verder vanaf dit checkpoint.
 
 ## Eerder checkpoint — 1 december 2026
