@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_DAILY_REVIEW",
+  "market": "XMIL",
+  "session": "2026-12-02",
+  "companies": 360,
+  "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+  "sourceCommit": "93cd9de165f46dba90d8505b6d7dc069cff83031",
+  "review": {
+    "market": "XMIL",
+    "session": "2026-12-02",
+    "status": "REVIEWED",
+    "publicationApproved": false,
+    "counts": {
+      "TRADED": 304,
+      "NO_TRADES": 52,
+      "SESSION_UNVERIFIED": 4
+    },
+    "identityChecks": 360,
+    "tapeRows": 179679,
+    "provenance": {
+      "tapeZipSha256": "5ef0e5138e8d9aea50880cd41c15efa81ba009544fb507c3a32f68fe0f9911f9",
+      "tapeCsvSha256": "7d2a2f8aa4d11f52f4e3af698e4142ea576f186b937ef553fc16fcfd1e349e10",
+      "officialSha256": "ecbc4c99c911574eac677b1bce857d90006e5cc46e104a3b273d61ef05f13e59",
+      "entriesWithRawQuote": 360
+    },
+    "unresolved": [
+      {
+        "isin": "IT0000072618",
+        "mic": "MTAA",
+        "symbol": "ISP",
+        "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+      },
+      {
+        "isin": "IT0005218380",
+        "mic": "MTAA",
+        "symbol": "BAMI",
+        "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+      },
+      {
+        "isin": "IT0005421885",
+        "mic": "EXGM",
+        "symbol": "ESIGM",
+        "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+      },
+      {
+        "isin": "IT0005663361",
+        "mic": "EXGM",
+        "symbol": "OTO",
+        "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+      }
+    ],
+    "darkExtremeCorroborated": [],
+    "otherSessionNotices": [],
+    "cancelledTradeIds": [],
+    "tradeConflicts": []
+  }
+}

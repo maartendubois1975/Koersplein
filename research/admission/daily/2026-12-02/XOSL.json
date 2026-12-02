@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_DAILY_REVIEW",
+  "market": "XOSL",
+  "session": "2026-12-02",
+  "companies": 244,
+  "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+  "sourceCommit": "93cd9de165f46dba90d8505b6d7dc069cff83031",
+  "review": {
+    "market": "XOSL",
+    "session": "2026-12-02",
+    "status": "REVIEWED",
+    "publicationApproved": false,
+    "counts": {
+      "TRADED": 237,
+      "NO_TRADES": 7,
+      "SESSION_UNVERIFIED": 0
+    },
+    "identityChecks": 244,
+    "tapeRows": 112883,
+    "provenance": {
+      "tapeZipSha256": "12e891f591a2d1d234d05bc3de83856eee7cd2b6447edf94af3fb51124010716",
+      "tapeCsvSha256": "cd6e2bf7053c0e04f7b48ee3833134198f979d4d925f0187002d4ab01f3b50e6",
+      "officialSha256": "ed4dad1ccd336b296968de8f649c462319c7f6f1cf458a653429d8afe953f3d2",
+      "entriesWithRawQuote": 244
+    },
+    "unresolved": [],
+    "darkExtremeCorroborated": [],
+    "otherSessionNotices": [],
+    "cancelledTradeIds": [],
+    "tradeConflicts": []
+  }
+}
