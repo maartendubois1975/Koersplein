@@ -41,7 +41,8 @@ beursdocumenten zijn inhoudelijk bekeken en op hash vastgelegd in de
 De kalender voor 2021 is een Borsa-document bij AITI, het besluit voor 2022
 is een Borsa-document bij ASSIOM FOREX. De andere vier komen rechtstreeks
 van Borsa Italiana. Alleen sluitingen van de gewone aandelenhandel zijn
-opgenomen. Oudere ongeverifieerde jaren blijven expliciet onbekend.
+opgenomen. Oudere ongeverifieerde jaren blijven expliciet onbekend. De gevonden
+beurs-PDF voor 2013 staat bij pendingSources voor verdere datumcontrole.
 
 Oslo 2020 is toegevoegd aan de bestaande kalender met 252 handelsdagen.
 De tien beursvrije werkdagen komen uit het officiële noteringsschema.
@@ -53,11 +54,14 @@ voor het Cadeler-volumeverchil na de op 1 december gepubliceerde annulering.
 Het bericht zelf is exact gereconcilieerd. De twintig oudere Orange Media-hiaten, historische
 voorgangeridentiteiten en kosteloze openbare publicatierechten blijven open.
 De nieuwe bronnen en tijdelijke grafieken zijn interne toelatingsproeven.
-De testsite publiceerde d471d53 met de koersen van 1 december. Het
+De testsite publiceerde 1293714 met de koersen van 1 december. De volledige
+[GitHub-regressie 46834387268](https://github.com/maartendubois1975/Koersplein/actions/runs/46834387268)
+gaf READY voor die exacte SHA. Het
 [publicatiebewijs](../research/admission/2026-12-02/live-verification.json)
 legt de controle van de Render-SHA, HISTORY_TEST_PASSED en de vijf exacte
-dagbestandhashes vast. De aanvullende dark-poolreconciliatie in het
-volgende ontwikkelcommit heeft haar eigen CI-bewijs en is interne verwerking.
+dagbestandhashes vast. Deze versie omvat de dark-poolreconciliatie, de verwerking van latere
+publicaties en de zes toegevoegde kalenderjaren. De kandidaatproeven
+blijven onderdeel van de toelatingscontrole.
 De centrale automatische opdracht is aangescherpt en gebruikt hetzelfde
 uurschema met timing_mode exact_schedule. De volgende uitvoering moet
 inhoudelijk verder vanaf dit checkpoint.
