@@ -89,22 +89,27 @@ assert.deepEqual(predecessors.map(({ symbol, candidateDays, rowsBeforePredecesso
   ['ADV', 408, 0, 30, true],
 ]);
 assert(predecessors.every(row => row.admittedDays === 0 && row.conflicts === 0));
-const oslo2020 = [];
-for (let day = new Date('2020-01-01T12:00:00Z'); day.getUTCFullYear() === 2020; day.setUTCDate(day.getUTCDate() + 1)) {
- const session = sessionCalendar('XOSL', day.toISOString().slice(0, 10));
- if (session.open) oslo2020.push(session);
+const osloProof = await read('research/admission/2026-12-02/oslo-historical-calendar-review.json');
+for (const [year, proof] of Object.entries(osloProof.years)) {
+ const sessions = [];
+ for (let day = new Date(year + '-01-01T12:00:00Z'); day.getUTCFullYear() === Number(year); day.setUTCDate(day.getUTCDate() + 1)) {
+  if ([0, 6].includes(day.getUTCDay())) continue;
+  sessions.push(sessionCalendar('XOSL', day.toISOString().slice(0, 10)));
+ }
+ assert.deepEqual(sessions.filter(day => !day.open).map(day => day.date), proof.exchangeClosedWeekdays);
+ assert.deepEqual(sessions.filter(day => day.halfDay).map(day => day.date), proof.exchangeHalfDays);
+ assert.equal(sessions.filter(day => day.open).length, proof.expectedTradingDays);
+ assert.match(proof.sourceSha256, /^[a-f0-9]{64}$/);
+ for (const day of sessions.filter(day => day.halfDay)) {
+  assert(day.open);
+  assert.equal(day.sourceUrl, proof.sourceUrl);
+ }
 }
-assert.equal(oslo2020.length, 252);
-assert.deepEqual(oslo2020.filter(day => day.halfDay).map(day => day.date), ['2020-04-08']);
-assert.equal(sessionCalendar('XOSL', '2020-04-09').open, false);
-assert.equal(sessionCalendar('XOSL', '2020-05-21').open, false);
-assert.equal(sessionCalendar('XOSL', '2020-06-01').open, false);
-assert.equal(sessionCalendar('XOSL', '2020-12-24').open, false);
+assert.equal(sessionCalendar('XOSL', '2019-12-30').open, true);
+assert.equal(sessionCalendar('MERK', '2019-12-31').open, false);
 assert.equal(sessionCalendar('XOSL', '2020-12-28').open, true);
-assert.equal(sessionCalendar('MERK', '2020-12-31').open, false);
 assert.match(sessionCalendar('XOSL', '2020-12-28').sourceUrl, /Deadlines/);
-assert.match(sessionCalendar('XOSL', '2020-04-08').sourceUrl, /finansavisen/);
-assert.throws(() => sessionCalendar('XOSL', '2019-12-30'), /YEAR_NOT_APPROVED/);
+assert.throws(() => sessionCalendar('XOSL', '2014-12-30'), /YEAR_NOT_APPROVED/);
 assert.equal(sessionCalendar('XOSL', '2021-03-31').halfDay, true);
 assert.equal(sessionCalendar('XOSL', '2021-04-01').open, false);
 assert.equal(sessionCalendar('XOSL', '2021-04-06').open, true);

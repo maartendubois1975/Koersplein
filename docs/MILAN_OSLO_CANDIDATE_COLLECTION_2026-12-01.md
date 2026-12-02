@@ -199,7 +199,7 @@ beursdocumenten zijn visueel gecontroleerd en hun hashes zijn toegevoegd
 aan de bestaande kalenderbroncontrole. Daarmee is 2013–2027 aaneengesloten
 gedekt. De voorwaarden voor toelating van Milaan en Oslo blijven gelden.
 
-## Onderzochte grens Oslo 2019
+## Eerdere broncontrole Oslo 2019
 
 Op 2 december is aanvullend gezocht naar de oorspronkelijke cashkalender
 voor 2019. Het gevonden officiële Euronext-document is de kalender van
@@ -215,10 +215,19 @@ voor Block MTF 2019 en
 voor de migratiehandleiding. Een toenmalig E24-bericht van 16 april bevestigt
 vervroegde sluiting op 17 april om 13.10 lokale tijd en de aansluitende
 paassluitingen, op basis van DNB Markets. Deze secundaire bevestiging is
-geen volledig primair jaarbesluit. De kalendergoedkeuring begint nog
-steeds bij 2020. Zoek verder naar het oorspronkelijke Oslo-jaarbesluit,
-zonder deze MTF-kalender als cashgoedkeuring over te nemen.
+geen volledig primair jaarbesluit. Deze beoordeling is ingehaald door de hieronder vastgelegde oorspronkelijke beurskalenders.
 
 [Euronext Block MTF 2019](https://www.euronext.com/sites/default/files/block_trading_holidays_2019.pdf) ·
 [Oslo-migratiehandleiding](https://connect2.euronext.com/sites/default/files/it-documentation/Oslo_Bors_Migration%20Guidelines%20-%20v2.3.1_0.pdf#page=24) ·
 [E24, 16 april 2019](https://e24.no/bors/nyheter/a/267770)
+
+
+## Bevestigde historische Oslo-kalenders 2015–2019
+
+De oorspronkelijke openingstijdenpagina van Oslo Børs is teruggevonden in het
+webarchief. De archiefkopieën bevatten de specifieke cashkalenders met
+respectievelijk 251, 253, 251, 249 en 249 handelsdagen. De officiële pagina
+classificeert de woensdag voor Pasen als halve aandelenhandelsdag en bevestigt
+ook 8 april 2020. De bestaande conservatieve verzameltijd blijft gelden.
+Het [bronbewijs](../research/admission/2026-12-02/oslo-historical-calendar-review.json)
+bevat de URL's, oorspronkelijke SHA-256-hashes en de kalenderbeslissingen.

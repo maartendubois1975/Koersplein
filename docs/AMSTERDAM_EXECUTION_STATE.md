@@ -52,11 +52,11 @@ gecontroleerde oorspronkelijke Borsa Italiana-documenten. Zij bevatten
 blijven geldig. Alleen sluitingen van de gewone aandelenhandel sluiten
 een cashsessie. After Hours-sluitingen zijn afzonderlijk herkend.
 [Kalenderbroncontrole met oorspronkelijke hashes](../research/admission/2026-12-02/historical-calendar-review.json).
-Oslo heeft historische kalenderdekking vanaf 2020, waaronder de bewezen
-halve handelsdag van 8 april 2020. Oudere ongeverifieerde jaren blijven onbekend. Het nieuwe Oslo-2019-
-onderzoek vond een Block MTF-kalender en de migratiehandleiding, plus
-secundaire paasbevestiging. Hun scope bewijst geen volledig primair
-cashjaarbesluit. De bronhashes en vervolgstap staan in de verzamelroute.
+Oslo heeft nu historische kalenderdekking vanaf 2015. De door Oslo Børs
+zelf gepubliceerde kalenders uit het webarchief bevestigen voor 2015–2019
+samen 1.253 handelsdagen, inclusief vijf halve handelsdagen. Dezelfde bron
+bevestigt de halve handelsdag van 8 april 2020. Jaren vóór 2015 blijven
+onbekend. [Oorspronkelijke beursbronnen en hashes](../research/admission/2026-12-02/oslo-historical-calendar-review.json).
 
 Lokaal zijn `npm test`, `audit:codebase`, `history:test`, alle researchtests
 en de read-only Parijsselectiecontrole geslaagd. De code-audit had nul
@@ -105,6 +105,9 @@ De 820 dekkingsresultaten kwamen overeen met de live build. Eén live
 bronbestand per beurs kwam ook byte voor byte overeen. Amsterdam gebruikt
 reeds zijn bestaande GitHub-archief. De regressie controleert dat gewijzigde
 bronbytes de eerder gegenereerde publicatie intact laten.
+
+De [GitHub-regressie 46899313836](https://github.com/maartendubois1975/Koersplein/actions/runs/46899313836)
+voor implementatiecommit `623c39c` is geslaagd.
 
 De bestaande dagworkflow legt de 705 bronbestanden in één fast-forward commit
 vast na de reguliere dagarchivering, zodra de offline replay geslaagd is. De
