@@ -89,6 +89,30 @@ en het geverifieerde livebewijs. Dat vormt geen nieuwe softwareversie die
 opnieuw gepubliceerd moet worden. De live software-SHA hierboven blijft
 de precieze publicatie-identiteit.
 
+### Historische grafieken uit het GitHub-archief
+
+De bestaande testpublisher kan de al gepubliceerde eigenaarshistorie nu rechtstreeks
+uit een gecontroleerd GitHub-archief lezen. De [bronbeoordeling](../research/admission/2026-12-02/retained-chart-archive.json)
+legt 705 bestaande bronreeksen en 3.543.173 koersrecords per identiteit vast,
+inclusief de SHA-256 van de oorspronkelijke bytes. De manifestkoppelingen, valuta,
+historiereeksen en voorgangergrenzen worden opnieuw gecontroleerd. De ruwe bytes
+bewaren ook referentierijen die de bestaande grafiekfilters uitsluiten. Dagarchief,
+grafiekmerge en bevroren voorspellingen behouden hun bestaande gegevensbronnen.
+
+De lokale volledige offline replay publiceerde 792 historische bestanden voor
+Brussel, Parijs, Dublin en Lissabon, met 28 expliciet ongekoppelde identiteiten.
+De 820 dekkingsresultaten kwamen overeen met de live build. Eén live
+bronbestand per beurs kwam ook byte voor byte overeen. Amsterdam gebruikt
+reeds zijn bestaande GitHub-archief. De regressie controleert dat gewijzigde
+bronbytes de eerder gegenereerde publicatie intact laten.
+
+De bestaande dagworkflow legt de 705 bronbestanden in één fast-forward commit
+vast na de reguliere dagarchivering, zodra de offline replay geslaagd is. De
+bestaande GitHub-regressie herhaalt die replay voor de exacte publicatiecommit.
+Zolang de archiefcommit ontbreekt, gebruikt de testbuild zijn bestaande route.
+Controleer de archiefcommit en exacte livegang afzonderlijk. Dit blok levert geen
+nieuwe beoordeling van bronrechten voor Milaan of Oslo.
+
 ### Open inhoudelijk werk en eerste hervattingsstap
 
 Het volgende samenhangende bouwblok is blijvende historische opslag en

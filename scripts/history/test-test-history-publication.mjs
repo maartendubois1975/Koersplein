@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { chartSourceHash, loadRetainedChartArchive } from './retained-chart-archive.mjs';
 import { publishTestHistory } from './publish-test-history.mjs';
 import { loadCompanyCatalog } from './company-register.mjs';
 
@@ -81,3 +83,42 @@ try {
   assert.equal(requests, 0);
   console.log('54 retained Paris histories: 36,479 authentic bars replayed, zero network requests, proof and immutable publication guards PASS');
 } finally { await fs.rm(replay, { recursive: true, force: true }); }
+
+
+const archiveRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'archived-chart-publication-'));
+try {
+  const market = await loadCompanyCatalog('XDUB');
+  const share = market.shares.find(row => row.symbol === 'OIZ');
+  const storageId = share.primaryMic + ':' + share.isin;
+  const raw = await fs.readFile('data/history/' + storageId + '.json');
+  const document = JSON.parse(raw);
+  document.instrument.isin = storageId;
+  const source = JSON.stringify(document);
+  const reviewFile = path.join(archiveRoot, 'review.json');
+  const manifest = JSON.stringify({ instruments: { [storageId]: document.instrument } });
+  await fs.writeFile(reviewFile, JSON.stringify({
+    schemaVersion: 1, scope: 'EXISTING_APPROVED_TEST_CHARTS', liveCommit: 'a'.repeat(40),
+    listings: [{ storageKey: storageId, storageId, sourceSha256: chartSourceHash(source),
+      records: document.coverage.records }],
+    unmapped: [],
+  }));
+  await fs.writeFile(path.join(archiveRoot, 'source-manifest.json.gz'), gzipSync(manifest));
+  await fs.writeFile(path.join(archiveRoot, 'manifest.json'), JSON.stringify({
+    schemaVersion: 1, sourceManifestSha256: chartSourceHash(manifest),
+  }));
+  const file = path.join(archiveRoot, storageId + '.json.gz');
+  await fs.writeFile(file, gzipSync(source));
+  const options = {
+    markets: [{ ...market, shares: [share] }], outputDir: path.join(archiveRoot, 'out'),
+    chartArchive: await loadRetainedChartArchive({ directory: archiveRoot, reviewFile }),
+    fetchImpl() { throw Error('UNEXPECTED_WORKER_REQUEST'); },
+  };
+  assert.deepEqual(await publishTestHistory(options), { XDUB: 1 });
+  const published = path.join(options.outputDir, storageId + '.json');
+  assert.deepEqual((await read(published)).bars, document.bars);
+  const projected = await fs.readFile(published, 'utf8');
+  await fs.writeFile(file, gzipSync(source + ' '));
+  await assert.rejects(() => publishTestHistory(options), /RETAINED_CHART_SOURCE_CHANGED/);
+  assert.equal(await fs.readFile(published, 'utf8'), projected);
+  console.log('Archived chart publication and immutable rejection of altered source bytes PASS');
+} finally { await fs.rm(archiveRoot, { recursive: true, force: true }); }

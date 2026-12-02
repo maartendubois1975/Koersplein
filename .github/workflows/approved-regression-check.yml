@@ -47,6 +47,11 @@ jobs:
           npm run audit:codebase
           npm run history:test
           for test in scripts/research/test-*.mjs; do node "$test"; done
+      - name: Replay the reviewed chart archive entirely from GitHub
+        run: |
+          if [ -f data/retained-chart-archive/manifest.json ]; then
+            node scripts/history/archive-retained-charts.mjs --verify
+          fi
       - name: Verify retained Paris research selection
         run: node scripts/research/export-paris-company-review.mjs --check
       - name: Record exact-commit test publication readiness after all regressions

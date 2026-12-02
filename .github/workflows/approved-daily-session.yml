@@ -144,6 +144,18 @@ jobs:
             fi
             git checkout --detach "$next"
           done
+      - name: Preserve the reviewed historical chart sources in GitHub
+        continue-on-error: true
+        run: |
+          archive=data/retained-chart-archive
+          review=research/admission/2026-12-02/retained-chart-archive.json
+          if [ -f "$archive/manifest.json" ] || [ ! -f "$review" ]; then
+            exit 0
+          fi
+          node scripts/history/archive-retained-charts.mjs || exit 1
+          git add "$archive"
+          git commit -m "Archive the reviewed historical test chart sources"
+          git push origin HEAD:consolidation-20261116
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -10,17 +10,19 @@ import { approvedCompanyUniverse, identityEventAt } from './company-register.mjs
 
 import { loadRetainedHistoryEvidence, retainedHistorySource } from './retained-history-review.mjs';
 
-const publicWorker = 'https://koersplein.maarten-dubois1975.workers.dev/api/history/';
+import {
+  loadRetainedChartArchive, retainedChartDirectory, retainedChartOrigin, retainedChartReviewFile, validChartStorageId,
+} from './retained-chart-archive.mjs';
 const dataDir = fileURLToPath(new URL('../../data/', import.meta.url));
 
 export async function publishTestHistory({
   markets, outputDir, historyDir = join(dataDir, 'history'), retainedReview = null, root = fileURLToPath(new URL('../../', import.meta.url)),
-  fetchImpl = globalThis.fetch, now = new Date(),
+  fetchImpl = globalThis.fetch, now = new Date(), chartArchive = null,
 }) {
   async function readPublic(path) {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const response = await fetchImpl(publicWorker + path, { signal: AbortSignal.timeout(25000) });
+        const response = await fetchImpl(retainedChartOrigin + path, { signal: AbortSignal.timeout(25000) });
         if (response.ok) return await response.json();
         if (response.status === 404) return null;
         throw Error('HISTORY_HTTP_' + response.status);
@@ -53,7 +55,13 @@ export async function publishTestHistory({
   const sourceDocuments = requested.some(row => retained.has(row.market + ':' + row.identity.storageKey))
     ? new Map((await loadRetainedHistoryEvidence(retainedReview, root)).documents.map(source => [source.url, source]))
     : new Map();
-  const needsLegacy = requested.some(row => !row.canonicalOnly && !retained.has(row.market + ':' + row.identity.storageKey));
+  for (const row of requested) {
+    if (!row.canonicalOnly && !retained.has(row.market + ':' + row.identity.storageKey)) {
+      row.archivedChart = chartArchive?.lookup(row.share, row.identity);
+    }
+  }
+  const needsLegacy = requested.some(row => !row.canonicalOnly &&
+    !retained.has(row.market + ':' + row.identity.storageKey) && row.archivedChart === undefined);
   const manifest = needsLegacy ? await readPublic('manifest.json') : null;
   if (needsLegacy && !manifest) throw Error('PUBLIC_HISTORY_MANIFEST_MISSING');
   const resolvers = new Map();
@@ -65,12 +73,13 @@ export async function publishTestHistory({
   const stagedDir = await fs.mkdtemp(outputDir + '-');
   try {
     const results = [];
-    async function publishHistory({ share, market, currency, identity, canonicalOnly, historicalOnly = false }) {
+    async function publishHistory({ share, market, currency, identity, canonicalOnly, archivedChart, historicalOnly = false }) {
       const { storageKey, isin, mic, symbol } = identity;
       const row = { market, storageKey, symbol, ...(historicalOnly?{historicalOnly:true}:{}) };
       const reviewed = retained.get(market + ':' + storageKey);
-      const storageId = canonicalOnly || reviewed ? null : getResolver(mic)({ ...share, ...identity });
-      if (!storageId || !/^[A-Z0-9][A-Z0-9:-]{2,31}$/.test(storageId)) {
+      const storageId = canonicalOnly || reviewed ? null : archivedChart === undefined
+        ? getResolver(mic)({ ...share, ...identity }) : archivedChart?.storageId;
+      if (!validChartStorageId(storageId)) {
         let local;
         try {
           local = JSON.parse(await fs.readFile(join(historyDir, storageKey + '.json'), 'utf8'));
@@ -107,11 +116,15 @@ export async function publishTestHistory({
       }
 
       let document;
-      try {
-        document = await readPublic(encodeURIComponent(storageId).replace(/%3A/g, ':'));
-      } catch (error) {
-        results.push({ ...row, status: 'HISTORY_FETCH_FAILED', reason: error.message });
-        return;
+      if (archivedChart) {
+        document = await chartArchive.read(archivedChart);
+      } else {
+        try {
+          document = await readPublic(encodeURIComponent(storageId).replace(/%3A/g, ':'));
+        } catch (error) {
+          results.push({ ...row, status: 'HISTORY_FETCH_FAILED', reason: error.message });
+          return;
+        }
       }
       if (!document) {
         results.push({ ...row, status: 'HISTORY_NOT_FOUND' });
@@ -128,13 +141,15 @@ export async function publishTestHistory({
           throw Error('HISTORY_DATE_OUTSIDE_APPROVED_IDENTITY');
         }
       } catch (error) {
+        if (archivedChart) throw error;
         results.push({ ...row, status: 'HISTORY_REJECTED', reason: error.message });
         return;
       }
 
       document.instrument.isin = isin;
       await fs.writeFile(join(stagedDir, storageKey + '.json'), JSON.stringify(document));
-      results.push({ ...row, status: 'PUBLISHED', storageId, records: document.coverage.records });
+      results.push({ ...row, status: 'PUBLISHED', storageId, records: document.coverage.records,
+        ...(archivedChart ? { source: 'GITHUB_RETAINED_CHART' } : {}) });
     }
     const stageFailures = [];
     await mapConcurrent(requested, 8, async request => {
@@ -152,7 +167,7 @@ export async function publishTestHistory({
     ]));
     if (Object.values(counts).some(count => count === 0)) throw Error('NO_VALID_PUBLIC_HISTORY_FOR_MARKET');
     await fs.writeFile(join(stagedDir, 'coverage.json'), JSON.stringify({
-      workerManifestDate: manifest?.generatedAt ?? null,
+      workerManifestDate: manifest?.generatedAt ?? chartArchive?.generatedAt ?? null,
       counts,
       results: results.sort((a, b) => a.storageKey.localeCompare(b.storageKey)),
     }, null, 2));
@@ -171,6 +186,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href &
     .then(JSON.parse).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
   const counts = await publishTestHistory({
     retainedReview,
+    chartArchive: await loadRetainedChartArchive({
+      directory: fileURLToPath(new URL('../../' + retainedChartDirectory, import.meta.url)),
+      reviewFile: fileURLToPath(new URL('../../' + retainedChartReviewFile, import.meta.url)),
+    }),
     markets: await approvedCompanyUniverse(),
     outputDir: join(dataDir, 'test-history'),
   });
