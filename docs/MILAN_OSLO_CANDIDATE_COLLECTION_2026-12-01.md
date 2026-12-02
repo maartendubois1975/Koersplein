@@ -198,3 +198,27 @@ De Milanese kalender omvat nu ook 2013–2016, met respectievelijk 252,
 beursdocumenten zijn visueel gecontroleerd en hun hashes zijn toegevoegd
 aan de bestaande kalenderbroncontrole. Daarmee is 2013–2027 aaneengesloten
 gedekt. De voorwaarden voor toelating van Milaan en Oslo blijven gelden.
+
+## Onderzochte grens Oslo 2019
+
+Op 2 december is aanvullend gezocht naar de oorspronkelijke cashkalender
+voor 2019. Het gevonden officiële Euronext-document is de kalender van
+**Block MTF**, met Britse tijden. Het zegt dat zijn sluitingen de primaire
+markten in het algemeen volgen. Die scope bewijst geen volledige,
+datumgebonden Oslo-cashkalender. De migratiehandleiding v2.3.1, §3.1.1.5,
+beschrijft het behoud van de lokale Oslo-kalender en de feestdagcategorieën,
+maar is geen afzonderlijke kalenderbeslissing voor heel 2019.
+
+De PDF-hashes zijn `2384b14b734e42786930cd982e419c275a58bec6efd6e380d5bb85d7830257bf`
+voor Block MTF 2019 en
+`e008ae870be27551be88139318526b0280e55b291166157cae56106f0288632d`
+voor de migratiehandleiding. Een toenmalig E24-bericht van 16 april bevestigt
+vervroegde sluiting op 17 april om 13.10 lokale tijd en de aansluitende
+paassluitingen, op basis van DNB Markets. Deze secundaire bevestiging is
+geen volledig primair jaarbesluit. De kalendergoedkeuring begint nog
+steeds bij 2020. Zoek verder naar het oorspronkelijke Oslo-jaarbesluit,
+zonder deze MTF-kalender als cashgoedkeuring over te nemen.
+
+[Euronext Block MTF 2019](https://www.euronext.com/sites/default/files/block_trading_holidays_2019.pdf) ·
+[Oslo-migratiehandleiding](https://connect2.euronext.com/sites/default/files/it-documentation/Oslo_Bors_Migration%20Guidelines%20-%20v2.3.1_0.pdf#page=24) ·
+[E24, 16 april 2019](https://e24.no/bors/nyheter/a/267770)
