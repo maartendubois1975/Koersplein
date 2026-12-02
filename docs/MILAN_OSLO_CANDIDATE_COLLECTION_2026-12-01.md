@@ -154,3 +154,47 @@ de gewone aandelenhandel niet. De
 [broncontrole](../research/admission/2026-12-02/historical-calendar-review.json)
 bevat de oorspronkelijke PDF-hashes. De documenten voor 2021 en 2022 zijn
 Borsa-publicaties die bij respectievelijk AITI en ASSIOM FOREX bewaard staan.
+
+
+## Bestaande dagworkflow uitgebreid op 2 december
+
+De twee kandidaatbeurzen lopen als afzonderlijke verzameljobs in
+`approved-daily-session.yml`, naast de vijf operationele beurzen. Iedere
+beurs gebruikt de laatst volledig afgesloten eigen kalendersessie.
+`--reuse-reviewed` hergebruikt een volledige, eerder bevestigde dagcontrole
+voor dezelfde catalogus. Onbevestigde dagen worden opnieuw onderzocht.
+
+De job bewaart alleen de beperkte review-JSON als artifact. Het nieuwe
+`archive-candidate-session-reviews.mjs` controleert sessie, catalogushash,
+identiteiten, aantallen en bronhashes en schrijft
+`research/admission/daily/YYYY-MM-DD/MIC.json`. Onbekende velden, ruwe
+koersen en transacties komen niet in deze projectie. Een ontbrekend
+marktresultaat wordt expliciet BLOCKED. Een fout bij één beurs laat de
+andere archivering doorlopen. Geldig eerder bewijs wordt niet door een
+ontbrekend bestand overschreven.
+
+De kandidaatarchivering volgt pas na de bestaande testpublicatiestap,
+ook wanneer die stap wordt overgeslagen of mislukt. Zo houdt zij de
+operationele keten vrij. Bij nieuwe kandidaatbestanden voert dezelfde
+volledige regressieworkflow de exacte nieuwe commit uit en bewaart
+`candidate-regression-evidence`. De gewone publicatiestap behoudt
+`approved-regression-evidence` en alle bestaande READY-voorwaarden.
+Er is geen tweede publisher of scheduler toegevoegd.
+
+De herbruikbare dagworkflow accepteert optioneel `candidates_only: true`.
+Dit slaat de operationele collectie over en gebruikt dezelfde twee
+kandidaatjobs en archivering. De bestaande default-branch-brug blijft
+ongewijzigd en gebruikt normaal de volledige dagworkflow.
+
+Ruwe kandidaatbronnen op een GitHub-runner zijn tijdelijk en komen niet
+in artifacts of GitHub. Deze archivering bewaart uitsluitend de interne
+dagbeoordeling. Zij levert geen blijvende kandidaatkoershistorie of
+openbare publicatietoestemming. Voor een latere volledige herberekening
+blijft de oorspronkelijke broninvoer nodig. De operationele historie
+van de vijf toegelaten beurzen gebruikt het bestaande blijvende archief.
+
+De Milanese kalender omvat nu ook 2013–2016, met respectievelijk 252,
+252, 254 en 256 gewone handelsdagen. De vier oorspronkelijke
+beursdocumenten zijn visueel gecontroleerd en hun hashes zijn toegevoegd
+aan de bestaande kalenderbroncontrole. Daarmee is 2013–2027 aaneengesloten
+gedekt. De voorwaarden voor toelating van Milaan en Oslo blijven gelden.

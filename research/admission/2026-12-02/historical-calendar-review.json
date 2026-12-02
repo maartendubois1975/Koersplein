@@ -4,6 +4,30 @@
   "verifiedOn": "2026-12-02",
   "sources": [
     {
+      "year": 2013,
+      "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/chi-siamo/tradingcalendar2013.pdf",
+      "sourceSha256": "a46eb255dd6c33c187a8aad3d74a246b9e01297052a4b2cef3bd95ea9e12fc64",
+      "expectedTradingDays": 252
+    },
+    {
+      "year": 2014,
+      "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendar2014.en.pdf",
+      "sourceSha256": "50d8e4db05d3131978307fd1d60c2da35f1cf106d580673d9428c642338278c2",
+      "expectedTradingDays": 252
+    },
+    {
+      "year": 2015,
+      "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calnedar2015.en.pdf",
+      "sourceSha256": "f65351f8533ceab96ac8762a85fe5662325b48feaf4490919e426372869a74c0",
+      "expectedTradingDays": 254
+    },
+    {
+      "year": 2016,
+      "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendar2016.en.pdf",
+      "sourceSha256": "ed71f96cefb2ff80928b1ba9e02085179394eb55f591906c8967b879ee33abd4",
+      "expectedTradingDays": 256
+    },
+    {
       "year": 2017,
       "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario2017.en.pdf",
       "sourceSha256": "03ea5342f33734478259787b20180da25a5a7a137fbed0b26e1589fbf72d169d",
@@ -40,12 +64,5 @@
       "expectedTradingDays": 256
     }
   ],
-  "pendingSources": [
-    {
-      "year": 2013,
-      "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/chi-siamo/tradingcalendar2013.pdf",
-      "sourceSha256": "a46eb255dd6c33c187a8aad3d74a246b9e01297052a4b2cef3bd95ea9e12fc64",
-      "reviewStatus": "PENDING_DATE_REVIEW"
-    }
-  ]
+  "pendingSources": []
 }

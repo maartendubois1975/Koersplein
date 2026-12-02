@@ -2,6 +2,10 @@ name: Approved European companies daily session
 on:
   workflow_call:
     inputs:
+      candidates_only:
+        description: 'Collect candidate reviews independently of approved market collection'
+        type: boolean
+        default: false
       session:
         description: 'Completed session YYYY-MM-DD for every approved market'
         type: string
@@ -10,6 +14,10 @@ on:
         required: false
   workflow_dispatch:
     inputs:
+      candidates_only:
+        description: 'Only collect and preserve candidate reviews'
+        type: boolean
+        default: false
       session:
         description: 'Completed session YYYY-MM-DD; empty selects the latest closed weekday'
         required: false
@@ -28,6 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       markets: ${{ steps.register.outputs.markets }}
+      candidates: ${{ steps.register.outputs.candidates }}
       reference_session: ${{ steps.register.outputs.reference_session }}
       source_commit: ${{ steps.register.outputs.source_commit }}
       research_enabled: ${{ steps.register.outputs.research_enabled }}
@@ -41,11 +50,13 @@ jobs:
       - id: register
         env:
           REQUESTED_SESSION: ${{ inputs.session }}
+          CANDIDATES_ONLY: ${{ inputs.candidates_only }}
         run: |
           node --input-type=module <<'JS' >> "$GITHUB_OUTPUT"
           import {approvedCompanyUniverse} from './scripts/history/company-register.mjs';
           import {latestClosedSession} from './scripts/history/trading-calendar.mjs';
           import {execFileSync} from 'node:child_process';
+          import {candidateSessionMarkets} from './scripts/history/fetch-candidate-session-evidence.mjs';
           import fs from 'node:fs';
           const phase=JSON.parse(fs.readFileSync('data/development-phase.json','utf8'));
           if(phase.schemaVersion!==1||typeof phase.researchEnabled!=='boolean')throw Error('INVALID_DEVELOPMENT_PHASE');
@@ -57,7 +68,9 @@ jobs:
           const markets=(await approvedCompanyUniverse())
             .map(m=>({mic:m.mic,session:process.env.REQUESTED_SESSION||latestClosedSession(m.mic,now)}));
           if (!markets.length || markets.some(m => !m.session)) throw Error("NO_APPROVED_MARKET_SESSION");
-          console.log('markets='+JSON.stringify(markets));
+          const candidates=Object.keys(candidateSessionMarkets).map(mic=>({mic,session:process.env.REQUESTED_SESSION||latestClosedSession(mic,now)}));
+          console.log('candidates='+JSON.stringify(candidates));
+          console.log('markets='+JSON.stringify(process.env.CANDIDATES_ONLY==='true'?[]:markets));
           console.log('reference_session='+(markets[0]?.session??''));
           console.log('source_commit='+execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
           JS
@@ -262,3 +275,110 @@ jobs:
           path: |
             research/output/test-deployment.json
             research/output/test-publication-evidence.json
+
+  candidate-collect:
+    needs: register
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.register.outputs.candidates) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.register.outputs.source_commit }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect a closed candidate session or reuse a completed review
+        continue-on-error: true
+        env:
+          CANDIDATE_MARKET: ${{ matrix.mic }}
+          CANDIDATE_SESSION: ${{ matrix.session }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/candidate-reviews"
+          node scripts/history/refresh-candidate-admission-session.mjs \
+            --market "$CANDIDATE_MARKET" --session "$CANDIDATE_SESSION" \
+            --reuse-reviewed --output "$RUNNER_TEMP/candidate-evidence" \
+            > "$RUNNER_TEMP/candidate-reviews/$CANDIDATE_MARKET.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-review-${{ matrix.mic }}
+          path: ${{ runner.temp }}/candidate-reviews/${{ matrix.mic }}.json
+          if-no-files-found: warn
+  candidate-archive:
+    needs: [register, candidate-collect, deploy-test]
+    if: always() && needs.register.result == 'success'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.preserve.outputs.commit }}
+      changed: ${{ steps.preserve.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: consolidation-20261116
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: candidate-review-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/candidate-reviews
+      - name: Preserve candidate summaries on the current development branch
+        id: preserve
+        env:
+          EXPECTED_CANDIDATES: ${{ needs.register.outputs.candidates }}
+          CANDIDATE_SOURCE_COMMIT: ${{ needs.register.outputs.source_commit }}
+        run: |
+          git config user.name "Koersplein development"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p "$RUNNER_TEMP/candidate-reviews"
+          for attempt in 1 2 3; do
+            base="$(git rev-parse HEAD)"
+            node scripts/history/archive-candidate-session-reviews.mjs "$RUNNER_TEMP/candidate-reviews"
+            mkdir -p research/admission/daily
+            git add research/admission/daily
+            if git diff --cached --quiet; then
+              echo "commit=$base" >> "$GITHUB_OUTPUT"
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git commit -m "Preserve closed candidate market reviews"
+            if git push origin HEAD:consolidation-20261116; then
+              echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git fetch --depth=1 origin consolidation-20261116
+            next="$(git rev-parse FETCH_HEAD)"
+            if [ "$next" = "$base" ] || [ "$attempt" = 3 ]; then
+              exit 1
+            fi
+            git checkout --detach "$next"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-review-archive-report
+          path: research/output/candidate-archive-report.json
+      - name: Report rejected candidate inputs after preserving independent results
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const report=JSON.parse(fs.readFileSync('research/output/candidate-archive-report.json','utf8'));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, JSON.stringify(report,null,2)+'\n');
+          if(report.errors.length) process.exitCode=1;
+          JS
+  candidate-regression:
+    needs: candidate-archive
+    if: always() && needs.candidate-archive.outputs.changed == 'true'
+    uses: ./.github/workflows/approved-regression-check.yml
+    with:
+      archived_commit: ${{ needs.candidate-archive.outputs.commit }}
+      evidence_name: candidate-regression-evidence

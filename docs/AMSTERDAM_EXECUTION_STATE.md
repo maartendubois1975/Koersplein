@@ -2,6 +2,27 @@
 
 ## Actueel checkpoint — 2 december 2026
 
+Gebouwd in het huidige blok: twee onafhankelijke kandidaatverzameljobs
+binnen de bestaande dagworkflow en blijvende, beperkte dagreviews in
+`research/admission/daily`. De nieuwe collector hergebruikt volledig
+bevestigde dagen, controleert de catalogushash en uploadt alleen de
+review. Archivering loopt na de bestaande operationele publicatiestap.
+Een gewijzigde kandidaatcommit krijgt dezelfde volledige regressie met
+artifact `candidate-regression-evidence`. De gewone publisher blijft
+enig en behoudt zijn eigen exacte-commit-bewijs. De optionele invoer
+`candidates_only` gebruikt dezelfde workflow voor alleen kandidaatwerk.
+Lokaal zijn npm test, audit:codebase, history:test, alle researchtests
+en de read-only Parijscontrole geslaagd. De code-audit had nul fouten.
+De daadwerkelijke geplande uitvoering van deze uitbreiding is nog niet
+bevestigd. Zie [uitvoering en gegevensgrenzen](MILAN_OSLO_CANDIDATE_COLLECTION_2026-12-01.md).
+
+De officiële Milanese kalenders 2013–2016 zijn nu toegevoegd, samen
+1.014 handelsdagen. Er is aaneengesloten kalenderdekking voor 2013–2027.
+De bronhashes en exacte sluitingsdagen zijn gecontroleerd. De nieuwe
+regressie beschermt ook gewone handelsdagen waarop alleen After Hours
+gesloten is. De vier documenten komen rechtstreeks van Borsa Italiana.
+
+
 De dagworkflow heeft 1 december voor alle vijf operationele beurzen in
 bd420b3 gearchiveerd. Er zijn 718 verhandelde ondernemingen, 173 zonder
 handel en acht onbevestigde gevallen, samen 899.
@@ -35,14 +56,13 @@ tellingen, identiteiten en hashes, zie
 [Oslo](../research/admission/2026-12-02/oslo-window.json).
 
 Milaan is uitgebreid met de zes kalenderjaren 2017–2022, samen 1.525
-handelsdagen. Daarmee is 2017–2027 aaneengesloten gedekt. De zes oorspronkelijke
+handelsdagen. De dekking is in het huidige blok uitgebreid tot 2013–2027. De zes oorspronkelijke
 beursdocumenten zijn inhoudelijk bekeken en op hash vastgelegd in de
 [kalenderbroncontrole](../research/admission/2026-12-02/historical-calendar-review.json).
 De kalender voor 2021 is een Borsa-document bij AITI, het besluit voor 2022
 is een Borsa-document bij ASSIOM FOREX. De andere vier komen rechtstreeks
 van Borsa Italiana. Alleen sluitingen van de gewone aandelenhandel zijn
-opgenomen. Oudere ongeverifieerde jaren blijven expliciet onbekend. De gevonden
-beurs-PDF voor 2013 staat bij pendingSources voor verdere datumcontrole.
+opgenomen. Oudere ongeverifieerde jaren blijven expliciet onbekend. De vier oudere kalenderjaren zijn in het huidige blok toegevoegd aan dezelfde broncontrole.
 
 Oslo 2020 is toegevoegd aan de bestaande kalender met 252 handelsdagen.
 De tien beursvrije werkdagen komen uit het officiële noteringsschema.

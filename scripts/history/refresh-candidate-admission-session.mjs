@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { completedCandidateReview } from './archive-candidate-session-reviews.mjs';
 import { auditEuronextTapeZip } from '../audit/audit-euronext-trade-file.mjs';
 import { validSessionDate } from '../../daily-session-view.mjs';
 import { candidateSessionMarkets, fetchCandidateSessionEvidence } from './fetch-candidate-session-evidence.mjs';
@@ -97,7 +98,7 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout) {
 }
 
 const { values } = parseArgs({ options: {
-  output: { type: 'string' }, session: { type: 'string' }, market: { type: 'string' }, offline: { type: 'boolean' },
+  output: { type: 'string' }, session: { type: 'string' }, market: { type: 'string' }, offline: { type: 'boolean' }, 'reuse-reviewed': { type: 'boolean' },
 } });
 if (!values.output || (values.session && !validSessionDate(values.session)) ||
     (values.market && !Object.hasOwn(candidateSessionMarkets, values.market))) {
@@ -112,8 +113,13 @@ requireOutsideCheckout(checkout, evidenceRoot);
 const reports = [];
 for (const [market, config] of Object.entries(candidateSessionMarkets)) {
   if (values.market && values.market !== market) continue;
-  try { reports.push(await refreshMarket(market, config, values, evidenceRoot, checkout)); }
-  catch (error) { reports.push({ market, status: 'BLOCKED', reason: error.message }); }
+  const session = values.session ?? latestClosedSession(market);
+  const catalogSha256 = digest(await fs.readFile(config.catalogFile));
+  try {
+    const reused = values['reuse-reviewed'] ? await completedCandidateReview(market, session) : null;
+    const report = reused ?? await refreshMarket(market, config, values, evidenceRoot, checkout);
+    reports.push({ ...report, catalogSha256 });
+  } catch (error) { reports.push({ market, session, catalogSha256, status: 'BLOCKED', reason: error.message, publicationApproved: false }); }
 }
 console.log(JSON.stringify({ scope: 'CANDIDATE_SESSION_RESEARCH', reports }, null, 2));
 if (reports.some(report => report.status === 'BLOCKED')) process.exitCode = 1;

@@ -7,6 +7,10 @@ on:
   workflow_dispatch:
   workflow_call:
     inputs:
+      evidence_name:
+        description: Artifact name for this exact-commit regression
+        type: string
+        default: approved-regression-evidence
       archived_commit:
         description: Development commit selected after archiving
         type: string
@@ -53,7 +57,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: approved-regression-evidence
+          name: ${{ inputs.evidence_name || 'approved-regression-evidence' }}
           path: |
             research/output/architecture-inventory.json
             research/output/test-publication-evidence.json

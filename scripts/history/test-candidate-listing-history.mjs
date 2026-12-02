@@ -109,7 +109,7 @@ assert.equal(sessionCalendar('XOSL', '2021-03-31').halfDay, true);
 assert.equal(sessionCalendar('XOSL', '2021-04-01').open, false);
 assert.equal(sessionCalendar('XOSL', '2021-04-06').open, true);
 assert.equal(sessionCalendar('XOSL', '2021-12-31').open, false);
-for (const [year, expectedDays] of [[2017, 254], [2018, 252], [2019, 252], [2020, 255], [2021, 256], [2022, 256]]) {
+for (const [year, expectedDays] of [[2013, 252], [2014, 252], [2015, 254], [2016, 256], [2017, 254], [2018, 252], [2019, 252], [2020, 255], [2021, 256], [2022, 256]]) {
  let openDays = 0;
  for (let date = new Date(year + '-01-01T12:00:00Z'); date.getUTCFullYear() === year; date.setUTCDate(date.getUTCDate() + 1)) {
   const session = sessionCalendar('EXGM', date.toISOString().slice(0, 10));
@@ -117,6 +117,13 @@ for (const [year, expectedDays] of [[2017, 254], [2018, 252], [2019, 252], [2020
   assert.equal(session.halfDay, false);
  }
  assert.equal(openDays, expectedDays);
+}
+// Boxed dates close only after-hours trading. Ordinary cash sessions stay open.
+for (const date of ['2013-03-25', '2014-06-02', '2015-08-03', '2016-12-30']) {
+ assert.equal(sessionCalendar('EXGM', date).open, true);
+}
+for (const date of ['2013-08-15', '2014-12-24', '2015-04-03', '2016-03-28']) {
+ assert.equal(sessionCalendar('MTAA', date).open, false);
 }
 assert.equal(sessionCalendar('MTAA', '2020-12-24').open, false);
 assert.equal(sessionCalendar('MTAA', '2021-12-31').open, false);
@@ -127,7 +134,7 @@ assert.match(sessionCalendar('MTAA', '2021-06-02').sourceUrl, /Calendario-Borsa-
 assert.equal(sessionCalendar('MTAA', '2018-07-18').open, true);
 assert.equal(sessionCalendar('EXGM', '2019-04-18').open, true);
 assert.equal(sessionCalendar('EXGM', '2017-06-02').open, true);
-assert.throws(() => sessionCalendar('XMIL', '2016-12-30'), /YEAR_NOT_APPROVED/);
+assert.throws(() => sessionCalendar('XMIL', '2012-12-28'), /YEAR_NOT_APPROVED/);
 assert.equal(sessionCalendar('EXGM', '2024-08-15').open, false);
 assert.equal(sessionCalendar('EXGM', '2024-08-16').open, true);
 console.log('Five predecessor boundaries, quarantined source rows, and historical Oslo/Milan session calendar PASS');
