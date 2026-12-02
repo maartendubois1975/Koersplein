@@ -116,10 +116,51 @@ Zolang de archiefcommit ontbreekt, gebruikt de testbuild zijn bestaande route.
 Controleer de archiefcommit en exacte livegang afzonderlijk. Dit blok levert geen
 nieuwe beoordeling van bronrechten voor Milaan of Oslo.
 
+### Aansluiting van de kandidaathistorie tot 1 december
+
+De [historiecontrole](../research/admission/2026-12-02/candidate-history-bridge.json)
+beoordeelt alle 604 kandidaatidentiteiten. Voor 594 waren de oorspronkelijke
+archiefbytes en een nieuwe Euronext-reeks beschikbaar. De replay valideert
+de bronhashes, valuta en noteringsidentiteit en vergelijkt de laatste
+overlappende OHLCV-dag, inclusief volume. Ze controleert de latere sessies
+tegen de beurskalender en het eerder bevestigde dagbestand van 27 november.
+
+| Beurs | Venster gedekt | Venster met open sessies | Afwijking op de overlap | Geen bestaande archiefreeks |
+| --- | ---: | ---: | ---: | ---: |
+| Milaan | 193 | 161 | 2 | 4 |
+| Oslo | 197 | 39 | 2 | 6 |
+
+Bij de 590 overgangen met een aansluitende overlap bevat de replay 13.930
+volledige nieuwe OHLCV-waarnemingen, waarvan 534 ook overeenkomen met het
+dagarchief. 150 sessies zijn als geen handel bevestigd. Van de 1.920
+ontbrekende bevestigingen zijn er 1.910 uitsluitend referentierijen zonder
+volume. Daarnaast blijven UCG en SOM op 27 november in deze replay apart
+onbevestigd, volgens het gebruikte dagbestand per notering. Bij CGF, UBA,
+NOD en SCATC is de overgang geblokkeerd wegens koers- of volumeverschillen.
+
+GAIN en CREG hebben ieder een recente primaire instrumentpagina die een
+referentiekoers en nul contracten voor de weergegeven sessie toont. Dat
+bewijst geen historische schorsing of periode zonder handel. Hun 396
+onbevestigde dagen blijven open. [GAIN](https://www.borsaitaliana.it/borsa/azioni/scheda/IT0005672461-EXGM.html?lang=it) ·
+[CREG](https://www.borsaitaliana.it/borsa/azioni/scheda/IT0005408593-EXGM.html?lang=it)
+
+Herhaal de beoordeling met `node scripts/history/review-candidate-refresh.mjs
+2026-12-01 OFFICIËLE_BRONMAP ARCHIEFBRONMAP`. Gebruik voor de bronmappen de
+uitvoer van `fetch-candidate-refresh.mjs` en de map `raw` van de bestaande
+`audit-candidate-retained-history.mjs`. De exacte bronbytes moeten overeenkomen
+met het oorspronkelijke archief. De uitgevoerde tweede lokale replay geeft
+dezelfde inhoud. GitHub bewaart status, data en hashes. De bronprijzen
+blijven buiten de checkout. Er is geen kandidaatkoers gearchiveerd voor
+publicatie en de technische dekking verleent geen bronrechten.
+
 ### Open inhoudelijk werk en eerste hervattingsstap
 
-Het volgende samenhangende bouwblok is blijvende historische opslag en
-publicatie vanuit het bestaande GitHub-archief. De huidige testbuild haalt
+Volg voor de vijf operationele beurzen de geplande archiefcommit en exacte
+Render-livegang. Het eerstvolgende onafhankelijke blok onderzoekt de vier
+overlapconflicten en de ontbrekende sessiestatussen uit de kandidaatcontrole,
+beginnend bij de 396 referentiesessies van GAIN en CREG en de bewaarde
+voorgangergrenzen. Bij de operationele beurzen loopt het blok voor blijvende
+historische opslag en publicatie via het bestaande GitHub-archief. De huidige testbuild haalt
 nog veel historische grafieken uit het bestaande openbare eigenaararchief
 op. Deze build duurde ruim vijftien minuten. Eén gecontroleerde read-only
 bronaanvraag slaagde met HTTP 200 in 7,1 seconden. Dit bewijst bereikbaarheid,

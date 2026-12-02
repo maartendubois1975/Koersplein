@@ -1,15 +1,30 @@
 import fs from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
+import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { decodeEuronextBody, parseEuronextHistoryRows, euronextQuoteSnapshot } from './providers/euronext-live.mjs';
 import { mapConcurrent } from '../cloudflare/europe-run-policy.mjs';
 import { latestClosedSession } from './trading-calendar.mjs';
 import { tradedHistoryRows } from '../../chart.js';
 import { validSessionDate } from '../../daily-session-view.mjs';
 
-const [endDate, outputDir, limitArg = '594'] = process.argv.slice(2);
+const [endDate, destination, limitArg = '594'] = process.argv.slice(2);
 const limit = Number(limitArg);
-if (!validSessionDate(endDate) || !/^research\/[a-zA-Z0-9/_-]+$/.test(outputDir || '') || !Number.isInteger(limit) || limit < 1) throw Error('Usage: node scripts/history/fetch-candidate-refresh.mjs END research/OUTPUT [LIMIT]');
+if (!validSessionDate(endDate) || !destination || !Number.isInteger(limit) || limit < 1) {
+  throw Error('Usage: node scripts/history/fetch-candidate-refresh.mjs END /outside/checkout [LIMIT]');
+}
+const checkout = await fs.realpath(new URL('../../', import.meta.url));
+function requirePrivateOutput(directory) {
+  const relativePath = relative(checkout, directory);
+  if (!isAbsolute(relativePath) && relativePath !== '..' && !relativePath.startsWith('..' + sep)) {
+    throw Error('CANDIDATE_EVIDENCE_DIRECTORY_MUST_BE_OUTSIDE_CHECKOUT');
+  }
+}
+const directory = resolve(destination);
+requirePrivateOutput(directory);
+await fs.mkdir(directory, { recursive: true, mode: 0o700 });
+const outputDir = await fs.realpath(directory);
+requirePrivateOutput(outputDir);
 const queue = JSON.parse(await fs.readFile('research/connection/2026-11-29/retained-refresh-queue.json'));
 const items = [];
 for (const market of queue.markets) {
@@ -22,7 +37,6 @@ for (const market of queue.markets) {
     if (row.lastDate < endDate) items.push({ ...s, mic: row.mic, startDate: row.lastDate });
   }
 }
-await fs.mkdir(outputDir, { recursive: true });
 const results = [];
 await mapConcurrent(items.slice(0, limit), 4, async s => {
   const { isin, mic, symbol, startDate } = s;
@@ -42,7 +56,7 @@ await mapConcurrent(items.slice(0, limit), 4, async s => {
     if (checked.conflicts.length) throw Error('SOURCE_CONFLICT');
     const sourceSha256 = createHash('sha256').update(raw).digest('hex');
     const file = key + '.json.gz';
-    await fs.writeFile(outputDir + '/' + file, gzipSync(JSON.stringify({ instrument: s, startDate, endDate, adjusted: 'N', sourceUrl: url, sourceSha256, raw, quote, rows, publicationApproved: false })));
+    await fs.writeFile(outputDir + '/' + file, gzipSync(JSON.stringify({ instrument: s, startDate, endDate, adjusted: 'N', sourceUrl: url, sourceSha256, raw, quote, rows, publicationApproved: false })), { mode: 0o600 });
     results.push({ isin, mic, symbol, startDate, endDate, file, sourceSha256, overlapDays: checked.bars.filter(b => b.date === startDate).length, newDays: checked.bars.filter(b => b.date > startDate).length, status: checked.bars.length ? 'REVIEW_REQUIRED' : 'NO_COMPLETE_BARS' });
   } catch (e) { results.push({ isin, mic, symbol, status: 'ERROR', error: e.message }); }
 });
