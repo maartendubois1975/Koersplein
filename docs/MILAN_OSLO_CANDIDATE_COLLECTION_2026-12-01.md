@@ -107,3 +107,21 @@ kolom. De kalender bevat tien beursvrije werkdagen en 252 handelsdagen.
 kalenderjaar en, waar van toepassing, de bron van de halve dag.
 [Officieel noteringsschema 2020](https://www.euronext.com/sites/default/files/2020-12/Deadlines%20admission%20to%20listing%202020%20%28Oslo%20B%C3%B8rs%2C%20Euronext%20Expand%29.pdf) ·
 [Verslag halve handelsdag, 8 april 2020](https://www.finansavisen.no/nyheter/bors/2020/04/08/7516367/oslo-bors-faller-fra-start)
+
+## Daguitersten met een dark-pooltransactie
+
+De officiële daghoogste van Credem en daglaagste van Nordic Semiconductor
+op 1 december komen ieder exact voor in een transactie met marktmechanisme
+3 en benchmarkindicator `RFPT`. De vergelijking bewaart de orderboekuitersten
+en de uitersten uit deze aparte transactieklasse. Alleen een exacte match
+met de oorspronkelijke officiële dagwaarde kan de afwijking verklaren.
+De bestaande identiteit-, volume-, laatste-transactie- en integriteitscontrole
+blijft onderdeel van de sessiebeoordeling. De officiële bar wordt uit de
+bewaarde oorspronkelijke respons overgenomen.
+[Euronext RFPT-velddefinitie](https://connect.euronext.com/sites/default/files/it-documentation/optiq-mdg-messages-interface-specification-euronext-cash-and-derivatives-markets-external-v63623.pdf#page=207)
+
+De nieuwe interne proef bevestigt op 1 december alle 604 kandidaatstatussen.
+De oudere Cadeler-sessie van 30 november blijft in de meerdaagse proef
+onbevestigd wegens het later gepubliceerde annuleringbericht. Een hernieuwde
+opvraag van de historische dagrij veranderde de officiële OHLCV-waarden niet.
+De rechten en historische toelatingsvoorwaarden blijven open.

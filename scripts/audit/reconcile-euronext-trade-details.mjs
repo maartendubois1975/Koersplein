@@ -18,10 +18,17 @@ export function reconcileTradeDetails(audit, official) {
       const expected = { open: trades.first?.price, high: trades.high, low: trades.low, close: trades.last?.price, volume: trades.totalVolume };
       for (const field of Object.keys(expected)) if (bar[field] !== expected[field]) differences.push(field);
     }
+    const darkExtremeMatches = [];
+    if (trades && bar && Number.isFinite(trades.high) && Number.isFinite(trades.low)) {
+      if (Number.isFinite(trades.darkReferenceHigh) && differences.includes('high') &&
+          bar.high === Math.max(trades.high, trades.darkReferenceHigh)) darkExtremeMatches.push('high');
+      if (Number.isFinite(trades.darkReferenceLow) && differences.includes('low') &&
+          bar.low === Math.min(trades.low, trades.darkReferenceLow)) darkExtremeMatches.push('low');
+    }
     const tradeConflict = Boolean(trades?.conflictingTradeIds?.length);
     const hasLast = Number.isFinite(bar?.lastTradePrice) && bar.lastTradePrice > 0;
     const lastMatches = trades && hasLast && !tradeConflict ? trades.lastCandidatePrices.includes(bar.lastTradePrice) : null;
-    const executionMatches = lastMatches === true && !differences.some(field => field !== 'close') && !trades.modifications && !integrity.conflicts.length;
+    const executionMatches = lastMatches === true && !differences.some(field => field !== 'close' && !darkExtremeMatches.includes(field)) && !trades.modifications && !integrity.conflicts.length;
     return { isin: share.isin, mic: share.primaryMic, symbol: share.symbol, currency: share.currency,
       status: !trades ? (bar?.volume === 0 ? 'ZERO_VOLUME_WITHOUT_TAPE' : 'UNCONFIRMED') :
         tradeConflict ? 'TRADE_ID_CONFLICT_REQUIRES_REVIEW' : !bar ? 'OFFICIAL_BAR_ABSENT' : trades.modifications ? 'TRADE_MODIFICATIONS_REQUIRE_REVIEW' :
@@ -30,7 +37,7 @@ export function reconcileTradeDetails(audit, official) {
       lastTradeMatches: lastMatches, executionMatches,
       definitionStatus: !trades ? 'NO_EXECUTION_TO_COMPARE' : !hasLast ? 'OFFICIAL_LAST_NOT_OBSERVED' :
         !executionMatches ? 'SOURCE_CONFLICT' : bar.close !== bar.lastTradePrice ? 'OFFICIAL_REFERENCE_DISTINCT_FROM_LAST' : 'OFFICIAL_REFERENCE_EQUALS_LAST',
-      differences, official: bar, trades: trades || null,
+      differences, ...(darkExtremeMatches.length ? { darkExtremeMatches } : {}), official: bar, trades: trades || null,
       volumeMatches: tradeConflict ? false : trades && bar ? bar.volume === trades.totalVolume : null,
       officialIntegrityIssues: integrity?.conflicts || [],
       exactFinalIntervalVwapMatch: trades?.finalIntervalVolume && bar ? trades.finalIntervalVwap === bar.close : null };

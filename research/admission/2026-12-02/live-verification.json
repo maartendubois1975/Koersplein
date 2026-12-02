@@ -1,0 +1,62 @@
+{
+  "status": "LIVE_VERIFIED",
+  "commit": "d471d53a6c88463a9be480e8a952f226f24d855e",
+  "markets": [
+    {
+      "mic": "XLIS",
+      "session": "2026-12-01",
+      "companies": 34,
+      "counts": {
+        "NO_TRADES": 7,
+        "TRADED": 27
+      },
+      "snapshotSha256": "766549867e614f87e69b91df024b881babd78d7308b43f0187a275acb3fb3174"
+    },
+    {
+      "mic": "XDUB",
+      "session": "2026-12-01",
+      "companies": 16,
+      "counts": {
+        "TRADED": 14,
+        "SESSION_UNVERIFIED": 2
+      },
+      "snapshotSha256": "10f8e6fec46d3e64a51e9172d956a4fd338c8e6b142fd2500c9bc8f2caac8317"
+    },
+    {
+      "mic": "XAMS",
+      "session": "2026-12-01",
+      "companies": 80,
+      "counts": {
+        "TRADED": 78,
+        "NO_TRADES": 1,
+        "SESSION_UNVERIFIED": 1
+      },
+      "snapshotSha256": "ae750fd0681a5724d45c0adde7567d962e04a2e46f0219b26551625698575e78"
+    },
+    {
+      "mic": "XBRU",
+      "session": "2026-12-01",
+      "companies": 105,
+      "counts": {
+        "TRADED": 97,
+        "NO_TRADES": 8
+      },
+      "snapshotSha256": "30767838f7c54c8653f0f957024927876f76579626f14cebc1ebd2868bb04966"
+    },
+    {
+      "mic": "XPAR",
+      "session": "2026-12-01",
+      "companies": 664,
+      "counts": {
+        "TRADED": 502,
+        "NO_TRADES": 157,
+        "SESSION_UNVERIFIED": 5
+      },
+      "snapshotSha256": "e7adb98d09b8f58faf2a5395740f1a2e9b68a931a1cbd17dcd668253a1ff8695"
+    }
+  ],
+  "url": "https://koersplein-test.onrender.com",
+  "deployId": "dep-dc7qucc9v7es73f9u5f0",
+  "verifiedAt": "2026-12-02T05:56:43.938Z",
+  "regressionRun": "https://github.com/maartendubois1975/Koersplein/actions/runs/46818547560"
+}

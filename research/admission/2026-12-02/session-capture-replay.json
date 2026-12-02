@@ -6,12 +6,21 @@
       "session": "2026-12-01",
       "status": "REVIEWED",
       "counts": {
-        "TRADED": 229,
-        "NO_TRADES": 14,
-        "SESSION_UNVERIFIED": 1
+        "TRADED": 230,
+        "NO_TRADES": 14
       },
       "tapeRows": 121799,
       "identityChecks": 244,
+      "darkExtremeCorroborated": [
+        {
+          "isin": "NO0003055501",
+          "mic": "XOSL",
+          "symbol": "NOD",
+          "fields": [
+            "low"
+          ]
+        }
+      ],
       "otherSessionNotices": [
         {
           "mic": "XOSL",
@@ -30,14 +39,7 @@
         }
       ],
       "tradeConflicts": [],
-      "unresolved": [
-        {
-          "isin": "NO0003055501",
-          "mic": "XOSL",
-          "symbol": "NOD",
-          "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
-        }
-      ],
+      "unresolved": [],
       "publicationApproved": false,
       "provenance": {
         "tapeZipSha256": "defb53656f4a90aebb28d52854605e34ba23680cad2ab1d9426af3f986e569ae",
@@ -51,23 +53,25 @@
       "session": "2026-12-01",
       "status": "REVIEWED",
       "counts": {
-        "TRADED": 307,
-        "NO_TRADES": 52,
-        "SESSION_UNVERIFIED": 1
+        "TRADED": 308,
+        "NO_TRADES": 52
       },
       "tapeRows": 199883,
       "identityChecks": 360,
-      "otherSessionNotices": [],
-      "cancelledTradeIds": [],
-      "tradeConflicts": [],
-      "unresolved": [
+      "darkExtremeCorroborated": [
         {
           "isin": "IT0003121677",
           "mic": "MTAA",
           "symbol": "CE",
-          "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+          "fields": [
+            "high"
+          ]
         }
       ],
+      "otherSessionNotices": [],
+      "cancelledTradeIds": [],
+      "tradeConflicts": [],
+      "unresolved": [],
       "publicationApproved": false,
       "provenance": {
         "tapeZipSha256": "622f2cd9078523b5c006d35d9934b9580274a932e07d60ba563534cfc4dbe681",

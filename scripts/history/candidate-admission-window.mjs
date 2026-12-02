@@ -50,6 +50,8 @@ export async function replayCandidateAdmissionWindow(catalog, inputs, { now = ne
         distinctReferenceClose: summary.referenceCloseDifferences, tapeRows: summary.sourceRows,
         tapeObserved: summary.observed, exchangeCorroborated: summary.exchangeCorroborated?.length ?? 0,
         ambiguousLastTradeOrder: listings.filter(row => row.trades?.lastCandidatePrices.length > 1).length,
+        ...(listings.some(row => row.darkExtremeMatches?.length) ? { darkExtremeCorroborated: listings.filter(row => row.darkExtremeMatches?.length)
+          .map(({ isin, mic, symbol, darkExtremeMatches }) => ({ isin, mic, symbol, fields: darkExtremeMatches })) } : {}),
         rawFieldDifferences: differences, unresolved: snapshot.results.filter(row => row.status === 'SESSION_UNVERIFIED')
           .map(({ isin, mic, symbol, reasonCode }) => ({ isin, mic, symbol, reasonCode })), hashes });
 

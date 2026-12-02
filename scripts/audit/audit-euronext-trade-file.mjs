@@ -92,9 +92,9 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
       if (ids.has(id)) {
         const previous = ids.get(id);
         // An exact cancellation of an off-book trade changes volume only.
-        // Book-trade cancellations also affect price ordering and stay for review.
+        // Book and dark-reference cancellations can affect prices and stay for review.
         const originalSignature = JSON.stringify([timestamp, isin, price, quantity, mechanism, negotiation, '-', benchmark, contribution, contingent]);
-        if (quarantineConflicts && modification === 'CANC' && mechanism !== '1' && previous.signature === originalSignature) {
+        if (quarantineConflicts && modification === 'CANC' && mechanism === '4' && previous.signature === originalSignature) {
           if (!previous.cancelled) {
             const entry = details.get(key), units = Number(quantity);
             const volumeField = { '3': 'darkVolume', '4': 'offBookVolume' }[mechanism] || 'unclassifiedVolume';
@@ -126,6 +126,12 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
       const volumeField = { '1': 'bookVolume', '3': 'darkVolume', '4': 'offBookVolume' }[mechanism] || 'unclassifiedVolume';
       entry[volumeField] += units;
       if (modification !== '-') entry.modifications++;
+      if (quarantineConflicts && mechanism === '3' && benchmark === 'RFPT' &&
+          [negotiation, modification, contribution, contingent].every(flag => flag === '-')) {
+        entry.darkReferenceHigh = entry.darkReferenceHigh == null ? value : Math.max(entry.darkReferenceHigh, value);
+        entry.darkReferenceLow = entry.darkReferenceLow == null ? value : Math.min(entry.darkReferenceLow, value);
+      }
+
       if (mechanism === '1' && [negotiation, modification, benchmark, contribution, contingent].every(value => value === '-')) {
         const trade = { timestamp, publication, price: value };
         const order = row => row.timestamp + '|' + row.publication;
