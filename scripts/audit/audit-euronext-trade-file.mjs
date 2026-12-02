@@ -171,15 +171,52 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
     })).sort((a, b) => (a.mic + a.isin).localeCompare(b.mic + b.isin)) } : {}) };
 }
 
-export async function auditEuronextTapeZip(filename, catalog, session) {
+async function readTapeZip(filename) {
   const { stdout: csv } = await run('unzip', ['-p', filename, 'Trades_Equities.csv'], {
     encoding: 'buffer', maxBuffer: 128 * 1024 * 1024, timeout: 35000,
   });
-  const tape = await auditEuronextFile(csv.toString('utf8').split(/\r?\n/), catalog.shares, session, catalog.mic, { listingDetails: true, quarantineConflicts: true });
+  return { lines: csv.toString('utf8').split(/\r?\n/),
+    csvSha256: createHash('sha256').update(csv).digest('hex'),
+    zipSha256: createHash('sha256').update(await readFile(filename)).digest('hex') };
+}
+
+async function reviewPublicationFile(source, catalog, session) {
+  const tape = await auditEuronextFile(source.lines, catalog.shares, session, catalog.mic, {
+    listingDetails: true, quarantineConflicts: true,
+  });
   if (Object.keys(tape.publicationDates).some(date => date !== session) || Object.keys(tape.dates).some(date => date > session)) {
     throw Error('CANDIDATE_TAPE_PUBLICATION_SESSION_MISMATCH');
   }
-  return { tape, csvSha256: createHash('sha256').update(csv).digest('hex') };
+  return tape;
+}
+
+export async function auditEuronextTapeZip(filename, catalog, session, { laterPublications = [] } = {}) {
+  const source = await readTapeZip(filename);
+  let tape = await reviewPublicationFile(source, catalog, session);
+  const correctionLines = [], correctionSources = [];
+  const sessions = new Set();
+  const header = csvRow(source.lines[1].replace(/^\uFEFF/, '').trim());
+  const timestampColumn = header.indexOf('TradingDateTime');
+  for (const later of laterPublications) {
+    if (!validSessionDate(later.session) || later.session <= session || sessions.has(later.session)) {
+      throw Error('CANDIDATE_CORRECTION_SESSION_MISMATCH');
+    }
+    sessions.add(later.session);
+    const correction = await readTapeZip(later.file);
+    await reviewPublicationFile(correction, catalog, later.session);
+    const correctionHeader = csvRow(correction.lines[1].replace(/^\uFEFF/, '').trim());
+    if (JSON.stringify(correctionHeader) !== JSON.stringify(header)) throw Error('CANDIDATE_CORRECTION_SCHEMA_MISMATCH');
+    const notices = correction.lines.slice(2).filter(line => line.trim() && csvRow(line)[timestampColumn].slice(0, 10) === session);
+    correctionLines.push(...notices);
+    correctionSources.push({ session: later.session, rows: notices.length,
+      tapeZipSha256: correction.zipSha256, tapeCsvSha256: correction.csvSha256 });
+  }
+  if (correctionLines.length) {
+    tape = await auditEuronextFile([...source.lines, ...correctionLines], catalog.shares, session, catalog.mic, {
+      listingDetails: true, quarantineConflicts: true,
+    });
+  }
+  return { tape, csvSha256: source.csvSha256, ...(correctionSources.length ? { correctionSources } : {}) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

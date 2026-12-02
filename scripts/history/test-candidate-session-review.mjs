@@ -33,6 +33,17 @@ try {
     assert.equal(affected.reasonCode, 'CANDIDATE_LATER_TRADE_NOTICE_REQUIRES_REVIEW');
     assert.equal(affected.bar, null);
     assert.deepEqual(laterReview.snapshot.results.filter(row => row.isin !== traded.isin), result.snapshot.results.filter(row => row.isin !== traded.isin));
+    const appliedTape = structuredClone(tape);
+    appliedTape.cancelledTradeIds = [{ isin: traded.isin, mic: traded.mic, tradeId: laterNotice.tradeId }];
+    const appliedReview = await reviewCandidateSession(catalog, evidence, appliedTape, { now, laterTradeNotices: [laterNotice] });
+    assert.deepEqual(appliedReview.snapshot.results, result.snapshot.results);
+    appliedTape.listings.find(row => row.isin === traded.isin).totalVolume++;
+    const volumeConflict = await reviewCandidateSession(catalog, evidence, appliedTape, { now, laterTradeNotices: [laterNotice] });
+    const conflicted = volumeConflict.snapshot.results.find(row => row.isin === traded.isin);
+    assert.equal(conflicted.status, 'SESSION_UNVERIFIED');
+    assert.equal(conflicted.reasonCode, 'CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED');
+    assert.equal(conflicted.bar, null);
+
     await assert.rejects(reviewCandidateSession(catalog, evidence, tape, { now,
       laterTradeNotices: [{ ...laterNotice, executionDate: '2026-11-26' }] }), /LATER_NOTICE_CONTEXT_MISMATCH/);
 

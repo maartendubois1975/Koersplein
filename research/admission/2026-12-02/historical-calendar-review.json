@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "HISTORICAL_MILAN_CALENDAR",
+  "verifiedOn": "2026-12-02",
+  "sources": [
+    {
+      "year": 2017,
+      "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario2017.en.pdf",
+      "sourceSha256": "03ea5342f33734478259787b20180da25a5a7a137fbed0b26e1589fbf72d169d",
+      "expectedTradingDays": 254
+    },
+    {
+      "year": 2018,
+      "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario2018.en.pdf",
+      "sourceSha256": "c4bf50275a93796bc1d780e96b3d5dca008bcd8a9398078bdf6e6fb018c69ea2",
+      "expectedTradingDays": 252
+    },
+    {
+      "year": 2019,
+      "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario2019.en.pdf",
+      "sourceSha256": "877f3ce58954bb987b748e21de626536ccfa152cf79ea9f9e1889671397f078b",
+      "expectedTradingDays": 252
+    },
+    {
+      "year": 2020,
+      "sourceUrl": "https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/tradingcalendar2020.pdf",
+      "sourceSha256": "9cb6acdd64e3161948b29a8c0494d28f1601381e987d9f858e89ccc46e05c8e3",
+      "expectedTradingDays": 255
+    },
+    {
+      "year": 2021,
+      "sourceUrl": "https://www.aiti.it/wp-content/uploads/2020/12/Calendario-Borsa-2021.pdf",
+      "sourceSha256": "dee14e7ac7561d7a031bfb737bad0096a33f1a9438fea46dbf510a6c196f5671",
+      "expectedTradingDays": 256
+    },
+    {
+      "year": 2022,
+      "sourceUrl": "https://www.assiomforex.it/archivioFiles/Avviso%20Provvedimento%2032390-2021.pdf",
+      "sourceSha256": "f39326f5abb607afd92b33d4c331b5da5e25360b1f22e8f1105d00f7889b320a",
+      "expectedTradingDays": 256
+    }
+  ]
+}

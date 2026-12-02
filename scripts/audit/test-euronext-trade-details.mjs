@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { auditEuronextFile } from './audit-euronext-trade-file.mjs';
+import { auditEuronextFile, auditEuronextTapeZip } from './audit-euronext-trade-file.mjs';
 import { reconcileTradeDetails } from './reconcile-euronext-trade-details.mjs';
 const root = 'research/milan/2026-11-27/';
 const all = JSON.parse(await readFile(root + 'official-daily-observations.json', 'utf8'));
@@ -61,6 +65,36 @@ assert.deepEqual(fullyCancelled.listings, []);
 assert.equal(fullyCancelled.observed, 0);
 assert.equal(fullyCancelled.eligibleRows, 0);
 assert.equal(fullyCancelled.cancelledTradeIds.length, 1);
+const temporary = await mkdtemp(join(tmpdir(), 'trade-correction-'));
+try {
+ const run = promisify(execFile);
+ const originalFile = join(temporary, 'original.zip'), laterFile = join(temporary, 'later.zip');
+ const originalLines = [...lines]; originalLines[1] = '\uFEFF' + originalLines[1];
+ await writeFile(join(temporary, 'Trades_Equities.csv'), originalLines.join('\n'));
+ await run('zip', ['-q', originalFile, 'Trades_Equities.csv'], { cwd: temporary });
+ const currentTrade = cells(lines[2]);
+ for (const field of ['TradingDateTime', 'PublicationDateTime']) {
+  currentTrade[columns.indexOf(field)] = currentTrade[columns.indexOf(field)].replace('2026-11-26', '2026-11-27');
+ }
+ const laterCancellation = [...cancelled];
+ laterCancellation[columns.indexOf('PublicationDateTime')] = laterCancellation[columns.indexOf('PublicationDateTime')].replace('2026-11-26', '2026-11-27');
+ await writeFile(join(temporary, 'Trades_Equities.csv'), [...lines.slice(0, 2), currentTrade.join(','), laterCancellation.join(','), laterCancellation.join(',')].join('\n'));
+ await run('zip', ['-q', laterFile, 'Trades_Equities.csv'], { cwd: temporary });
+ const catalog = { mic: 'MTAA', shares: selected };
+ const corrected = await auditEuronextTapeZip(originalFile, catalog, '2026-11-26', {
+  laterPublications: [{ file: laterFile, session: '2026-11-27' }],
+ });
+ assert.deepEqual(corrected.tape.listings, netTape.listings);
+ assert.equal(corrected.tape.cancelledTradeIds.length, 1);
+ assert.equal(corrected.correctionSources[0].rows, 2);
+ assert.match(corrected.correctionSources[0].tapeZipSha256, /^[a-f0-9]{64}$/);
+ await assert.rejects(auditEuronextTapeZip(originalFile, catalog, '2026-11-26', {
+  laterPublications: [{ file: laterFile, session: '2026-11-26' }],
+ }), /CORRECTION_SESSION_MISMATCH/);
+ await assert.rejects(auditEuronextTapeZip(originalFile, catalog, '2026-11-26', {
+  laterPublications: [{ file: laterFile, session: '2026-11-28' }],
+ }), /SESSION_ABSENT/);
+} finally { await rm(temporary, { recursive: true, force: true }); }
 const olderNotice = cells(lines[2]);
 olderNotice[columns.indexOf('TradingDateTime')] = olderNotice[columns.indexOf('TradingDateTime')].replace('2026-11-26', '2026-11-25');
 olderNotice[columns.indexOf('MmtModificationIndicator')] = 'CANC';

@@ -102,7 +102,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       hashes.tapeAudit = sha256(tapeBytes);
     }
     if (exchangeBytes) hashes.exchangeReview = sha256(exchangeBytes);
-    return { evidence, tape, exchangeReview: exchangeBytes ? JSON.parse(exchangeBytes) : null, hashes };
+    return { evidence, tape, tapeFile, exchangeReview: exchangeBytes ? JSON.parse(exchangeBytes) : null, hashes };
   }));
+  for (const input of inputs) {
+    if (!input.tapeFile.endsWith('.zip')) continue;
+    const laterPublications = inputs.filter(later => later.evidence.session > input.evidence.session &&
+      later.tapeFile.endsWith('.zip') && later.tape.otherSessionNotices?.some(notice => notice.executionDate === input.evidence.session))
+      .map(later => ({ session: later.evidence.session, file: resolve(later.tapeFile) }));
+    if (!laterPublications.length) continue;
+    const reviewed = await auditEuronextTapeZip(resolve(input.tapeFile), catalog, input.evidence.session, { laterPublications });
+    input.tape = reviewed.tape;
+    input.hashes.correctionSources = reviewed.correctionSources;
+    input.hashes.tapeAudit = sha256(JSON.stringify(reviewed.tape, null, 2) + '\n');
+  }
   console.log(JSON.stringify(await replayCandidateAdmissionWindow(catalog, inputs), null, 2));
 }

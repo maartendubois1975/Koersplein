@@ -125,3 +125,32 @@ De oudere Cadeler-sessie van 30 november blijft in de meerdaagse proef
 onbevestigd wegens het later gepubliceerde annuleringbericht. Een hernieuwde
 opvraag van de historische dagrij veranderde de officiële OHLCV-waarden niet.
 De rechten en historische toelatingsvoorwaarden blijven open.
+
+## Correctieberichten uit een latere publicatie
+
+De meerdaagse CLI gebruikt bij een oudere ZIP ook latere ZIP-bestanden
+waarin berichten over die uitvoeringsdag voorkomen. Per aanvullend bestand
+worden de eigen publicatiedatum en het CSV-schema gecontroleerd. Daarna
+worden uitsluitend de regels voor de oudere uitvoeringsdag aan dezelfde
+audit toegevoegd. Een annulering moet exact aan de oorspronkelijke transactie
+passen. De bestaande onderverdeling van handelsmechanismen blijft gelden.
+Herhaalde annuleringen verminderen het volume één keer.
+
+De review behoudt een onbevestigde status als de gecorrigeerde tape en de
+officiële dagrij verschillen. Bij Cadeler op 30 november is de koppeling
+met het op 1 december gepubliceerde bericht bewezen. De opnieuw opgevraagde
+officiële dagrij heeft nog hetzelfde volume. Het opgeslagen
+[correctiebewijs](../research/admission/2026-12-02/cadeler-correction.json)
+bevat de bronhashes en uitkomst. De ruwe dagbestanden staan buiten GitHub.
+De regressietest maakt tijdelijke ZIP-bestanden met het bestaande
+commandoregelprogramma `zip` en leest ze met `unzip`.
+
+## Milanese historische kalenders 2017–2022
+
+De bestaande kalender is uitgebreid met zes jaren. De getelde handelsdagen
+zijn 254 in 2017, 252 in 2018, 252 in 2019, 255 in 2020, 256 in 2021 en
+256 in 2022. Sluitingen die uitsluitend voor After Hours gelden, sluiten
+de gewone aandelenhandel niet. De
+[broncontrole](../research/admission/2026-12-02/historical-calendar-review.json)
+bevat de oorspronkelijke PDF-hashes. De documenten voor 2021 en 2022 zijn
+Borsa-publicaties die bij respectievelijk AITI en ASSIOM FOREX bewaard staan.

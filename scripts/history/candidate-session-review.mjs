@@ -33,7 +33,9 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
         !catalog.shares.some(share => share.isin === notice.isin && share.primaryMic === notice.mic)) {
       throw Error('CANDIDATE_LATER_NOTICE_CONTEXT_MISMATCH');
     }
-    laterNoticeListings.add(notice.mic + ':' + notice.isin);
+    const appliedCancellation = notice.modification === 'CANC' && tape.cancelledTradeIds?.some(row =>
+      row.mic === notice.mic && row.isin === notice.isin && row.tradeId === notice.tradeId);
+    if (!appliedCancellation) laterNoticeListings.add(notice.mic + ':' + notice.isin);
   }
   const byIsin = new Map();
   const official = [];

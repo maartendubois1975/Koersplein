@@ -18,7 +18,15 @@ Overige tegenstrijdige transactieberichten blokkeren de betrokken notering.
 De bestaande strikte auditaanroep blijft beschikbaar.
 
 De Oslo-tape bevat ook een op 1 december gepubliceerde annulering voor
-Cadeler op 30 november. De meerdaagse replay houdt die oudere candle
+Cadeler op 30 november. De nieuwe meerdaagse replay koppelt deze exact aan
+de oorspronkelijke transactie en rekent het volume opnieuw door met de
+bestaande audit. Iedere aanvullende ZIP wordt op eigen publicatiedag en
+CSV-schema gecontroleerd. De hashes van beide bronbestanden worden bewaard.
+Het gecorrigeerde tapevolume wijkt af van het officiële historische volume,
+ook na de nieuwe bronopvraag. De prijsvelden zijn daarbij gelijk gebleven.
+Zie [de gerichte correctieproef](../research/admission/2026-12-02/cadeler-correction.json).
+Een oude sessie kan pas weer door zodra ook de normale koers- en
+volumecontroles slagen. De meerdaagse replay houdt die oudere candle
 onbevestigd. Uit de drie sessies van 27 en 30 november en 1 december komen
 931 Milanese en 701 Oslo-grafiekpunten. Het nieuwe bewijs bevat uitsluitend
 tellingen, identiteiten en hashes, zie
@@ -26,14 +34,23 @@ tellingen, identiteiten en hashes, zie
 [Milaan](../research/admission/2026-12-02/milan-window.json) en
 [Oslo](../research/admission/2026-12-02/oslo-window.json).
 
+Milaan is uitgebreid met de zes kalenderjaren 2017–2022, samen 1.525
+handelsdagen. Daarmee is 2017–2027 aaneengesloten gedekt. De zes oorspronkelijke
+beursdocumenten zijn inhoudelijk bekeken en op hash vastgelegd in de
+[kalenderbroncontrole](../research/admission/2026-12-02/historical-calendar-review.json).
+De kalender voor 2021 is een Borsa-document bij AITI, het besluit voor 2022
+is een Borsa-document bij ASSIOM FOREX. De andere vier komen rechtstreeks
+van Borsa Italiana. Alleen sluitingen van de gewone aandelenhandel zijn
+opgenomen. Oudere ongeverifieerde jaren blijven expliciet onbekend.
+
 Oslo 2020 is toegevoegd aan de bestaande kalender met 252 handelsdagen.
 De tien beursvrije werkdagen komen uit het officiële noteringsschema.
 De halve dag van 8 april wordt gestaafd door een bericht van die handelsdag.
 Elke kalenderuitkomst verwijst naar de bijbehorende historische bron.
 
-Hervat met het late Cadeler-bericht voor 30 november. De nieuwe
-opvraag van de officiële historische dagrij geeft dezelfde waarden als
-de eerder bewaarde respons, zodat het correctiebericht verder onderzoek vraagt. De twintig oudere Orange Media-hiaten, historische
+Hervat met een officiële verklaring of gereviseerde historische dagrij
+voor het Cadeler-volumeverchil na de op 1 december gepubliceerde annulering.
+Het bericht zelf is exact gereconcilieerd. De twintig oudere Orange Media-hiaten, historische
 voorgangeridentiteiten en kosteloze openbare publicatierechten blijven open.
 De nieuwe bronnen en tijdelijke grafieken zijn interne toelatingsproeven.
 De testsite publiceerde d471d53 met de koersen van 1 december. Het

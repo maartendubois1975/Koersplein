@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_CROSS_SESSION_CANCELLATION",
+  "market": "XOSL",
+  "session": "2026-11-30",
+  "publicationApproved": false,
+  "correctionSources": [
+    {
+      "session": "2026-12-01",
+      "rows": 1,
+      "tapeZipSha256": "defb53656f4a90aebb28d52854605e34ba23680cad2ab1d9426af3f986e569ae",
+      "tapeCsvSha256": "8d275a6b0255e61c3cecec3f1a77afc74dbf8596f265f3eb2e252045648689ce"
+    }
+  ],
+  "appliedCancellations": [
+    {
+      "isin": "GB00BN49H029",
+      "mic": "XOSL",
+      "tradeId": "5DD1AA63"
+    }
+  ],
+  "symbol": "CDLR",
+  "isin": "GB00BN49H029",
+  "originalTapeMatchedOfficial": true,
+  "correctedTapeMatchesOfficial": false,
+  "priceFieldsChanged": false,
+  "latestOfficialRowUnchanged": true,
+  "reason": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED",
+  "officialSourceSha256": "8da89820a969058a3dbc8b94797f286d37e3f68816b25a68c42ddc39577765d6",
+  "recheckedSourceSha256": "d6ce0a9170bb095f0dc23f57eccc1a96b155c61aac167c2e95bc05cf858859a0",
+  "originalTapeCsvSha256": "00177adc61fc47a7b96ddbd21ae6938a2554e09bb247c478d4837f0d676ec210"
+}

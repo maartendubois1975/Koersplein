@@ -41,13 +41,14 @@
       "noTrade": 5,
       "unverified": 1,
       "confirmedLastTrade": 239,
-      "matchingVolume": 239,
+      "matchingVolume": 238,
       "distinctReferenceClose": 0,
-      "tapeRows": 127305,
+      "tapeRows": 127304,
       "tapeObserved": 239,
       "exchangeCorroborated": 0,
       "ambiguousLastTradeOrder": 2,
       "rawFieldDifferences": {
+        "volume": 1,
         "close": 2
       },
       "unresolved": [
@@ -55,14 +56,22 @@
           "isin": "GB00BN49H029",
           "mic": "XOSL",
           "symbol": "CDLR",
-          "reasonCode": "CANDIDATE_LATER_TRADE_NOTICE_REQUIRES_REVIEW"
+          "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
         }
       ],
       "hashes": {
         "official": "6ef6deb50f1c7dc077fad540266cee4d5a381d63e41b3056ca5563c27d45f775",
         "tapeZip": "fa6a37b16e3b91d5009572cf422ed17c6547ce05e860c0433705cf2297c0c47f",
         "rawTapeCsv": "00177adc61fc47a7b96ddbd21ae6938a2554e09bb247c478d4837f0d676ec210",
-        "tapeAudit": "cd49d4ed8146229320520aa80aadae1341c188b780e60a30d591e5da7718567f"
+        "tapeAudit": "226c02dd0e23b2fc3e704c2083cc9b3dcabc5b39cb9417db58f3e788251d9635",
+        "correctionSources": [
+          {
+            "session": "2026-12-01",
+            "rows": 1,
+            "tapeZipSha256": "defb53656f4a90aebb28d52854605e34ba23680cad2ab1d9426af3f986e569ae",
+            "tapeCsvSha256": "8d275a6b0255e61c3cecec3f1a77afc74dbf8596f265f3eb2e252045648689ce"
+          }
+        ]
       }
     },
     {
