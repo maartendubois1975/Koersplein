@@ -28,7 +28,9 @@ export async function replayCandidateAdmissionWindow(catalog, inputs, { now = ne
     let day = ordered[0].evidence.session;
     for (const [index, { evidence, tape, exchangeReview, hashes }] of ordered.entries()) {
       if (evidence.session !== day || !sessionCalendar(market, day).open) throw Error('CANDIDATE_WINDOW_SESSION_GAP ' + day);
-      const { snapshot, summary, listings } = await reviewCandidateSession(catalog, evidence, tape, { now, exchangeReview });
+      const laterTradeNotices = ordered.flatMap(input => input.tape.otherSessionNotices ?? [])
+        .filter(notice => notice.executionDate === evidence.session && notice.publicationDate > evidence.session);
+      const { snapshot, summary, listings } = await reviewCandidateSession(catalog, evidence, tape, { now, exchangeReview, laterTradeNotices });
       const { TRADED = 0, NO_TRADES = 0, SESSION_UNVERIFIED = 0 } = snapshot.counts;
       if (TRADED + NO_TRADES + SESSION_UNVERIFIED !== expected) throw Error('CANDIDATE_WINDOW_COUNT_MISMATCH');
       for (const result of snapshot.results) if (result.status === 'TRADED') tradedListings.add(result.mic + ':' + result.isin);
@@ -43,7 +45,7 @@ export async function replayCandidateAdmissionWindow(catalog, inputs, { now = ne
       for (const listing of listings) for (const field of listing.differences) {
         differences[field] = (differences[field] ?? 0) + 1;
       }
-      reports.push({ session: day, traded: TRADED, noTrade: NO_TRADES, unverified: SESSION_UNVERIFIED,
+      reports.push({ session: day, ...(laterTradeNotices.length ? { laterTradeNotices } : {}), traded: TRADED, noTrade: NO_TRADES, unverified: SESSION_UNVERIFIED,
         confirmedLastTrade: summary.lastTradeMatches, matchingVolume: summary.volumeMatches,
         distinctReferenceClose: summary.referenceCloseDifferences, tapeRows: summary.sourceRows,
         tapeObserved: summary.observed, exchangeCorroborated: summary.exchangeCorroborated?.length ?? 0,

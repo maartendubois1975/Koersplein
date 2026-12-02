@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { validateCompanyCatalog } from './company-register.mjs';
+import { validSessionDate } from '../../daily-session-view.mjs';
 import { latestClosedSession } from './trading-calendar.mjs';
 import { collectApprovedSession } from '../cloudflare/approved-daily-session.mjs';
 import { parseEuronextHistoryRows, decodeEuronextBody, corroboratedEuronextNoTrade, parseEuronextQuoteHeader } from './providers/euronext-live.mjs';
@@ -12,7 +13,7 @@ import { reconcileTradeDetails } from '../audit/reconcile-euronext-trade-details
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const contracts = JSON.parse(await fs.readFile(new URL('../../data/company-register-contracts.json', import.meta.url)));
 
-export async function reviewCandidateSession(catalog, evidence, tape, { now = new Date(), exchangeReview = null } = {}) {
+export async function reviewCandidateSession(catalog, evidence, tape, { now = new Date(), exchangeReview = null, laterTradeNotices = [] } = {}) {
   const market = catalog.mic, contract = contracts.catalogPreviews?.[market];
   if (!contract) throw Error('CANDIDATE_REGISTER_REQUIRED');
   validateCompanyCatalog(catalog, contract);
@@ -25,6 +26,15 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
       evidence.session > latestClosedSession(market, now) ||
       !Number.isFinite(Date.parse(evidence.observedAt)) || new Date(evidence.observedAt) > now ||
       evidence.results.length !== catalog.shares.length) throw Error('CANDIDATE_SESSION_CONTEXT_MISMATCH');
+  const laterNoticeListings = new Set();
+  for (const notice of laterTradeNotices) {
+    if (!validSessionDate(notice.publicationDate) || notice.executionDate !== evidence.session || notice.publicationDate <= evidence.session ||
+        notice.publicationDate > now.toISOString().slice(0, 10) ||
+        !catalog.shares.some(share => share.isin === notice.isin && share.primaryMic === notice.mic)) {
+      throw Error('CANDIDATE_LATER_NOTICE_CONTEXT_MISMATCH');
+    }
+    laterNoticeListings.add(notice.mic + ':' + notice.isin);
+  }
   const byIsin = new Map();
   const official = [];
   for (const source of evidence.results) {
@@ -88,6 +98,9 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
       const source = byIsin.get(instrument.isin), row = reviewed.get(instrument.isin);
       const common = { date: evidence.session, provider: 'euronext-live', sourceUrl: source.sourceUrl };
       if (source.error) return { ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_SOURCE_ERROR' };
+      if (laterNoticeListings.has(instrument.mic + ':' + instrument.isin)) return {
+        ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_LATER_TRADE_NOTICE_REQUIRES_REVIEW',
+      };
       if (corroboratedEuronextNoTrade(source.quote, row.official, evidence.session, source.quote.retrievedAt) && !row.trades) {
         return { ...common, status: 'NO_TRADES', verification: 'OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION',
           lastTradeDate: source.quote.lastTradeDate, quoteSourceUrl: source.quote.sourceUrl,

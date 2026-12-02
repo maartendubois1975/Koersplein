@@ -1,0 +1,80 @@
+{
+  "scope": "CANDIDATE_SESSION_RESEARCH",
+  "reports": [
+    {
+      "market": "XOSL",
+      "session": "2026-12-01",
+      "status": "REVIEWED",
+      "counts": {
+        "TRADED": 229,
+        "NO_TRADES": 14,
+        "SESSION_UNVERIFIED": 1
+      },
+      "tapeRows": 121799,
+      "identityChecks": 244,
+      "otherSessionNotices": [
+        {
+          "mic": "XOSL",
+          "isin": "GB00BN49H029",
+          "executionDate": "2026-11-30",
+          "publicationDate": "2026-12-01",
+          "tradeId": "5DD1AA63",
+          "modification": "CANC"
+        }
+      ],
+      "cancelledTradeIds": [
+        {
+          "isin": "NO0013753343",
+          "mic": "XOSL",
+          "tradeId": "5DD1AA9I"
+        }
+      ],
+      "tradeConflicts": [],
+      "unresolved": [
+        {
+          "isin": "NO0003055501",
+          "mic": "XOSL",
+          "symbol": "NOD",
+          "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+        }
+      ],
+      "publicationApproved": false,
+      "provenance": {
+        "tapeZipSha256": "defb53656f4a90aebb28d52854605e34ba23680cad2ab1d9426af3f986e569ae",
+        "tapeCsvSha256": "8d275a6b0255e61c3cecec3f1a77afc74dbf8596f265f3eb2e252045648689ce",
+        "officialSha256": "f2843c31f64c2e0c9dcf5fb844aea0fc5e11f0f6a95fa99cc975bb00f3e1a1b8",
+        "entriesWithRawQuote": 244
+      }
+    },
+    {
+      "market": "XMIL",
+      "session": "2026-12-01",
+      "status": "REVIEWED",
+      "counts": {
+        "TRADED": 307,
+        "NO_TRADES": 52,
+        "SESSION_UNVERIFIED": 1
+      },
+      "tapeRows": 199883,
+      "identityChecks": 360,
+      "otherSessionNotices": [],
+      "cancelledTradeIds": [],
+      "tradeConflicts": [],
+      "unresolved": [
+        {
+          "isin": "IT0003121677",
+          "mic": "MTAA",
+          "symbol": "CE",
+          "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+        }
+      ],
+      "publicationApproved": false,
+      "provenance": {
+        "tapeZipSha256": "622f2cd9078523b5c006d35d9934b9580274a932e07d60ba563534cfc4dbe681",
+        "tapeCsvSha256": "c4574929a7037728b204be3c7c0d82b88e04747e4e574b069a84641a97ce0e69",
+        "officialSha256": "689fba407e65ca75a8ba434e0ba345c46bf52e03818cee2d606bdd5a2fd86492",
+        "entriesWithRawQuote": 360
+      }
+    }
+  ]
+}

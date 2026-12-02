@@ -7,7 +7,7 @@ export function sessionCalendar(market,date){
  if(!calendar)throw Error('MARKET_CALENDAR_NOT_APPROVED '+market);
  const year=calendar.years[date.slice(0,4)];if(!year)throw Error('MARKET_CALENDAR_YEAR_NOT_APPROVED '+date.slice(0,4));
  const weekend=[0,6].includes(new Date(date+'T12:00:00Z').getUTCDay());
- return {date,market:parentMic(market),timezone:calendar.timezone,finalizedAfter:calendar.finalizedAfter,open:!weekend&&!year.closed.includes(date),halfDay:year.halfDays.includes(date),sourceUrl:tradingCalendars.source};
+ return {date,market:parentMic(market),timezone:calendar.timezone,finalizedAfter:calendar.finalizedAfter,open:!weekend&&!year.closed.includes(date),halfDay:year.halfDays.includes(date),sourceUrl:(year.halfDays.includes(date)&&year.halfDaySourceUrl)||year.sourceUrl||tradingCalendars.source};
 }
 export function latestClosedSession(market,now=new Date(),{currentDayOnly=false}={}){
  const definition=tradingCalendars.calendars[tradingCalendars.markets[parentMic(market)]];if(!definition)throw Error('MARKET_CALENDAR_NOT_APPROVED '+market);

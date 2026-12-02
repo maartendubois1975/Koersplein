@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_ADMISSION_WINDOW",
+  "market": "XMIL",
+  "companies": 360,
+  "sessions": [
+    {
+      "session": "2026-11-27",
+      "traded": 315,
+      "noTrade": 45,
+      "unverified": 0,
+      "confirmedLastTrade": 315,
+      "matchingVolume": 314,
+      "distinctReferenceClose": 5,
+      "tapeRows": 186251,
+      "tapeObserved": 315,
+      "exchangeCorroborated": 2,
+      "ambiguousLastTradeOrder": 16,
+      "rawFieldDifferences": {
+        "close": 16,
+        "volume": 1,
+        "low": 1
+      },
+      "unresolved": [],
+      "hashes": {
+        "official": "a4f529763ad5eec995949794b12ebf413af3d31c51f717240abc4e692ac8357c",
+        "tapeAudit": "a205439a05352ed1e4aba3e9592d9108544f61b1a5249ef510de5014d6f184b7",
+        "exchangeReview": "e3de03348bcbbfcf8b75ee15818d018dfd50c360619806d356856b08be2b1de6"
+      }
+    },
+    {
+      "session": "2026-11-30",
+      "traded": 308,
+      "noTrade": 52,
+      "unverified": 0,
+      "confirmedLastTrade": 308,
+      "matchingVolume": 308,
+      "distinctReferenceClose": 3,
+      "tapeRows": 191402,
+      "tapeObserved": 308,
+      "exchangeCorroborated": 0,
+      "ambiguousLastTradeOrder": 7,
+      "rawFieldDifferences": {
+        "close": 10
+      },
+      "unresolved": [],
+      "hashes": {
+        "official": "cfb5949427c892c7c0fc7f82e6bac5ebc523ea6e144f705a967c52650a624226",
+        "tapeZip": "944ffde8140193bf2523391e48a8eaf436f030d4adfa250c04f90ab8f029d20b",
+        "rawTapeCsv": "df1bf95b60db2ba58f2d04311e77f1074ac3f0af26c804b7df4292a195b8c8cd",
+        "tapeAudit": "fadca1ed3735138555d3aefea7a6219597773d83c672179c768e31fc5b7600fc"
+      }
+    },
+    {
+      "session": "2026-12-01",
+      "traded": 307,
+      "noTrade": 52,
+      "unverified": 1,
+      "confirmedLastTrade": 308,
+      "matchingVolume": 308,
+      "distinctReferenceClose": 4,
+      "tapeRows": 199883,
+      "tapeObserved": 308,
+      "exchangeCorroborated": 0,
+      "ambiguousLastTradeOrder": 7,
+      "rawFieldDifferences": {
+        "close": 11,
+        "high": 1
+      },
+      "unresolved": [
+        {
+          "isin": "IT0003121677",
+          "mic": "MTAA",
+          "symbol": "CE",
+          "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+        }
+      ],
+      "hashes": {
+        "official": "689fba407e65ca75a8ba434e0ba345c46bf52e03818cee2d606bdd5a2fd86492",
+        "tapeZip": "622f2cd9078523b5c006d35d9934b9580274a932e07d60ba563534cfc4dbe681",
+        "rawTapeCsv": "c4574929a7037728b204be3c7c0d82b88e04747e4e574b069a84641a97ce0e69",
+        "tapeAudit": "217bf0166f6d0013d7b88499324fe8bd28f8cf4514021c5be1e553a298333b57"
+      }
+    }
+  ],
+  "chartListings": 341,
+  "chartPoints": 930,
+  "publicationApproved": false
+}

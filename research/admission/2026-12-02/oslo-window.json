@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_ADMISSION_WINDOW",
+  "market": "XOSL",
+  "companies": 244,
+  "sessions": [
+    {
+      "session": "2026-11-27",
+      "traded": 233,
+      "noTrade": 11,
+      "unverified": 0,
+      "confirmedLastTrade": 233,
+      "matchingVolume": 233,
+      "distinctReferenceClose": 0,
+      "tapeRows": 118837,
+      "tapeObserved": 233,
+      "exchangeCorroborated": 0,
+      "ambiguousLastTradeOrder": 1,
+      "rawFieldDifferences": {
+        "close": 1
+      },
+      "unresolved": [],
+      "hashes": {
+        "official": "55bf3915a94488807fe899597746fe5aab9b5dc57914b11cd32d54905b00d985",
+        "tapeAudit": "26c3fed85e284cb5a4a6fa46c037bef81f0ed6a9138d33abacf79fd165e420ae"
+      }
+    },
+    {
+      "session": "2026-11-30",
+      "laterTradeNotices": [
+        {
+          "mic": "XOSL",
+          "isin": "GB00BN49H029",
+          "executionDate": "2026-11-30",
+          "publicationDate": "2026-12-01",
+          "tradeId": "5DD1AA63",
+          "modification": "CANC"
+        }
+      ],
+      "traded": 238,
+      "noTrade": 5,
+      "unverified": 1,
+      "confirmedLastTrade": 239,
+      "matchingVolume": 239,
+      "distinctReferenceClose": 0,
+      "tapeRows": 127305,
+      "tapeObserved": 239,
+      "exchangeCorroborated": 0,
+      "ambiguousLastTradeOrder": 2,
+      "rawFieldDifferences": {
+        "close": 2
+      },
+      "unresolved": [
+        {
+          "isin": "GB00BN49H029",
+          "mic": "XOSL",
+          "symbol": "CDLR",
+          "reasonCode": "CANDIDATE_LATER_TRADE_NOTICE_REQUIRES_REVIEW"
+        }
+      ],
+      "hashes": {
+        "official": "6ef6deb50f1c7dc077fad540266cee4d5a381d63e41b3056ca5563c27d45f775",
+        "tapeZip": "fa6a37b16e3b91d5009572cf422ed17c6547ce05e860c0433705cf2297c0c47f",
+        "rawTapeCsv": "00177adc61fc47a7b96ddbd21ae6938a2554e09bb247c478d4837f0d676ec210",
+        "tapeAudit": "0ec4c4f6c0fa7ce7bb5caeb386d17014b2b41e9e3184a9ce9c86b3c42e99abe4"
+      }
+    },
+    {
+      "session": "2026-12-01",
+      "traded": 229,
+      "noTrade": 14,
+      "unverified": 1,
+      "confirmedLastTrade": 230,
+      "matchingVolume": 230,
+      "distinctReferenceClose": 0,
+      "tapeRows": 121799,
+      "tapeObserved": 230,
+      "exchangeCorroborated": 0,
+      "ambiguousLastTradeOrder": 1,
+      "rawFieldDifferences": {
+        "low": 1,
+        "close": 1
+      },
+      "unresolved": [
+        {
+          "isin": "NO0003055501",
+          "mic": "XOSL",
+          "symbol": "NOD",
+          "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+        }
+      ],
+      "hashes": {
+        "official": "f2843c31f64c2e0c9dcf5fb844aea0fc5e11f0f6a95fa99cc975bb00f3e1a1b8",
+        "tapeZip": "defb53656f4a90aebb28d52854605e34ba23680cad2ab1d9426af3f986e569ae",
+        "rawTapeCsv": "8d275a6b0255e61c3cecec3f1a77afc74dbf8596f265f3eb2e252045648689ce",
+        "tapeAudit": "4ed8ed2ebb212194d19d2c5a2efd915bb3c7b20d5898666e12a0e5ca8da7a2a0"
+      }
+    }
+  ],
+  "chartListings": 243,
+  "chartPoints": 700,
+  "publicationApproved": false
+}

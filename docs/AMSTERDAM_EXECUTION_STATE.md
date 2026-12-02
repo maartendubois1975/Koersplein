@@ -1,6 +1,42 @@
 # Koersplein ontwikkeloverdracht
 
-## Actueel checkpoint — 1 december 2026
+## Actueel checkpoint — 2 december 2026
+
+De dagworkflow heeft 1 december voor alle vijf operationele beurzen in
+bd420b3 gearchiveerd. Er zijn 718 verhandelde ondernemingen, 173 zonder
+handel en acht onbevestigde gevallen, samen 899.
+
+De nieuwe interne sessieproef controleerde alle 604 kandidaatidentiteiten.
+Milaan heeft op 1 december 307 verhandelde, 52 niet-verhandelde en één
+onbevestigde kandidaat. Oslo heeft 229 verhandelde, 14 niet-verhandelde en
+één onbevestigde kandidaat. Een exact passende annulering van een transactie
+buiten het orderboek bij BOHUS wordt één keer op het volume verwerkt.
+Overige tegenstrijdige transactieberichten blokkeren de betrokken notering.
+De bestaande strikte auditaanroep blijft beschikbaar.
+
+De Oslo-tape bevat ook een op 1 december gepubliceerde annulering voor
+Cadeler op 30 november. De meerdaagse replay houdt die oudere candle
+onbevestigd. Uit de drie sessies van 27 en 30 november en 1 december komen
+930 Milanese en 700 Oslo-grafiekpunten. Het nieuwe bewijs bevat uitsluitend
+tellingen, identiteiten en hashes, zie
+[dagcontrole](../research/admission/2026-12-02/session-capture-replay.json),
+[Milaan](../research/admission/2026-12-02/milan-window.json) en
+[Oslo](../research/admission/2026-12-02/oslo-window.json).
+
+Oslo 2020 is toegevoegd aan de bestaande kalender met 252 handelsdagen.
+De tien beursvrije werkdagen komen uit het officiële noteringsschema.
+De halve dag van 8 april wordt gestaafd door een bericht van die handelsdag.
+Elke kalenderuitkomst verwijst naar de bijbehorende historische bron.
+
+Hervat met de daghoogste van Credem (CE), de daglaagste van Nordic
+Semiconductor (NOD) op 1 december en het late Cadeler-bericht voor
+30 november. De twintig oudere Orange Media-hiaten, historische
+voorgangeridentiteiten en kosteloze openbare publicatierechten blijven open.
+De nieuwe bronnen en tijdelijke grafieken zijn interne toelatingsproeven.
+De laatste eerder geverifieerde liveversie is cdef53e. De CI-run voor de
+volgende codecommit levert haar eigen publicatiebewijs.
+
+## Eerder checkpoint — 1 december 2026
 
 Testdeploy cdef53e werd live geverifieerd met de twee kandidaatproeven en
 exacte dagbestanden voor de 899 actieve ondernemingen. De volgende

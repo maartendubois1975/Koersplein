@@ -24,6 +24,18 @@ try {
     const evidence = JSON.parse(gunzipSync(await fs.readFile(base + '/official-source.json.gz')));
     const result = await reviewCandidateSession(catalog, evidence, tape, { now });
     assert.deepEqual(result.snapshot.counts, expected);
+    const traded = result.snapshot.results.find(row => row.status === 'TRADED');
+    const laterNotice = { isin: traded.isin, mic: traded.mic, executionDate: evidence.session,
+      publicationDate: '2026-11-28', tradeId: 'regression-later-cancellation', modification: 'CANC' };
+    const laterReview = await reviewCandidateSession(catalog, evidence, tape, { now, laterTradeNotices: [laterNotice] });
+    const affected = laterReview.snapshot.results.find(row => row.isin === traded.isin);
+    assert.equal(affected.status, 'SESSION_UNVERIFIED');
+    assert.equal(affected.reasonCode, 'CANDIDATE_LATER_TRADE_NOTICE_REQUIRES_REVIEW');
+    assert.equal(affected.bar, null);
+    assert.deepEqual(laterReview.snapshot.results.filter(row => row.isin !== traded.isin), result.snapshot.results.filter(row => row.isin !== traded.isin));
+    await assert.rejects(reviewCandidateSession(catalog, evidence, tape, { now,
+      laterTradeNotices: [{ ...laterNotice, executionDate: '2026-11-26' }] }), /LATER_NOTICE_CONTEXT_MISMATCH/);
+
     assert.equal(result.summary.publicationApproved, false);
     const stored = await read(base + '/summary.json');
     for (const [key, value] of Object.entries(result.summary)) assert.deepEqual(value, stored[key], key);

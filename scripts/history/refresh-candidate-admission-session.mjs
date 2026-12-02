@@ -82,7 +82,13 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout) {
   const evidence = JSON.parse(gunzipSync(officialBytes));
   const { summary, snapshot } = await reviewCandidateSession(catalog, evidence, tape, { now: new Date() });
   return { market, session, status: 'REVIEWED', counts: snapshot.counts, tapeRows: summary.sourceRows,
-    identityChecks: summary.identitiesVerified, publicationApproved: false, provenance: {
+    identityChecks: summary.identitiesVerified,
+    otherSessionNotices: tape.otherSessionNotices,
+    cancelledTradeIds: tape.cancelledTradeIds,
+    tradeConflicts: tape.listings.filter(row => row.conflictingTradeIds?.length)
+      .map(({ isin, mic, symbol, conflictingTradeIds }) => ({ isin, mic, symbol, conflictingTradeIds })),
+    unresolved: snapshot.results.filter(row => row.status === 'SESSION_UNVERIFIED')
+      .map(({ isin, mic, symbol, reasonCode }) => ({ isin, mic, symbol, reasonCode })), publicationApproved: false, provenance: {
       tapeZipSha256: digest(tapeBytes), tapeCsvSha256: csvSha256, officialSha256: digest(officialBytes),
       entriesWithRawQuote: evidence.results.filter(row => typeof row.quote?.raw === 'string').length,
     } };

@@ -26,7 +26,7 @@ function csvRow(line) {
   return cells;
 }
 
-export async function auditEuronextFile(lines, shares, session, parentMic, { listingDetails = false } = {}) {
+export async function auditEuronextFile(lines, shares, session, parentMic, { listingDetails = false, quarantineConflicts = false } = {}) {
   if (!validSessionDate(session)) throw Error('INVALID_EURONEXT_TAPE_SESSION');
   const catalog = new Map(shares.map(share => [
     (share.primaryMic || share.mic || parentMic) + ':' + share.isin, share,
@@ -38,7 +38,8 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
   if (listingDetails && !milan && !oslo) throw Error('DETAILS_REQUIRE_REVIEWED_MARKET_FAMILY');
   const dates = {}, venues = {}, mechanisms = {};
   const observed = new Set(), book = new Set(), details = new Map();
-  const ids = new Map();
+  const ids = new Map(), conflicts = new Map();
+  const publicationDates = {}, otherSessionNotices = [], cancelledTradeIds = [];
   const sessionAtNoon = new Date(session + 'T12:00:00Z');
   const localHour = Number(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Rome', hour: '2-digit', hourCycle: 'h23' }).format(sessionAtNoon));
   const continuousEnd = session + 'T' + String(17 - (localHour - 12)).padStart(2, '0') + ':30:00';
@@ -64,6 +65,13 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
     dates[date] = (dates[date] ?? 0) + 1;
     venues[mic] = (venues[mic] ?? 0) + 1;
     const key = mic + ':' + isin, share = catalog.get(key);
+    if (listingDetails && quarantineConflicts) {
+      const publicationDate = publication.slice(0, 10);
+      if (!validSessionDate(publicationDate)) throw Error('INVALID_EURONEXT_TRADE_PROVENANCE_' + lineNumber);
+      publicationDates[publicationDate] = (publicationDates[publicationDate] ?? 0) + 1;
+      if (share && date !== session) otherSessionNotices.push({ mic, isin, executionDate: date,
+        publicationDate, tradeId, modification });
+    }
     if (!share || date !== session) continue;
     if (priceUnit !== 'MONE' || currency !== (share.currency || 'EUR') ||
         !Number.isFinite(Number(price)) || Number(price) <= 0 ||
@@ -77,15 +85,40 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
       }
       const id = mic + ':' + tradeId;
       const signature = JSON.stringify([timestamp, isin, price, quantity, mechanism, negotiation, modification, benchmark, contribution, contingent]);
-      if (ids.has(id)) {
-        if (ids.get(id) !== signature) throw Error('CONFLICTING_EURONEXT_TRADE_ID_' + id);
-        continue;
-      }
-      ids.set(id, signature);
       if (!details.has(key)) details.set(key, { isin, mic, symbol: share.symbol, trades: 0,
         totalVolume: 0, bookVolume: 0, darkVolume: 0, offBookVolume: 0, unclassifiedVolume: 0,
         first: null, last: null, lastCandidatePrices: new Set(), high: null, low: null, finalIntervalValue: 0, finalIntervalVolume: 0,
         closingPhasePrices: new Set(), modifications: 0 });
+      if (ids.has(id)) {
+        const previous = ids.get(id);
+        // An exact cancellation of an off-book trade changes volume only.
+        // Book-trade cancellations also affect price ordering and stay for review.
+        const originalSignature = JSON.stringify([timestamp, isin, price, quantity, mechanism, negotiation, '-', benchmark, contribution, contingent]);
+        if (quarantineConflicts && modification === 'CANC' && mechanism !== '1' && previous.signature === originalSignature) {
+          if (!previous.cancelled) {
+            const entry = details.get(key), units = Number(quantity);
+            const volumeField = { '3': 'darkVolume', '4': 'offBookVolume' }[mechanism] || 'unclassifiedVolume';
+            entry.trades--;
+            entry.totalVolume -= units;
+            entry[volumeField] -= units;
+            eligibleRows--;
+            mechanisms[mechanism]--;
+            if (!entry.trades) observed.delete(key);
+            previous.cancelled = true;
+            cancelledTradeIds.push({ isin, mic, tradeId });
+          }
+          continue;
+        }
+        if (previous.signature !== signature) {
+          if (!quarantineConflicts) throw Error('CONFLICTING_EURONEXT_TRADE_ID_' + id);
+          for (const affected of [previous.key, key]) {
+            if (!conflicts.has(affected)) conflicts.set(affected, new Set());
+            conflicts.get(affected).add(id);
+          }
+        }
+        continue;
+      }
+      ids.set(id, { signature, key });
       const entry = details.get(key), value = Number(price), units = Number(quantity);
       entry.trades++;
       entry.totalVolume += units;
@@ -119,10 +152,15 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
   }
   if (!columns || !dates[session]) throw Error('EURONEXT_TAPE_SESSION_ABSENT ' + session);
   return { session, dates, venues, approved: catalog.size, observed: observed.size, bookObserved: book.size,
+    ...(quarantineConflicts ? { publicationDates, otherSessionNotices, cancelledTradeIds } : {}),
     eligibleRows, bookRows, unqualifiedRows: nonMatchingValues, mechanisms,
     observedListings: [...observed].sort(), bookListings: [...book].sort(),
-    ...(listingDetails ? { listings: [...details.values()].map(({ finalIntervalValue, finalIntervalVolume, closingPhasePrices, lastCandidatePrices, ...entry }) => ({
-      ...entry, lastCandidatePrices: [...lastCandidatePrices].sort((a, b) => a - b), finalIntervalVolume, finalIntervalVwap: finalIntervalVolume ? finalIntervalValue / finalIntervalVolume : null,
+    ...(listingDetails ? { listings: [...details.values()].filter(entry => entry.trades || conflicts.has(entry.mic + ':' + entry.isin)).map(({ finalIntervalValue, finalIntervalVolume, closingPhasePrices, lastCandidatePrices, ...entry }) => ({
+      ...entry, ...(conflicts.has(entry.mic + ':' + entry.isin) ? {
+        conflictingTradeIds: [...conflicts.get(entry.mic + ':' + entry.isin)].sort(),
+      } : {}),
+      lastCandidatePrices: [...lastCandidatePrices].sort((a, b) => a - b), finalIntervalVolume,
+      finalIntervalVwap: finalIntervalVolume ? finalIntervalValue / finalIntervalVolume : null,
       closingPhasePrices: [...closingPhasePrices].sort((a, b) => a - b),
     })).sort((a, b) => (a.mic + a.isin).localeCompare(b.mic + b.isin)) } : {}) };
 }
@@ -131,8 +169,10 @@ export async function auditEuronextTapeZip(filename, catalog, session) {
   const { stdout: csv } = await run('unzip', ['-p', filename, 'Trades_Equities.csv'], {
     encoding: 'buffer', maxBuffer: 128 * 1024 * 1024, timeout: 35000,
   });
-  const tape = await auditEuronextFile(csv.toString('utf8').split(/\r?\n/), catalog.shares, session, catalog.mic, { listingDetails: true });
-  if (Object.keys(tape.dates).some(date => date !== session)) throw Error('CANDIDATE_TAPE_MIXED_SESSIONS');
+  const tape = await auditEuronextFile(csv.toString('utf8').split(/\r?\n/), catalog.shares, session, catalog.mic, { listingDetails: true, quarantineConflicts: true });
+  if (Object.keys(tape.publicationDates).some(date => date !== session) || Object.keys(tape.dates).some(date => date > session)) {
+    throw Error('CANDIDATE_TAPE_PUBLICATION_SESSION_MISMATCH');
+  }
   return { tape, csvSha256: createHash('sha256').update(csv).digest('hex') };
 }
 

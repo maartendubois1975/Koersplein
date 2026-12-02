@@ -79,3 +79,31 @@ beschrijft een licentie voor openbare weergave en sluit herdistributie
 van de historische bestanden aan eindgebruikers uit onder de standaard
 dataovereenkomst. Kosteloze openbare herpublicatie is niet vastgesteld.
 [EuroCTP-beleid, §§ 4.7–4.8](https://cdn.auth.euroctp.eu/EuroCTP_Market_Data_Policy.pdf#page=8)
+
+## Annuleringen en berichten over eerdere sessies
+
+De ZIP-route controleert de publicatiedatum van het bestand. Een bericht
+over een eerdere uitvoeringsdag wordt apart geregistreerd. De meerdaagse
+proef houdt de betrokken eerdere notering onbevestigd totdat de correctie
+is herleid. De ruwe dagbestanden blijven bewaard.
+
+Een exact passend `CANC`-bericht voor een eerder gelezen transactie buiten
+het orderboek trekt dat volume één keer af. Herhaalde berichten veranderen
+het resultaat niet. Tegenstrijdige velden, wijzigingen en annuleringen die
+de orderboekprijzen kunnen raken vragen verdere beoordeling per notering.
+De gewone CSV-auditaanroep weigert een tegenstrijdig transactie-ID.
+[Euronext velddefinitie](https://www.euronext.com/sites/default/files/euronext_cash_and_derivatives_markets_-_optiq_mdg_file_specifications_-_v1.1.0.pdf#page=56)
+
+De drie sessies van 27 en 30 november en 1 december zijn opnieuw door de
+bestaande tijdelijke archief- en grafiekroute verwerkt. De opgeslagen
+[tellingen van de dagcontrole](../research/admission/2026-12-02/session-capture-replay.json)
+bevatten het opgeloste BOHUS-bericht en het open Cadeler-bericht.
+
+## Historische kalender Oslo 2020
+
+Het officiële noteringsschema vermeldt de beursvrije dagen in een aparte
+kolom. De kalender bevat tien beursvrije werkdagen en 252 handelsdagen.
+8 april was een halve handelsdag. De bronverwijzing volgt nu het gekozen
+kalenderjaar en, waar van toepassing, de bron van de halve dag.
+[Officieel noteringsschema 2020](https://www.euronext.com/sites/default/files/2020-12/Deadlines%20admission%20to%20listing%202020%20%28Oslo%20B%C3%B8rs%2C%20Euronext%20Expand%29.pdf) ·
+[Verslag halve handelsdag, 8 april 2020](https://www.finansavisen.no/nyheter/bors/2020/04/08/7516367/oslo-bors-faller-fra-start)
