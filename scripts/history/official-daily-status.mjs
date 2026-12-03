@@ -131,7 +131,7 @@ export async function officialDailyStatus(instrument,date){
   if(requiresEuronextQuoteIdentity(mic)&&!(await quoteForListing()).identityMatch)return {...common,status:'SESSION_UNVERIFIED',reasonCode:'SOURCE_IDENTITY_MISMATCH'};
   if(row.volume===0&&row.open===null&&row.close>0&&supportsEuronextQuoteIdentity(mic)){
    const quote=await quoteForListing();
-   if(corroboratedEuronextNoTrade(quote,row,date,quote.retrievedAt))return {...common,status:'NO_TRADES',lastTradeDate:quote.lastTradeDate,volume:0,verification:'OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION',quoteSourceUrl:quote.sourceUrl,quoteSha256:quote.sourceSha256,stateObservedAt:quote.retrievedAt,currentTradingState:quote.tradingState,currentHaltReason:quote.haltReason};
+   if(corroboratedEuronextNoTrade(quote,row,date,quote.retrievedAt))return {...common,status:'NO_TRADES',lastTradeDate:quote.lastTradeDate,volume:0,referenceClose:row.close,verification:'OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION',quoteSourceUrl:quote.sourceUrl,quoteSha256:quote.sourceSha256,stateObservedAt:quote.retrievedAt,currentTradingState:quote.tradingState,currentHaltReason:quote.haltReason};
    return {...common,status:'SESSION_UNVERIFIED',reasonCode:quote.identityUnknown?'SOURCE_IDENTITY_UNKNOWN':quote.lastTradeDate>=date?'ZERO_VOLUME_REFERENCE_LAST_TRADE_AFTER_TARGET':'NO_EXECUTED_TRADE_EVIDENCE',lastTradeDate:quote.lastTradeDate,quoteSourceUrl:quote.sourceUrl,currentTradingState:quote.tradingState,currentHaltReason:quote.haltReason,stateObservedAt:quote.retrievedAt};
   }
   // Euronext can publish a reference price without an executed trade.

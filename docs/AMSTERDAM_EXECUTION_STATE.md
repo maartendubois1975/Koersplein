@@ -2,6 +2,17 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Opening en slot op een beursdag zonder handel
+
+De markt- en aandeelpagina gebruiken dezelfde regel. Op een bevestigde dag
+zonder handel toont Koersplein de laatst bevestigde slotkoers als overgenomen
+opening. Het slot is de officiële beursreferentie voor die datum wanneer die
+beschikbaar is, anders dezelfde overgenomen koers. De datum in de dagtabel
+blijft die van de onderzochte sessie. De oorspronkelijke handelsstatus
+blijft bewaard. Een onbevestigde sessie of een gesloten beurs krijgt geen
+overgenomen dagkoersen. De grafiek en onderzoeksberekeningen gebruiken
+de onzekerheidsstatus en krijgen geen gefingeerde uitgevoerde transacties.
+
 ### Start eigen beursdagarchief
 
 Vanaf de sessie van **3 december 2026** wordt de eigen openings- en

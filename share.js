@@ -1,4 +1,4 @@
-import {approvedMarkets,browserCatalog,browserMarkets,dailyRow,dailyHistoryPath,dailyState,dailyStateLabel,listingForRequest,previousConfirmedBar,historyAvailability,historyAvailabilityText} from './daily-session-view.mjs';
+import {approvedMarkets,browserCatalog,browserMarkets,dailyRow,dailyHistoryPath,dailyState,dailyStateLabel,carriedDailyPrices,listingForRequest,previousConfirmedBar,historyAvailability,historyAvailabilityText} from './daily-session-view.mjs';
 import { renderHistoryChart, validateHistoryDocument, periodStartDate, mergeChartHistoryBars, tradedHistoryRows } from './chart.js';
 import { manifestResolver } from './market-week-core.mjs';
 import { assessPeriod, latestCloseChange } from './scripts/research/amsterdam-period-quality.mjs';
@@ -32,8 +32,14 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
  let current=null,currentState=null;
  if(approvedMarkets.has(market.mic)){try{const snap=await load('data/daily-session-'+market.mic+'.json');currentState=dailyState(snap,share,market.mic);current=dailyRow(snap,share,market.mic);if(current){const fmt=n=>n.toLocaleString('nl-NL',{style:'currency',currency:share.currency||market.currency||'EUR'});detail.querySelector('.latest-price').innerHTML='<span>Opening / slot</span><strong>'+fmt(current.open)+' / '+fmt(current.close)+'</strong><small>'+esc(current.date)+'</small>';}}catch{}}
  const lastConfirmed=previousConfirmedBar(currentState);
- if(currentState&&!current){
-  const savedClose=lastConfirmed?.close.toLocaleString('nl-NL',{style:'currency',currency:share.currency||market.currency||'EUR'});
+ const carried=carriedDailyPrices(currentState);
+ const dayPrice=value=>value.toLocaleString('nl-NL',{style:'currency',currency:share.currency||market.currency||'EUR'});
+ if(carried){
+  detail.querySelector('.latest-price').innerHTML='<span>Opening / slot · '+esc(currentState.date)+'</span><strong>'+
+   esc(dayPrice(carried.open))+' / '+esc(dayPrice(carried.close))+'</strong><small>'+
+   esc(carried.label+(carried.previousDate?' · laatste handel '+carried.previousDate:''))+'</small>';
+ }else if(currentState&&!current){
+  const savedClose=lastConfirmed?dayPrice(lastConfirmed.close):null;
   detail.querySelector('.latest-price').innerHTML='<span>Handelsdag '+esc(currentState.date)+' · '+esc(dailyStateLabel(currentState))+'</span>'+
    (lastConfirmed?'<strong>'+esc(savedClose)+'</strong><small>Laatst bevestigd slot · '+esc(lastConfirmed.date)+'</small>':
     '<small>Geen bevestigde opening of slot voor deze dag</small>');
@@ -115,7 +121,7 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
   const delta=change.percent;
   const deltaText=delta===null?'—':new Intl.NumberFormat('nl-NL',{signDisplay:'always',minimumFractionDigits:2,maximumFractionDigits:2}).format(delta)+'%';
   const deltaColor=delta===null?'':delta>=0?'#3fc98c':'#ee6677';
-  if(!current&&(!lastConfirmed||last.date>lastConfirmed.date))detail.querySelector('.latest-price').innerHTML=`<span>${esc(share.historicalListing?'Historische notering':dailyStateLabel(currentState))} · ${esc(currentState?.date||'')}</span><span>Laatst opgeslagen slot</span><strong>${Number(last.close).toLocaleString('nl-NL',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2})}</strong><span style="color:${deltaColor};font-weight:700">${esc(deltaText)} t.o.v. vorig slot${lastDiscontinuity?' · koerssprong of historiegat niet geverifieerd':''}</span><small>${esc(last.date)} · historie vanaf ${esc(first.date)}</small>`;
+  if(!current&&!carried&&(!lastConfirmed||last.date>lastConfirmed.date))detail.querySelector('.latest-price').innerHTML=`<span>${esc(share.historicalListing?'Historische notering':dailyStateLabel(currentState))} · ${esc(currentState?.date||'')}</span><span>Laatst opgeslagen slot</span><strong>${Number(last.close).toLocaleString('nl-NL',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2})}</strong><span style="color:${deltaColor};font-weight:700">${esc(deltaText)} t.o.v. vorig slot${lastDiscontinuity?' · koerssprong of historiegat niet geverifieerd':''}</span><small>${esc(last.date)} · historie vanaf ${esc(first.date)}</small>`;
  }catch(e){
   const availability=market.mic==='XPAR'
    ? await load('data/history-availability.json').catch(()=>null) : null;

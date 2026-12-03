@@ -43,6 +43,24 @@ for(const catalog of await approvedCompanyUniverse()){
    const fallbackRow=noTradeRow(nodes.get('#share-groups').innerHTML);
    assert(fallbackRow.includes('<td>'+confirmedBar.date+'</td>'));
    assert.match(fallbackRow,/<td>—<\/td><td>€[^<]+<\/td><td>—<\/td><td>Koers niet bevestigd · laatst bevestigd slot<\/td>/);
+   const state=withoutEvidence.results.find(row=>row.symbol===symbol);
+   state.status='NO_TRADES';
+   withoutEvidence.counts={...fixture.counts};
+   nodes.get('#market-meta').textContent='';
+   await import('../../generic-market.js?approved-view-carried='+catalog.mic);
+   for(let i=0;i<200&&!nodes.get('#market-meta').textContent.includes((fixture.counts.SESSION_UNVERIFIED||0)+' niet bevestigd');i++)await new Promise(r=>setTimeout(r,10));
+   const currency=share.currency||catalog.currency||'EUR';
+   const format=value=>new Intl.NumberFormat('nl-NL',{style:'currency',currency}).format(value);
+   let displayed=noTradeRow(nodes.get('#share-groups').innerHTML);
+   assert(displayed.includes('<td>'+fixture.session+'</td><td>'+format(confirmedBar.close)+'</td><td>'+format(confirmedBar.close)+'</td>'));
+   assert.match(displayed,/opening en slot overgenomen/);
+   state.evidence={date:fixture.session,referenceClose:confirmedBar.close+1};
+   nodes.get('#market-meta').textContent='';
+   await import('../../generic-market.js?approved-view-reference='+catalog.mic);
+   for(let i=0;i<200&&!nodes.get('#market-meta').textContent.includes((fixture.counts.SESSION_UNVERIFIED||0)+' niet bevestigd');i++)await new Promise(r=>setTimeout(r,10));
+   displayed=noTradeRow(nodes.get('#share-groups').innerHTML);
+   assert(displayed.includes('<td>'+fixture.session+'</td><td>'+format(confirmedBar.close)+'</td><td>'+format(confirmedBar.close+1)+'</td>'));
+   assert.match(displayed,/slotreferentie/);
   }finally{globalThis.fetch=fetchSnapshot;}
  }
  console.log('Actual canonical market renderer, complete approved identity list and daily open/close display: '+catalog.mic+' PASS');

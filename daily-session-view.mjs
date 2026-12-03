@@ -58,6 +58,20 @@ export function previousConfirmedBar(state){
  const bar=state?.lastConfirmedBar;
  return validDailyBar(bar)&&bar.date<state.date?bar:null;
 }
+export function carriedDailyPrices(state) {
+ if (state?.status !== 'NO_TRADES' || !validSessionDate(state.date)) return null;
+ const previous = previousConfirmedBar(state);
+ const evidence = state.evidence;
+ const reference = evidence?.date === state.date && Number.isFinite(evidence.referenceClose) && evidence.referenceClose > 0
+  ? evidence.referenceClose : null;
+ if (!previous && reference === null) return null;
+ return {
+  open: previous?.close ?? reference,
+  close: reference ?? previous.close,
+  previousDate: previous?.date ?? null,
+  label: reference === null ? 'Opening en slot overgenomen' : 'Opening overgenomen · slotreferentie',
+ };
+}
 export function dailyRow(snapshot,share,mic){
  if(!share||!validSessionDate(snapshot?.session)||snapshot.market!==mic)return null;
  const identity=listingIdentity(share,mic,snapshot.session);

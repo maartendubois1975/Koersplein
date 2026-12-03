@@ -81,7 +81,7 @@ try {
   assert.equal((html.match(/class="share-link"/g) || []).length, 360);
   assert(nodes.get('#market-meta').textContent.includes('309/360 bevestigde koersen'));
   const abtg = html.match(/<tr>[^]*?<\/tr>/g).find(row => row.includes('symbol=ABTG'));
-  assert(abtg.includes('2026-11-25')); assert(abtg.includes('laatst bevestigd slot'));
+  assert(abtg.includes(prices.session)); assert(abtg.includes('opening en slot overgenomen'));
   const { auditStoredForecastInput } = await import('../research/forecast-input-review.mjs');
   const review = await auditStoredForecastInput(catalog.shares.find(share => share.symbol === 'A2A'), 'XMIL',
     { dataDir, cutoff: prices.session, currency: 'EUR' });
