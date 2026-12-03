@@ -64,12 +64,21 @@ try {
   }
   assert.equal(total, 36479); assert.equal(referenceOnly, 3);
 
-  const interval = await planNoTradeIntervals({ dataDir, now: new Date(baseline.reviewedAt) });
+  // The compressed fixture preserves the listing register used in November.
+  const baselineCatalogs = (await approvedCompanyUniverse()).map(catalog => ({
+    ...catalog, shares: catalog.shares.map(({ listingEnd, currentListing, ...share }) => (
+      share.isin === 'FR00140062B9'
+        ? { ...share, currentListing: { ...currentListing, activeFromSession: '2026-11-20' } }
+        : share
+    )),
+  }));
+  const loadUniverse = async () => baselineCatalogs;
+  const interval = await planNoTradeIntervals({ dataDir, now: new Date(baseline.reviewedAt), loadUniverse });
   assert(interval.actions.length > 0);
   const committedPrices = new Map();
   for (const file of await fs.readdir(join(dataDir, 'history'))) committedPrices.set(file, hash(await fs.readFile(join(dataDir, 'history', file))));
-  await assert.rejects(() => applyNoTradeIntervals({ ...interval, actions: [] }, { dataDir, now }), /PLAN_CHANGED/);
-  const result = await applyNoTradeIntervals(interval, { dataDir, now });
+  await assert.rejects(() => applyNoTradeIntervals({ ...interval, actions: [] }, { dataDir, now, loadUniverse }), /PLAN_CHANGED/);
+  const result = await applyNoTradeIntervals(interval, { dataDir, now, loadUniverse });
   assert.equal(result.status, 'REVIEW_COMPLETED'); assert.deepEqual(result.errors, []);
   for (const action of interval.actions) {
     const saved = await read(join(dataDir, 'daily-sessions', action.market, action.session + '.json'));
@@ -82,12 +91,12 @@ try {
     assert.equal(sessionSnapshotAt(saved, now).results.find(row => row.isin === action.isin).status, 'NO_TRADES');
   }
   for (const [file, sha] of committedPrices) assert.equal(hash(await fs.readFile(join(dataDir, 'history', file))), sha, 'A session-status review cannot alter prices');
-  assert.equal((await applyNoTradeIntervals(interval, { dataDir, now })).status, 'ALREADY_REVIEWED');
+  assert.equal((await applyNoTradeIntervals(interval, { dataDir, now, loadUniverse })).status, 'ALREADY_REVIEWED');
   const first = interval.actions[0], targetFile = join(dataDir, 'daily-sessions', first.market, first.session + '.json');
   const savedTarget = await fs.readFile(targetFile);
   const tampered = JSON.parse(savedTarget); tampered.results.find(row => row.isin === first.isin).priorUnverifiedEvidence.reasonCode = 'CORRUPTED';
   await fs.writeFile(targetFile, JSON.stringify(tampered));
-  await assert.rejects(() => applyNoTradeIntervals(interval, { dataDir, now }), /INPUT_CHANGED/);
+  await assert.rejects(() => applyNoTradeIntervals(interval, { dataDir, now, loadUniverse }), /INPUT_CHANGED/);
   await fs.writeFile(targetFile, savedTarget);
   console.log('57 retained sources: 54 restored/36479 real OHLCV rows, 3 reference-only and 28 absent; immutable sources, chart selection, blocked model admission and bounded retrospective status recovery PASS (' + interval.actions.length + ' sessions)');
 } finally { await fs.rm(temporary, { recursive: true, force: true }); }

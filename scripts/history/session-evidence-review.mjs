@@ -12,9 +12,9 @@ const hash = value => createHash('sha256').update(typeof value === 'string' ? va
 const read = async file => { try { return JSON.parse(await fs.readFile(file, 'utf8')); }
   catch (error) { if (error.code === 'ENOENT') return null; throw error; } };
 
-export async function planNoTradeIntervals({ dataDir = 'data', now = new Date() } = {}) {
+export async function planNoTradeIntervals({ dataDir = 'data', now = new Date(), loadUniverse = approvedCompanyUniverse } = {}) {
   const actions = [], blocked = [], inputs = [];
-  for (const catalog of await approvedCompanyUniverse()) {
+  for (const catalog of await loadUniverse()) {
     const market = catalog.mic, snapshots = [], closed = latestClosedSession(market, now);
     const folder = join(dataDir, 'daily-sessions', market);
     for (const file of (await fs.readdir(folder).catch(error => { if (error.code === 'ENOENT') return []; throw error; })).sort()) {
@@ -72,7 +72,7 @@ export async function planNoTradeIntervals({ dataDir = 'data', now = new Date() 
   return { ...core, planHash: hash(core) };
 }
 
-export async function applyNoTradeIntervals(plan, { dataDir = 'data', now = new Date() } = {}) {
+export async function applyNoTradeIntervals(plan, { dataDir = 'data', now = new Date(), loadUniverse = approvedCompanyUniverse } = {}) {
   const { planHash, ...core } = plan;
   if (planHash !== hash(core) || plan.mode !== 'BOUNDED_RETAINED_NO_TRADE_REVIEW' || new Date(plan.reviewedAt) > now) throw Error('INTERVAL_PLAN_CHANGED');
   const groups = new Map();
@@ -100,11 +100,12 @@ export async function applyNoTradeIntervals(plan, { dataDir = 'data', now = new 
       snapshot.results = snapshot.results.map(row => group.actions.find(action => action.isin === row.isin)?.after ?? row);
       await writeArchiveDocument(join(temporary, group.market, group.session + '.json'), snapshot);
     }
-    const report = await archiveApprovedSessions({ dataDir, inputDir: temporary,
+    const catalogs = await loadUniverse();
+    const report = await archiveApprovedSessions({ dataDir, inputDir: temporary, loadCatalog: async mic => catalogs.find(catalog => catalog.mic === mic),
       markets: [...new Set([...groups.values()].map(group => group.market))],
       replaySessions: [...groups.values()].map(({ market, session }) => ({ market, session })), reviewedSessionReplay: true, now,
       beforeArchive: async () => {
-        const current = await planNoTradeIntervals({ dataDir, now: new Date(plan.reviewedAt) });
+        const current = await planNoTradeIntervals({ dataDir, now: new Date(plan.reviewedAt), loadUniverse });
         if (current.planHash !== planHash) throw Error('INTERVAL_INPUT_CHANGED');
       } });
     return { status: report.errors.length ? 'PARTIAL_REVIEW_REQUIRED' : 'REVIEW_COMPLETED', planHash,
