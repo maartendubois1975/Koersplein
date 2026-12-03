@@ -1,0 +1,2032 @@
+{
+  "asOf": "2026-12-03",
+  "market": "XATH",
+  "scope": "Last published stock day-file on 2 December 2026; no claim that unreviewed instruments or later listings are covered",
+  "publicationAllowed": false,
+  "scheduleAllowed": false,
+  "firstPassCandidates": 13,
+  "counts": {
+    "CANDIDATE_OPERATING_PRIMARY": 89,
+    "REVIEW_MULTIPLE_VENUES_OR_TRANSACTION": 6,
+    "INVESTMENT_OR_SECURITIZATION_VEHICLE": 6,
+    "HOLD_UNMATCHED_ISSUER_DIRECTORY": 2,
+    "HOLD_SURVEILLANCE": 8,
+    "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE": 12,
+    "EXCLUDE_SUSPENDED": 5,
+    "MONITOR_REAL_ESTATE_INVESTMENT_STRUCTURE": 8,
+    "FOREIGN_PRIMARY_OR_ALREADY_REGISTERED": 7,
+    "HOLD_INSUFFICIENT_ISSUER_EVIDENCE": 3,
+    "HOLD_ACTIVE_TRADING_NOT_SHOWN_IN_SAMPLE": 3,
+    "PUBLIC_CENTRAL_BANK": 1,
+    "REVIEW_SHARE_CLASSES": 2
+  },
+  "coverageByVenue": {
+    "XATH": 138,
+    "ENAX": 14
+  },
+  "reviewedSessionFiles": [
+    {
+      "date": "2026-11-27",
+      "venue": "XATH",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/regulated/stocks/0/20261127/txt",
+      "sha256": "e11088b2c69a42d5fff911660de667ec6765e17b6eda2356f9beabb03cc1900c"
+    },
+    {
+      "date": "2026-11-30",
+      "venue": "XATH",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/regulated/stocks/0/20261130/txt",
+      "sha256": "6960e972f45604df2eb3b73be8b49c886d56620097c14c62a31950138f24499e"
+    },
+    {
+      "date": "2026-12-01",
+      "venue": "XATH",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/regulated/stocks/0/20261201/txt",
+      "sha256": "125c3785be70985dc357fe382c361d98d936c080611427073efb33f000b74921"
+    },
+    {
+      "date": "2026-12-02",
+      "venue": "XATH",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/regulated/stocks/0/20261202/txt",
+      "sha256": "3d258e9eff43f12ff5628593867c9c28d6db643ea46ed4866d1e402d528d470b"
+    },
+    {
+      "date": "2026-11-27",
+      "venue": "ENAX",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/alternative/stocks/0/20261127/txt",
+      "sha256": "4c07da4e9b5dc52a97bc1fb438e61e1985d77f6ef636fb16e8f1d29f7b80ff66"
+    },
+    {
+      "date": "2026-11-30",
+      "venue": "ENAX",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/alternative/stocks/0/20261130/txt",
+      "sha256": "3dab7f6ec75cbb5377f87ddd1866070270ce061484042e9915bb0678e89d8e59"
+    },
+    {
+      "date": "2026-12-01",
+      "venue": "ENAX",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/alternative/stocks/0/20261201/txt",
+      "sha256": "c0cd622c4eda86686aa6e66afc3a2a26cec6c05c6c7e617ab401a2b98261d3ff"
+    },
+    {
+      "date": "2026-12-02",
+      "venue": "ENAX",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/alternative/stocks/0/20261202/txt",
+      "sha256": "aacd7d7349193ddeec4d499c0c7960b9859d4b3168188dfe7c14a980b6188f73"
+    }
+  ],
+  "candidates": [
+    {
+      "ticker": "AAAK",
+      "isin": "GRS059063008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "textiel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/121",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/AAAK",
+      "datedExecutionSamples": 1
+    },
+    {
+      "ticker": "ADMIE",
+      "isin": "GRS518003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "elektriciteitsnet via gecontroleerde deelneming",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1396",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ADMIE",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ADPS",
+      "isin": "GRS570003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "detailhandel en groothandel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1537",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ADPS",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "AEGN",
+      "isin": "GRS495003006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "luchtvervoer",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/732",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/AEGN",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "AEM",
+      "isin": "GRS541003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "media",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1524",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/AEM",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "AIA",
+      "isin": "GRS536003007",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "exploitatie luchthaven",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1515",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/AIA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "AKTR",
+      "isin": "GRS432003028",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw, energie en infrastructuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/879",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/AKTR",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ALMY",
+      "isin": "GRS289103004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "metaal en materialen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/555",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ALMY",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ALPHA",
+      "isin": "GRS830003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bank",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/278",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ALPHA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ASCO",
+      "isin": "GRS404003006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "detailhandel en groothandel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/846",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ASCO",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "AVAX",
+      "isin": "GRS213213002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/142",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/AVAX",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "BELA",
+      "isin": "GRS282183003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "detailhandel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/495",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/BELA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "BIOSK",
+      "isin": "GRS084003011",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "water en nutsbedrijven",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/173",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/BIOSK",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "BYLOT",
+      "isin": "GRS343313003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "kansspelen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/748",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/BYLOT",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "CPI",
+      "isin": "GRS413313008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/856",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/CPI",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "CREDIA",
+      "isin": "GRS001003052",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bank en verzekeringen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/50",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/CREDIA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "DIMAND",
+      "isin": "GRS525003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1487",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/DIMAND",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "DOMIK",
+      "isin": "GRS364253005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/777",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/DOMIK",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "DOPPLER",
+      "isin": "GRS502003007",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1182",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/DOPPLER",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "DOTSOFT",
+      "isin": "GRS531003002",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "IT-producten en dienstverlening",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1508",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/DOTSOFT",
+      "datedExecutionSamples": 3
+    },
+    {
+      "ticker": "DROME",
+      "isin": "GRS412503005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "productie en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/855",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/DROME",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "EIS",
+      "isin": "GRS439003005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/884",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/EIS",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "EKTER",
+      "isin": "GRS222213001",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/248",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/EKTER",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ELHA",
+      "isin": "GRS281003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "metaal en materialen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/377",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ELHA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ELIN",
+      "isin": "GRS477003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "energie en brandstoffen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/972",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ELIN",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ELLAKTOR",
+      "isin": "GRS191213008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/154",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ELLAKTOR",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ELTON",
+      "isin": "GRS397003005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "productie en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/825",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ELTON",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ETE",
+      "isin": "GRS003003035",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bank",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/57",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ETE",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "EVROF",
+      "isin": "GRS385113006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "voedingsmiddelen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/813",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/EVROF",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "EYAPS",
+      "isin": "GRS428003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "water en nutsbedrijven",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/876",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/EYAPS",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "EYDAP",
+      "isin": "GRS359353000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "watervoorziening en riolering",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/778",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/EYDAP",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "FAIS",
+      "isin": "GRS542003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "detailhandel en groothandel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1525",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/FAIS",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "FLEXO",
+      "isin": "GRS259003002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "productie en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/277",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/FLEXO",
+      "datedExecutionSamples": 1
+    },
+    {
+      "ticker": "FOODL",
+      "isin": "GRS510003015",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "opslag en logistiek",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1197",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/FOODL",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "FOYRK",
+      "isin": "GRS096003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "detailhandel en groothandel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/188",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/FOYRK",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "FRIGO",
+      "isin": "GRS346003015",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "elektronica",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/749",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/FRIGO",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "GEBKA",
+      "isin": "GRS137003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "detailhandel en groothandel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/221",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/GEBKA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "GEKTERNA",
+      "isin": "GRS145003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur via operationele groep",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/227",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/GEKTERNA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "HAIDE",
+      "isin": "GRS350263000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "media",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/770",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/HAIDE",
+      "datedExecutionSamples": 3
+    },
+    {
+      "ticker": "HTO",
+      "isin": "GRS260333000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/99",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/HTO",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "IKTIN",
+      "isin": "GRS372003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "metaal en materialen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/787",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/IKTIN",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "ILYDA",
+      "isin": "GRS475003018",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/976",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ILYDA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "INLIF",
+      "isin": "GRS805003001",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bank en verzekeringen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1458",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/INLIF",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "INTET",
+      "isin": "GRS247003007",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/255",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/INTET",
+      "datedExecutionSamples": 2
+    },
+    {
+      "ticker": "INTRK",
+      "isin": "GRS087003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "technische bedrijfsgroep",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/179",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/INTRK",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "KEKR",
+      "isin": "GRS070003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/135",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/KEKR",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "KORDE",
+      "isin": "GRS384003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "metaal en materialen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/805",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/KORDE",
+      "datedExecutionSamples": 3
+    },
+    {
+      "ticker": "KRI",
+      "isin": "GRS469003024",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "zuivelproductie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/965",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/KRI",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "KYLO",
+      "isin": "GRS117123000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "voedingsmiddelen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/48",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/KYLO",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "LAMDA",
+      "isin": "GRS245213004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/274",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/LAMDA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "LAMPS",
+      "isin": "GRS128003001",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "hotels",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/217",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/LAMPS",
+      "datedExecutionSamples": 3
+    },
+    {
+      "ticker": "LANAC",
+      "isin": "GRS047063003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "textiel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/110",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/LANAC",
+      "datedExecutionSamples": 3
+    },
+    {
+      "ticker": "LAVI",
+      "isin": "GRS246003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "farmacie en medische apparatuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/131",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/LAVI",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "LOGISMOS",
+      "isin": "GRS461003006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/953",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/LOGISMOS",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "MATHIO",
+      "isin": "GRS374003002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "metaal en materialen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/786",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/MATHIO",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "MEDIC",
+      "isin": "GRS424003002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "farmacie en medische apparatuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/873",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/MEDIC",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "METK",
+      "isin": "GRS583003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1543",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/METK",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "MEVA",
+      "isin": "GRS319103008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "metaal en materialen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/674",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/MEVA",
+      "datedExecutionSamples": 3
+    },
+    {
+      "ticker": "MOH",
+      "isin": "GRS426003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "olieraffinage en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/874",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/MOH",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "MOTO",
+      "isin": "GRS488003005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "auto en machines",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/998",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/MOTO",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "MOYZK",
+      "isin": "GRS054003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "textiel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/118",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/MOYZK",
+      "datedExecutionSamples": 2
+    },
+    {
+      "ticker": "NAKAS",
+      "isin": "GRS387503006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "detailhandel en groothandel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/817",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/NAKAS",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "NAYP",
+      "isin": "GRS265003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "textiel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/112",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/NAYP",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "OLTH",
+      "isin": "GRS427003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "havens",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/875",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/OLTH",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "OPTIMA",
+      "isin": "GRS533003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bank",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1510",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/OPTIMA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "OTOEL",
+      "isin": "GRS337003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "auto en machines",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/700",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/OTOEL",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "PAIR",
+      "isin": "GRS275073005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "productie en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/380",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PAIR",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "PAP",
+      "isin": "GRS065003014",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "productie en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/126",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PAP",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "PERF",
+      "isin": "GRS505003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1189",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PERF",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "PETRO",
+      "isin": "GRS345503007",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "auto en machines",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/752",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PETRO",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "PLAKR",
+      "isin": "GRS326003019",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "productie en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/687",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PLAKR",
+      "datedExecutionSamples": 3
+    },
+    {
+      "ticker": "PLAT",
+      "isin": "GRS239003007",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "productie en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/128",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PLAT",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "PPA",
+      "isin": "GRS470003013",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "havens",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/966",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PPA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "PPC",
+      "isin": "GRS434003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "elektriciteitsproductie en levering",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/881",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PPC",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "PROF",
+      "isin": "GRS472003011",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/968",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PROF",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "PROFK",
+      "isin": "GRS095003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "metaal en materialen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/187",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PROFK",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "QLCO",
+      "isin": "GRS543003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1526",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/QLCO",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "REALCONS",
+      "isin": "GRS522003003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1468",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/REALCONS",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "REVOIL",
+      "isin": "GRS473003002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "energie en brandstoffen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/969",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/REVOIL",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "SAR",
+      "isin": "GRS204003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "productie en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/134",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/SAR",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "SIDMA",
+      "isin": "GRS484003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "metaal en materialen",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/989",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/SIDMA",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "SOFTWEB",
+      "isin": "GRS538003005",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1521",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/SOFTWEB",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "SPACE",
+      "isin": "GRS402003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/835",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/SPACE",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "SPIR",
+      "isin": "GRS284183001",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "landbouw",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/501",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/SPIR",
+      "datedExecutionSamples": 3
+    },
+    {
+      "ticker": "TPEIR",
+      "isin": "GRS831003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "bank",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/63",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/TPEIR",
+      "datedExecutionSamples": 4
+    },
+    {
+      "ticker": "TREK",
+      "isin": "GRS552003006",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "technische bedrijfsgroep",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1530",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/TREK",
+      "datedExecutionSamples": 2
+    },
+    {
+      "ticker": "VIDAVO",
+      "isin": "GRS511003006",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "ICT",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1217",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/VIDAVO",
+      "datedExecutionSamples": 1
+    },
+    {
+      "ticker": "VOSYS",
+      "isin": "GRS407183003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "productie en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/850",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/VOSYS",
+      "datedExecutionSamples": 3
+    },
+    {
+      "ticker": "VRLS",
+      "isin": "GRS575003009",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY",
+      "currency": "EUR",
+      "activity": "diensten aan bedrijven",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1540",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/VRLS",
+      "datedExecutionSamples": 3
+    }
+  ],
+  "dispositions": [
+    {
+      "ticker": "AAAK",
+      "isin": "GRS059063008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ACAG",
+      "isin": "AT0000A325L0",
+      "venue": "XATH",
+      "decision": "REVIEW_MULTIPLE_VENUES_OR_TRANSACTION",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1498"
+    },
+    {
+      "ticker": "ADMIE",
+      "isin": "GRS518003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ADPS",
+      "isin": "GRS570003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "AEGN",
+      "isin": "GRS495003006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "AEM",
+      "isin": "GRS541003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "AIA",
+      "isin": "GRS536003007",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "AKTR",
+      "isin": "GRS432003028",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ALMY",
+      "isin": "GRS289103004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ALPHA",
+      "isin": "GRS830003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ALWN",
+      "isin": "GRS419003009",
+      "venue": "XATH",
+      "decision": "REVIEW_MULTIPLE_VENUES_OR_TRANSACTION"
+    },
+    {
+      "ticker": "ANDRO",
+      "isin": "GRS433003019",
+      "venue": "XATH",
+      "decision": "INVESTMENT_OR_SECURITIZATION_VEHICLE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/410"
+    },
+    {
+      "ticker": "ASCO",
+      "isin": "GRS404003006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ASTAK",
+      "isin": "GRS331043000",
+      "venue": "XATH",
+      "decision": "HOLD_UNMATCHED_ISSUER_DIRECTORY"
+    },
+    {
+      "ticker": "ATEK",
+      "isin": "GRS340263003",
+      "venue": "XATH",
+      "decision": "HOLD_SURVEILLANCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/746"
+    },
+    {
+      "ticker": "ATTICA",
+      "isin": "GRS144003001",
+      "venue": "XATH",
+      "decision": "HOLD_SURVEILLANCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/94"
+    },
+    {
+      "ticker": "AVAX",
+      "isin": "GRS213213002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "AVE",
+      "isin": "GRS489003004",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1000"
+    },
+    {
+      "ticker": "BELA",
+      "isin": "GRS282183003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "BIOKA",
+      "isin": "GRS165063009",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/245"
+    },
+    {
+      "ticker": "BIOSK",
+      "isin": "GRS084003011",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "BIOT",
+      "isin": "GRS135003002",
+      "venue": "XATH",
+      "decision": "EXCLUDE_SUSPENDED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/149"
+    },
+    {
+      "ticker": "BLEKEDROS",
+      "isin": "GRS524003001",
+      "venue": "XATH",
+      "decision": "MONITOR_REAL_ESTATE_INVESTMENT_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1485"
+    },
+    {
+      "ticker": "BOCHGR",
+      "isin": "IE00BD5B1Y92",
+      "venue": "XATH",
+      "decision": "REVIEW_MULTIPLE_VENUES_OR_TRANSACTION",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1391"
+    },
+    {
+      "ticker": "BRIQ",
+      "isin": "GRS517003000",
+      "venue": "XATH",
+      "decision": "MONITOR_REAL_ESTATE_INVESTMENT_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1394"
+    },
+    {
+      "ticker": "BYLOT",
+      "isin": "GRS343313003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "CAIROMEZ",
+      "isin": "CY0109232112",
+      "venue": "ENAX",
+      "decision": "INVESTMENT_OR_SECURITIZATION_VEHICLE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1455"
+    },
+    {
+      "ticker": "CENER",
+      "isin": "BE0974303357",
+      "venue": "XATH",
+      "decision": "FOREIGN_PRIMARY_OR_ALREADY_REGISTERED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1384"
+    },
+    {
+      "ticker": "CENTR",
+      "isin": "GRS449003003",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/913"
+    },
+    {
+      "ticker": "CMFC",
+      "isin": "MHY1114L1074",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1541"
+    },
+    {
+      "ticker": "CNLCAP",
+      "isin": "GRS520003005",
+      "venue": "XATH",
+      "decision": "INVESTMENT_OR_SECURITIZATION_VEHICLE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1419"
+    },
+    {
+      "ticker": "CPI",
+      "isin": "GRS413313008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "CREDIA",
+      "isin": "GRS001003052",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "DAIOS",
+      "isin": "GRS382073005",
+      "venue": "XATH",
+      "decision": "HOLD_SURVEILLANCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/794"
+    },
+    {
+      "ticker": "DIMAND",
+      "isin": "GRS525003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "DOMIK",
+      "isin": "GRS364253005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "DOPPLER",
+      "isin": "GRS502003007",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "DOTSOFT",
+      "isin": "GRS531003002",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "DROME",
+      "isin": "GRS412503005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "DUR",
+      "isin": "GRS392193009",
+      "venue": "XATH",
+      "decision": "EXCLUDE_SUSPENDED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/821"
+    },
+    {
+      "ticker": "EEE",
+      "isin": "CH0198251305",
+      "venue": "XATH",
+      "decision": "FOREIGN_PRIMARY_OR_ALREADY_REGISTERED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1251"
+    },
+    {
+      "ticker": "EIS",
+      "isin": "GRS439003005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "EKTER",
+      "isin": "GRS222213001",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ELBE",
+      "isin": "GRS240003012",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/249"
+    },
+    {
+      "ticker": "ELHA",
+      "isin": "GRS281003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ELIN",
+      "isin": "GRS477003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ELLAKTOR",
+      "isin": "GRS191213008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ELPE",
+      "isin": "GRS298343005",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/579"
+    },
+    {
+      "ticker": "ELSTR",
+      "isin": "GRS088003017",
+      "venue": "XATH",
+      "decision": "HOLD_INSUFFICIENT_ISSUER_EVIDENCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/180"
+    },
+    {
+      "ticker": "ELTON",
+      "isin": "GRS397003005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ETE",
+      "isin": "GRS003003035",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "EUROB",
+      "isin": "GRS829003003",
+      "venue": "XATH",
+      "decision": "REVIEW_MULTIPLE_VENUES_OR_TRANSACTION",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/64"
+    },
+    {
+      "ticker": "EVROF",
+      "isin": "GRS385113006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "EX",
+      "isin": "GRS501003008",
+      "venue": "ENAX",
+      "decision": "HOLD_ACTIVE_TRADING_NOT_SHOWN_IN_SAMPLE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1181"
+    },
+    {
+      "ticker": "EXAE",
+      "isin": "GRS395363005",
+      "venue": "XATH",
+      "decision": "REVIEW_MULTIPLE_VENUES_OR_TRANSACTION",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/828"
+    },
+    {
+      "ticker": "EYAPS",
+      "isin": "GRS428003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "EYDAP",
+      "isin": "GRS359353000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "FAIS",
+      "isin": "GRS542003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "FLEXO",
+      "isin": "GRS259003002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "FOODL",
+      "isin": "GRS510003015",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "FOYRK",
+      "isin": "GRS096003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "FRIGO",
+      "isin": "GRS346003015",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "GCMEZZ",
+      "isin": "CY0200252118",
+      "venue": "ENAX",
+      "decision": "INVESTMENT_OR_SECURITIZATION_VEHICLE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1493"
+    },
+    {
+      "ticker": "GEBKA",
+      "isin": "GRS137003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "GEKTERNA",
+      "isin": "GRS145003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "HAIDE",
+      "isin": "GRS350263000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "HTO",
+      "isin": "GRS260333000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "IATR",
+      "isin": "GRS147233001",
+      "venue": "XATH",
+      "decision": "HOLD_SURVEILLANCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/230"
+    },
+    {
+      "ticker": "IKTIN",
+      "isin": "GRS372003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ILYDA",
+      "isin": "GRS475003018",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "INLIF",
+      "isin": "GRS805003001",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "INTEK",
+      "isin": "GRS148003015",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/95"
+    },
+    {
+      "ticker": "INTET",
+      "isin": "GRS247003007",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "INTRK",
+      "isin": "GRS087003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "KARE",
+      "isin": "GRS120003009",
+      "venue": "XATH",
+      "decision": "HOLD_SURVEILLANCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/208"
+    },
+    {
+      "ticker": "KEKR",
+      "isin": "GRS070003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "KORDE",
+      "isin": "GRS384003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "KRI",
+      "isin": "GRS469003024",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "KYLO",
+      "isin": "GRS117123000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "KYSA",
+      "isin": "GRS118003003",
+      "venue": "XATH",
+      "decision": "HOLD_INSUFFICIENT_ISSUER_EVIDENCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/205"
+    },
+    {
+      "ticker": "LAMDA",
+      "isin": "GRS245213004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "LAMPS",
+      "isin": "GRS128003001",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "LANAC",
+      "isin": "GRS047063003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "LAVI",
+      "isin": "GRS246003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "LEBEK",
+      "isin": "GRS090003005",
+      "venue": "XATH",
+      "decision": "HOLD_SURVEILLANCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/182"
+    },
+    {
+      "ticker": "LEBEP",
+      "isin": "GRS090004003",
+      "venue": "XATH",
+      "decision": "HOLD_SURVEILLANCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/182"
+    },
+    {
+      "ticker": "LOGISMOS",
+      "isin": "GRS461003006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "MASTIHA",
+      "isin": "GRS500003009",
+      "venue": "ENAX",
+      "decision": "HOLD_ACTIVE_TRADING_NOT_SHOWN_IN_SAMPLE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1177"
+    },
+    {
+      "ticker": "MATHIO",
+      "isin": "GRS374003002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "MEDIC",
+      "isin": "GRS424003002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "MERKO",
+      "isin": "GRK014011008",
+      "venue": "XATH",
+      "decision": "REVIEW_MULTIPLE_VENUES_OR_TRANSACTION",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/981"
+    },
+    {
+      "ticker": "METK",
+      "isin": "GRS583003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "MEVA",
+      "isin": "GRS319103008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "MIG",
+      "isin": "GRS314003013",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/256"
+    },
+    {
+      "ticker": "MIN",
+      "isin": "GRS237003009",
+      "venue": "XATH",
+      "decision": "HOLD_UNMATCHED_ISSUER_DIRECTORY"
+    },
+    {
+      "ticker": "MODA",
+      "isin": "GRS375183001",
+      "venue": "XATH",
+      "decision": "HOLD_SURVEILLANCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/793"
+    },
+    {
+      "ticker": "MOH",
+      "isin": "GRS426003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "MOTO",
+      "isin": "GRS488003005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "MOYZK",
+      "isin": "GRS054003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "MPITR",
+      "isin": "GRS092103001",
+      "venue": "XATH",
+      "decision": "EXCLUDE_SUSPENDED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/184"
+    },
+    {
+      "ticker": "MTLN",
+      "isin": "GB00BTQGS779",
+      "venue": "XATH",
+      "decision": "FOREIGN_PRIMARY_OR_ALREADY_REGISTERED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1528"
+    },
+    {
+      "ticker": "NAKAS",
+      "isin": "GRS387503006",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "NAYP",
+      "isin": "GRS265003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "NOVAL",
+      "isin": "GRS824003008",
+      "venue": "XATH",
+      "decision": "MONITOR_REAL_ESTATE_INVESTMENT_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1473"
+    },
+    {
+      "ticker": "OLTH",
+      "isin": "GRS427003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "OLYMP",
+      "isin": "GRS403003007",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/165"
+    },
+    {
+      "ticker": "ONYX",
+      "isin": "GRS530003003",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1506"
+    },
+    {
+      "ticker": "OPTIMA",
+      "isin": "GRS533003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "OPTRON",
+      "isin": "GRS506003003",
+      "venue": "ENAX",
+      "decision": "HOLD_ACTIVE_TRADING_NOT_SHOWN_IN_SAMPLE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1191"
+    },
+    {
+      "ticker": "ORILINA",
+      "isin": "GRS535003008",
+      "venue": "XATH",
+      "decision": "MONITOR_REAL_ESTATE_INVESTMENT_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1514"
+    },
+    {
+      "ticker": "OTOEL",
+      "isin": "GRS337003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PAIR",
+      "isin": "GRS275073005",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PAP",
+      "isin": "GRS065003014",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PERF",
+      "isin": "GRS505003004",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PETRO",
+      "isin": "GRS345503007",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PLAKR",
+      "isin": "GRS326003019",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PLAT",
+      "isin": "GRS239003007",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PPA",
+      "isin": "GRS470003013",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PPC",
+      "isin": "GRS434003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PRD",
+      "isin": "GRS184003002",
+      "venue": "XATH",
+      "decision": "EXCLUDE_SUSPENDED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/162"
+    },
+    {
+      "ticker": "PREMIA",
+      "isin": "GRS497003012",
+      "venue": "XATH",
+      "decision": "MONITOR_REAL_ESTATE_INVESTMENT_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1171"
+    },
+    {
+      "ticker": "PRODEA",
+      "isin": "GRS509003018",
+      "venue": "XATH",
+      "decision": "MONITOR_REAL_ESTATE_INVESTMENT_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1196"
+    },
+    {
+      "ticker": "PROF",
+      "isin": "GRS472003011",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PROFK",
+      "isin": "GRS095003000",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PVMEZZ",
+      "isin": "CY0109561015",
+      "venue": "ENAX",
+      "decision": "INVESTMENT_OR_SECURITIZATION_VEHICLE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1469"
+    },
+    {
+      "ticker": "QLCO",
+      "isin": "GRS543003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "QUAL",
+      "isin": "GRS396003006",
+      "venue": "XATH",
+      "decision": "HOLD_INSUFFICIENT_ISSUER_EVIDENCE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/826"
+    },
+    {
+      "ticker": "QUEST",
+      "isin": "GRS310003009",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/623"
+    },
+    {
+      "ticker": "REALCONS",
+      "isin": "GRS522003003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "REVOIL",
+      "isin": "GRS473003002",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "SAR",
+      "isin": "GRS204003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "SB",
+      "isin": "MHY7388L1039",
+      "venue": "XATH",
+      "decision": "FOREIGN_PRIMARY_OR_ALREADY_REGISTERED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1536"
+    },
+    {
+      "ticker": "SBLK",
+      "isin": "MHY8162K2046",
+      "venue": "XATH",
+      "decision": "FOREIGN_PRIMARY_OR_ALREADY_REGISTERED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1539"
+    },
+    {
+      "ticker": "SIDMA",
+      "isin": "GRS484003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "SOFTWEB",
+      "isin": "GRS538003005",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "SPACE",
+      "isin": "GRS402003008",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "SPIR",
+      "isin": "GRS284183001",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "SUNMEZZ",
+      "isin": "CY0200222111",
+      "venue": "ENAX",
+      "decision": "INVESTMENT_OR_SECURITIZATION_VEHICLE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1494"
+    },
+    {
+      "ticker": "TELL",
+      "isin": "GRS004013009",
+      "venue": "XATH",
+      "decision": "PUBLIC_CENTRAL_BANK",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/53"
+    },
+    {
+      "ticker": "TITC",
+      "isin": "BE0974338700",
+      "venue": "XATH",
+      "decision": "FOREIGN_PRIMARY_OR_ALREADY_REGISTERED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1427"
+    },
+    {
+      "ticker": "TPEIR",
+      "isin": "GRS831003009",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "TRASTOR",
+      "isin": "GRS487003006",
+      "venue": "XATH",
+      "decision": "MONITOR_REAL_ESTATE_INVESTMENT_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/997"
+    },
+    {
+      "ticker": "TREK",
+      "isin": "GRS552003006",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "TRESTATES",
+      "isin": "GRS534003009",
+      "venue": "XATH",
+      "decision": "MONITOR_REAL_ESTATE_INVESTMENT_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1513"
+    },
+    {
+      "ticker": "VIDAVO",
+      "isin": "GRS511003006",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "VIO",
+      "isin": "BE0974271034",
+      "venue": "XATH",
+      "decision": "FOREIGN_PRIMARY_OR_ALREADY_REGISTERED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1259"
+    },
+    {
+      "ticker": "VOSYS",
+      "isin": "GRS407183003",
+      "venue": "XATH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "VRLS",
+      "isin": "GRS575003009",
+      "venue": "ENAX",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "XYLEK",
+      "isin": "GRS131003006",
+      "venue": "XATH",
+      "decision": "REVIEW_SHARE_CLASSES",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/214"
+    },
+    {
+      "ticker": "XYLEP",
+      "isin": "GRS131004004",
+      "venue": "XATH",
+      "decision": "REVIEW_SHARE_CLASSES",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/214"
+    },
+    {
+      "ticker": "YALCO",
+      "isin": "GRS249003005",
+      "venue": "XATH",
+      "decision": "EXCLUDE_SUSPENDED",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/275"
+    },
+    {
+      "ticker": "YKNOT",
+      "isin": "GRS295003008",
+      "venue": "XATH",
+      "decision": "REVIEW_ACTUAL_OPERATIONS_AND_GROUP_STRUCTURE",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/564"
+    }
+  ]
+}

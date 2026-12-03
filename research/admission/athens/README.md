@@ -39,3 +39,45 @@ hetzelfde als gratis hergebruik. Tot het bewijs rond is: geen schedulerwijziging
 geen prijsarchief en geen publicatie, ook niet op test.
 
 Draai `node research/admission/athens/day-file.test.mjs` voor de offline proef.
+
+## Aanvullende screening en livebesluit, 3 december
+
+Het [bedrijvenbesluit](classification-review-2026-12-03.json) behandelt alle
+**152 verschillende aandelenregels uit beide officiële dagbestanden van
+2 december**. Dat is een andere telling dan de 138 labels uit de hoofdmarkt
+en Growth: het gereguleerde dagbestand bevat ook regels voor toezicht en
+schorsing. **89 kandidaten** (82 hoofdmarkt, 7 Growth) hebben bewijs van
+operationele activiteit, passende marktidentiteit en minimaal één
+uitgevoerde opening in de vier geteste sessies van 27 november t/m
+2 december. De overige 63 instrumentregels zijn uitgesloten of wachten
+op een expliciete beslissing; ze komen niet op de bedrijvenlijst terecht.
+Het gaat om een kandidaatselectie op de peildatum, geen geactiveerde beurs
+of verklaring dat alle elders genoteerde aandelen afwezig zijn. Alleen
+beslissingen, identiteit en bronhashes zijn opgeslagen, geen prijzen.
+
+## Kosteloze koersrechten: concreet vervolg
+
+- De [Athene-websitevoorwaarden](https://athens.euronext.com/en/policy/terms-of-use)
+  verlenen geen toestemming voor een publiek Koersplein-koersenarchief.
+  De beurs linkt gebruikers van de [officiële koersbestanden](https://athens.euronext.com/en/more-options/announcements/athens-exchange-group-response-media-reports-regarding-closing-prices)
+  expliciet aan die voorwaarden. Handmatige invoer verandert de voorgenomen
+  herpublicatie niet.
+- Het [kostenoverzicht van Euronext Athene](https://athens.euronext.com/en/market-data/data-services/real-time-feed/data-vendors/price-list)
+  noemt vertraagde data zonder beurskosten. [Een oudere brochure voor
+  datadistributeurs](https://athens.euronext.com/sites/default/files/2024-10/BENEFITS-OFFERED-TO-DATA-FEED-DISTRIBUTORS-EN-v2.4-new.pdf#page=2)
+  biedt ook een kosteloze vertraagde/EOD-feedroute, maar is geen expliciete
+  actuele toestemming voor geautomatiseerd gebruik van deze websitebestanden
+  of voor een openbaar archief van XATH en ENAX. Vraag of de kosteloze route
+  nog bestaat en via welk exact product en welke voorwaarden.
+- De [centrale vertraagde Euronext-tape](https://marketdata.euronext.com/data-reporting-service/trades-file)
+  heeft voorwaarden voor niet-commerciële verspreiding, maar biedt Athene
+  niet als handelslocatie aan. De [lokale Athene-tape](https://athens.euronext.com/en/market-data/data-services/delayed-feed)
+  is een afzonderlijke bron. Een tape levert bovendien niet vanzelf het
+  officiële slot of een officiële referentie zonder transactie.
+- Geen livegang zolang publicatie- en archiefrechten niet bevestigd zijn.
+  Vraag de datadienst om schriftelijke bevestiging voor het exacte product,
+  XATH/ENAX, openen en sluiten, opname in een publiek historisch archief,
+  toegestane automatische opvraging, bronvermelding, eventuele vertraging,
+  en alle kosten. Er is niets aangevraagd of gekocht.
+
+Controle: `node research/admission/athens/classification-review.test.mjs`.
