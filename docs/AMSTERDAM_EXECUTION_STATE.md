@@ -9,7 +9,9 @@ kosteloze aanknopingspunt voor vertraagde transacties. Voor geen van de vier
 routes zijn kosteloze openbare dagkoersen én een openbaar archief bewezen.
 Eerst de precieze gebruiksrechten van Xetra vaststellen, daarna de
 officiële openings- en slotdefinitie toetsen vóór het bedrijfsonderzoek.
-Geen koersdata of operationele configuratie gewijzigd.
+Het onderscheid tussen reguliere handel, retailhandel en officiële
+prijsvelden is gedocumenteerd. De gratis feed is niet bevestigd als bron
+van die velden. Geen koersdata of operationele configuratie gewijzigd.
 
 ### Athene: 89 kandidaten gescreend, publicatierechten blokkeren livegang
 
