@@ -312,7 +312,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/candidate-reviews"
           node scripts/history/refresh-candidate-admission-session.mjs \
             --market "$CANDIDATE_MARKET" --session "$CANDIDATE_SESSION" \
-            --reuse-reviewed --output "$RUNNER_TEMP/candidate-evidence" \
+            --reuse-reviewed --forward-archive --output "$RUNNER_TEMP/candidate-evidence" \
             > "$RUNNER_TEMP/candidate-reviews/$CANDIDATE_MARKET.json"
       - uses: actions/upload-artifact@v4
         if: always()

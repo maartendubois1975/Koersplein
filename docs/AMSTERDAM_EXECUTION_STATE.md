@@ -2,6 +2,41 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Start eigen beursdagarchief
+
+Vanaf de sessie van **3 december 2026** wordt de eigen openings- en
+slotreeks per afgesloten beursdag opgebouwd. Milaan en Oslo gebruiken de
+bestaande beurskalenders en kandidaatcollector. De dagtaken blijven
+vanuit dezelfde GitHub-workflow lopen. Wacht voor uitbreiding naar
+andere Europese markten niet op volledige oude koershistorie. Beoordeel
+per beurs de hoofdnoteringen, de dagroute en de rechten voor openbare
+dagkoersen. Voeg oudere geschiedenis per bron toe zodra die bruikbaar is.
+
+De kandidaatarchieven bewaren de gecontroleerde opening en slotprijs,
+de beursreferentie op een bevestigde dag zonder handel, de status voor
+onbevestigde gegevens en de bronhashes. Een referentie krijgt haar eigen
+label en er worden geen openingen verzonnen. De actuele Milanese uitvoer
+gebruikt de voortgezette ESI-notering en sluit de ingetrokken ESIGM uit.
+Het onderliggende onderzoeksregister blijft beschikbaar voor eerdere replays.
+
+De dagelijkse workflow bewaart het versleutelde archief in het passende
+reviewbestand. Het openbare GitHub-project bevat alleen het versleutelde
+koersarchief en de bestaande beperkte statistiek. De herstelsleutel staat
+apart en gaat niet naar GitHub of Render. De bestaande vijf operationele
+beurzen bewaren hun daggegevens via de bestaande route. Voor kandidaatkoersen
+blijven openbare weergave en volledige historie afzonderlijke stappen.
+
+Voor gecontroleerd herstel, met een uitvoermap buiten de checkout:
+
+```sh
+node scripts/history/candidate-forward-archive.mjs DAGBESTAND HERSTELSLEUTEL /buiten/checkout/KOERSDAG.json
+```
+
+De daadwerkelijke eerste dagcontrole volgt na het sluiten van de beurzen.
+Controleer voor beide beurzen de kandidaatjobs en het veld `forwardArchive`
+in `research/admission/daily/2026-12-03/{XMIL,XOSL}.json`. Meld een ontbrekende
+uitvoering apart van een dag waarop een notering bevestigd geen handel had.
+
 ### Operationele gegevens en livegang
 
 De bestaande [dagworkflow](https://github.com/maartendubois1975/Koersplein/actions/runs/46944881910)

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validSessionDate } from '../../daily-session-view.mjs';
+import { checkedForwardArchive } from './candidate-forward-archive.mjs';
 import { candidateSessionMarkets } from './fetch-candidate-session-evidence.mjs';
 import { validateCompanyCatalog } from './company-register.mjs';
 import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
@@ -103,7 +104,10 @@ export async function completedCandidateReview(market, session, { root = '.' } =
     const record = await read(join(root, 'research/admission/daily', session, market + '.json'));
     if (record?.catalogSha256 === catalogSha256) {
       const review = publicCandidateReview({ ...record.review, catalogSha256 }, catalog, session, catalogSha256);
-      if (review.status === 'REVIEWED' && !review.counts.SESSION_UNVERIFIED) return { ...review, catalogSha256 };
+      if (review.status === 'REVIEWED' && !review.counts.SESSION_UNVERIFIED) {
+        const forwardArchive = record.forwardArchive && checkedForwardArchive(record.forwardArchive, market, session, catalogSha256);
+        return { ...review, catalogSha256, ...(forwardArchive ? { forwardArchive } : {}) };
+      }
     }
   } catch { /* Rebuild an invalid cached summary from existing evidence or the source. */ }
   const directories = await fs.readdir(join(root, 'research/admission'));
@@ -129,16 +133,28 @@ export async function archiveCandidateReviews(inputDir, expected, sourceCommit, 
       const review = publicCandidateReview(report, catalog, session, catalogSha256);
       const path = join('research/admission/daily', session, mic + '.json');
       const file = join(outputRoot, path);
-      let previousReview = null;
+      let previousReview = null, previousArchive = null;
       try {
         const previous = await read(file);
-        if (previous?.catalogSha256 === catalogSha256) previousReview = publicCandidateReview({ ...previous.review, catalogSha256 }, catalog, session, catalogSha256);
+        if (previous?.catalogSha256 === catalogSha256) {
+          previousReview = publicCandidateReview({ ...previous.review, catalogSha256 }, catalog, session, catalogSha256);
+          if (previous.forwardArchive) previousArchive = checkedForwardArchive(previous.forwardArchive, mic, session, catalogSha256);
+        }
       } catch { /* A valid incoming summary repairs a malformed derived file. */ }
-      if (previousReview && (JSON.stringify(previousReview) === JSON.stringify(review) ||
+      if (report.forwardArchive && review.status !== 'REVIEWED') throw Error('CANDIDATE_FORWARD_ARCHIVE_REVIEW_REQUIRED');
+      const captured = report.forwardArchive && checkedForwardArchive(report.forwardArchive, mic, session, catalogSha256);
+      const forwardArchive = previousArchive ?? captured;
+      const keepReview = previousReview && (JSON.stringify(previousReview) === JSON.stringify(review) ||
           previousReview.status === 'REVIEWED' && review.status === 'BLOCKED' ||
-          previousReview.noTradeListings && !review.noTradeListings)) continue;
+          previousReview.noTradeListings && !review.noTradeListings);
+      if (captured && previousArchive && captured.payloadSha256 !== previousArchive.payloadSha256) {
+        result.errors.push({ market: mic, session, reason: 'CANDIDATE_FORWARD_ARCHIVE_REPLAY_CHANGED' });
+        continue;
+      }
+      if (keepReview && (!forwardArchive || previousArchive)) continue;
       const record = { schemaVersion: 1, scope: 'CANDIDATE_DAILY_REVIEW', market: mic, session,
-        companies: catalog.shares.length, catalogSha256, sourceCommit, review };
+        companies: catalog.shares.length, catalogSha256, sourceCommit, review: keepReview ? previousReview : review,
+        ...(forwardArchive ? { forwardArchive } : {}) };
       await fs.mkdir(join(outputRoot, 'research/admission/daily', session), { recursive: true });
       await fs.writeFile(file + '.tmp', JSON.stringify(record, null, 2) + '\n');
       await fs.rename(file + '.tmp', file);

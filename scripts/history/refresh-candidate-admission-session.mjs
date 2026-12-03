@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { forwardArchiveEnabled, forwardSession, sealForwardArchive } from './candidate-forward-archive.mjs';
 import { completedCandidateReview } from './archive-candidate-session-reviews.mjs';
 import { auditEuronextTapeZip } from '../audit/audit-euronext-trade-file.mjs';
 import { validSessionDate } from '../../daily-session-view.mjs';
@@ -39,7 +40,7 @@ function localDay(timeZone, now) {
   return [values.year, values.month, values.day].join('-');
 }
 
-async function refreshMarket(market, config, options, evidenceRoot, checkout) {
+async function refreshMarket(market, config, options, evidenceRoot, checkout, catalogSha256) {
   const now = new Date();
   const latest = latestClosedSession(market, now);
   const session = options.session ?? latest;
@@ -84,6 +85,10 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout) {
   const exchangeReview = options['exchange-review']
     ? JSON.parse(await fs.readFile(options['exchange-review'])) : null;
   const { summary, snapshot, listings } = await reviewCandidateSession(catalog, evidence, tape, { now: new Date(), exchangeReview });
+  const provenance = { tapeZipSha256: digest(tapeBytes), tapeCsvSha256: csvSha256, officialSha256: digest(officialBytes),
+    entriesWithRawQuote: evidence.results.filter(row => typeof row.quote?.raw === 'string').length };
+  const forwardArchive = options['forward-archive'] && forwardArchiveEnabled(market, session)
+    ? sealForwardArchive(await forwardSession(catalog, snapshot, evidence, provenance), catalogSha256) : null;
   return { market, session, status: 'REVIEWED', counts: snapshot.counts, tapeRows: summary.sourceRows,
     identityChecks: summary.identitiesVerified,
     ...(exchangeReview ? { exchangeCorroborated: exchangeReview.listings.map(({ isin, mic, symbol }) => ({ isin, mic, symbol })) } : {}),
@@ -97,14 +102,11 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout) {
       .map(({ isin, mic, symbol, evidence }) => ({ isin, mic, symbol,
         lastTradeDate: evidence.lastTradeDate, quoteSha256: evidence.quoteSha256 })),
     unresolved: snapshot.results.filter(row => row.status === 'SESSION_UNVERIFIED')
-      .map(({ isin, mic, symbol, reasonCode }) => ({ isin, mic, symbol, reasonCode })), publicationApproved: false, provenance: {
-      tapeZipSha256: digest(tapeBytes), tapeCsvSha256: csvSha256, officialSha256: digest(officialBytes),
-      entriesWithRawQuote: evidence.results.filter(row => typeof row.quote?.raw === 'string').length,
-    } };
+      .map(({ isin, mic, symbol, reasonCode }) => ({ isin, mic, symbol, reasonCode })), publicationApproved: false, provenance, ...(forwardArchive ? { forwardArchive } : {}) };
 }
 
 const { values } = parseArgs({ options: {
-  output: { type: 'string' }, 'exchange-review': { type: 'string' }, session: { type: 'string' }, market: { type: 'string' }, offline: { type: 'boolean' }, 'reuse-reviewed': { type: 'boolean' },
+  output: { type: 'string' }, 'exchange-review': { type: 'string' }, session: { type: 'string' }, market: { type: 'string' }, offline: { type: 'boolean' }, 'reuse-reviewed': { type: 'boolean' }, 'forward-archive': { type: 'boolean' },
 } });
 if (values['exchange-review'] && (values.market !== 'XMIL' || !values.offline || values['reuse-reviewed'])) {
   throw Error('CANDIDATE_EXCHANGE_REVIEW_REQUIRES_MILAN_OFFLINE_REPLAY');
@@ -126,9 +128,10 @@ for (const [market, config] of Object.entries(candidateSessionMarkets)) {
   const catalogSha256 = digest(await fs.readFile(config.catalogFile));
   try {
     const reused = values['reuse-reviewed'] ? await completedCandidateReview(market, session) : null;
-    const canReuse = reused && (values.offline || reused.noTradeListings ||
+    const needsArchive = values['forward-archive'] && forwardArchiveEnabled(market, session) && !reused?.forwardArchive;
+    const canReuse = reused && !needsArchive && (values.offline || reused.noTradeListings ||
       session !== latestClosedSession(market));
-    const report = canReuse ? reused : await refreshMarket(market, config, values, evidenceRoot, checkout);
+    const report = canReuse ? reused : await refreshMarket(market, config, values, evidenceRoot, checkout, catalogSha256);
     reports.push({ ...report, catalogSha256 });
   } catch (error) { reports.push({ market, session, catalogSha256, status: 'BLOCKED', reason: error.message, publicationApproved: false }); }
 }
