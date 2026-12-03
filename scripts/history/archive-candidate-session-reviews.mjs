@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validSessionDate } from '../../daily-session-view.mjs';
-import { checkedForwardArchive } from './candidate-forward-archive.mjs';
+import { checkedForwardArchive, forwardArchiveEnabled } from './candidate-forward-archive.mjs';
 import { candidateSessionMarkets } from './fetch-candidate-session-evidence.mjs';
 import { validateCompanyCatalog } from './company-register.mjs';
 import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
@@ -121,7 +121,7 @@ export async function completedCandidateReview(market, session, { root = '.' } =
   return null;
 }
 
-export async function archiveCandidateReviews(inputDir, expected, sourceCommit, { outputRoot = '.' } = {}) {
+export async function archiveCandidateReviews(inputDir, expected, sourceCommit, { outputRoot = '.', requireForwardArchive = false } = {}) {
   if (!/^[a-f0-9]{40}$/.test(sourceCommit)) throw Error('CANDIDATE_SOURCE_COMMIT_REQUIRED');
   const result = { scope: 'CANDIDATE_REVIEW_ARCHIVE', files: [], errors: [] };
   for (const { mic, session } of expected) {
@@ -144,6 +144,9 @@ export async function archiveCandidateReviews(inputDir, expected, sourceCommit, 
       if (report.forwardArchive && review.status !== 'REVIEWED') throw Error('CANDIDATE_FORWARD_ARCHIVE_REVIEW_REQUIRED');
       const captured = report.forwardArchive && checkedForwardArchive(report.forwardArchive, mic, session, catalogSha256);
       const forwardArchive = previousArchive ?? captured;
+      if (requireForwardArchive && forwardArchiveEnabled(mic, session) && !forwardArchive) {
+        result.errors.push({ market: mic, session, reason: 'CANDIDATE_FORWARD_ARCHIVE_MISSING' });
+      }
       const keepReview = previousReview && (JSON.stringify(previousReview) === JSON.stringify(review) ||
           previousReview.status === 'REVIEWED' && review.status === 'BLOCKED' ||
           previousReview.noTradeListings && !review.noTradeListings);
@@ -165,7 +168,8 @@ export async function archiveCandidateReviews(inputDir, expected, sourceCommit, 
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const result = await archiveCandidateReviews(process.argv[2], JSON.parse(process.env.EXPECTED_CANDIDATES), process.env.CANDIDATE_SOURCE_COMMIT);
+  const result = await archiveCandidateReviews(process.argv[2], JSON.parse(process.env.EXPECTED_CANDIDATES), process.env.CANDIDATE_SOURCE_COMMIT,
+    { requireForwardArchive: process.env.REQUIRE_FORWARD_ARCHIVE === 'yes' });
   await fs.mkdir('research/output', { recursive: true });
   await fs.writeFile('research/output/candidate-archive-report.json', JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify(result));

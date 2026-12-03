@@ -347,6 +347,7 @@ jobs:
         env:
           EXPECTED_CANDIDATES: ${{ needs.register.outputs.candidates }}
           CANDIDATE_SOURCE_COMMIT: ${{ needs.register.outputs.source_commit }}
+          REQUIRE_FORWARD_ARCHIVE: 'yes'
         run: |
           git config user.name "Koersplein development"
           git config user.email "actions@users.noreply.github.com"
