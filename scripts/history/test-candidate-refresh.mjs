@@ -25,4 +25,14 @@ assert.deepEqual(review({ archivedStatuses: new Map([[end, { status: 'TRADED', b
 assert.equal(review({ archivedStatuses: new Map([[end, { status: 'TRADED', bar: last }]]) }).confirmedArchiveMatches, 1);
 assert.deepEqual(review({ rows: [...defaults.rows, bar('2026-11-28')] }).offCalendarDates, ['2026-11-28']);
 assert.deepEqual(review({ rows: [...defaults.rows, bar(end, 2001)] }).conflictDates, [end]);
+const recovered = review({ rows: [overlap, reference], archivedStatuses: new Map([[end, { status: 'TRADED', bar: last }]]) });
+assert.equal(recovered.status, 'WINDOW_COVERED');
+assert.equal(recovered.observations, 1);
+assert.deepEqual(recovered.recoveredArchiveDates, [end]);
+assert.equal(recovered.confirmedArchiveMatches, 0);
+const contradicting = review({ archivedStatuses: new Map([[monday, { status: 'TRADED', bar: bar(monday) }]]) });
+assert.deepEqual(contradicting.conflictDates, [monday]);
+assert.deepEqual(contradicting.noTradeDates, []);
+assert.deepEqual(review({ rows: [overlap, reference], archivedStatuses: new Map([[end, { status: 'TRADED', bar: bar(monday) }]]) }).conflictDates, [end]);
+assert.deepEqual(review({ rows: [bar(start, 2001), ...defaults.rows] }), { status: 'OVERLAP_AMBIGUOUS', reason: 'CONFLICTING_COMPLETE_OHLC' });
 console.log('Candidate history bridge requires exact overlap, proof of no trade and consistent archived trades PASS');

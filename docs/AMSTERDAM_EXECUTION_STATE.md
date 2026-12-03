@@ -1,6 +1,40 @@
 # Koersplein ontwikkeloverdracht
 
-## Actueel checkpoint — 2 december 2026
+## Actueel checkpoint — 3 december 2026
+
+Vers onderzoek en herstel van de historiebrug staan op de ontwikkelbranch.
+De zes opnieuw getoetste archiefresponsen kwamen exact overeen met de
+eerdere bronhashes. De hercontrole bevestigt vier conflicterende
+aansluitdagen, met bredere afwijkingen bij NOD en SCATC, en telt 87
+complete officiële rijen ná de betwiste aansluitdagen. Geen van die rijen
+is stilzwijgend aangehecht. Voor GAIN en CREG levert de huidige beursbron
+alleen latere referentierijen, geen onafhankelijke bevestiging van de 396
+eerder open sessies. Een ontbrekende beursrij kan nu wel worden aangevuld
+uit reeds onafhankelijk geverifieerd dagbewijs; tegenstrijdige rijen
+blijven geblokkeerd en worden apart geteld.
+[Bronbewijs, rechten en replay](../research/admission/2026-12-03/README.md).
+
+De [dagworkflow van 2 december](https://github.com/maartendubois1975/Koersplein/actions/runs/46944881910)
+is geslaagd. De 705 bronnen zijn gearchiveerd op `abdd1e8`; de
+kandidaatdagreviews zijn opgeslagen op `683eabb`. Milaan heeft vier
+onbevestigde kandidaatstatussen, Oslo nul. Render meldt `683eabb` live;
+de projectverifier bevestigde `HISTORY_TEST_PASSED` en de hashes van de
+vijf openbare dagbestanden. Voor dit nieuwe onderzoek is geen extra
+Render-publicatie gestart. De toelatingsstatus van beide beurzen en
+de vijf operationele registers blijven ongewijzigd.
+
+De volledige lokale `npm test` en `npm run history:test` slaagden.
+`npm run audit:codebase` gaf nul fouten en de bestaande brondiversiteits-
+waarschuwing voor Oslo. De zes bronproeven zijn reproduceerbaar met de
+controle in het onderzoeksdossier.
+
+Volgende onafhankelijke stap: zoek datumgebonden officiële controlegegevens
+voor de zestien betwiste overlapdagen over vier noteringen. Beoordeel daarna
+ook de vier afzonderlijke open Milanese dagstatussen van 2 december. Houd
+de routes voor historische datarechten en vertraagde transactiedata
+gescheiden; geen kandidaatkoersen publiceren zonder passend bewijs.
+
+## Vorig checkpoint — 2 december 2026
 
 Werk uitsluitend op `consolidation-20261116`. Lees eerst de actuele
 GitHub-head en [AGENTS.md](../AGENTS.md). De vaste uitvoering blijft de

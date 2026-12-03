@@ -24,6 +24,8 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 export function reconcileCandidateRefresh({ identity, overlap, rows, sessions, quote, archivedStatuses, start, end }) {
   const within = rows.filter(row => row.date >= start && row.date <= end);
   const checked = tradedHistoryRows(within);
+  const anchorConflict = checked.conflicts.find(row => row.date === start);
+  if (anchorConflict) return { status: 'OVERLAP_AMBIGUOUS', reason: anchorConflict.code };
   const sameDate = checked.bars.find(row => row.date === start);
   if (!sameDate) return { status: 'OVERLAP_MISSING' };
   try { mergeChartHistoryBars([overlap], [sameDate]); }
@@ -45,25 +47,48 @@ export function reconcileCandidateRefresh({ identity, overlap, rows, sessions, q
       statuses.set(row.date, { status: 'NO_TRADES' });
     }
   }
+  // A separately verified trade may fill an omitted row, but must never override
+  // a Trade-vs-Reference contradiction, an invalid row, or a duplicate source.
+  const reportedDates = new Set(within.map(row => row.date));
+  const recoveredArchiveDates = [];
+  const archivedTradeContradictions = [];
+  const reviewBars = checked.bars.filter(row => expected.has(row.date));
+  const completeDates = new Set(reviewBars.map(row => row.date));
+  for (const date of expected) {
+    const stored = archivedStatuses.get(date);
+    if (stored?.status !== 'TRADED' || completeDates.has(date)) continue;
+    if (reportedDates.has(date)) {
+      archivedTradeContradictions.push(date);
+      continue;
+    }
+    const bar = stored.bar;
+    if (bar?.date !== date || tradedHistoryRows([bar]).bars.length !== 1) {
+      archivedTradeContradictions.push(date);
+      continue;
+    }
+    reviewBars.push(bar);
+    recoveredArchiveDates.push(date);
+  }
   const analysis = historyCoverage({
-    archive: { rows: checked.bars.filter(row => expected.has(row.date)) }, identity,
+    archive: { rows: reviewBars }, identity,
     statuses, sessions, start, cutoff: end,
   });
   const conflicts = [...new Set([
     ...checked.conflicts.map(row => row.date),
     ...analysis.coverage.statusConflicts.map(row => row.date),
+    ...archivedTradeContradictions,
   ])].sort();
   const unresolved = new Set([...analysis.unverified, ...conflicts]);
   const missing = analysis.missing.filter(date => !unresolved.has(date));
   const noTrades = analysis.noTrades.filter(date => !unresolved.has(date));
   const referenceOnlyDates = [...new Set(within.filter(row => row.volume === 0 && row.open === null &&
     row.high === null && row.low === null && row.close > 0 && missing.includes(row.date)).map(row => row.date))].sort();
-  const reportedDates = new Set(within.map(row => row.date));
   const absentSourceDates = missing.filter(date => !reportedDates.has(date));
   const coveredWithoutTrade = new Set([...missing, ...noTrades, ...unresolved]);
   const observed = sessions.filter(date => !coveredWithoutTrade.has(date)).length;
   return { status: missing.length || unresolved.size || offCalendar.length ? 'REVIEW_INCOMPLETE' : 'WINDOW_COVERED',
-    assessedSessions: sessions.length, observations: observed, confirmedArchiveMatches: analysis.coverage.confirmedArchiveDays,
+    assessedSessions: sessions.length, observations: observed, confirmedArchiveMatches: analysis.coverage.confirmedArchiveDays - recoveredArchiveDates.length,
+    ...(recoveredArchiveDates.length ? { recoveredArchiveDates: recoveredArchiveDates.sort() } : {}),
     noTradeDates: noTrades, unresolvedDates: [...unresolved].sort(), missingSessions: missing,
     conflictDates: conflicts, offCalendarDates: offCalendar, referenceOnlyDates, absentSourceDates };
 }
@@ -156,7 +181,7 @@ export async function reviewCandidateRefresh({ officialDir, retainedDir, end, no
     const counts = {};
     for (const row of rows) counts[row.status] = (counts[row.status] ?? 0) + 1;
     const fields = ['assessedSessions', 'observations', 'confirmedArchiveMatches', 'noTradeDates',
-      'missingSessions', 'referenceOnlyDates', 'unresolvedDates', 'conflictDates'];
+      'missingSessions', 'referenceOnlyDates', 'unresolvedDates', 'conflictDates', 'recoveredArchiveDates'];
     const sessionTotals = Object.fromEntries(fields.map(field => [field, rows.reduce((total, row) =>
       total + (Array.isArray(row[field]) ? row[field].length : row[field] ?? 0), 0)]));
     results.push({ market, catalogSha256, retainedAssessmentSha256: hash(priorRaw), dailySnapshotSha256: hash(dailyRaw),

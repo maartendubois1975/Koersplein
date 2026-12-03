@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_DIRECT_OVERLAP_RECHECK",
+  "publicationApproved": false,
+  "evidence": [
+    {
+      "symbol": "CGF",
+      "isin": "IT0005618043",
+      "mic": "EXGM",
+      "currency": "EUR",
+      "cutoff": "2026-12-02",
+      "anchorDate": "2026-10-05",
+      "retainedProvider": "yahoo-chart",
+      "retainedSourceUrl": "https://koersplein.maarten-dubois1975.workers.dev/api/history/IT0005618043",
+      "retainedSha256": "7e802ba0e1c31cbc8d5b5773ba6900adce09caaad4f339020129e9f05307db41",
+      "officialHistoryUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005618043-EXGM",
+      "officialHistorySha256": "9d2c654947a896e9f803530aa5aa6480a2fae834d040eab6bff5d3dbb78d1e7f",
+      "officialQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005618043-EXGM",
+      "officialQuoteSha256": "b217bec7f2a9f61342d3ccd4a0901b863664a3f1ad2ea2164467fc162951efb3",
+      "exchangeLastTradeDate": "2026-12-02",
+      "exchangeValuationDate": "2026-12-02",
+      "currentTradingState": "CLO",
+      "earlierComparableSessions": 0,
+      "overlappingDifferences": [
+        {
+          "date": "2026-10-05",
+          "fields": [
+            "open",
+            "low"
+          ]
+        }
+      ],
+      "conflictingSourceDates": [],
+      "laterCompleteTradeRows": 12,
+      "laterReferenceOnlyRows": 30,
+      "firstReferenceOnly": "2026-10-06",
+      "lastReferenceOnly": "2026-11-16",
+      "decision": "HOLD_SOURCE_CONFLICT"
+    },
+    {
+      "symbol": "CREG",
+      "isin": "IT0005408593",
+      "mic": "EXGM",
+      "currency": "EUR",
+      "cutoff": "2026-12-02",
+      "anchorDate": "2026-02-27",
+      "retainedProvider": "yahoo-chart",
+      "retainedSourceUrl": "https://koersplein.maarten-dubois1975.workers.dev/api/history/IT0005408593",
+      "retainedSha256": "9bc259a746c239f26c2b2a3fb0450343c30af046f57b100c645908b403af3bbf",
+      "officialHistoryUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005408593-EXGM",
+      "officialHistorySha256": "2ee44ff0a8459b5a5eb2eaead02021bc7c77ebb7e8d279ad464fbad9c953ea31",
+      "officialQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005408593-EXGM",
+      "officialQuoteSha256": "88e832eda6ed84493027c919ea63477bbc135379e6a3a1097bed67c57bb53966",
+      "exchangeLastTradeDate": "2026-02-27",
+      "exchangeValuationDate": "2026-12-02",
+      "currentTradingState": "CLO",
+      "earlierComparableSessions": 1,
+      "overlappingDifferences": [],
+      "conflictingSourceDates": [],
+      "laterCompleteTradeRows": 0,
+      "laterReferenceOnlyRows": 195,
+      "firstReferenceOnly": "2026-03-02",
+      "lastReferenceOnly": "2026-12-02",
+      "decision": "REFERENCE_ROWS_NOT_INDEPENDENT_SESSION_PROOF"
+    },
+    {
+      "symbol": "GAIN",
+      "isin": "IT0005672461",
+      "mic": "EXGM",
+      "currency": "EUR",
+      "cutoff": "2026-12-02",
+      "anchorDate": "2026-02-03",
+      "retainedProvider": "yahoo-chart",
+      "retainedSourceUrl": "https://koersplein.maarten-dubois1975.workers.dev/api/history/IT0005672461",
+      "retainedSha256": "6ff1d264ae90b0cf5772b152cf5e5552a1fce6370dbbc1570ede3a5d091b56ae",
+      "officialHistoryUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005672461-EXGM",
+      "officialHistorySha256": "f512bfdf640d3e07219948c0bae2bdfe53a84e23aa305dff0eef4eaadfa76181",
+      "officialQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005672461-EXGM",
+      "officialQuoteSha256": "21f6340dbfb86a74856d06b19ec51493fa82d947068721fabbf2ed601c76e262",
+      "exchangeLastTradeDate": "2026-02-03",
+      "exchangeValuationDate": "2026-12-02",
+      "currentTradingState": "CLO",
+      "earlierComparableSessions": 0,
+      "overlappingDifferences": [],
+      "conflictingSourceDates": [],
+      "laterCompleteTradeRows": 0,
+      "laterReferenceOnlyRows": 213,
+      "firstReferenceOnly": "2026-02-04",
+      "lastReferenceOnly": "2026-12-02",
+      "decision": "REFERENCE_ROWS_NOT_INDEPENDENT_SESSION_PROOF"
+    },
+    {
+      "symbol": "NOD",
+      "isin": "NO0003055501",
+      "mic": "XOSL",
+      "currency": "NOK",
+      "cutoff": "2026-12-02",
+      "anchorDate": "2026-10-26",
+      "retainedProvider": "euronext-live",
+      "retainedSourceUrl": "https://koersplein.maarten-dubois1975.workers.dev/api/history/XOSL:NO0003055501",
+      "retainedSha256": "06fc86de9f096503e0e86e360be60905c76a79f41cf4c5908816a10b28b20ea7",
+      "officialHistoryUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0003055501-XOSL",
+      "officialHistorySha256": "4d326c4d62dfddca526fae6c3442a51ec3edad811558395eaa490723621c93dd",
+      "officialQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/NO0003055501-XOSL",
+      "officialQuoteSha256": "fa086fc48164cd94aa85b6c5d32b7249c8472d91721228c6da22fb58c578b028",
+      "exchangeLastTradeDate": "2026-12-02",
+      "exchangeValuationDate": "2026-12-02",
+      "currentTradingState": "CLO",
+      "earlierComparableSessions": 10,
+      "overlappingDifferences": [
+        {
+          "date": "2026-10-13",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "fields": [
+            "high",
+            "close",
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-20",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-21",
+          "fields": [
+            "high",
+            "close",
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "fields": [
+            "volume"
+          ]
+        }
+      ],
+      "conflictingSourceDates": [],
+      "laterCompleteTradeRows": 27,
+      "laterReferenceOnlyRows": 0,
+      "decision": "HOLD_SOURCE_CONFLICT"
+    },
+    {
+      "symbol": "SCATC",
+      "isin": "NO0010715139",
+      "mic": "XOSL",
+      "currency": "NOK",
+      "cutoff": "2026-12-02",
+      "anchorDate": "2026-10-26",
+      "retainedProvider": "euronext-live",
+      "retainedSourceUrl": "https://koersplein.maarten-dubois1975.workers.dev/api/history/XOSL:NO0010715139",
+      "retainedSha256": "3f504095c1cdbba76240cfd3df84d606b6849450746cb1767bc96d6b30bbca63",
+      "officialHistoryUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010715139-XOSL",
+      "officialHistorySha256": "548ef4ffec287e027d59a0c30c4efb685406bdfc3a156eff4073270f28912204",
+      "officialQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/NO0010715139-XOSL",
+      "officialQuoteSha256": "0d1a69a0ebadf1637b382224eee6e3cb5c916a843a9beb05c35bc063ab531008",
+      "exchangeLastTradeDate": "2026-12-02",
+      "exchangeValuationDate": "2026-12-02",
+      "currentTradingState": "CLO",
+      "earlierComparableSessions": 10,
+      "overlappingDifferences": [
+        {
+          "date": "2026-10-19",
+          "fields": [
+            "low",
+            "close",
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-20",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-21",
+          "fields": [
+            "high",
+            "close",
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "fields": [
+            "volume"
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "fields": [
+            "volume"
+          ]
+        }
+      ],
+      "conflictingSourceDates": [],
+      "laterCompleteTradeRows": 27,
+      "laterReferenceOnlyRows": 0,
+      "decision": "HOLD_SOURCE_CONFLICT"
+    },
+    {
+      "symbol": "UBA",
+      "isin": "IT0005628158",
+      "mic": "EXGM",
+      "currency": "EUR",
+      "cutoff": "2026-12-02",
+      "anchorDate": "2026-10-21",
+      "retainedProvider": "yahoo-chart",
+      "retainedSourceUrl": "https://koersplein.maarten-dubois1975.workers.dev/api/history/IT0005628158",
+      "retainedSha256": "fcbe2660e14eda91dcd81e0425123963178f13f6fa39ee5d3018699fffd9be29",
+      "officialHistoryUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005628158-EXGM",
+      "officialHistorySha256": "59ab47bedbaa1c14db0a9936bf9e22f6c24315f28a061ab5d2b0a1ddbc665591",
+      "officialQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005628158-EXGM",
+      "officialQuoteSha256": "7cce589d2bb19841438f2bc819473937f26a9947aa663cb13a1d632dacd8ae7b",
+      "exchangeLastTradeDate": "2026-12-02",
+      "exchangeValuationDate": "2026-12-02",
+      "currentTradingState": "CLO",
+      "earlierComparableSessions": 8,
+      "overlappingDifferences": [
+        {
+          "date": "2026-10-21",
+          "fields": [
+            "close",
+            "volume"
+          ]
+        }
+      ],
+      "conflictingSourceDates": [],
+      "laterCompleteTradeRows": 21,
+      "laterReferenceOnlyRows": 9,
+      "firstReferenceOnly": "2026-10-22",
+      "lastReferenceOnly": "2026-11-27",
+      "decision": "HOLD_SOURCE_CONFLICT"
+    }
+  ]
+}
