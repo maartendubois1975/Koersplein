@@ -5,7 +5,7 @@
   "session": "2026-12-02",
   "companies": 244,
   "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
-  "sourceCommit": "93cd9de165f46dba90d8505b6d7dc069cff83031",
+  "sourceCommit": "60a3a8488713311cfe5889b6b988abd256ade711",
   "review": {
     "market": "XOSL",
     "session": "2026-12-02",
@@ -19,15 +19,66 @@
     "identityChecks": 244,
     "tapeRows": 112883,
     "provenance": {
-      "tapeZipSha256": "12e891f591a2d1d234d05bc3de83856eee7cd2b6447edf94af3fb51124010716",
+      "tapeZipSha256": "39996e24ea108e5c82edec076473af593338fbe7bc46f99181c68e62ff080116",
       "tapeCsvSha256": "cd6e2bf7053c0e04f7b48ee3833134198f979d4d925f0187002d4ab01f3b50e6",
-      "officialSha256": "ed4dad1ccd336b296968de8f649c462319c7f6f1cf458a653429d8afe953f3d2",
+      "officialSha256": "0fdf5e1915482f328f549f4be0c3ae204cdc1c036c3496e6ab0905e903008193",
       "entriesWithRawQuote": 244
     },
     "unresolved": [],
     "darkExtremeCorroborated": [],
     "otherSessionNotices": [],
     "cancelledTradeIds": [],
-    "tradeConflicts": []
+    "tradeConflicts": [],
+    "noTradeListings": [
+      {
+        "isin": "NO0004288200",
+        "mic": "XOSL",
+        "symbol": "GYL",
+        "lastTradeDate": "2026-11-27",
+        "quoteSha256": "067a6b8e3e98abd15563a3969a041123696c81933f9691e7fd5b76521b899796"
+      },
+      {
+        "isin": "NO0010810476",
+        "mic": "MERK",
+        "symbol": "BALT",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "73a6febefb2b51d775ef083296c993bfd579d0f81fc912588830400a924df2b2"
+      },
+      {
+        "isin": "NO0010892359",
+        "mic": "XOSL",
+        "symbol": "HYPRO",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "aacdf29aabd60617406ff6ffaa4df8ddbafd3abce012b099d772562cc7f01f86"
+      },
+      {
+        "isin": "NO0012885252",
+        "mic": "XOAS",
+        "symbol": "NORSE",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "6aba4eb842961a832fad3fc6140bf9e7badc956e2750308ae296db0ba73a9ab3"
+      },
+      {
+        "isin": "NO0013685750",
+        "mic": "MERK",
+        "symbol": "BSP",
+        "lastTradeDate": "2026-11-24",
+        "quoteSha256": "4ac9df6d9f78d8861149e0958a90b1bf1f90a01b8faaeeb10aee2fe6d23eb91e"
+      },
+      {
+        "isin": "NO0013696799",
+        "mic": "MERK",
+        "symbol": "HKY",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "2a5e84ca88ce596d5516b0808584ca29a3b7646c43eeea260ff0c59fbf70d3ac"
+      },
+      {
+        "isin": "SE0017486103",
+        "mic": "MERK",
+        "symbol": "INIFY",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "17eb15adeb5c2c04d719f846f196d355974a29246d0c813c2b1dce1cc1a817d2"
+      }
+    ]
   }
 }

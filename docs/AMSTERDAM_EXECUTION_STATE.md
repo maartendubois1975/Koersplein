@@ -2,37 +2,73 @@
 
 ## Actueel checkpoint — 3 december 2026
 
-Vers onderzoek en herstel van de historiebrug staan op de ontwikkelbranch.
-De zes opnieuw getoetste archiefresponsen kwamen exact overeen met de
-eerdere bronhashes. De hercontrole bevestigt vier conflicterende
-aansluitdagen, met bredere afwijkingen bij NOD en SCATC, en telt 87
-complete officiële rijen ná de betwiste aansluitdagen. Geen van die rijen
-is stilzwijgend aangehecht. Voor GAIN en CREG levert de huidige beursbron
-alleen latere referentierijen, geen onafhankelijke bevestiging van de 396
-eerder open sessies. Een ontbrekende beursrij kan nu wel worden aangevuld
-uit reeds onafhankelijk geverifieerd dagbewijs; tegenstrijdige rijen
-blijven geblokkeerd en worden apart geteld.
-[Bronbewijs, rechten en replay](../research/admission/2026-12-03/README.md).
+### Operationele gegevens en livegang
 
-De [dagworkflow van 2 december](https://github.com/maartendubois1975/Koersplein/actions/runs/46944881910)
-is geslaagd. De 705 bronnen zijn gearchiveerd op `abdd1e8`; de
-kandidaatdagreviews zijn opgeslagen op `683eabb`. Milaan heeft vier
-onbevestigde kandidaatstatussen, Oslo nul. Render meldt `683eabb` live;
-de projectverifier bevestigde `HISTORY_TEST_PASSED` en de hashes van de
-vijf openbare dagbestanden. Voor dit nieuwe onderzoek is geen extra
-Render-publicatie gestart. De toelatingsstatus van beide beurzen en
-de vijf operationele registers blijven ongewijzigd.
+De bestaande [dagworkflow](https://github.com/maartendubois1975/Koersplein/actions/runs/46944881910)
+is geslaagd. De 705 historische bronreeksen met 3.543.173 records staan in
+GitHub op `abdd1e8`. De kandidaatdagreviews uit die run staan op `683eabb`.
+De testsite draait sinds 05.31 uur Nederlandse tijd op exact `683eabb`.
+De bestaande projectverifier heeft daarna vijf dagbestandhashes en
+`HISTORY_TEST_PASSED` gecontroleerd. De live grafiekdekking bevestigde 792
+historiebestanden, waarvan 705 uit het GitHub-archief. De vijf beurzen
+publiceren 2 december voor 899 ondernemingen. 722 hadden handel, 171
+waren bevestigd zonder handel en zes bleven onbevestigd.
+[Livebewijs](../research/admission/2026-12-03/live-verification.json).
 
-De volledige lokale `npm test` en `npm run history:test` slaagden.
-`npm run audit:codebase` gaf nul fouten en de bestaande brondiversiteits-
-waarschuwing voor Oslo. De zes bronproeven zijn reproduceerbaar met de
-controle in het onderzoeksdossier.
+De bestaande workflow gaf zonder Render-sleutel `READY_FOR_RENDER_CONNECTOR`.
+De volledige regressie was `READY` voor de exacte livecommit. De pin op de
+bestaande testservice startte één build. De kandidaatwijzigingen hieronder
+staan op de ontwikkelbranch. De vijf operationele bedrijvenregisters en de
+bevroren voorspellingen blijven beschermd.
+
+### Kandidaatdata en historische aansluiting
+
+De [dagreview van Milaan](../research/admission/daily/2026-12-02/XMIL.json)
+bevestigt na herbeoordeling 306 verhandelde en 52 niet-verhandelde noteringen.
+Voor ISP en BAMI kwam het officiële dagvolume overeen met de gedateerde
+lijst van Borsa Italiana. Die lijst toont bij elk één transactie meer dan
+de vertraagde tape. OTO heeft twee transacties buiten het orderboek en
+geen volledige OHLC uit uitgevoerde orderboekhandel. ESIGM is de per
+1 december ingetrokken ESI-notering. De voortgezette, hernoemde notering
+heeft ISIN IT0005412298. De analyse begrenst de oude historie op 30 november
+en voegt de twee koersreeksen niet samen. De oude notering blijft als
+expliciete beëindigde identiteit zichtbaar in de bevroren onderzoeksselectie,
+zodat de eerder gearchiveerde resultaten reproduceerbaar blijven.
+[Beursbewijs](../research/admission/2026-12-03/milan-session-reconciliation.json) ·
+[Fusiebewijs en identiteiten](../research/admission/2026-12-03/esi-identity-transition.json).
+
+[Oslo](../research/admission/daily/2026-12-02/XOSL.json) heeft 237 verhandelde
+en zeven niet-verhandelde noteringen. De dagreviews bewaren voor alle 59
+bevestigde gevallen zonder handel de noteringsidentiteit, de laatst
+uitgevoerde handelsdatum en de quotehash. De historiecontrole hergebruikt
+nu zulke exacte dagbewijzen. Een later gemeld handelsbericht heropent
+uitsluitend de betrokken notering en uitvoeringsdag. De twee reviews zijn
+via de bestaande archiveringsroute verrijkt. GitHub bewaart status en
+bronhashes. Ruwe kandidaatkoersen en transacties blijven buiten de checkout.
+
+De [volledige historiecontrole tot 2 december](../research/admission/2026-12-03/candidate-history-bridge.json)
+verwerkte alle 604 onderzoeksidentiteiten. 594 hadden een oorspronkelijke
+reeks en een nieuwe beursrespons. Voor 390 sluit het onderzochte venster
+volledig aan, 200 hebben nog open sessies en vier hebben een afwijkende
+aansluitdag. Bij 590 overeenkomende aansluitdagen zijn 14.460 volledige
+OHLCV-waarnemingen beoordeeld, 189 sessies als geen handel bevestigd en
+1.938 open sessies geïdentificeerd. Drie aanvullende sessies blijven
+onbevestigd wegens een afzonderlijk dagonderzoek. Dit betreft technische
+dekking van het vervolgvenster. Publicatierechten en volledige
+noteringshistorie blijven open.
+
+De parallelle [gerichte bronhercontrole](../research/admission/2026-12-03/README.md)
+was reeds vastgelegd op `dc1efea` en is gecombineerd met dit blok. Zij
+bevestigt zestien betwiste overlapdagen over vier noteringen. Voor GAIN en
+CREG blijft bevestiging van 396 historische referentiesessies open. Borsa
+Italiana beschrijft voor hun professionele segment een dagelijkse veiling.
+Dat vormt geen bewijs van een historische handelsonderbreking of van de
+uitkomst per dag. [Beursreglement](https://www.borsaitaliana.it/azioni/mercati/negoziazioni/negoziazioni/negoziazioni.en.htm).
 
 Volgende onafhankelijke stap: zoek datumgebonden officiële controlegegevens
-voor de zestien betwiste overlapdagen over vier noteringen. Beoordeel daarna
-ook de vier afzonderlijke open Milanese dagstatussen van 2 december. Houd
-de routes voor historische datarechten en vertraagde transactiedata
-gescheiden; geen kandidaatkoersen publiceren zonder passend bewijs.
+voor de zestien betwiste overlapdagen en voer de ESI-wijziging gedateerd
+door in de actuele kandidaatselectie. Houd de oude registerversie
+beschikbaar voor herhaling van de eerder vastgelegde dagcontroles.
 
 ## Vorig checkpoint — 2 december 2026
 

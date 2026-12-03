@@ -5,54 +5,420 @@
   "session": "2026-12-02",
   "companies": 360,
   "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
-  "sourceCommit": "93cd9de165f46dba90d8505b6d7dc069cff83031",
+  "sourceCommit": "60a3a8488713311cfe5889b6b988abd256ade711",
   "review": {
     "market": "XMIL",
     "session": "2026-12-02",
     "status": "REVIEWED",
     "publicationApproved": false,
     "counts": {
-      "TRADED": 304,
+      "TRADED": 306,
       "NO_TRADES": 52,
-      "SESSION_UNVERIFIED": 4
+      "SESSION_UNVERIFIED": 2
     },
     "identityChecks": 360,
     "tapeRows": 179679,
     "provenance": {
-      "tapeZipSha256": "5ef0e5138e8d9aea50880cd41c15efa81ba009544fb507c3a32f68fe0f9911f9",
+      "tapeZipSha256": "f70c84e6ca7236505272e07dacfdcc7abdce91ad3183daa466abe79070e67fd3",
       "tapeCsvSha256": "7d2a2f8aa4d11f52f4e3af698e4142ea576f186b937ef553fc16fcfd1e349e10",
-      "officialSha256": "ecbc4c99c911574eac677b1bce857d90006e5cc46e104a3b273d61ef05f13e59",
+      "officialSha256": "e7fd2cc20cf970d4d55cc1ce8b63626b6cf130288d006325f9000e22eec0707d",
       "entriesWithRawQuote": 360
     },
     "unresolved": [
       {
-        "isin": "IT0000072618",
-        "mic": "MTAA",
-        "symbol": "ISP",
-        "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
-      },
-      {
-        "isin": "IT0005218380",
-        "mic": "MTAA",
-        "symbol": "BAMI",
-        "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
-      },
-      {
         "isin": "IT0005421885",
         "mic": "EXGM",
         "symbol": "ESIGM",
-        "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+        "reasonCode": "CANDIDATE_LISTING_RETIRED"
       },
       {
         "isin": "IT0005663361",
         "mic": "EXGM",
         "symbol": "OTO",
-        "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+        "reasonCode": "CANDIDATE_OFF_BOOK_ONLY_OHLC_UNAVAILABLE"
       }
     ],
     "darkExtremeCorroborated": [],
     "otherSessionNotices": [],
     "cancelledTradeIds": [],
-    "tradeConflicts": []
+    "tradeConflicts": [],
+    "exchangeCorroborated": [
+      {
+        "isin": "IT0000072618",
+        "mic": "MTAA",
+        "symbol": "ISP"
+      },
+      {
+        "isin": "IT0005218380",
+        "mic": "MTAA",
+        "symbol": "BAMI"
+      }
+    ],
+    "noTradeListings": [
+      {
+        "isin": "GRS802003004",
+        "mic": "EXGM",
+        "symbol": "NRST",
+        "lastTradeDate": "2026-11-27",
+        "quoteSha256": "57f1f9a38e422db5df603b8d53fbb22b1cc8287a38270954c64d94210f7320e8"
+      },
+      {
+        "isin": "IT0001017851",
+        "mic": "EXGM",
+        "symbol": "YRM",
+        "lastTradeDate": "2026-11-20",
+        "quoteSha256": "ba6e705a6055eda07aa787c343e4cc4386a8922f4ad6e68ff908ee57a5bed256"
+      },
+      {
+        "isin": "IT0001382024",
+        "mic": "MTAA",
+        "symbol": "AC5",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "3f10930cbd0bad62cbc6593e80c7f67acde38fc56fa394435aa91085d6fdfcca"
+      },
+      {
+        "isin": "IT0001469953",
+        "mic": "MTAA",
+        "symbol": "SFT",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "342b06359b1711718a99c1c7dd8fdb89cb131151a36c1aa779dd507b474eea4a"
+      },
+      {
+        "isin": "IT0004522162",
+        "mic": "EXGM",
+        "symbol": "LMG",
+        "lastTradeDate": "2026-11-27",
+        "quoteSha256": "e2995dbb64b46e3aacd4489d9c2d8d4bb3710c62ab2ee7d15d8760ede67a3e5d"
+      },
+      {
+        "isin": "IT0004587470",
+        "mic": "EXGM",
+        "symbol": "POPR",
+        "lastTradeDate": "2026-11-26",
+        "quoteSha256": "d42752ab98b63fdb956fb38471e799ac69fb51be2defe14f3f4fde585e72caa9"
+      },
+      {
+        "isin": "IT0004717200",
+        "mic": "EXGM",
+        "symbol": "VIM",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "dbb23c567e59f7426a2dcc5155eebecfb7c34e3fcd223d3376dcc0dc76f62456"
+      },
+      {
+        "isin": "IT0004779515",
+        "mic": "EXGM",
+        "symbol": "AMB",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "ade44e0af4efeff60abd0e23a55c483eade2fe686d356f4f08beac91bac211cc"
+      },
+      {
+        "isin": "IT0004818297",
+        "mic": "MTAA",
+        "symbol": "EUK",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "90ee0da0ff538137df0e1a3463eb86f3d4c081926815479bc42489450d55edbf"
+      },
+      {
+        "isin": "IT0005240046",
+        "mic": "EXGM",
+        "symbol": "TLS",
+        "lastTradeDate": "2026-11-13",
+        "quoteSha256": "c92d405e41b32b1c1c7dc1e72c670bf4b05504eb85cec51cb467e1df96141759"
+      },
+      {
+        "isin": "IT0005332595",
+        "mic": "EXGM",
+        "symbol": "GRAL",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "372753745a1f95fa46d333c6f961f5c67e223bfc25ecc994c9fe70aa8927e7ed"
+      },
+      {
+        "isin": "IT0005379406",
+        "mic": "EXGM",
+        "symbol": "COP",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "fb081aad2f53b91839c515b1ffe91433772d4076c535ef47c8bfe2196da453f5"
+      },
+      {
+        "isin": "IT0005380461",
+        "mic": "EXGM",
+        "symbol": "U24",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "9c67341486cb811a4d66158fb456e267589b7d0c7e7f8300720686e9aaf934e0"
+      },
+      {
+        "isin": "IT0005408593",
+        "mic": "EXGM",
+        "symbol": "CREG",
+        "lastTradeDate": "2026-02-27",
+        "quoteSha256": "2f38835bb995a864beff41ce4a1273c204731d953e26dd9497b0063edb6731ec"
+      },
+      {
+        "isin": "IT0005418204",
+        "mic": "EXGM",
+        "symbol": "RETI",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "bf17e2157e3db0551c7c0fbf0175c827170d0c04b41da7557fe4e90ce17d49c3"
+      },
+      {
+        "isin": "IT0005425050",
+        "mic": "EXGM",
+        "symbol": "TCM",
+        "lastTradeDate": "2026-11-27",
+        "quoteSha256": "f4247cb0244c8f68e120a6414b35ef8f98a34420fdce9516c9d874a59cae7a09"
+      },
+      {
+        "isin": "IT0005426215",
+        "mic": "EXGM",
+        "symbol": "CVG",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "4b1bab739427bb84286ab73f457f98b746569e221f4ba7274cb4a5c6e70843ba"
+      },
+      {
+        "isin": "IT0005427510",
+        "mic": "EXGM",
+        "symbol": "MTS",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "2fc69099221eccec7a88314bd233d2930fb038676b82a225e8234eea9380f60e"
+      },
+      {
+        "isin": "IT0005439085",
+        "mic": "MTAA",
+        "symbol": "TISG",
+        "lastTradeDate": "2026-11-02",
+        "quoteSha256": "7cda761b763e432c55865a7ebf31c59a276edb719f153d664786105c6db12a1c"
+      },
+      {
+        "isin": "IT0005450694",
+        "mic": "EXGM",
+        "symbol": "HQF",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "da218d6a7950de2391f428eb8f44b91f50b79bd83dd342e8ae77c0fd1ca71466"
+      },
+      {
+        "isin": "IT0005453003",
+        "mic": "EXGM",
+        "symbol": "GCOM",
+        "lastTradeDate": "2026-11-25",
+        "quoteSha256": "7769a25cb7cc236c5c8603663cfa35e8f006c118a793a588a16f4685bdbc6d10"
+      },
+      {
+        "isin": "IT0005466039",
+        "mic": "EXGM",
+        "symbol": "ALFO",
+        "lastTradeDate": "2026-11-23",
+        "quoteSha256": "023dd8cb2613ddb61df04476a160804f924db351d8589f2da6ee88c345afa6e4"
+      },
+      {
+        "isin": "IT0005468191",
+        "mic": "EXGM",
+        "symbol": "ESTM",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "46cf1dbe3d0a025d41e189f7ca2a039e609673b291618443c521fd07070468f1"
+      },
+      {
+        "isin": "IT0005468662",
+        "mic": "EXGM",
+        "symbol": "HZY",
+        "lastTradeDate": "2026-11-13",
+        "quoteSha256": "91210e93b7398bf0f827a3315d2234c6119d9be7bc278cd4348069f782a7cc66"
+      },
+      {
+        "isin": "IT0005469371",
+        "mic": "EXGM",
+        "symbol": "ICC",
+        "lastTradeDate": "2026-11-25",
+        "quoteSha256": "3e4ede5c8c7dfefac149c1000f62f5f79ea3ec34cabd927c7c8c408754e89d19"
+      },
+      {
+        "isin": "IT0005497885",
+        "mic": "EXGM",
+        "symbol": "ERFO",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "5f3291b5020636c79bb6f095732b5325ef66e21d317a78fa19b2f142db00d2f5"
+      },
+      {
+        "isin": "IT0005497893",
+        "mic": "EXGM",
+        "symbol": "S3D",
+        "lastTradeDate": "2026-09-29",
+        "quoteSha256": "a44d3cd029d5a909d23a8e70790897a03fd86ec505d08f14a8d0fcfa92bea7bc"
+      },
+      {
+        "isin": "IT0005519837",
+        "mic": "EXGM",
+        "symbol": "EPRB",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "7752839ebc5c22fbbce0cdee5acc9a8c01ddcdd4870493874dc6f2d62c4eb3c7"
+      },
+      {
+        "isin": "IT0005521551",
+        "mic": "EXGM",
+        "symbol": "SAC",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "9f07ac5d8412f21febaed91c7e44d17800ef57ca3aa07c45ad46abaa38612a89"
+      },
+      {
+        "isin": "IT0005523839",
+        "mic": "EXGM",
+        "symbol": "DOT",
+        "lastTradeDate": "2026-09-03",
+        "quoteSha256": "98fa48a883b2776e0ed8f38519b35d5797f838bbd002650c6107f8dd42f47e78"
+      },
+      {
+        "isin": "IT0005525347",
+        "mic": "EXGM",
+        "symbol": "MGS",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "3f50d61a137678b38ed2d3dcff3b0bbd99d5feba0ae3130727f061097a489f70"
+      },
+      {
+        "isin": "IT0005528937",
+        "mic": "EXGM",
+        "symbol": "ART",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "431e07accf5f4618dc8ec39d1c17b5ba84d55780182da5e0852c087a550ebfd3"
+      },
+      {
+        "isin": "IT0005545238",
+        "mic": "EXGM",
+        "symbol": "PAG",
+        "lastTradeDate": "2026-11-27",
+        "quoteSha256": "b7e9bb668a0d3437e5ae6f28a13c21db9103d120dc109260f2242f641960ae5c"
+      },
+      {
+        "isin": "IT0005546319",
+        "mic": "EXGM",
+        "symbol": "PSQ",
+        "lastTradeDate": "2026-11-27",
+        "quoteSha256": "ad74c8005b6c95b6162c108eeb5ce19e6b04b0284787770aa9ba08f6856d0770"
+      },
+      {
+        "isin": "IT0005549255",
+        "mic": "EXGM",
+        "symbol": "IMD",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "21776f5763307bbdc74326f7f70343f6a532f190089229e542624e1db18974ab"
+      },
+      {
+        "isin": "IT0005554784",
+        "mic": "EXGM",
+        "symbol": "IVN",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "38d656b50ff9622737fc512796eb41c94ac8fdd0f9f4b2c19b27e2af2e4b453b"
+      },
+      {
+        "isin": "IT0005562183",
+        "mic": "EXGM",
+        "symbol": "EAV",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "fafc24af5191bd42aee0a6faac8b74071f7d322d37352707bf57abb6c8d978d0"
+      },
+      {
+        "isin": "IT0005568461",
+        "mic": "EXGM",
+        "symbol": "VARV",
+        "lastTradeDate": "2026-11-24",
+        "quoteSha256": "3e64031db72db8173e970cbcf6ff11d112fb06f0536471fa56fddee863f1c6df"
+      },
+      {
+        "isin": "IT0005568487",
+        "mic": "EXGM",
+        "symbol": "XHS",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "7330d119d9b6deb0f49d8dda758f5bd5f340879bcb3fb43a683e771dda652f5b"
+      },
+      {
+        "isin": "IT0005573123",
+        "mic": "EXGM",
+        "symbol": "SMN",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "ae356a2ab09d0dfc244ba11aba2b04ae112b141aa0c733bc650b0ffe48af8d4a"
+      },
+      {
+        "isin": "IT0005597411",
+        "mic": "EXGM",
+        "symbol": "SOGES",
+        "lastTradeDate": "2026-11-27",
+        "quoteSha256": "a33603d4126ea3892d066a4811b843b9f17ec17443a339e621aa14e05442b700"
+      },
+      {
+        "isin": "IT0005605701",
+        "mic": "EXGM",
+        "symbol": "NOVA",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "000229b15e1d86678158a527fc651524ee183c9688877853e4dd9b8de096d07c"
+      },
+      {
+        "isin": "IT0005627762",
+        "mic": "EXGM",
+        "symbol": "ELB",
+        "lastTradeDate": "2026-11-17",
+        "quoteSha256": "a3db754b0249686917e227862c7e8f9f884bca0f259d71ef7855fb4e74024712"
+      },
+      {
+        "isin": "IT0005651481",
+        "mic": "EXGM",
+        "symbol": "MTK",
+        "lastTradeDate": "2026-11-20",
+        "quoteSha256": "5b610b101c5a92054fdc0b12f9740425a5a95fe02079f39cf87ab5ddd08f4a49"
+      },
+      {
+        "isin": "IT0005652489",
+        "mic": "EXGM",
+        "symbol": "GMS",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "604caf95b980d18fa7fc3e11303df6c619573f2d1dbc3a9f97077de3fffd761e"
+      },
+      {
+        "isin": "IT0005659724",
+        "mic": "EXGM",
+        "symbol": "DDM",
+        "lastTradeDate": "2026-11-27",
+        "quoteSha256": "409a7de0f78f60d11d3a67061f268841c6f7c06b942e2520c81e20e73d885b3f"
+      },
+      {
+        "isin": "IT0005663429",
+        "mic": "EXGM",
+        "symbol": "RPTN",
+        "lastTradeDate": "2026-11-30",
+        "quoteSha256": "2aae0e83f9b003751a94f7118c948bf1f101780698bd9572258a7934f48ccc67"
+      },
+      {
+        "isin": "IT0005672461",
+        "mic": "EXGM",
+        "symbol": "GAIN",
+        "lastTradeDate": "2026-02-03",
+        "quoteSha256": "124272e3183551930edad2a2b79ab4cb97705f7fca47847ba0b91b2e492af2f8"
+      },
+      {
+        "isin": "IT0005683401",
+        "mic": "EXGM",
+        "symbol": "TLM",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "a7e53ed2726b66cbdc729d913c3192b0b64bf4c3290acdd1b62643207c4e6f85"
+      },
+      {
+        "isin": "IT0005716813",
+        "mic": "EXGM",
+        "symbol": "DPG",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "5b420e8ffc1028e526846655392a3cd0ce957c2a68099361129ade248ba2be93"
+      },
+      {
+        "isin": "IT0005720005",
+        "mic": "EXGM",
+        "symbol": "ETI",
+        "lastTradeDate": "2026-12-01",
+        "quoteSha256": "6546a2618f67e633d0b7ceb192d3d6083defc97261e1bcf9e1a657b7aaf861d8"
+      },
+      {
+        "isin": "IT0005733040",
+        "mic": "EXGM",
+        "symbol": "OMG",
+        "lastTradeDate": "2026-11-23",
+        "quoteSha256": "40bfd79b3cad3b977f6d37a156cc732c925eae47eeca8ebc5eb5c2dfab9de524"
+      }
+    ]
   }
 }
