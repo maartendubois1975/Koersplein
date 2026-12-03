@@ -1,4 +1,4 @@
-import {approvedMarkets,browserCatalog,browserMarkets,dailyRow,dailyHistoryPath,dailyState,dailyStateLabel,carriedDailyPrices,reviewedSessionClose,validSessionDate,listingForRequest,previousConfirmedBar,historyAvailability,historyAvailabilityText} from './daily-session-view.mjs';
+import {approvedMarkets,browserCatalog,browserMarkets,dailyRow,dailyHistoryPath,dailyState,dailyStateLabel,carriedDailyPrices,reviewedSessionClose,reviewedOpeningReference,validSessionDate,listingForRequest,previousConfirmedBar,historyAvailability,historyAvailabilityText} from './daily-session-view.mjs';
 import { renderHistoryChart, validateHistoryDocument, periodStartDate, mergeChartHistoryBars, tradedHistoryRows } from './chart.js';
 import { manifestResolver } from './market-week-core.mjs';
 import { assessPeriod, latestCloseChange } from './scripts/research/amsterdam-period-quality.mjs';
@@ -38,14 +38,16 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
  const lastConfirmed=previousConfirmedBar(currentState);
  const carried=carriedDailyPrices(currentState);
  const reviewed=reviewedSessionClose(currentState);
+ const referenceReview = reviewed && ['XAMS','XBRU','XPAR'].includes(market.mic) && currentState.date <= '2026-12-02'
+  ? reviewedOpeningReference(await load('data/approved-opening-reference-reviews.json').catch(()=>null),currentState,market.mic) : null;
  const dayPrice=value=>value.toLocaleString('nl-NL',{style:'currency',currency:share.currency||market.currency||'EUR',maximumFractionDigits:value<0.01?8:4});
  if(carried){
   detail.querySelector('.latest-price').innerHTML='<span>Opening / slot · '+esc(currentState.date)+'</span><strong>'+
    esc(dayPrice(carried.open))+' / '+esc(dayPrice(carried.close))+'</strong><small>'+
    esc(carried.label+(carried.previousDate?' · laatste handel '+carried.previousDate:''))+'</small>';
  }else if(reviewed){
-  detail.querySelector('.latest-price').innerHTML='<span>Opening / slot · '+esc(currentState.date)+'</span><strong>— / '+
-   esc(dayPrice(reviewed.close))+'</strong><small>'+esc(reviewed.label)+'</small>';
+  detail.querySelector('.latest-price').innerHTML='<span>Opening / slot · '+esc(currentState.date)+'</span><strong>'+ (referenceReview?esc(dayPrice(referenceReview.open)):'—') +' / '+
+   esc(dayPrice(reviewed.close))+'</strong><small>'+esc(referenceReview?referenceReview.label+' · '+reviewed.label.toLowerCase():reviewed.label)+'</small>';
  }else if(currentState&&!current){
   const savedClose=lastConfirmed?dayPrice(lastConfirmed.close):null;
   detail.querySelector('.latest-price').innerHTML='<span>Handelsdag '+esc(currentState.date)+' · '+esc(dailyStateLabel(currentState))+'</span>'+

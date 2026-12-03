@@ -92,6 +92,40 @@ export function reviewedSessionClose(state) {
  if (record.kind === 'OFFICIAL_CLOSING_VALUE' && Number.isFinite(record.volume) && record.volume > 0) return { close: record.close, label: 'Officiële slotwaarde' };
  return null;
 }
+// Historical display evidence is deliberately separate from executed
+// candles and from the archived assessment of whether trading took place.
+export function reviewedOpeningReference(reviews, state, market) {
+ if (reviews?.schemaVersion !== 1 || reviews.scope !== 'HISTORICAL_DISPLAY_REFERENCE_ONLY' ||
+     state?.sourceClose?.kind !== 'OFFICIAL_REFERENCE' || state.bar !== null) return null;
+ const official = reviewedSessionClose(state);
+ if (!official) return null;
+ const candidates = reviews.results?.[market]?.[state.date];
+ if (!Array.isArray(candidates)) return null;
+ const exact = candidates.filter(r => r?.isin === state.isin && r.mic === state.mic && r.symbol === state.symbol);
+ if (exact.length !== 1) return null;
+ const row = exact[0], digest = /^[a-f0-9]{64}$/;
+ if (row.date !== state.date || row.currency !== 'EUR' || !validSessionDate(row.previousSession) ||
+     row.previousSession >= row.date || row.openingReference !== official.close ||
+     row.officialSessionSourceSha256 !== state.sourceClose.sourceSha256 ||
+     ![row.officialSeriesSha256, row.officialQuoteSha256, row.observationSha256].every(value => digest.test(value ?? ''))) return null;
+ const fdbase = /^https:\/\/beurs\.fd\.nl\/noteringen\/\d+\/[a-z0-9-]+\/historie$/;
+ const fd = row.basis === 'OFFICIAL_PRIOR_CLOSE_CORROBORATED_BY_FD_ZERO_VOLUME' && market === 'XAMS' &&
+   fdbase.test(row.corroborationUrl) && digest.test(row.corroborationPageSha256 ?? '');
+ const dated = row.basis === 'OFFICIAL_PRIOR_CLOSE_CORROBORATED_BY_DATED_PUBLIC_REFERENCE' && market === 'XPAR' &&
+   row.corroborationUrl === 'https://www.abcbourse.com/cotation/' + state.symbol + 'p';
+ const segment = { XAMS:'ams', XBRU:'ebr', XPAR:'epa' }[market];
+ const auditedProvider = row.basis === 'OFFICIAL_PRIOR_CLOSE_CORROBORATED_BY_STOCKANALYSIS_ZERO_VOLUME' && segment &&
+   row.corroborationUrl === 'https://stockanalysis.com/quote/' + segment + '/' + state.symbol + '/history/' &&
+   digest.test(row.corroborationPageSha256 ?? '') && digest.test(row.corroborationIdentitySha256 ?? '');
+ const zone = row.basis === 'OFFICIAL_PRIOR_CLOSE_CORROBORATED_BY_ZONEBOURSE_ZERO_VOLUME' &&
+   ((market === 'XBRU' && state.isin === 'BE0974502347' && row.corroborationUrl === 'https://www.zonebourse.com/cours/action/FLORIDIENNE-S-A-203801159/') ||
+    (market === 'XPAR' && state.isin === 'FR001401B5X2' && row.corroborationUrl === 'https://ch.zonebourse.com/cours/action/ACHETER-LOUER-FR-SA-56392/') ||
+    (market === 'XPAR' && state.isin === 'FR001401BA75' && row.corroborationUrl === 'https://au.marketscreener.com/quote/stock/AGROGENERATION-6029503/quotes/'));
+ if (!fd && !dated && !auditedProvider && !zone) return null;
+ return { open: row.openingReference, label: 'Overgenomen openingsreferentie',
+          sourceUrl: row.corroborationUrl };
+}
+
 export function dailyRow(snapshot,share,mic){
  if(!share||!validSessionDate(snapshot?.session)||snapshot.market!==mic)return null;
  const identity=listingIdentity(share,mic,snapshot.session);

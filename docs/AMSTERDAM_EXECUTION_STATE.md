@@ -2,6 +2,40 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Historische openingsreferenties: 100 extra waarden uit broncontrole
+
+In het bestaande 14-daagse archief zijn 100 aanvullende openingsreferenties
+beschikbaar voor de datumkiezer: Amsterdam 3, Brussel 21, Parijs 76.
+[Aanvullend dagbewijs](../data/approved-opening-reference-reviews.json).
+Euronext leverde voor ieder geval de bronreferentie bij sluiting, expliciet
+nul volume en geen uitgevoerde open/hoog/laag, plus een gelijk officieel
+slot of waarderingsslot voor de direct voorafgaande open sessie. De
+identiteit is op ISIN, markt en ticker gecontroleerd. De waarden zijn
+afzonderlijk vergeleken met gedateerde openbare gegevens van het FD
+(Infront), Stock Analysis, ABC Bourse of Zonebourse.
+
+Het overzicht toont **‘overgenomen openingsreferentie’**, niet een
+uitgevoerde openingskoers. Geen herclassificatie van historische
+handelsstatus, geen wijziging in oorspronkelijke dagbestanden,
+handelscandles, grafieken of modelinvoer. De werkelijke waarden komen
+uit het bestaande Euronext-spoor; losse bronlinks en hashes onderbouwen
+de kruiscontrole. De gegevensreeksen van de tweede bron zijn niet
+overgenomen. De exacte testpublicatiecontrole verifieert ook de hash
+van het aanvullende bestand.
+
+Met referenties zijn nu **48 van 62** beursdagbestanden volledig
+weergegeven: Amsterdam 14/14, Brussel 14/14, Parijs 1/14, Dublin 9/10,
+Lissabon 10/10. Er blijven **16 openingswaarden** open: 15 Parijs en
+1 Dublin. In Parijs gaat het om 13 datums voor Glass to Power (XMLI),
+de eerste dag bij de ISIN-wissel van Toosla en
+de positieve-volumezaak Artois (23 november). Dublin betreft SENUS
+(1 december, positief volume zonder beursopening). Houd de oudere
+alternatieve ISIN's en de nieuwe codes per datum gescheiden.
+Boursorama toont bij Glass to Power op 30 november nul als technische
+placeholder, niet een bevestigde opening. Het gevonden handelsbericht
+van Artois verklaart volume maar geeft geen openingsprijs of orderboek-
+tijd; de externe dagkaars is daarmee onvoldoende voor invoer.
+
 ### Parijs 2 december: alle 664 openings- en slotwaarden
 
 Vier Euronext Access-noteringen (MLSJA, MLHA2, MLIME en MLGL) hadden beide
