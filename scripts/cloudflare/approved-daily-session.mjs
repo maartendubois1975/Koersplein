@@ -34,6 +34,10 @@ export async function collectApprovedSession({market,session,now=new Date(),cata
   const {storageKey,...identity}=listingIdentity(share,market,session);
   if(confirmed.has(identity.isin)){results.push(confirmed.get(identity.isin));return;}
   const instrument={...share,...identity,officialIsin:identity.isin,ticker:identity.symbol,currency:share.currency||catalog.currency||'EUR'};
+  if(share.listingEnd&&session>=share.listingEnd.effectiveDate){
+   results.push({...identity,status:'NOT_LISTED',bar:null,evidence:{date:session,...share.listingEnd,verification:'OFFICIAL_DELISTING'}});
+   return;
+  }
   const event=identityEventAt(share.isin,session);
   if(event&&identity.isin!==event.newIsin){results.push({...identity,status:'SESSION_UNVERIFIED',bar:null,reasonCode:'IDENTITY_CHANGED',successorIsin:event.newIsin,effectiveDate:event.effectiveDate,error:'Successor series requires separate admission/price verification'});return;}
   if(!calendar.open){results.push({...identity,status:'MARKET_CLOSED',bar:null,evidence:{sourceUrl:calendar.sourceUrl,date:session,verification:'OFFICIAL_TRADING_CALENDAR'}});return;}

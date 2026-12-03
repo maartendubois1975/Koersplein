@@ -2,6 +2,27 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Gecorrigeerde noteringshistorie tot en met 2 december
+
+Vier ontbrekende Parijse handelsparen en twee slotreferenties zijn in de
+dagbestanden onder de opvolgende ISIN's opgenomen. Twaalf al bekende
+Parijse handelsdagen zijn opnieuw aan de beursbron getoetst en onder hun
+geldige ISIN ingedeeld. De oorspronkelijke rijen blijven in het
+dagbestand als bewijs bewaard. Europlasma op 2 december kreeg het
+officiële Euronext-volume, met het eerdere Yahoo-volume in het bewijs.
+
+OCI en Irish Continental Group hebben vanaf de officiële einddatums
+de status `NOT_LISTED` in twaalf bestaande dagregels. Deze vragen bij de
+dagcollector geen koersen meer op. Historische koersreeksen volgen de
+geldigheidsdatum van elk ISIN.
+
+Van 62 beursdagbestanden bevatten er nu 39 beide waarden voor alle
+actieve noteringen (Amsterdam 13, Brussel 7, Parijs 0, Dublin 9,
+Lissabon 10). Iedere overige actieve regel heeft een slotwaarde.
+De opening ontbreekt nog bij 120 regels, waarvan 95 in Parijs. Controleer
+voor die openingen alleen aanvullend handel- of referentiebewijs per beursdag.
+[Bronnen en telling](../research/admission/2026-12-03/approved-archive-listing-transitions.json).
+
 ### Aanvulling van opgeslagen beursdagen tot en met 2 december
 
 Het eigen dagarchief bevat 62 beursdagbestanden over 14 verschillende datums.

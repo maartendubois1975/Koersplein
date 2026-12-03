@@ -38,7 +38,11 @@ export function validateSnapshot(snapshot,catalog,market){
  for(const share of catalog.shares){
   const id=listingIdentity(share,market,snapshot.session),row=rows.get(id.isin);
   if(!row||row.symbol!==id.symbol||row.mic!==id.mic)throw Error('Session identity mismatch '+share.isin);
-  if(row.status==='TRADED'?!dailyRow(snapshot,share,market):!['SESSION_UNVERIFIED','NO_TRADES','MARKET_CLOSED'].includes(row.status)||row.bar!==null)throw Error('Invalid session evidence '+share.isin);
+  const delisted=Boolean(share.listingEnd&&snapshot.session>=share.listingEnd.effectiveDate);
+  if((row.status==='NOT_LISTED')!==delisted)throw Error('Invalid listing lifecycle '+share.isin);
+  if(row.status==='TRADED'?!dailyRow(snapshot,share,market):!['SESSION_UNVERIFIED','NO_TRADES','MARKET_CLOSED','NOT_LISTED'].includes(row.status)||row.bar!==null)throw Error('Invalid session evidence '+share.isin);
+  if(delisted&&(row.evidence?.date!==snapshot.session||row.evidence.verification!=='OFFICIAL_DELISTING'||row.evidence.sourceUrl!==share.listingEnd.sourceUrl||
+     row.evidence.effectiveDate!==share.listingEnd.effectiveDate||row.evidence.lastTradingDate!==share.listingEnd.lastTradingDate))throw Error('Missing delisting evidence '+share.isin);
  }
  return snapshot;
 }
@@ -74,7 +78,7 @@ async function archiveSessions({inputDir='research/output',dataDir='data',market
     if(retired.length)snap.retiredIdentityEvidence=retired;
     validateSnapshot(prior,catalog,market);
     const current=new Map(snap.results.map(r=>[r.isin,r]));
-    for(const old of prior.results)if(['TRADED','NO_TRADES','MARKET_CLOSED'].includes(old.status)){
+    for(const old of prior.results)if(['TRADED','NO_TRADES','MARKET_CLOSED','NOT_LISTED'].includes(old.status)){
      const next=current.get(old.isin);
      if(old.status!=='TRADED'&&next.status==='TRADED')report.conflicts.push({market,isin:old.isin,date:snap.session,code:'SESSION_STATUS_CONFLICT_PRESERVED',priorStatus:old.status,incomingStatus:next.status,incomingBar:next.bar});
      if(old.status==='TRADED'&&next.status==='TRADED'&&!sameObservation(next.bar,old.bar))report.conflicts.push({market,isin:old.isin,date:snap.session,code:'SESSION_CONFLICT_PRESERVED'});
@@ -107,7 +111,7 @@ async function archiveSessions({inputDir='research/output',dataDir='data',market
    for(const share of catalog.shares){
     const id=listingIdentity(share,market,snap.session),row=results.get(id.isin);
     delete row.lastConfirmedBar;
-    if(row.status==='TRADED')continue;
+    if(row.status==='TRADED'||row.status==='NOT_LISTED')continue;
     const doc=await readOptional(path.join(dataDir,'history',id.storageKey+'.json'));
     if(doc?.instrument?.isin!==id.isin||doc.instrument.mic!==id.mic||doc.instrument.symbol!==id.symbol||!Array.isArray(doc.bars))continue;
     for(const bar of doc.bars){

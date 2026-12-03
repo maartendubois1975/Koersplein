@@ -13,7 +13,7 @@
   "counts": {
     "TRADED": 14,
     "NO_TRADES": 1,
-    "SESSION_UNVERIFIED": 1
+    "NOT_LISTED": 1
   },
   "readOnly": true,
   "generatedAt": "2026-11-27T18:45:15.973Z",
@@ -257,20 +257,14 @@
       "mic": "XMSM",
       "symbol": "IR5B",
       "name": "Irish Continental Group",
-      "status": "SESSION_UNVERIFIED",
+      "status": "NOT_LISTED",
       "bar": null,
-      "reasonCode": "PROVIDER_DATA_UNAVAILABLE",
-      "evidence": null,
-      "officialError": null,
-      "error": "Alle providers faalden voor IE00BLP58571: euronext-live: Geen verhandelde Euronext koershistorie voor IE00BLP58571-XMSM; mislukte vensters: 0",
-      "lastConfirmedBar": {
-        "date": "2026-11-20",
-        "open": 7.96,
-        "high": 8,
-        "low": 7.96,
-        "close": 7.96,
-        "adjustedClose": null,
-        "volume": 21719
+      "evidence": {
+        "date": "2026-11-27",
+        "effectiveDate": "2026-11-23",
+        "lastTradingDate": "2026-11-20",
+        "sourceUrl": "https://www.globenewswire.com/news-release/2026/11/23/3408056/0/en/delisting-and-cancellation-of-trading-in-icg-units.html",
+        "verification": "OFFICIAL_DELISTING"
       }
     },
     {
@@ -328,5 +322,28 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BYTBXV33-XMSM"
     }
   ],
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "retiredIdentityEvidence": [
+    {
+      "isin": "IE00BLP58571",
+      "mic": "XMSM",
+      "symbol": "IR5B",
+      "name": "Irish Continental Group",
+      "status": "SESSION_UNVERIFIED",
+      "bar": null,
+      "reasonCode": "PROVIDER_DATA_UNAVAILABLE",
+      "evidence": null,
+      "officialError": null,
+      "error": "Alle providers faalden voor IE00BLP58571: euronext-live: Geen verhandelde Euronext koershistorie voor IE00BLP58571-XMSM; mislukte vensters: 0",
+      "lastConfirmedBar": {
+        "date": "2026-11-20",
+        "open": 7.96,
+        "high": 8,
+        "low": 7.96,
+        "close": 7.96,
+        "adjustedClose": null,
+        "volume": 21719
+      }
+    }
+  ]
 }

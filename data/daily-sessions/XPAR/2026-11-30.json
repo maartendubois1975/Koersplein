@@ -8472,25 +8472,6 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010609263-ALXP"
     },
     {
-      "isin": "FR0010641449",
-      "mic": "ALXP",
-      "symbol": "ALAGR",
-      "name": "AGROGENERATION",
-      "status": "TRADED",
-      "bar": {
-        "date": "2026-11-30",
-        "open": 3.799999952316284,
-        "high": 4.139999866485596,
-        "low": 3.7100000381469727,
-        "close": 3.7100000381469727,
-        "adjustedClose": 3.7100000381469727,
-        "volume": 393
-      },
-      "provider": "yahoo-chart",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALAGR.PA?period1=1795996800&period2=1796083199&interval=1d&events=div%2Csplits",
-      "officialError": null
-    },
-    {
       "isin": "FR0010654087",
       "mic": "ALXP",
       "symbol": "ALTXC",
@@ -13352,25 +13333,6 @@
       }
     },
     {
-      "isin": "FR0014011QJ8",
-      "mic": "ALXP",
-      "symbol": "ALEUP",
-      "name": "EUROPLASMA",
-      "status": "TRADED",
-      "bar": {
-        "date": "2026-11-30",
-        "open": 1.600000023841858,
-        "high": 1.7000000476837158,
-        "low": 1.440000057220459,
-        "close": 1.440000057220459,
-        "adjustedClose": 1.440000057220459,
-        "volume": 14526
-      },
-      "provider": "yahoo-chart",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALEUP.PA?period1=1795996800&period2=1796083199&interval=1d&events=div%2Csplits",
-      "officialError": null
-    },
-    {
       "isin": "FR0014011SJ4",
       "mic": "XMLI",
       "symbol": "MLPRE",
@@ -13731,6 +13693,36 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401B9V8-ALXP"
     },
     {
+      "isin": "FR001401BA75",
+      "mic": "ALXP",
+      "symbol": "ALAGR",
+      "name": "AGROGENERATION",
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BA75-ALXP",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-30",
+        "open": 3.8,
+        "high": 4.14,
+        "low": 3.71,
+        "close": 3.71,
+        "adjustedClose": null,
+        "volume": 393
+      },
+      "evidence": {
+        "date": "2026-11-30",
+        "mic": "ALXP",
+        "isin": "FR001401BA75",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BA75-ALXP",
+        "sourceSha256": "0453f2caead6b58ba14c0ceeebc4bc644f500d5b58059d4e2b4e10947c2f7b88",
+        "retrievedAt": "2026-12-03T05:36:19.824Z",
+        "sourceQuoteSha256": "e383d9d44de857977e469d3839c7e2267831f7b0578eb0129d05d9aa457f9b04",
+        "sourceQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401BA75-ALXP",
+        "verification": "OFFICIAL_UNADJUSTED_EXACT_DATED_TRADE"
+      }
+    },
+    {
       "isin": "FR001401BD72",
       "mic": "ALXP",
       "symbol": "ALN4",
@@ -13747,6 +13739,36 @@
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BD72-ALXP"
+    },
+    {
+      "isin": "FR001401BHQ6",
+      "mic": "ALXP",
+      "symbol": "ALEUP",
+      "name": "EUROPLASMA",
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BHQ6-ALXP",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-30",
+        "open": 1.6,
+        "high": 1.7,
+        "low": 1.44,
+        "close": 1.44,
+        "adjustedClose": null,
+        "volume": 14526
+      },
+      "evidence": {
+        "date": "2026-11-30",
+        "mic": "ALXP",
+        "isin": "FR001401BHQ6",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BHQ6-ALXP",
+        "sourceSha256": "f38afdbb3a9739216836c077f6af240e9c560c5ec60b39ad4d709312c0db9522",
+        "retrievedAt": "2026-12-03T05:36:19.873Z",
+        "sourceQuoteSha256": "e8990660967a74487756cfe45405d80d99025cb0198ee3cbb2e65dd08b9eac6f",
+        "sourceQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401BHQ6-ALXP",
+        "verification": "OFFICIAL_UNADJUSTED_EXACT_DATED_TRADE"
+      }
     },
     {
       "isin": "GA0000121459",
@@ -14500,5 +14522,45 @@
     "results": []
   },
   "archiveConflicts": [],
-  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z",
+  "retiredIdentityEvidence": [
+    {
+      "isin": "FR0010641449",
+      "mic": "ALXP",
+      "symbol": "ALAGR",
+      "name": "AGROGENERATION",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-30",
+        "open": 3.799999952316284,
+        "high": 4.139999866485596,
+        "low": 3.7100000381469727,
+        "close": 3.7100000381469727,
+        "adjustedClose": 3.7100000381469727,
+        "volume": 393
+      },
+      "provider": "yahoo-chart",
+      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALAGR.PA?period1=1795996800&period2=1796083199&interval=1d&events=div%2Csplits",
+      "officialError": null
+    },
+    {
+      "isin": "FR0014011QJ8",
+      "mic": "ALXP",
+      "symbol": "ALEUP",
+      "name": "EUROPLASMA",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-30",
+        "open": 1.600000023841858,
+        "high": 1.7000000476837158,
+        "low": 1.440000057220459,
+        "close": 1.440000057220459,
+        "adjustedClose": 1.440000057220459,
+        "volume": 14526
+      },
+      "provider": "yahoo-chart",
+      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALEUP.PA?period1=1795996800&period2=1796083199&interval=1d&events=div%2Csplits",
+      "officialError": null
+    }
+  ]
 }

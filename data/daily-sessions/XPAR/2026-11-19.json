@@ -11,9 +11,9 @@
     "sourceUrl": "https://www.euronext.com/en/trading/trading-hours-holidays"
   },
   "counts": {
-    "TRADED": 509,
+    "TRADED": 510,
     "NO_TRADES": 150,
-    "SESSION_UNVERIFIED": 5
+    "SESSION_UNVERIFIED": 4
   },
   "readOnly": true,
   "generatedAt": "2026-11-20T00:55:07.951Z",
@@ -12774,18 +12774,6 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0014005ZM5-ALXP"
     },
     {
-      "isin": "FR00140062B9",
-      "mic": "ALXP",
-      "symbol": "ALTOO",
-      "name": "TOOSLA",
-      "status": "SESSION_UNVERIFIED",
-      "bar": null,
-      "reasonCode": "IDENTITY_CHANGED",
-      "successorIsin": "FR001401B9V8",
-      "effectiveDate": "2026-11-17",
-      "error": "Successor series requires separate admission/price verification"
-    },
-    {
       "isin": "FR00140066X4",
       "mic": "ALXP",
       "symbol": "ALTHO",
@@ -14395,6 +14383,36 @@
       }
     },
     {
+      "isin": "FR001401B9V8",
+      "mic": "ALXP",
+      "symbol": "ALTOO",
+      "name": "TOOSLA",
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401B9V8-ALXP",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-19",
+        "open": 0.98,
+        "high": 1.185,
+        "low": 0.898,
+        "close": 0.898,
+        "adjustedClose": null,
+        "volume": 28588
+      },
+      "evidence": {
+        "date": "2026-11-19",
+        "mic": "ALXP",
+        "isin": "FR001401B9V8",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401B9V8-ALXP",
+        "sourceSha256": "234e0ed29dd8f316d0e650150d9b335f115b88d1b1a1976de768cc4d8f87ea30",
+        "retrievedAt": "2026-12-03T05:36:19.893Z",
+        "sourceQuoteSha256": "bdd55163c58fb50253eefc95f9c4df0c2a3c1c39fd0c06fb2025506ad212d508",
+        "sourceQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401B9V8-ALXP",
+        "verification": "OFFICIAL_UNADJUSTED_EXACT_DATED_TRADE"
+      }
+    },
+    {
       "isin": "FR001401BD72",
       "mic": "ALXP",
       "symbol": "ALN4",
@@ -15273,5 +15291,19 @@
     }
   ],
   "archiveConflicts": [],
-  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z",
+  "retiredIdentityEvidence": [
+    {
+      "isin": "FR00140062B9",
+      "mic": "ALXP",
+      "symbol": "ALTOO",
+      "name": "TOOSLA",
+      "status": "SESSION_UNVERIFIED",
+      "bar": null,
+      "reasonCode": "IDENTITY_CHANGED",
+      "successorIsin": "FR001401B9V8",
+      "effectiveDate": "2026-11-17",
+      "error": "Successor series requires separate admission/price verification"
+    }
+  ]
 }

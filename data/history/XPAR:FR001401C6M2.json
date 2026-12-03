@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "instrument": {
+    "isin": "FR001401C6M2",
+    "mic": "XPAR",
+    "symbol": "YOUNI",
+    "name": "YOUNITED FINANCIAL",
+    "currency": "EUR"
+  },
+  "provider": {
+    "name": "euronext-live",
+    "role": "verified-session-source",
+    "metadata": {
+      "priceBasis": "UNADJUSTED"
+    }
+  },
+  "coverage": {
+    "firstDate": "2026-12-01",
+    "lastDate": "2026-12-02",
+    "recordCount": 2,
+    "records": 2
+  },
+  "bars": [
+    {
+      "date": "2026-12-01",
+      "open": 5.2,
+      "high": 5.7,
+      "low": 5,
+      "close": 5,
+      "adjustedClose": null,
+      "volume": 32
+    },
+    {
+      "date": "2026-12-02",
+      "open": 5.05,
+      "high": 5.1,
+      "low": 4.8,
+      "close": 5,
+      "adjustedClose": null,
+      "volume": 67
+    }
+  ]
+}

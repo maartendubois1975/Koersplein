@@ -13,7 +13,7 @@
   "counts": {
     "TRADED": 76,
     "NO_TRADES": 3,
-    "SESSION_UNVERIFIED": 1
+    "NOT_LISTED": 1
   },
   "readOnly": true,
   "generatedAt": "2026-12-02T18:53:20.608Z",
@@ -869,20 +869,14 @@
       "mic": "XAMS",
       "symbol": "OCI",
       "name": "OCI",
-      "status": "SESSION_UNVERIFIED",
+      "status": "NOT_LISTED",
       "bar": null,
-      "reasonCode": "PROVIDER_DATA_UNAVAILABLE",
-      "evidence": null,
-      "officialError": null,
-      "error": "Alle providers faalden voor NL0010558797: euronext-live: Geen verhandelde Euronext koershistorie voor NL0010558797-XAMS; mislukte vensters: 0; yahoo-chart: Provider returned no daily bars",
-      "lastConfirmedBar": {
-        "date": "2026-11-26",
-        "open": 4,
-        "high": 4.232,
-        "low": 3.962,
-        "close": 4.142,
-        "adjustedClose": null,
-        "volume": 411438
+      "evidence": {
+        "date": "2026-12-02",
+        "effectiveDate": "2026-11-27",
+        "lastTradingDate": "2026-11-26",
+        "sourceUrl": "https://live.euronext.com/en/product/equities/NL0010558797-XAMS",
+        "verification": "OFFICIAL_DELISTING"
       }
     },
     {
@@ -1527,5 +1521,28 @@
     "remainingUnverified": 1,
     "results": []
   },
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "retiredIdentityEvidence": [
+    {
+      "isin": "NL0010558797",
+      "mic": "XAMS",
+      "symbol": "OCI",
+      "name": "OCI",
+      "status": "SESSION_UNVERIFIED",
+      "bar": null,
+      "reasonCode": "PROVIDER_DATA_UNAVAILABLE",
+      "evidence": null,
+      "officialError": null,
+      "error": "Alle providers faalden voor NL0010558797: euronext-live: Geen verhandelde Euronext koershistorie voor NL0010558797-XAMS; mislukte vensters: 0; yahoo-chart: Provider returned no daily bars",
+      "lastConfirmedBar": {
+        "date": "2026-11-26",
+        "open": 4,
+        "high": 4.232,
+        "low": 3.962,
+        "close": 4.142,
+        "adjustedClose": null,
+        "volume": 411438
+      }
+    }
+  ]
 }

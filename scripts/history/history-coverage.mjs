@@ -26,7 +26,7 @@ export function historyCoverage({ archive, legacy, identity, review, statuses, s
       incomplete.push(date); continue;
     }
     const stored = statuses.get(date);
-    if (stored?.status === 'NO_TRADES' || stored?.status === 'MARKET_CLOSED') {
+    if (stored?.status === 'NO_TRADES' || stored?.status === 'MARKET_CLOSED' || stored?.status === 'NOT_LISTED') {
       statusConflicts.push({ date, reason: 'STORED_CANDLE_CONTRADICTS_' + stored.status }); continue;
     }
     if (stored?.status === 'TRADED') {
@@ -39,7 +39,7 @@ export function historyCoverage({ archive, legacy, identity, review, statuses, s
     complete.set(date, selected);
   }
   const noTrades = [], unverified = [], unverifiedWithBar = [], missing = [];
-  const assessed = sessions.filter(date => start && date >= start && date <= cutoff);
+  const assessed = sessions.filter(date => start && date >= start && date <= cutoff && statuses.get(date)?.status !== 'NOT_LISTED');
   for (const date of assessed) {
     const status = statuses.get(date)?.status;
     if (status === 'NO_TRADES') noTrades.push(date);

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "instrument": {
+    "isin": "FR001401BHQ6",
+    "mic": "ALXP",
+    "symbol": "ALEUP",
+    "name": "EUROPLASMA",
+    "currency": "EUR"
+  },
+  "provider": {
+    "name": "euronext-live",
+    "role": "verified-session-source",
+    "metadata": {
+      "priceBasis": "UNADJUSTED"
+    }
+  },
+  "coverage": {
+    "firstDate": "2026-11-26",
+    "lastDate": "2026-12-02",
+    "recordCount": 5,
+    "records": 5
+  },
+  "bars": [
+    {
+      "date": "2026-11-26",
+      "open": 2.01,
+      "high": 2.19,
+      "low": 1.9,
+      "close": 2,
+      "adjustedClose": null,
+      "volume": 6993
+    },
+    {
+      "date": "2026-11-27",
+      "open": 1.8,
+      "high": 1.9,
+      "low": 1.7,
+      "close": 1.7,
+      "adjustedClose": null,
+      "volume": 2810
+    },
+    {
+      "date": "2026-11-30",
+      "open": 1.6,
+      "high": 1.7,
+      "low": 1.44,
+      "close": 1.44,
+      "adjustedClose": null,
+      "volume": 14526
+    },
+    {
+      "date": "2026-12-01",
+      "open": 1.31,
+      "high": 1.31,
+      "low": 1.18,
+      "close": 1.18,
+      "adjustedClose": null,
+      "volume": 23654
+    },
+    {
+      "date": "2026-12-02",
+      "open": 1.1,
+      "high": 1.2,
+      "low": 1.01,
+      "close": 1.02,
+      "adjustedClose": null,
+      "volume": 17325
+    }
+  ]
+}

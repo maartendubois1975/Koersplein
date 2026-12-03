@@ -8826,25 +8826,6 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010609263-ALXP"
     },
     {
-      "isin": "FR0010641449",
-      "mic": "ALXP",
-      "symbol": "ALAGR",
-      "name": "AGROGENERATION",
-      "status": "TRADED",
-      "bar": {
-        "date": "2026-11-24",
-        "open": 4.380000114440918,
-        "high": 4.599999904632568,
-        "low": 4.170000076293945,
-        "close": 4.199999809265137,
-        "adjustedClose": 4.199999809265137,
-        "volume": 164
-      },
-      "provider": "yahoo-chart",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALAGR.PA?period1=1795478400&period2=1795564799&interval=1d&events=div%2Csplits",
-      "officialError": null
-    },
-    {
       "isin": "FR0010654087",
       "mic": "ALXP",
       "symbol": "ALTXC",
@@ -14339,6 +14320,36 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401B9V8-ALXP"
     },
     {
+      "isin": "FR001401BA75",
+      "mic": "ALXP",
+      "symbol": "ALAGR",
+      "name": "AGROGENERATION",
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BA75-ALXP",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-24",
+        "open": 4.38,
+        "high": 4.6,
+        "low": 4.17,
+        "close": 4.2,
+        "adjustedClose": null,
+        "volume": 164
+      },
+      "evidence": {
+        "date": "2026-11-24",
+        "mic": "ALXP",
+        "isin": "FR001401BA75",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BA75-ALXP",
+        "sourceSha256": "0453f2caead6b58ba14c0ceeebc4bc644f500d5b58059d4e2b4e10947c2f7b88",
+        "retrievedAt": "2026-12-03T05:36:19.824Z",
+        "sourceQuoteSha256": "e383d9d44de857977e469d3839c7e2267831f7b0578eb0129d05d9aa457f9b04",
+        "sourceQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401BA75-ALXP",
+        "verification": "OFFICIAL_UNADJUSTED_EXACT_DATED_TRADE"
+      }
+    },
+    {
       "isin": "FR001401BD72",
       "mic": "ALXP",
       "symbol": "ALN4",
@@ -15169,5 +15180,26 @@
     }
   ],
   "archiveConflicts": [],
-  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z",
+  "retiredIdentityEvidence": [
+    {
+      "isin": "FR0010641449",
+      "mic": "ALXP",
+      "symbol": "ALAGR",
+      "name": "AGROGENERATION",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-24",
+        "open": 4.380000114440918,
+        "high": 4.599999904632568,
+        "low": 4.170000076293945,
+        "close": 4.199999809265137,
+        "adjustedClose": 4.199999809265137,
+        "volume": 164
+      },
+      "provider": "yahoo-chart",
+      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALAGR.PA?period1=1795478400&period2=1795564799&interval=1d&events=div%2Csplits",
+      "officialError": null
+    }
+  ]
 }

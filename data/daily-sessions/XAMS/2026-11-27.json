@@ -12,7 +12,8 @@
   },
   "counts": {
     "TRADED": 75,
-    "NO_TRADES": 5
+    "NO_TRADES": 4,
+    "NOT_LISTED": 1
   },
   "readOnly": true,
   "generatedAt": "2026-11-27T18:45:14.470Z",
@@ -886,35 +887,14 @@
       "mic": "XAMS",
       "symbol": "OCI",
       "name": "OCI",
-      "status": "NO_TRADES",
+      "status": "NOT_LISTED",
       "bar": null,
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0010558797-XAMS",
       "evidence": {
         "date": "2026-11-27",
-        "mic": "XAMS",
-        "isin": "NL0010558797",
-        "provider": "euronext-live",
-        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0010558797-XAMS",
-        "retrievedAt": "2026-11-27T18:45:21.453Z",
-        "lastTradeDate": "2026-11-26",
-        "status": "NO_TRADES",
-        "volume": 0,
-        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
-        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/NL0010558797-XAMS",
-        "quoteSha256": "0bd37969139e4236bd1a022c6a6750539eb351ea2e2e13623843ed02726bf850",
-        "stateObservedAt": "2026-11-27T18:45:21.889Z",
-        "currentTradingState": "CLO",
-        "currentHaltReason": null
-      },
-      "lastConfirmedBar": {
-        "date": "2026-11-26",
-        "open": 4,
-        "high": 4.232,
-        "low": 3.962,
-        "close": 4.142,
-        "adjustedClose": null,
-        "volume": 411438
+        "effectiveDate": "2026-11-27",
+        "lastTradingDate": "2026-11-26",
+        "sourceUrl": "https://live.euronext.com/en/product/equities/NL0010558797-XAMS",
+        "verification": "OFFICIAL_DELISTING"
       }
     },
     {
@@ -1548,5 +1528,43 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0015073TS8-XAMS"
     }
   ],
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "retiredIdentityEvidence": [
+    {
+      "isin": "NL0010558797",
+      "mic": "XAMS",
+      "symbol": "OCI",
+      "name": "OCI",
+      "status": "NO_TRADES",
+      "bar": null,
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0010558797-XAMS",
+      "evidence": {
+        "date": "2026-11-27",
+        "mic": "XAMS",
+        "isin": "NL0010558797",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0010558797-XAMS",
+        "retrievedAt": "2026-11-27T18:45:21.453Z",
+        "lastTradeDate": "2026-11-26",
+        "status": "NO_TRADES",
+        "volume": 0,
+        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
+        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/NL0010558797-XAMS",
+        "quoteSha256": "0bd37969139e4236bd1a022c6a6750539eb351ea2e2e13623843ed02726bf850",
+        "stateObservedAt": "2026-11-27T18:45:21.889Z",
+        "currentTradingState": "CLO",
+        "currentHaltReason": null
+      },
+      "lastConfirmedBar": {
+        "date": "2026-11-26",
+        "open": 4,
+        "high": 4.232,
+        "low": 3.962,
+        "close": 4.142,
+        "adjustedClose": null,
+        "volume": 411438
+      }
+    }
+  ]
 }

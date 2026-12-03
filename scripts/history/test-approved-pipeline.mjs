@@ -31,7 +31,10 @@ try{
   const session=existing.session,share=catalog.shares.find(s=>s.isin===traded.isin);
   const snapshot=await collectApprovedSession({market:catalog.mic,session,catalog,now:new Date(session+'T20:00:00Z'),official:async instrument=>instrument.isin===share.isin?{status:'TRADED',bar:traded.bar,provider:'real-committed-fixture'}:null,registry:{fetchDaily:async()=>{throw Error('Fixture source outage')}}});
   assert.equal(snapshot.results.length,companyContracts[catalog.mic].expectedCount);total+=snapshot.results.length;
-  assert.equal(snapshot.counts.TRADED,1);assert.equal(snapshot.counts.SESSION_UNVERIFIED,catalog.shares.length-1);
+  const retired=catalog.shares.filter(share=>share.listingEnd&&session>=share.listingEnd.effectiveDate);
+  assert.equal(snapshot.counts.TRADED,1);
+  assert.equal(snapshot.counts.NOT_LISTED??0,retired.length);
+  assert.equal(snapshot.counts.SESSION_UNVERIFIED,catalog.shares.length-1-retired.length);
   assert.deepEqual(dailyRow(snapshot,share,catalog.mic),traded.bar);
   await fs.writeFile(path.join(inputDir,'daily-session-'+catalog.mic+'.json'),JSON.stringify(snapshot));samples.push({catalog,share,bar:traded.bar,snapshot});
   assert.throws(()=>validateSnapshot({...snapshot,results:snapshot.results.slice(1)},catalog,catalog.mic),/register mismatch/);

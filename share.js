@@ -50,6 +50,7 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
   const savedClose=lastConfirmed?dayPrice(lastConfirmed.close):null;
   detail.querySelector('.latest-price').innerHTML='<span>Handelsdag '+esc(currentState.date)+' · '+esc(dailyStateLabel(currentState))+'</span>'+
    (lastConfirmed?'<strong>'+esc(savedClose)+'</strong><small>Laatst bevestigd slot · '+esc(lastConfirmed.date)+'</small>':
+    currentState.status==='NOT_LISTED'?'<small>Laatste beursdag '+esc(currentState.evidence.lastTradingDate)+'</small>':
     '<small>Geen bevestigde opening of slot voor deze dag</small>');
  }
  try{
@@ -97,7 +98,8 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
   if(h.coverage?.recordCount!=null&&h.coverage.records==null)h.coverage.records=h.coverage.recordCount;
   const validated=readBars(h,storageId);
   const executed=tradedHistoryRows(h.bars),dates=new Set(executed.bars.map(bar=>bar.date));
-  const bars=validated.filter(bar=>dates.has(bar.date));
+  const end=share.successorListing?.effectiveDate||share.listingEnd?.effectiveDate;
+  const bars=validated.filter(bar=>dates.has(bar.date)&&(!end||bar.date<end));
   if(!bars.length)throw Error('De opgeslagen reeks bevat geen complete handelsdagen met positief volume');
   const first=bars[0],last=bars.at(-1),currency=h.instrument?.currency||market.currency||'EUR';
   document.querySelector('#history-range').textContent=`${first.date} — ${last.date}`;renderHistoryChart(historyState,bars,{currency});
@@ -129,7 +131,7 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
   const delta=change.percent;
   const deltaText=delta===null?'—':new Intl.NumberFormat('nl-NL',{signDisplay:'always',minimumFractionDigits:2,maximumFractionDigits:2}).format(delta)+'%';
   const deltaColor=delta===null?'':delta>=0?'#3fc98c':'#ee6677';
-  if(!current&&!carried&&!reviewed&&(!lastConfirmed||last.date>lastConfirmed.date))detail.querySelector('.latest-price').innerHTML=`<span>${esc(share.historicalListing?'Historische notering':dailyStateLabel(currentState))} · ${esc(currentState?.date||'')}</span><span>Laatst opgeslagen slot</span><strong>${Number(last.close).toLocaleString('nl-NL',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2})}</strong><span style="color:${deltaColor};font-weight:700">${esc(deltaText)} t.o.v. vorig slot${lastDiscontinuity?' · koerssprong of historiegat niet geverifieerd':''}</span><small>${esc(last.date)} · historie vanaf ${esc(first.date)}</small>`;
+  if(currentState?.status!=='NOT_LISTED'&&!current&&!carried&&!reviewed&&(!lastConfirmed||last.date>lastConfirmed.date))detail.querySelector('.latest-price').innerHTML=`<span>${esc(share.historicalListing?'Historische notering':dailyStateLabel(currentState))} · ${esc(currentState?.date||'')}</span><span>Laatst opgeslagen slot</span><strong>${Number(last.close).toLocaleString('nl-NL',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2})}</strong><span style="color:${deltaColor};font-weight:700">${esc(deltaText)} t.o.v. vorig slot${lastDiscontinuity?' · koerssprong of historiegat niet geverifieerd':''}</span><small>${esc(last.date)} · historie vanaf ${esc(first.date)}</small>`;
  }catch(e){
   const availability=market.mic==='XPAR'
    ? await load('data/history-availability.json').catch(()=>null) : null;

@@ -12,13 +12,89 @@
       "policy": "QUARANTINE_OLD_IDENTITY_FROM_EFFECTIVE_DATE_NO_AUTOMATIC_PRICE_JOIN",
       "sources": [
         "https://www.toosla-bourse.com/informations-financieres/informations-reglementees?ID=ACTUS-0-100453",
-        "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401B9V8-ALXP"
+        "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401B9V8-ALXP",
+        "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401B9V8-ALXP"
       ],
-      "note": "Successor admission and three separate raw OHLC sessions (18\u201320 November) verified. Old series stays quarantined from 17 November; no automatic price join.",
+      "note": "Effective date here is the first trading session under the successor ISIN. Source observations stay within their verified listing.",
       "successorStatus": "VERIFIED_SUCCESSOR",
-      "successorVerifiedThrough": "2026-11-20",
-      "successorVerificationFile": "research/completion/2026-11-21/toosla-successor-verification.json",
-      "activeFromSession": "2026-11-20"
+      "successorVerifiedThrough": "2026-12-02",
+      "successorVerificationFile": "research/admission/2026-12-03/approved-archive-listing-transitions.json",
+      "activeFromSession": "2026-11-17"
+    },
+    {
+      "name": "AGROGENERATION",
+      "mic": "ALXP",
+      "symbol": "ALAGR",
+      "oldIsin": "FR0010641449",
+      "newIsin": "FR001401BA75",
+      "effectiveDate": "2026-11-23",
+      "oldSharesPerNewShare": 110,
+      "policy": "QUARANTINE_OLD_IDENTITY_FROM_EFFECTIVE_DATE_NO_AUTOMATIC_PRICE_JOIN",
+      "sources": [
+        "https://webdisclosure.fr/press-release/agrogeneration-epa-alagr-agrogeneration-announces-the-implementation-of-the-share-consolidation-AoTrqlLSKtn",
+        "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BA75-ALXP"
+      ],
+      "successorStatus": "VERIFIED_SUCCESSOR",
+      "successorVerifiedThrough": "2026-12-02",
+      "successorVerificationFile": "research/admission/2026-12-03/approved-archive-listing-transitions.json",
+      "activeFromSession": "2026-11-23",
+      "note": "Effective date here is the first trading session under the successor ISIN. Source observations stay within their verified listing."
+    },
+    {
+      "name": "EUROPLASMA",
+      "mic": "ALXP",
+      "symbol": "ALEUP",
+      "oldIsin": "FR0014011QJ8",
+      "newIsin": "FR001401BHQ6",
+      "effectiveDate": "2026-11-26",
+      "oldSharesPerNewShare": 10000,
+      "policy": "QUARANTINE_OLD_IDENTITY_FROM_EFFECTIVE_DATE_NO_AUTOMATIC_PRICE_JOIN",
+      "sources": [
+        "https://www.europlasma.com/wp-content/uploads/2017/08/20261125_Fin_regroupement-actions-vdef.pdf",
+        "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BHQ6-ALXP"
+      ],
+      "successorStatus": "VERIFIED_SUCCESSOR",
+      "successorVerifiedThrough": "2026-12-02",
+      "successorVerificationFile": "research/admission/2026-12-03/approved-archive-listing-transitions.json",
+      "activeFromSession": "2026-11-26",
+      "note": "Effective date here is the first trading session under the successor ISIN. Source observations stay within their verified listing."
+    },
+    {
+      "name": "YOUNITED FINANCIAL",
+      "mic": "XPAR",
+      "symbol": "YOUNI",
+      "oldIsin": "LU2999653251",
+      "newIsin": "FR001401C6M2",
+      "effectiveDate": "2026-12-01",
+      "oldSharesPerNewShare": 1,
+      "policy": "QUARANTINE_OLD_IDENTITY_FROM_EFFECTIVE_DATE_NO_AUTOMATIC_PRICE_JOIN",
+      "sources": [
+        "https://www.globenewswire.com/news-release/2026/11/26/3410983/0/en/younited-financial-s-a-announces-a-change-to-its-isin.html",
+        "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401C6M2-XPAR"
+      ],
+      "successorStatus": "VERIFIED_SUCCESSOR",
+      "successorVerifiedThrough": "2026-12-02",
+      "successorVerificationFile": "research/admission/2026-12-03/approved-archive-listing-transitions.json",
+      "activeFromSession": "2026-12-01",
+      "note": "Effective date here is the first trading session under the successor ISIN. Source observations stay within their verified listing."
+    },
+    {
+      "oldIsin": "NL0010558797",
+      "mic": "XAMS",
+      "symbol": "OCI",
+      "status": "DELISTED",
+      "effectiveDate": "2026-11-27",
+      "lastTradingDate": "2026-11-26",
+      "sourceUrl": "https://live.euronext.com/en/product/equities/NL0010558797-XAMS"
+    },
+    {
+      "oldIsin": "IE00BLP58571",
+      "mic": "XMSM",
+      "symbol": "IR5B",
+      "status": "DELISTED",
+      "effectiveDate": "2026-11-23",
+      "lastTradingDate": "2026-11-20",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/11/23/3408056/0/en/delisting-and-cancellation-of-trading-in-icg-units.html"
     }
   ]
 }

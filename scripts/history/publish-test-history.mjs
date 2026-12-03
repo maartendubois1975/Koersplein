@@ -36,7 +36,8 @@ export async function publishTestHistory({
   const requested = markets.filter(market => market.mic !== 'XAMS').flatMap(market =>
     market.shares.flatMap(share => {
       const current={share,market:market.mic,currency:share.currency || market.currency || 'EUR',canonicalOnly:market.canonicalHistoryOnly,identity:listingIdentity(share,market.mic)};
-      if(!share.currentListing)return [current];
+      if(!share.currentListing)return [{...current,historicalOnly:Boolean(share.listingEnd)}];
+      current.canonicalOnly=true;
       const previous={...share,currentListing:undefined};
       return [current,{share:previous,market:market.mic,currency:share.currency || market.currency || 'EUR',canonicalOnly:market.canonicalHistoryOnly,identity:listingIdentity(previous,market.mic),historicalOnly:true}];
     })
@@ -70,6 +71,15 @@ export async function publishTestHistory({
     return resolvers.get(mic);
   }
 
+  function listingHistory(document, isin) {
+    const end = identityEventAt(isin, document.coverage.lastDate)?.effectiveDate;
+    if (!end) return document;
+    const bars = document.bars.filter(bar => bar.date < end);
+    if (!bars.length) return null;
+    return { ...document, bars, coverage: { ...document.coverage,
+      firstDate: bars[0].date, lastDate: bars.at(-1).date, records: bars.length, recordCount: bars.length } };
+  }
+
   const stagedDir = await fs.mkdtemp(outputDir + '-');
   try {
     const results = [];
@@ -91,8 +101,7 @@ export async function publishTestHistory({
         }
         validateHistoryDocument(local, identity);
         if (currency && local.instrument.currency !== currency) throw Error('LOCAL_HISTORY_CURRENCY_MISMATCH');
-        if (local.coverage.lastDate > now.toISOString().slice(0, 10) ||
-            identityEventAt(isin, local.coverage.lastDate)) throw Error('LOCAL_HISTORY_IDENTITY_DATE_MISMATCH');
+        if (local.coverage.lastDate > now.toISOString().slice(0, 10)) throw Error('LOCAL_HISTORY_IDENTITY_DATE_MISMATCH');
         if (reviewed) {
           const proof = local.provider?.metadata;
           const source = sourceDocuments.get(reviewed.sourceUrl);
@@ -109,6 +118,8 @@ export async function publishTestHistory({
               original.bars[0].date !== reviewed.firstCompleteDate || original.bars.at(-1).date !== reviewed.lastCompleteDate ||
               matched.length !== kept.length) throw Error('RETAINED_PUBLICATION_COVERAGE_MISMATCH ' + storageKey);
         }
+        local = listingHistory(local, isin);
+        if (!local) { results.push({ ...row, status: 'NO_OBSERVATIONS_FOR_LISTING' }); return; }
         await fs.writeFile(join(stagedDir, storageKey + '.json'), JSON.stringify(local));
         results.push({ ...row, status: 'PUBLISHED', source: reviewed ? 'REVIEWED_RETAINED_ARCHIVE' : 'CANONICAL_ARCHIVE',
           records: local.coverage.records });
@@ -137,7 +148,7 @@ export async function publishTestHistory({
         validateHistoryDocument(document, { isin: storageId, mic, symbol });
         if (currency && document.instrument.currency !== currency) throw Error('HISTORY_CURRENCY_MISMATCH');
         const lastDate = document.coverage.lastDate;
-        if (lastDate > now.toISOString().slice(0, 10) || identityEventAt(isin, lastDate)) {
+        if (lastDate > now.toISOString().slice(0, 10)) {
           throw Error('HISTORY_DATE_OUTSIDE_APPROVED_IDENTITY');
         }
       } catch (error) {
@@ -146,6 +157,8 @@ export async function publishTestHistory({
         return;
       }
 
+      document = listingHistory(document, isin);
+      if (!document) { results.push({ ...row, status: 'NO_OBSERVATIONS_FOR_LISTING' }); return; }
       document.instrument.isin = isin;
       await fs.writeFile(join(stagedDir, storageKey + '.json'), JSON.stringify(document));
       results.push({ ...row, status: 'PUBLISHED', storageId, records: document.coverage.records,

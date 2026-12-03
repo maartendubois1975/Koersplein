@@ -101,12 +101,13 @@ async function loadDailyArchive(){
    : latest;
   if(snap.market!==market.mic||snap.results.length!==shares.length||snap.session!==(requested??latest.session))throw Error('Dagkoersbestand onvolledig');
   for(const share of shares){
-   const listing=share.previousListing??share;
+   const listing=share.previousListing?{...share.previousListing,currentListing:share.currentListing}:share;
    states.set(share,dailyState(snap,listing,market.mic));
    const bar=dailyRow(snap,listing,market.mic);
    if(bar)prices.set(share,{...bar,currency:share.currency||market.currency});
   }
-  q('#market-meta').textContent=market.mic+' · Handelsdatum '+snap.session+' · '+prices.size+'/'+shares.length+' bevestigde koersen · '+(snap.counts?.NO_TRADES||0)+' geen handel · '+(snap.counts?.SESSION_UNVERIFIED||0)+' niet bevestigd';
+  const inactive=snap.counts?.NOT_LISTED||0;
+  q('#market-meta').textContent=market.mic+' · Handelsdatum '+snap.session+' · '+prices.size+'/'+(shares.length-inactive)+' bevestigde koersen · '+(snap.counts?.NO_TRADES||0)+' geen handel · '+(snap.counts?.SESSION_UNVERIFIED||0)+' niet bevestigd'+(inactive?' · '+inactive+' beëindigde noteringen':'');
   render();
  }catch(error){
   sessionMissing=true;

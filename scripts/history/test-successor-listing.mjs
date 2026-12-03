@@ -4,7 +4,7 @@ import {listingIdentity,listingForRequest,dailyHistoryPath,browserCatalog} from 
 import {collectApprovedSession} from '../cloudflare/approved-daily-session.mjs';import {archiveApprovedSessions} from '../cloudflare/archive-approved-session.mjs';import {publishTestHistory} from './publish-test-history.mjs';
 const full=await loadCompanyCatalog('XPAR'),share=full.shares.find(s=>s.isin==='FR00140062B9'),catalog={...full,shares:[share]},successor=JSON.parse(await fs.readFile('data/history/ALXP:FR001401B9V8.json'));
 const targetBar=successor.bars.find(b=>b.date==='2026-11-20');assert(targetBar,'Exact successor session fixture must exist');
-assert.equal(full.shares.length,664);assert.equal(listingIdentity(share,'XPAR','2026-11-19').isin,share.isin);assert.equal(listingIdentity(share,'XPAR','2026-11-20').isin,successor.instrument.isin);
+assert.equal(full.shares.length,664);assert.equal(listingIdentity(share,'XPAR','2026-11-16').isin,share.isin);assert.equal(listingIdentity(share,'XPAR','2026-11-17').isin,successor.instrument.isin);
 assert.throws(()=>validateCompanyCatalog({...full,shares:full.shares.map(s=>s===share?{...s,currentListing:{...s.currentListing,isin:'FR0000000000'}}:s)}),/Unverified successor/);
 const load=async file=>JSON.parse(await fs.readFile(file));const browser=await browserCatalog('XPAR','',load),current=browser.shares.find(s=>s.companyIsin===share.isin);
 assert.equal(current.isin,successor.instrument.isin);assert.equal(current.companyIsin,share.isin);

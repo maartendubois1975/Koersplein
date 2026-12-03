@@ -28,8 +28,13 @@ export async function browserCatalog(mic,fallback,load){
 }
 export function catalogWithListingEvents(catalog,events){
  return {...catalog,shares:catalog.shares.map(share=>{
-  const event=events?.find(e=>e.oldIsin===share.isin&&e.successorStatus==='VERIFIED_SUCCESSOR');
-  if(!event)return share;
+  const event=events?.find(e=>e.oldIsin===share.isin);
+  if(event?.status==='DELISTED'){
+   if(!validSessionDate(event.effectiveDate)||!validSessionDate(event.lastTradingDate)||event.lastTradingDate>=event.effectiveDate||
+      event.mic!==(share.primaryMic||share.mic||catalog.mic)||event.symbol!==share.symbol||!event.sourceUrl)throw Error('Schrapping van notering niet geverifieerd');
+   return {...share,listingEnd:{effectiveDate:event.effectiveDate,lastTradingDate:event.lastTradingDate,sourceUrl:event.sourceUrl}};
+  }
+  if(event?.successorStatus!=='VERIFIED_SUCCESSOR')return share;
   if(!validSessionDate(event.activeFromSession)||event.activeFromSession<event.effectiveDate||event.activeFromSession>event.successorVerifiedThrough)throw Error('Opvolgende notering is niet volledig geverifieerd');
   return {...share,currentListing:{status:event.successorStatus,isin:event.newIsin,mic:event.mic,symbol:event.symbol,effectiveDate:event.effectiveDate,activeFromSession:event.activeFromSession}};
  })};
@@ -55,6 +60,7 @@ function validDailyBar(bar){
   bar.high>=Math.max(bar.open,bar.close)&&bar.low<=Math.min(bar.open,bar.close)&&bar.high>=bar.low;
 }
 export function previousConfirmedBar(state){
+ if(state?.status==='NOT_LISTED')return null;
  const bar=state?.lastConfirmedBar;
  return validDailyBar(bar)&&bar.date<state.date?bar:null;
 }
@@ -101,6 +107,7 @@ export function dailyStateLabel(row){
  if(row?.status==='TRADED')return 'Geldige koers';
  if(row?.status==='NO_TRADES')return 'Geen handel (officieel)';
  if(row?.status==='MARKET_CLOSED')return 'Beurs gesloten';
+ if(row?.status==='NOT_LISTED')return 'Notering beëindigd';
  if(row?.reasonCode==='IDENTITY_CHANGED')return 'ISIN gewijzigd — verificatie nodig';
  return 'Koers niet bevestigd';
 }

@@ -12,7 +12,8 @@
   },
   "counts": {
     "TRADED": 14,
-    "NO_TRADES": 2
+    "NO_TRADES": 1,
+    "NOT_LISTED": 1
   },
   "readOnly": true,
   "generatedAt": "2026-11-23T18:45:26.328Z",
@@ -262,41 +263,14 @@
       "mic": "XMSM",
       "symbol": "IR5B",
       "name": "Irish Continental Group",
-      "status": "NO_TRADES",
+      "status": "NOT_LISTED",
       "bar": null,
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BLP58571-XMSM",
       "evidence": {
         "date": "2026-11-23",
-        "mic": "XMSM",
-        "isin": "IE00BLP58571",
-        "provider": "euronext-live",
-        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BLP58571-XMSM",
-        "retrievedAt": "2026-11-23T18:45:28.393Z",
-        "lastTradeDate": "2026-11-20",
-        "status": "NO_TRADES",
-        "volume": 0,
-        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
-        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BLP58571-XMSM",
-        "quoteSha256": "a3a3e51a79c0dc3e999b4d2289eeb557129c137b5260176ffb5efa044660556d",
-        "stateObservedAt": "2026-11-23T18:45:28.848Z",
-        "currentTradingState": "CLO",
-        "currentHaltReason": null,
-        "referenceClose": 7.96,
-        "referenceRecovery": {
-          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BLP58571-XMSM",
-          "sourceSha256": "a3db16746dc0fba9e14e473d0228af71e3a322e421b9d93cb6e9b567252ab279",
-          "retrievedAt": "2026-12-03T05:23:13.077Z"
-        }
-      },
-      "lastConfirmedBar": {
-        "date": "2026-11-20",
-        "open": 7.96,
-        "high": 8,
-        "low": 7.96,
-        "close": 7.96,
-        "adjustedClose": null,
-        "volume": 21719
+        "effectiveDate": "2026-11-23",
+        "lastTradingDate": "2026-11-20",
+        "sourceUrl": "https://www.globenewswire.com/news-release/2026/11/23/3408056/0/en/delisting-and-cancellation-of-trading-in-icg-units.html",
+        "verification": "OFFICIAL_DELISTING"
       }
     },
     {
@@ -355,5 +329,49 @@
     }
   ],
   "archiveConflicts": [],
-  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z",
+  "retiredIdentityEvidence": [
+    {
+      "isin": "IE00BLP58571",
+      "mic": "XMSM",
+      "symbol": "IR5B",
+      "name": "Irish Continental Group",
+      "status": "NO_TRADES",
+      "bar": null,
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BLP58571-XMSM",
+      "evidence": {
+        "date": "2026-11-23",
+        "mic": "XMSM",
+        "isin": "IE00BLP58571",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BLP58571-XMSM",
+        "retrievedAt": "2026-11-23T18:45:28.393Z",
+        "lastTradeDate": "2026-11-20",
+        "status": "NO_TRADES",
+        "volume": 0,
+        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
+        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BLP58571-XMSM",
+        "quoteSha256": "a3a3e51a79c0dc3e999b4d2289eeb557129c137b5260176ffb5efa044660556d",
+        "stateObservedAt": "2026-11-23T18:45:28.848Z",
+        "currentTradingState": "CLO",
+        "currentHaltReason": null,
+        "referenceClose": 7.96,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BLP58571-XMSM",
+          "sourceSha256": "a3db16746dc0fba9e14e473d0228af71e3a322e421b9d93cb6e9b567252ab279",
+          "retrievedAt": "2026-12-03T05:23:13.077Z"
+        }
+      },
+      "lastConfirmedBar": {
+        "date": "2026-11-20",
+        "open": 7.96,
+        "high": 8,
+        "low": 7.96,
+        "close": 7.96,
+        "adjustedClose": null,
+        "volume": 21719
+      }
+    }
+  ]
 }

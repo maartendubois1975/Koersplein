@@ -13,7 +13,7 @@
   "counts": {
     "TRADED": 14,
     "NO_TRADES": 1,
-    "SESSION_UNVERIFIED": 1
+    "NOT_LISTED": 1
   },
   "readOnly": true,
   "generatedAt": "2026-11-25T18:45:15.087Z",
@@ -263,12 +263,15 @@
       "mic": "XMSM",
       "symbol": "IR5B",
       "name": "Irish Continental Group",
-      "status": "SESSION_UNVERIFIED",
+      "status": "NOT_LISTED",
       "bar": null,
-      "reasonCode": "PROVIDER_DATA_UNAVAILABLE",
-      "evidence": null,
-      "officialError": null,
-      "error": "Alle providers faalden voor IE00BLP58571: euronext-live: Geen verhandelde Euronext koershistorie voor IE00BLP58571-XMSM; mislukte vensters: 0"
+      "evidence": {
+        "date": "2026-11-25",
+        "effectiveDate": "2026-11-23",
+        "lastTradingDate": "2026-11-20",
+        "sourceUrl": "https://www.globenewswire.com/news-release/2026/11/23/3408056/0/en/delisting-and-cancellation-of-trading-in-icg-units.html",
+        "verification": "OFFICIAL_DELISTING"
+      }
     },
     {
       "isin": "IE00BWB8X525",
@@ -326,5 +329,19 @@
     }
   ],
   "archiveConflicts": [],
-  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z",
+  "retiredIdentityEvidence": [
+    {
+      "isin": "IE00BLP58571",
+      "mic": "XMSM",
+      "symbol": "IR5B",
+      "name": "Irish Continental Group",
+      "status": "SESSION_UNVERIFIED",
+      "bar": null,
+      "reasonCode": "PROVIDER_DATA_UNAVAILABLE",
+      "evidence": null,
+      "officialError": null,
+      "error": "Alle providers faalden voor IE00BLP58571: euronext-live: Geen verhandelde Euronext koershistorie voor IE00BLP58571-XMSM; mislukte vensters: 0"
+    }
+  ]
 }

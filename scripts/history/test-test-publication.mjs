@@ -45,7 +45,8 @@ try {
   const evidence = await publicationEvidence(options);
   assert.equal(evidence.status, 'READY', JSON.stringify(evidence.errors));
   assert.equal(evidence.markets.reduce((sum, market) => sum + market.companies, 0), 899);
-  assert.equal(evidence.markets.reduce((sum, market) => sum + (market.counts.SESSION_UNVERIFIED || 0), 0), 6);
+  assert.equal(evidence.markets.reduce((sum, market) => sum + (market.counts.SESSION_UNVERIFIED || 0), 0), 4);
+  assert.equal(evidence.markets.reduce((sum, market) => sum + (market.counts.NOT_LISTED || 0), 0), 2);
   await verifyPublicationEvidence(evidence, options);
   await assert.rejects(() => verifyPublicationEvidence(evidence, { ...options, commit: 'a'.repeat(40) }),
     /EVIDENCE_CHANGED commit/, 'A later software revision needs its own completed validation');

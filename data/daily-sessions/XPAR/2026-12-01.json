@@ -11,9 +11,9 @@
     "sourceUrl": "https://www.euronext.com/en/trading/trading-hours-holidays"
   },
   "counts": {
-    "TRADED": 502,
+    "TRADED": 503,
     "NO_TRADES": 157,
-    "SESSION_UNVERIFIED": 5
+    "SESSION_UNVERIFIED": 4
   },
   "readOnly": true,
   "generatedAt": "2026-12-01T18:51:44.056Z",
@@ -8688,25 +8688,6 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010609263-ALXP"
     },
     {
-      "isin": "FR0010641449",
-      "mic": "ALXP",
-      "symbol": "ALAGR",
-      "name": "AGROGENERATION",
-      "status": "TRADED",
-      "bar": {
-        "date": "2026-12-01",
-        "open": 3.7100000381469727,
-        "high": 3.7100000381469727,
-        "low": 3.7100000381469727,
-        "close": 3.7100000381469727,
-        "adjustedClose": 3.7100000381469727,
-        "volume": 67
-      },
-      "provider": "yahoo-chart",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALAGR.PA?period1=1796083200&period2=1796169599&interval=1d&events=div%2Csplits",
-      "officialError": null
-    },
-    {
       "isin": "FR0010654087",
       "mic": "ALXP",
       "symbol": "ALTXC",
@@ -13604,25 +13585,6 @@
       }
     },
     {
-      "isin": "FR0014011QJ8",
-      "mic": "ALXP",
-      "symbol": "ALEUP",
-      "name": "EUROPLASMA",
-      "status": "TRADED",
-      "bar": {
-        "date": "2026-12-01",
-        "open": 1.309999942779541,
-        "high": 1.309999942779541,
-        "low": 1.1799999475479126,
-        "close": 1.1799999475479126,
-        "adjustedClose": 1.1799999475479126,
-        "volume": 23654
-      },
-      "provider": "yahoo-chart",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALEUP.PA?period1=1796083200&period2=1796169599&interval=1d&events=div%2Csplits",
-      "officialError": null
-    },
-    {
       "isin": "FR0014011SJ4",
       "mic": "XMLI",
       "symbol": "MLPRE",
@@ -14019,6 +13981,36 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401B9V8-ALXP"
     },
     {
+      "isin": "FR001401BA75",
+      "mic": "ALXP",
+      "symbol": "ALAGR",
+      "name": "AGROGENERATION",
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BA75-ALXP",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-12-01",
+        "open": 3.71,
+        "high": 3.71,
+        "low": 3.71,
+        "close": 3.71,
+        "adjustedClose": null,
+        "volume": 67
+      },
+      "evidence": {
+        "date": "2026-12-01",
+        "mic": "ALXP",
+        "isin": "FR001401BA75",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BA75-ALXP",
+        "sourceSha256": "0453f2caead6b58ba14c0ceeebc4bc644f500d5b58059d4e2b4e10947c2f7b88",
+        "retrievedAt": "2026-12-03T05:36:19.824Z",
+        "sourceQuoteSha256": "e383d9d44de857977e469d3839c7e2267831f7b0578eb0129d05d9aa457f9b04",
+        "sourceQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401BA75-ALXP",
+        "verification": "OFFICIAL_UNADJUSTED_EXACT_DATED_TRADE"
+      }
+    },
+    {
       "isin": "FR001401BD72",
       "mic": "ALXP",
       "symbol": "ALN4",
@@ -14035,6 +14027,66 @@
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BD72-ALXP"
+    },
+    {
+      "isin": "FR001401BHQ6",
+      "mic": "ALXP",
+      "symbol": "ALEUP",
+      "name": "EUROPLASMA",
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BHQ6-ALXP",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-12-01",
+        "open": 1.31,
+        "high": 1.31,
+        "low": 1.18,
+        "close": 1.18,
+        "adjustedClose": null,
+        "volume": 23654
+      },
+      "evidence": {
+        "date": "2026-12-01",
+        "mic": "ALXP",
+        "isin": "FR001401BHQ6",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BHQ6-ALXP",
+        "sourceSha256": "f38afdbb3a9739216836c077f6af240e9c560c5ec60b39ad4d709312c0db9522",
+        "retrievedAt": "2026-12-03T05:36:19.873Z",
+        "sourceQuoteSha256": "e8990660967a74487756cfe45405d80d99025cb0198ee3cbb2e65dd08b9eac6f",
+        "sourceQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401BHQ6-ALXP",
+        "verification": "OFFICIAL_UNADJUSTED_EXACT_DATED_TRADE"
+      }
+    },
+    {
+      "isin": "FR001401C6M2",
+      "mic": "XPAR",
+      "symbol": "YOUNI",
+      "name": "YOUNITED FINANCIAL",
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401C6M2-XPAR",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-12-01",
+        "open": 5.2,
+        "high": 5.7,
+        "low": 5,
+        "close": 5,
+        "adjustedClose": null,
+        "volume": 32
+      },
+      "evidence": {
+        "date": "2026-12-01",
+        "mic": "XPAR",
+        "isin": "FR001401C6M2",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401C6M2-XPAR",
+        "sourceSha256": "489a4f1ff0ff213ee0ae9119be6c030e15c5dbdd646a7d5c8dcc63451db05365",
+        "retrievedAt": "2026-12-03T05:36:19.916Z",
+        "sourceQuoteSha256": "63438e44fe2c0b0cc3ce410f2fd8c1323414ec04ddf6f2a626f0ecd865f0df69",
+        "sourceQuoteUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401C6M2-XPAR",
+        "verification": "OFFICIAL_UNADJUSTED_EXACT_DATED_TRADE"
+      }
     },
     {
       "isin": "GA0000121459",
@@ -14452,27 +14504,6 @@
       }
     },
     {
-      "isin": "LU2999653251",
-      "mic": "XPAR",
-      "symbol": "YOUNI",
-      "name": "YOUNITED FINANCIAL",
-      "status": "SESSION_UNVERIFIED",
-      "bar": null,
-      "reasonCode": "PROVIDER_DATA_UNAVAILABLE",
-      "evidence": null,
-      "officialError": null,
-      "error": "Alle providers faalden voor LU2999653251: yahoo-chart: Provider returned no usable bars in requested range; euronext-live: Geen verhandelde Euronext koershistorie voor LU2999653251-XPAR; mislukte vensters: 0",
-      "lastConfirmedBar": {
-        "date": "2026-11-30",
-        "open": 5.3,
-        "high": 5.3,
-        "low": 4.8,
-        "close": 5.2,
-        "adjustedClose": null,
-        "volume": 352
-      }
-    },
-    {
       "isin": "MC0000031187",
       "mic": "XPAR",
       "symbol": "BAIN",
@@ -14809,5 +14840,66 @@
     "results": []
   },
   "archiveConflicts": [],
-  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z",
+  "retiredIdentityEvidence": [
+    {
+      "isin": "FR0010641449",
+      "mic": "ALXP",
+      "symbol": "ALAGR",
+      "name": "AGROGENERATION",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-12-01",
+        "open": 3.7100000381469727,
+        "high": 3.7100000381469727,
+        "low": 3.7100000381469727,
+        "close": 3.7100000381469727,
+        "adjustedClose": 3.7100000381469727,
+        "volume": 67
+      },
+      "provider": "yahoo-chart",
+      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALAGR.PA?period1=1796083200&period2=1796169599&interval=1d&events=div%2Csplits",
+      "officialError": null
+    },
+    {
+      "isin": "FR0014011QJ8",
+      "mic": "ALXP",
+      "symbol": "ALEUP",
+      "name": "EUROPLASMA",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-12-01",
+        "open": 1.309999942779541,
+        "high": 1.309999942779541,
+        "low": 1.1799999475479126,
+        "close": 1.1799999475479126,
+        "adjustedClose": 1.1799999475479126,
+        "volume": 23654
+      },
+      "provider": "yahoo-chart",
+      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ALEUP.PA?period1=1796083200&period2=1796169599&interval=1d&events=div%2Csplits",
+      "officialError": null
+    },
+    {
+      "isin": "LU2999653251",
+      "mic": "XPAR",
+      "symbol": "YOUNI",
+      "name": "YOUNITED FINANCIAL",
+      "status": "SESSION_UNVERIFIED",
+      "bar": null,
+      "reasonCode": "PROVIDER_DATA_UNAVAILABLE",
+      "evidence": null,
+      "officialError": null,
+      "error": "Alle providers faalden voor LU2999653251: yahoo-chart: Provider returned no usable bars in requested range; euronext-live: Geen verhandelde Euronext koershistorie voor LU2999653251-XPAR; mislukte vensters: 0",
+      "lastConfirmedBar": {
+        "date": "2026-11-30",
+        "open": 5.3,
+        "high": 5.3,
+        "low": 4.8,
+        "close": 5.2,
+        "adjustedClose": null,
+        "volume": 352
+      }
+    }
+  ]
 }
