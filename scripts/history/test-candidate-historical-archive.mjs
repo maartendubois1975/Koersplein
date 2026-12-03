@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { classifyHistoricalRow, checkedHistoricalArchive, historicalDates, start, end } from './candidate-historical-archive.mjs';
+import { forwardArchiveEnabled, sealForwardArchive } from './candidate-forward-archive.mjs';
+for(const market of ['XMIL','XOSL']){
+  const days=historicalDates(market);
+  assert.equal(days.length,15);assert.equal(days[1],start);assert.equal(days.at(-1),end);
+  assert(days.slice(1).every(day=>!forwardArchiveEnabled(market,day)));
+  const catalogSha256='f'.repeat(64);
+  const shards=[days[5],days[10],days[14]].map(session=>sealForwardArchive({market,session},catalogSha256));
+  const meta={schemaVersion:1,scope:'CANDIDATE_HISTORICAL_EOD_ARCHIVE',market,start,end,publicationApproved:false,catalogSha256,historicalArchives:shards};
+  assert.equal(checkedHistoricalArchive(meta).length,3);
+  assert.throws(()=>checkedHistoricalArchive({...meta,publicationApproved:true}),/INVALID/);
+  assert.throws(()=>checkedHistoricalArchive({...meta,historicalArchives:[shards[1],shards[0],shards[2]]}),/INVALID/);
+}
+const date='2026-11-16';
+const traded={date,open:12,high:14,low:12,close:13,volume:50};
+const ref={date,open:null,high:null,low:null,close:13,volume:0};
+const before={...traded,date:'2026-11-13',close:14};
+const source={quote:{identityMatch:true,lastTradeDate:'2026-11-13',valuationDate:'2026-11-18'},rows:[before,ref],observedAt:'2026-12-03T07:00:00Z'};
+const assess=(row,overrides)=>classifyHistoricalRow({date,row,prior:before,source,...overrides});
+assert.equal(assess(traded).open,12);
+assert.equal(assess(ref).openType,'PREVIOUS_OFFICIAL_CLOSE_REFERENCE');
+assert.equal(assess(ref).open,14);
+assert.equal(assess(ref).status,'REFERENCE_ONLY','Older reference is not independently proved no-trade');
+assert.equal(assess(ref,{prior:null}).open,null);
+assert.equal(assess(ref,{source:{...source,observedAt:'2026-11-18T07:00:00Z'}}).status,'NO_TRADES_CORROBORATED');
+assert.equal(assess({...ref,volume:50}).open,null);
+assert.equal(assess(ref,{prior:{...before,open:null,high:null,low:null}}).open,14);
+assert.equal(assess({...ref,volume:50},{conflict:true,offBookProof:{reviewSha256:'a'.repeat(64)}}).status,'OFF_BOOK_ONLY_REFERENCE');
+assert.equal(assess({...ref,volume:50},{conflict:true,offBookProof:{reviewSha256:'a'.repeat(64)}}).openType,'PREVIOUS_OFFICIAL_CLOSE_REFERENCE');
+assert.equal(assess({...ref,volume:50}).closeType,'EXCHANGE_REPORTED_CLOSE');
+for(const flags of [{beforeListing:true},{retired:true},{conflict:true},{source:null}])assert.equal(assess(traded,flags).open,null);
+console.log('14 closed candidate sessions per market; exact date-sharded encryption; no forward admission or invented trades PASS');

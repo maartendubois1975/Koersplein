@@ -2,6 +2,41 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Milaan en Oslo: 14 historische beursdagen besloten gearchiveerd
+
+De periode **13 november t/m 2 december 2026** is afzonderlijk ingeladen
+op basis van ongecorrigeerde Euronext-reeksen, met gecontroleerde
+bronidentiteit voor alle **604** kandidaatnoteringen in de twee registers.
+De 28 bewezen niet-actieve notering/datumcombinaties zijn buiten de
+dekking gehouden. Er zijn **8.426 paren** (uitgevoerde openings- en
+slotwaarden of afzonderlijk gelabelde referenties) op 8.428 toepasselijke
+regels en **8.428 slotwaarden**.
+
+- [Milaan](../research/admission/historical-backfill/2026-11-13--2026-12-02/XMIL.json):
+  5.030 paren voor 5.032 toepasselijke regels, op 13 van 14 dagen
+  volledig. Voor MARK en VARV op 19 november is het slot wel beschikbaar
+  maar geen uitgevoerde opening. OTO op 2 december is aantoonbaar
+  buiten het orderboek verhandeld; daarom apart gelabelde vorige
+  slotreferentie als opening, geen gefingeerde transactie.
+- [Oslo](../research/admission/historical-backfill/2026-11-13--2026-12-02/XOSL.json):
+  3.396 paren voor 3.396 toepasselijke regels, alle 14 dagen volledig
+  voor de in deze terugblik aantoonbaar geldige noteringen. Oudere
+  segmenten blijven afzonderlijk; nog niet toegelaten voorgangers zijn
+  niet stilzwijgend in deze telling opgenomen.
+
+De prijsinhoud is versleuteld met de bestaande archiefsleutel en niet
+openbaar herpubliceerd. Het dagelijkse eigen archief vanaf 3 december
+loopt via dezelfde bestaande dagtaak en is niet door deze terugblik
+vervangen. [Betekenis van de labels en
+replay](../research/admission/historical-backfill/2026-11-13--2026-12-02/README.md).
+
+Voor de vijf eerder toegelaten markten staat ontwikkelcommit
+`6a68d005423d88d281e11638f4c6340f79262ec0` op de testsite (Render
+`dep-dc8gjenf3r2c73es63qg`). De exacte build, vijf actuele
+dagbestandhashes, zes historische steekproeven, de 114 openingsreferenties
+en de drie browserbestanden zijn live geverifieerd. Artois en Senus
+zijn daarin nog expliciet onbevestigd.
+
 ### Laatste historische herstelronde: 60 van 62 dagbestanden compleet
 
 Voor Glass to Power zijn dertien ontbrekende waarden aangevuld als
