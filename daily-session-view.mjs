@@ -89,7 +89,7 @@ export function reviewedSessionClose(state) {
      !/^[a-f0-9]{64}$/.test(record.sourceSha256 ?? '') ||
      record.sourceUrl !== 'https://live.euronext.com/en/ajax/getHistoricalPricePopup/' + state.isin + '-' + state.mic) return null;
  if (record.kind === 'OFFICIAL_REFERENCE' && record.volume === 0) return { close: record.close, label: 'Officiële slotreferentie' };
- if (record.kind === 'OFFICIAL_CLOSING_VALUE' && Number.isFinite(record.volume) && record.volume > 0) return { close: record.close, label: 'Officiële slotwaarde' };
+ if (record.kind === 'OFFICIAL_CLOSING_VALUE' && Number.isFinite(record.volume) && record.volume > 0) return { close: record.close, label: 'Officiële slotwaarde · opening niet bevestigd' };
  return null;
 }
 // Historical display evidence is deliberately separate from executed
@@ -121,8 +121,19 @@ export function reviewedOpeningReference(reviews, state, market) {
    ((market === 'XBRU' && state.isin === 'BE0974502347' && row.corroborationUrl === 'https://www.zonebourse.com/cours/action/FLORIDIENNE-S-A-203801159/') ||
     (market === 'XPAR' && state.isin === 'FR001401B5X2' && row.corroborationUrl === 'https://ch.zonebourse.com/cours/action/ACHETER-LOUER-FR-SA-56392/') ||
     (market === 'XPAR' && state.isin === 'FR001401BA75' && row.corroborationUrl === 'https://au.marketscreener.com/quote/stock/AGROGENERATION-6029503/quotes/'));
- if (!fd && !dated && !auditedProvider && !zone) return null;
- return { open: row.openingReference, label: 'Overgenomen openingsreferentie',
+ const exchangeOnly = row.basis === 'OFFICIAL_PRIOR_ZERO_VOLUME_REFERENCE_ONLY' && market === 'XPAR' &&
+   state.isin === 'IT0005613739' && state.mic === 'XMLI' && state.date >= '2026-11-13' && state.date <= '2026-12-01' &&
+   row.corroborationUrl === 'https://live.euronext.com/en/product/equities/IT0005613739-XMLI';
+ const split = row.basis === 'CORPORATE_ACTION_ADJUSTED_REFERENCE_ONLY' && market === 'XPAR' &&
+   state.isin === 'FR001401B9V8' && state.mic === 'ALXP' && state.date === '2026-11-17' &&
+   row.previousSession === '2026-11-16' && row.previousIsin === 'FR00140062B9' &&
+   row.oldSharesPerNewShare === 3334 && Number.isFinite(row.previousUnadjustedClose) &&
+   Math.abs(row.previousUnadjustedClose * row.oldSharesPerNewShare - row.openingReference) <= 1e-10 &&
+   row.actionSourceUrl === 'https://www.toosla-bourse.com/informations-financieres/informations-reglementees?ID=ACTUS-0-100453' &&
+   row.corroborationUrl === 'https://www.abcbourse.com/cotation/altoop?ocid=a2hs';
+ if (!fd && !dated && !auditedProvider && !zone && !exchangeOnly && !split) return null;
+ return { open: row.openingReference, label: split ? 'Openingsreferentie na aandelensamenvoeging' :
+          exchangeOnly ? 'Vorige officiële slotreferentie als opening' : 'Overgenomen openingsreferentie',
           sourceUrl: row.corroborationUrl };
 }
 

@@ -27,6 +27,17 @@ for (const market of ['XAMS','XBRU','XPAR','XDUB','XLIS']) {
       const pair=reviewedOpeningReference(doc,state,market);
       assert(pair,'Every supplement must be accepted by the same browser validator');
       assert.equal(pair.open,row.sourceClose.close);
+      if(entry.symbol==='MLGL') {
+        assert.match(pair.label,/Vorige officiële slotreferentie/);
+        assert.equal(entry.openingReference,4.5);
+      }
+      if(entry.symbol==='ALTOO') {
+        assert.match(pair.label,/aandelensamenvoeging/);
+        const changed=structuredClone(doc);
+        changed.results[market][s.session].find(r=>r.isin===entry.isin).oldSharesPerNewShare=3335;
+        assert.equal(reviewedOpeningReference(changed,state,market),null);
+        assert.equal(entry.openingReference,0.6668);
+      }
       assert.equal(row.status,'SESSION_UNVERIFIED');
       assert.equal(dailyRow(s,{isin:row.isin,primaryMic:row.mic,symbol:row.symbol},market),null);
       assert.equal(reviewedOpeningReference(doc,{...state,isin:'FR0000000000'},market),null);
@@ -43,9 +54,9 @@ for (const market of ['XAMS','XBRU','XPAR','XDUB','XLIS']) {
     if(!gaps)complete[market]++;
   }
 }
-assert.deepEqual(reviewed,{XAMS:3,XBRU:21,XPAR:76,XDUB:0,XLIS:0});
-assert.deepEqual(missing,{XAMS:0,XBRU:0,XPAR:15,XDUB:1,XLIS:0});
-assert.deepEqual(complete,{XAMS:14,XBRU:14,XPAR:1,XDUB:9,XLIS:10});
+assert.deepEqual(reviewed,{XAMS:3,XBRU:21,XPAR:90,XDUB:0,XLIS:0});
+assert.deepEqual(missing,{XAMS:0,XBRU:0,XPAR:1,XDUB:1,XLIS:0});
+assert.deepEqual(complete,{XAMS:14,XBRU:14,XPAR:13,XDUB:9,XLIS:10});
 
 for(const [id,mic,isin,ticker] of [['amsterdam','XAMS','NL00150000S7','CABKA'],['brussel','XBRU','BE0003519270','COBH'],['paris','XPAR','ES0105910006','MLSJA']]){
  const market=(await read('data/markets.json')).venues.flatMap(v=>v.markets??[]).find(m=>m.mic===mic);
@@ -60,4 +71,4 @@ for(const [id,mic,isin,ticker] of [['amsterdam','XAMS','NL00150000S7','CABKA'],[
  assert.match(row,/overgenomen openingsreferentie/);
  assert.doesNotMatch(row,/<td>—<\/td><td>€[^<]+<\/td><td>—<\/td><td>Koers niet bevestigd/);
 }
-console.log('100 dated display references across three markets; 16 unfilled openings; no traded candles or closing values replaced PASS');
+console.log('114 dated display references across three markets; 2 unfilled openings; no traded candles or closing values replaced PASS');

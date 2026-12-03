@@ -2,6 +2,38 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Laatste historische herstelronde: 60 van 62 dagbestanden compleet
+
+Voor Glass to Power zijn dertien ontbrekende waarden aangevuld als
+**vorige officiële slotreferentie als opening**. De twee opeenvolgende
+gedateerde officiële rijen hebben steeds hetzelfde slot, nul volume en
+geen uitgevoerde open/hoog/laag. De instrumentquote geeft geen laatste
+uitgevoerde transactiedatum. Dit is een referentie, geen onafhankelijk
+bewezen afwezigheid van handel en geen wijziging van de handelsstatus.
+
+Voor Toosla 17 november is de openingsreferentie **€0,6668** vastgesteld.
+De slotreferentie van het nieuwe ISIN sluit aan bij de ongecorrigeerde
+vorige marktwaarde en de [door Toosla bevestigde verhouding 1 op 3.334](https://www.toosla-bourse.com/informations-financieres/informations-reglementees?ID=ACTUS-0-100453).
+Hetzelfde referentiebedrag staat onder het nieuwe ISIN in
+[ABC Bourse](https://www.abcbourse.com/cotation/altoop?ocid=a2hs). De oude
+en nieuwe uitgevoerde koersreeksen blijven gescheiden.
+
+Totaal tot en met 2 december: **60 van 62** bewaarde beursdagbestanden
+met openings- en slotwaarden of expliciete referenties. Amsterdam
+14/14, Brussel 14/14, Parijs 13/14, Dublin 9/10, Lissabon 10/10.
+Er zijn uitsluitend twee ontbrekende openingskoersen: **Artois op
+23 november en Senus op 1 december**. Voor beide staat de officiële
+slotwaarde er wel. De handelsoverzichten melden positief volume, maar
+geen uitvoeringsprijs bij opening. De openbaar gerapporteerde aankoop
+bij Artois is geen bewijs van een eerste orderboektransactie; bij Senus
+is het gemelde volumegewogen gemiddelde geen opening. De officiële
+[Dublin-daglijst van 1 december](https://live.euronext.com/sites/default/files/statistics/dol/DOL2026-12-01.pdf)
+bevestigt de exacte Senus-notering, maar vermeldt bij die regel geen
+openingsprijs. De weergave laat
+voor die twee de opening leeg en vermeldt de reden. De eerstvolgende
+zinvolle bron is een volledig transactiebestand voor elk van die twee
+datums, inclusief transactietijd en handelstype.
+
 ### Historische openingsreferenties: 100 extra waarden uit broncontrole
 
 In het bestaande 14-daagse archief zijn 100 aanvullende openingsreferenties
