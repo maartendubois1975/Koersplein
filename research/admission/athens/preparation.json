@@ -1,0 +1,255 @@
+{
+  "asOf": "2026-12-03",
+  "status": "PREPARATION_ONLY",
+  "market": "XATH",
+  "publicationAllowed": false,
+  "scheduled": false,
+  "officialUniverse": {
+    "url": "https://athens.euronext.com/en/trade/trading-products/trading-issuers",
+    "pages": 22,
+    "distinctInstruments": 211,
+    "mainMarketStockLabels": 124,
+    "growthStockLabels": 14,
+    "surveillanceStockLabels": 9,
+    "suspendedStockLabels": 5,
+    "bonds": 58,
+    "etfs": 1
+  },
+  "calendar": {
+    "source": "https://athens.euronext.com/en/trade/trading-model/calendar",
+    "localTimezone": "Europe/Athens",
+    "years": {
+      "2026": {
+        "closed": [
+          "2026-01-01",
+          "2026-01-06",
+          "2026-02-23",
+          "2026-03-25",
+          "2026-04-03",
+          "2026-04-06",
+          "2026-04-10",
+          "2026-04-13",
+          "2026-05-01",
+          "2026-06-01",
+          "2026-10-28",
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "pdf": "https://athens.euronext.com/sites/default/files/2026-04/Euronext_Athens_%CE%97%CE%BC%CE%B5%CF%81%CE%BF%CE%BB%CF%8C%CE%B3%CE%B9%CE%BF_%CE%A3%CF%85%CE%BD%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD_2026_v01.pdf"
+      },
+      "2027": {
+        "closed": [
+          "2027-01-01",
+          "2027-01-06",
+          "2027-03-15",
+          "2027-03-25",
+          "2027-03-26",
+          "2027-03-29",
+          "2027-04-30",
+          "2027-05-03",
+          "2027-06-21",
+          "2027-10-28",
+          "2027-12-24",
+          "2027-12-31"
+        ],
+        "pdf": "https://athens.euronext.com/sites/default/files/2026-04/Euronext_Athens_%CE%97%CE%BC%CE%B5%CF%81%CE%BF%CE%BB%CF%8C%CE%B3%CE%B9%CE%BF_%CE%A3%CF%85%CE%BD%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD_2027.pdf"
+      }
+    },
+    "schedule": "https://athens.euronext.com/sites/default/files/2026-04/Euronext_Athens_PRD_OASIS_Cash_Markets_Schedule_March2026_ver3_0.pdf"
+  },
+  "sources": {
+    "terms": "https://athens.euronext.com/en/policy/terms-of-use",
+    "XATH": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/regulated/stocks",
+    "ENAX": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/alternative/stocks"
+  },
+  "candidates": [
+    {
+      "ticker": "AEGN",
+      "isin": "GRS495003006",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "luchtvervoer",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/732/financial-data",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/AEGN",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "AIA",
+      "isin": "GRS536003007",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "exploitatie luchthaven",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1515",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/AIA",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ALPHA",
+      "isin": "GRS830003000",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "bank",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/278",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ALPHA",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "BELA",
+      "isin": "GRS282183003",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "detailhandel",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/495",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/BELA",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "ETE",
+      "isin": "GRS003003035",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "bank",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/57",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/ETE",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "EYDAP",
+      "isin": "GRS359353000",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "watervoorziening en riolering",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/778",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/EYDAP",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "GEKTERNA",
+      "isin": "GRS145003000",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "bouw en infrastructuur via operationele groep",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/227",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/GEKTERNA",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "KRI",
+      "isin": "GRS469003024",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "zuivelproductie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/965",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/KRI",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "MOH",
+      "isin": "GRS426003000",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "olieraffinage en distributie",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/874",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/MOH",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "OPTIMA",
+      "isin": "GRS533003000",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "bank",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1510",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/OPTIMA",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "PPC",
+      "isin": "GRS434003000",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "elektriciteitsproductie en levering",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/881",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/PPC",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "TPEIR",
+      "isin": "GRS831003009",
+      "venue": "XATH",
+      "currency": "EUR",
+      "activity": "bank",
+      "issuerEvidence": "https://athens.euronext.com/en/more-options/announcements/listing-approval-piraeus-bank-sa",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/TPEIR",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    },
+    {
+      "ticker": "DOTSOFT",
+      "isin": "GRS531003002",
+      "venue": "ENAX",
+      "currency": "EUR",
+      "activity": "IT-producten en dienstverlening",
+      "issuerEvidence": "https://athens.euronext.com/en/market-data/issuers/1508",
+      "listingEvidence": "https://athens.euronext.com/en/market-data/instruments/stocks/DOTSOFT",
+      "decision": "CANDIDATE_OPERATING_PRIMARY"
+    }
+  ],
+  "notAdmittedExamples": {
+    "ANDRO": {
+      "reason": "INVESTMENT_FUND",
+      "evidence": "https://athens.euronext.com/en/market-data/issuers/410"
+    },
+    "MTLN": {
+      "reason": "SECONDARY_ATHENS_PRIMARY_LONDON",
+      "evidence": "https://www.metlen.com/news/press-releases/metlen-begins-trading-on-the-london-stock-exchange/"
+    },
+    "SB": {
+      "reason": "PARALLEL_LISTING_WITH_NYSE",
+      "evidence": "https://athens.euronext.com/sites/default/files/hermes_3/2026-05/en/388403d9-f0f9-4238-8403-d9f0f982385c/Safe%20Bulkers%2C%20Inc.%20%2827-May-2026%29.pdf"
+    },
+    "EUROB": {
+      "reason": "ISSUER_PAGE_AND_INSTRUMENT_PAGE_DISAGREE_ON_VENUES_REVIEW_CURRENT_CYPRUS_STATUS",
+      "evidence": "https://athens.euronext.com/en/market-data/issuers/64"
+    },
+    "ACAG": {
+      "reason": "DUAL_LISTING_AND_PENDING_SQUEEZE_OUT_REVIEW_CURRENT_STATUS",
+      "evidence": "https://www.austriacard.com/wp-content/uploads/2026/11/ACAG_Corporate-Presentation-Nov-2026.pdf"
+    },
+    "TITC": {
+      "reason": "MULTIPLE_VENUES_AWAIT_CURRENT_PRIMARY_DECISION",
+      "evidence": "https://athens.euronext.com/en/market-data/issuers/1427"
+    },
+    "CENER": {
+      "reason": "ALREADY_IN_BRUSSELS_DO_NOT_DUPLICATE",
+      "evidence": "https://athens.euronext.com/en/market-data/issuers/1384"
+    },
+    "VIO": {
+      "reason": "ALREADY_IN_BRUSSELS_DO_NOT_DUPLICATE",
+      "evidence": "https://athens.euronext.com/en/market-data/issuers/1259"
+    }
+  },
+  "fileReviews": {
+    "XATH": {
+      "date": "2026-12-02",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/regulated/stocks/0/20261202/txt",
+      "sha256": "3d258e9eff43f12ff5628593867c9c28d6db643ea46ed4866d1e402d528d470b",
+      "sourceRows": 138,
+      "matched": 12,
+      "executions": 12,
+      "withoutExecution": 0,
+      "officialClose": 12,
+      "unresolved": []
+    },
+    "ENAX": {
+      "date": "2026-12-02",
+      "fileUrl": "https://athens.euronext.com/en/market-data/statistics/eod-closing-prices/alternative/stocks/0/20261202/txt",
+      "sha256": "aacd7d7349193ddeec4d499c0c7960b9859d4b3168188dfe7c14a980b6188f73",
+      "sourceRows": 14,
+      "matched": 1,
+      "executions": 1,
+      "withoutExecution": 0,
+      "officialClose": 1,
+      "unresolved": []
+    }
+  }
+}

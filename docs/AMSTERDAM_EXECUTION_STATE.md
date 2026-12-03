@@ -2,6 +2,18 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Athene: onderzoek gestart, strikt bedrijvenfilter
+
+[Voorbereidingsdossier XATH/ENAX](../research/admission/athens/README.md):
+211 beursinstrumenten geïnventariseerd, waarvan 138 aandelenlabels op
+hoofdmarkt en Growth. 13 afzonderlijk gescreende bedrijven komen qua ticker,
+ISIN en segment overeen met de officiële bestanden van 2 december; alle 13
+hebben opening en slot. De overige labels zijn niet toegelaten. De officiële
+handelskalender en twee verschillende bestandsformaten zijn voorbereid;
+de offline proef is geslaagd. Hergebruikrechten voor openbare koersdata
+zijn niet bevestigd. Geen prijsarchief, schedulerwijziging of publicatie.
+
+
 ### Milaan en Oslo: 14 historische beursdagen besloten gearchiveerd
 
 De periode **13 november t/m 2 december 2026** is afzonderlijk ingeladen
