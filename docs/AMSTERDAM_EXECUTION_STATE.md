@@ -22,6 +22,20 @@ en positief volume, maar geen opening. De historische route toont de
 beursdag via de datumkiezer op de vijf marktpagina’s.
 [Herstelrapport](../research/admission/2026-12-03/approved-daily-price-recovery.json).
 
+Exacte testpublicatie `406151cf6c46ccead45d748542b3e41d75d29cd0` is live
+geverifieerd. De vijf actuele bestanden, alle 62 historische beursdagen en
+de vier aangepaste browserbestanden zijn gelijk aan de GitHub-checkout.
+De [regressie](https://github.com/maartendubois1975/Koersplein/actions/runs/47042907479)
+slaagde voor deze commit.
+
+Voor de zes overige geheel lege regels in Parijs zijn de opvolgende
+ISIN's gecontroleerd. De beurs geeft vier volledige handelsdagen onder
+de nieuwe codes en twee slotreferenties. Deze zijn vastgelegd met
+bronbewijs in de [opvolgingscontrole](../research/admission/2026-12-03/approved-archive-listing-transitions.json).
+Verwerk bij de registercontrole de opvolgers op hun bewezen ingangsdatum
+en de twee geschrapte noteringen op hun einddatum. Houd elke prijsreeks
+bij haar eigen ISIN en laat een onbevestigde openingswaarde leeg.
+
 ### Opening en slot op een beursdag zonder handel
 
 De markt- en aandeelpagina gebruiken dezelfde regel. Op een bevestigde dag

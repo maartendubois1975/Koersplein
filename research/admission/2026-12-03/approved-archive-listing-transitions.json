@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "scope": "SUCCESSOR_LISTING_SOURCE_REVIEW",
+  "data": [
+    {
+      "instrument": {
+        "symbol": "ALTOO",
+        "isin": "FR001401B9V8",
+        "mic": "ALXP",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-19",
+        "notice": "https://www.toosla-bourse.com/informations-financieres/informations-reglementees?ID=ACTUS-0-100453",
+        "previousIsin": "FR00140062B9"
+      },
+      "history": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401B9V8-ALXP",
+        "rows": [
+          {
+            "date": "2026-11-19",
+            "open": 0.98,
+            "high": 1.185,
+            "low": 0.898,
+            "close": 0.898,
+            "adjustedClose": null,
+            "volume": 28588
+          },
+          {
+            "date": "2026-11-18",
+            "open": 0.7,
+            "high": 0.92,
+            "low": 0.6825,
+            "close": 0.92,
+            "adjustedClose": null,
+            "volume": 10672
+          },
+          {
+            "date": "2026-11-17",
+            "open": null,
+            "high": null,
+            "low": null,
+            "close": 0.6668,
+            "adjustedClose": null,
+            "volume": 0
+          }
+        ],
+        "sourceSha256": "ebdf5196442b960f5a22fcf5005baf72efc71285f56ac5fd6acdf633a2d08bc1",
+        "retrievedAt": "2026-12-03T05:30:54.832Z"
+      },
+      "quote": {
+        "identityMatch": true,
+        "currency": "EUR",
+        "lastTradeDate": "2026-12-02",
+        "valuationDate": "2026-12-02",
+        "status": "CLO",
+        "bookState": "1",
+        "haltReason": null,
+        "tradingState": "CLO",
+        "identityUnknown": false,
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401B9V8-ALXP",
+        "retrievedAt": "2026-12-03T05:30:54.545Z",
+        "sourceSha256": "7abc7ea0899c3eea8353a9bf8c5ea1e93a10da2d518d72d20806ddc2b5a4f591"
+      }
+    },
+    {
+      "instrument": {
+        "symbol": "ALAGR",
+        "isin": "FR001401BA75",
+        "mic": "ALXP",
+        "startDate": "2026-11-26",
+        "endDate": "2026-11-26",
+        "notice": "https://webdisclosure.fr/press-release/agrogeneration-epa-alagr-agrogeneration-announces-the-implementation-of-the-share-consolidation-AoTrqlLSKtn",
+        "previousIsin": "FR0010641449"
+      },
+      "history": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BA75-ALXP",
+        "rows": [
+          {
+            "date": "2026-11-26",
+            "open": null,
+            "high": null,
+            "low": null,
+            "close": 3.8,
+            "adjustedClose": null,
+            "volume": 0
+          }
+        ],
+        "sourceSha256": "1ecd7c2f224ba5579b6a973c5d725fcee84267cde0834bc4c2771584b1252109",
+        "retrievedAt": "2026-12-03T05:30:54.731Z"
+      },
+      "quote": {
+        "identityMatch": true,
+        "currency": "EUR",
+        "lastTradeDate": "2026-12-02",
+        "valuationDate": "2026-12-02",
+        "status": "CLO",
+        "bookState": "1",
+        "haltReason": null,
+        "tradingState": "CLO",
+        "identityUnknown": false,
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401BA75-ALXP",
+        "retrievedAt": "2026-12-03T05:30:54.808Z",
+        "sourceSha256": "7c158d6ba27c4c6d230bbe497146d63ba5fb4dfe4c4876497595de6492abd9c8"
+      }
+    },
+    {
+      "instrument": {
+        "symbol": "ALEUP",
+        "isin": "FR001401BHQ6",
+        "mic": "ALXP",
+        "startDate": "2026-11-27",
+        "endDate": "2026-11-27",
+        "notice": "https://www.europlasma.com/wp-content/uploads/2017/08/20261125_Fin_regroupement-actions-vdef.pdf",
+        "previousIsin": "FR0014011QJ8"
+      },
+      "history": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401BHQ6-ALXP",
+        "rows": [
+          {
+            "date": "2026-11-27",
+            "open": 1.8,
+            "high": 1.9,
+            "low": 1.7,
+            "close": 1.7,
+            "adjustedClose": null,
+            "volume": 2810
+          }
+        ],
+        "sourceSha256": "804680a35b3807c0925dd4d95bdf9d0957e74b633d69b24ba5fd1858bcb43ce2",
+        "retrievedAt": "2026-12-03T05:30:54.557Z"
+      },
+      "quote": {
+        "identityMatch": true,
+        "currency": "EUR",
+        "lastTradeDate": "2026-12-02",
+        "valuationDate": "2026-12-02",
+        "status": "CLO",
+        "bookState": "1",
+        "haltReason": null,
+        "tradingState": "CLO",
+        "identityUnknown": false,
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401BHQ6-ALXP",
+        "retrievedAt": "2026-12-03T05:30:54.505Z",
+        "sourceSha256": "8cdb106ad8804023fd4149a0a449ef359e70f3b2a4295ec5c2e8d6be2b106a51"
+      }
+    },
+    {
+      "instrument": {
+        "symbol": "YOUNI",
+        "isin": "FR001401C6M2",
+        "mic": "XPAR",
+        "startDate": "2026-12-01",
+        "endDate": "2026-12-01",
+        "notice": "https://www.globenewswire.com/news-release/2026/11/26/3410983/0/en/younited-financial-s-a-announces-a-change-to-its-isin.html",
+        "previousIsin": "LU2999653251",
+        "exchangeResumptionNotice": "https://markets.euronext.com/en/intframe/spi-messages/past?field_spimess_message_type_target_id=23"
+      },
+      "history": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401C6M2-XPAR",
+        "rows": [
+          {
+            "date": "2026-12-01",
+            "open": 5.2,
+            "high": 5.7,
+            "low": 5,
+            "close": 5,
+            "adjustedClose": null,
+            "volume": 32
+          }
+        ],
+        "sourceSha256": "23983c0b359fe929657705bdb8f1bc84c1183420642b752ca79836ff443a8df6",
+        "retrievedAt": "2026-12-03T05:30:54.624Z"
+      },
+      "quote": {
+        "identityMatch": true,
+        "currency": "EUR",
+        "lastTradeDate": "2026-12-02",
+        "valuationDate": "2026-12-02",
+        "status": "CLO",
+        "bookState": "1",
+        "haltReason": null,
+        "tradingState": "CLO",
+        "identityUnknown": false,
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/FR001401C6M2-XPAR",
+        "retrievedAt": "2026-12-03T05:30:54.337Z",
+        "sourceSha256": "3f3277a870b3333e0cfccb2b89682062ded0ef798f357ef2b9bfd493a7f17c82"
+      }
+    }
+  ],
+  "retiredWithoutSuccessor": [
+    {
+      "market": "XAMS",
+      "isin": "NL0010558797",
+      "symbol": "OCI",
+      "lastTradingDate": "2026-11-26",
+      "removedEffective": "2026-11-27",
+      "source": "https://live.euronext.com/en/product/equities/NL0010558797-XAMS",
+      "noticeId": "AMS_20261030_00928_EUR"
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BLP58571",
+      "symbol": "IR5B",
+      "lastTradingDate": "2026-11-20",
+      "removedEffective": "2026-11-23",
+      "source": "https://www.globenewswire.com/news-release/2026/11/23/3408056/0/en/delisting-and-cancellation-of-trading-in-icg-units.html"
+    }
+  ],
+  "verification": "Official unadjusted listing-specific rows with exact date, matching quote identity and EUR; complete positive-volume OHLC recorded separately from reference-only rows. No join to superseded listing codes."
+}
