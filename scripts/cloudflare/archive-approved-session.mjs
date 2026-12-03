@@ -80,6 +80,10 @@ async function archiveSessions({inputDir='research/output',dataDir='data',market
      if(old.status==='TRADED'&&next.status==='TRADED'&&!sameObservation(next.bar,old.bar))report.conflicts.push({market,isin:old.isin,date:snap.session,code:'SESSION_CONFLICT_PRESERVED'});
      current.set(old.isin,old);
     }
+    for(const old of prior.results){
+     const next=current.get(old.isin);
+     if(old.sourceClose&&next.status==='SESSION_UNVERIFIED'&&!next.sourceClose)current.set(old.isin,{...next,sourceClose:old.sourceClose});
+    }
     snap.results=[...current.values()].sort((a,b)=>a.isin.localeCompare(b.isin));
    }
    if(snap.results.every(row=>row.status==='SESSION_UNVERIFIED'))throw Error('NO_CONFIRMED_SESSION_EVIDENCE');

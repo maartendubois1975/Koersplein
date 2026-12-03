@@ -113,7 +113,22 @@
         "quoteSha256": "8ba181f6ce768ff1c6dffdd10dc6f10b753a25ba2e433e3e85211982186652a9",
         "stateObservedAt": "2026-11-23T18:45:30.499Z",
         "currentTradingState": "CLO",
-        "currentHaltReason": null
+        "currentHaltReason": null,
+        "referenceClose": 6.15,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
+          "sourceSha256": "7d36acaa54d540cb84d0b585de6c2ff169c9b30383b011567ab89e465b227f28",
+          "retrievedAt": "2026-12-03T05:23:12.881Z"
+        }
+      },
+      "lastConfirmedBar": {
+        "date": "2026-05-18",
+        "open": 6.15,
+        "high": 6.15,
+        "low": 6.15,
+        "close": 6.15,
+        "adjustedClose": null,
+        "volume": 1380
       }
     },
     {
@@ -266,7 +281,22 @@
         "quoteSha256": "a3a3e51a79c0dc3e999b4d2289eeb557129c137b5260176ffb5efa044660556d",
         "stateObservedAt": "2026-11-23T18:45:28.848Z",
         "currentTradingState": "CLO",
-        "currentHaltReason": null
+        "currentHaltReason": null,
+        "referenceClose": 7.96,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BLP58571-XMSM",
+          "sourceSha256": "a3db16746dc0fba9e14e473d0228af71e3a322e421b9d93cb6e9b567252ab279",
+          "retrievedAt": "2026-12-03T05:23:13.077Z"
+        }
+      },
+      "lastConfirmedBar": {
+        "date": "2026-11-20",
+        "open": 7.96,
+        "high": 8,
+        "low": 7.96,
+        "close": 7.96,
+        "adjustedClose": null,
+        "volume": 21719
       }
     },
     {
@@ -324,5 +354,6 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BYTBXV33-XMSM"
     }
   ],
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
 }

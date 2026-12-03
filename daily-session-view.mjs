@@ -72,6 +72,16 @@ export function carriedDailyPrices(state) {
   label: reference === null ? 'Opening en slot overgenomen' : 'Opening overgenomen · slotreferentie',
  };
 }
+export function reviewedSessionClose(state) {
+ const record = state?.sourceClose;
+ if (state?.status !== 'SESSION_UNVERIFIED' || !record || !validSessionDate(state.date) || record.date !== state.date ||
+     record.isin !== state.isin || record.mic !== state.mic || !Number.isFinite(record.close) || record.close <= 0 ||
+     !/^[a-f0-9]{64}$/.test(record.sourceSha256 ?? '') ||
+     record.sourceUrl !== 'https://live.euronext.com/en/ajax/getHistoricalPricePopup/' + state.isin + '-' + state.mic) return null;
+ if (record.kind === 'OFFICIAL_REFERENCE' && record.volume === 0) return { close: record.close, label: 'Officiële slotreferentie' };
+ if (record.kind === 'OFFICIAL_CLOSING_VALUE' && Number.isFinite(record.volume) && record.volume > 0) return { close: record.close, label: 'Officiële slotwaarde' };
+ return null;
+}
 export function dailyRow(snapshot,share,mic){
  if(!share||!validSessionDate(snapshot?.session)||snapshot.market!==mic)return null;
  const identity=listingIdentity(share,mic,snapshot.session);

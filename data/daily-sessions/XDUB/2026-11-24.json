@@ -114,7 +114,22 @@
         "quoteSha256": "73d62ea378b0253a94f41c64ec14d143ad67b7a8efc0e24b3ebc95f25bf3aff0",
         "stateObservedAt": "2026-11-24T18:45:14.192Z",
         "currentTradingState": "CLO",
-        "currentHaltReason": null
+        "currentHaltReason": null,
+        "referenceClose": 6.15,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
+          "sourceSha256": "7d36acaa54d540cb84d0b585de6c2ff169c9b30383b011567ab89e465b227f28",
+          "retrievedAt": "2026-12-03T05:23:12.881Z"
+        }
+      },
+      "lastConfirmedBar": {
+        "date": "2026-05-18",
+        "open": 6.15,
+        "high": 6.15,
+        "low": 6.15,
+        "close": 6.15,
+        "adjustedClose": null,
+        "volume": 1380
       }
     },
     {
@@ -310,5 +325,6 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BYTBXV33-XMSM"
     }
   ],
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
 }

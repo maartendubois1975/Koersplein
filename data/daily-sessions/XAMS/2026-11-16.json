@@ -381,7 +381,13 @@
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/NL0000285278-XAMS",
         "stateObservedAt": "2026-11-17T12:02:19.469Z",
         "currentTradingState": "TAL",
-        "currentHaltReason": null
+        "currentHaltReason": null,
+        "referenceClose": 2.6,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0000285278-XAMS",
+          "sourceSha256": "758545e4c427fbf1de18f526f7c947f693f503ef23404cd53ac70e084bdc98f1",
+          "retrievedAt": "2026-12-03T05:23:09.100Z"
+        }
       }
     },
     {
@@ -550,7 +556,13 @@
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/NL0000378669-XAMS",
         "stateObservedAt": "2026-11-17T12:02:19.481Z",
         "currentTradingState": "TAL",
-        "currentHaltReason": null
+        "currentHaltReason": null,
+        "referenceClose": 14.4,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0000378669-XAMS",
+          "sourceSha256": "06918a08c3e62896d7006f0eafc18719c5615c51c1833090bd58690c5c324aa0",
+          "retrievedAt": "2026-12-03T05:23:08.517Z"
+        }
       }
     },
     {
@@ -1472,5 +1484,6 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0015073TS8-XAMS"
     }
   ],
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
 }

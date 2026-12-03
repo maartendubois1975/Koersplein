@@ -95,7 +95,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "3ebccf3fba255930d5b3e8a4e30e25301e66a580087889e1545f2ef089686102"
+        "reviewId": "3ebccf3fba255930d5b3e8a4e30e25301e66a580087889e1545f2ef089686102",
+        "referenceClose": 0.056,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974269012-XPAR",
+          "sourceSha256": "c6073e432e850262ac1658eee0d2f5693dbc66b424a9424f723d40fc5966aa8a",
+          "retrievedAt": "2026-12-03T05:23:14.669Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "BE0974269012",
@@ -159,7 +165,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "e4d886dda21d14cf7f47a3df2c7bdf5c466f228e531905b7551c7b71f5a625f3"
+        "reviewId": "e4d886dda21d14cf7f47a3df2c7bdf5c466f228e531905b7551c7b71f5a625f3",
+        "referenceClose": 1.3,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974299316-ALXP",
+          "sourceSha256": "c01456e23a13f33bc7e21df17b22073d5f49146ea8b6a0cb2af7bbd31f99a6cb",
+          "retrievedAt": "2026-12-03T05:23:15.128Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "BE0974299316",
@@ -362,7 +374,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor CH0008175645: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor CH0008175645-XPAR; mislukte vensters: 0"
+      "error": "Alle providers faalden voor CH0008175645: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor CH0008175645-XPAR; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "CH0008175645",
+        "mic": "XPAR",
+        "close": 68,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/CH0008175645-XPAR",
+        "sourceSha256": "71d41243907397c8755ac86f7e611011173f98960c8fc1b15edf28446ab87709",
+        "retrievedAt": "2026-12-03T05:23:15.065Z"
+      }
     },
     {
       "isin": "CH0120879058",
@@ -652,7 +675,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "bc9f99fdffc87f1f93149956b297306674c9d75a00dce7771ec660ba8826617e"
+        "reviewId": "bc9f99fdffc87f1f93149956b297306674c9d75a00dce7771ec660ba8826617e",
+        "referenceClose": 0.0005,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105362000-XMLI",
+          "sourceSha256": "faf689811091140a2d516d8f9e3470f3ec6fa88478697ec7aac4b9828923ccc9",
+          "retrievedAt": "2026-12-03T05:23:15.125Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105362000",
@@ -716,7 +745,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "419c6cc62dc8935c2737d757beed22c4f1bef68fe0510d1d5267c667446a466a"
+        "reviewId": "419c6cc62dc8935c2737d757beed22c4f1bef68fe0510d1d5267c667446a466a",
+        "referenceClose": 18.6,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105417002-XMLI",
+          "sourceSha256": "7e2042f39d8f9bcd1fc9754536452c334b9a6d415201ac4012f4e2f18d5c5426",
+          "retrievedAt": "2026-12-03T05:23:15.285Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105417002",
@@ -853,7 +888,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "405717c2b336f85cc59813eee8eddadd07811365cc5c8d4c830a6276a3b51435"
+        "reviewId": "405717c2b336f85cc59813eee8eddadd07811365cc5c8d4c830a6276a3b51435",
+        "referenceClose": 1.48,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105473005-XMLI",
+          "sourceSha256": "eb9d0a0ee9dc267c7aae43365d3056c9e24c9b86a8304edbd5948f7aec4ae6e3",
+          "retrievedAt": "2026-12-03T05:23:15.205Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105473005",
@@ -1063,7 +1104,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "14be12f6c41e2271e5c8efab72c0b0918dba4ac66031e1d8856bd6383fa1d2e2"
+        "reviewId": "14be12f6c41e2271e5c8efab72c0b0918dba4ac66031e1d8856bd6383fa1d2e2",
+        "referenceClose": 14.6,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105486007-XMLI",
+          "sourceSha256": "7c2c140aa4083f1de6f697ef3a5c80e707ee540cbe5ad9681f02d2b0d8509f9b",
+          "retrievedAt": "2026-12-03T05:23:15.557Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105486007",
@@ -1127,7 +1174,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "f2dee1635c37055a6bd1a48a19531741dd470a982499cfc0ce55dce8c64f640d"
+        "reviewId": "f2dee1635c37055a6bd1a48a19531741dd470a982499cfc0ce55dce8c64f640d",
+        "referenceClose": 13.2,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105490009-XMLI",
+          "sourceSha256": "1eb6aa2d3e04aa964fced866763324aba2ad006e11edc4b6f8a087fb21c8d6b0",
+          "retrievedAt": "2026-12-03T05:23:15.696Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105490009",
@@ -1191,7 +1244,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "4d64f6834eb40ce62c9a165fc1a225631aacf313e40aafa8ef9b338139865fb8"
+        "reviewId": "4d64f6834eb40ce62c9a165fc1a225631aacf313e40aafa8ef9b338139865fb8",
+        "referenceClose": 3.76,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105492005-XMLI",
+          "sourceSha256": "459834c43b5b6a601695a6ef86b3d12d2f35549514b43da4f5d9b6f5e80d04ba",
+          "retrievedAt": "2026-12-03T05:23:15.677Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105492005",
@@ -1255,7 +1314,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "e2bf7195e25f1de53aa9a5c167eccdce00fa52a150f51065eedef762e8bc2beb"
+        "reviewId": "e2bf7195e25f1de53aa9a5c167eccdce00fa52a150f51065eedef762e8bc2beb",
+        "referenceClose": 1.4,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105498002-XMLI",
+          "sourceSha256": "9af1f22334e8664a139c68c5ff50b21a82f76c9465ce6ca5a34f354606d5f06e",
+          "retrievedAt": "2026-12-03T05:23:16.117Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105498002",
@@ -1319,7 +1384,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "0abadbfe3adab7f13d6137dc8ed31438181dbb3670fb45ba83cf09d24e9f9000"
+        "reviewId": "0abadbfe3adab7f13d6137dc8ed31438181dbb3670fb45ba83cf09d24e9f9000",
+        "referenceClose": 17.7,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105511002-XMLI",
+          "sourceSha256": "b4567b022b9eaa384abfaf4ce3019dbccec16a0b8ede9752eb01254f9a2b2517",
+          "retrievedAt": "2026-12-03T05:23:15.997Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105511002",
@@ -1456,7 +1527,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "15745bca9b4aaf9b4b5921abd6a29eca2af7ae990765276f0398a8125013fa2c"
+        "reviewId": "15745bca9b4aaf9b4b5921abd6a29eca2af7ae990765276f0398a8125013fa2c",
+        "referenceClose": 4.92,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105537007-XMLI",
+          "sourceSha256": "8457cbcdfea960a3520dc0ab446390e197a7eba7e30903f5b0fb6ef94afde20b",
+          "retrievedAt": "2026-12-03T05:23:16.129Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105537007",
@@ -1520,7 +1597,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "6156f2c598720770ad70c913807fa9319e769f0d42ae4dcab48eecec0fd5fe6c"
+        "reviewId": "6156f2c598720770ad70c913807fa9319e769f0d42ae4dcab48eecec0fd5fe6c",
+        "referenceClose": 10,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105549002-XMLI",
+          "sourceSha256": "ed1c3b9cf9071bbaa71ae65241082bde7728bc26708dd13e65c940c80db4cfe0",
+          "retrievedAt": "2026-12-03T05:23:16.277Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105549002",
@@ -1584,7 +1667,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "3f4f5f1e8899d9b5d2e6844a0fa964493b812c17fdffae40148655eb96fba6ae"
+        "reviewId": "3f4f5f1e8899d9b5d2e6844a0fa964493b812c17fdffae40148655eb96fba6ae",
+        "referenceClose": 6.65,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105550000-XMLI",
+          "sourceSha256": "e9dcd22836a1675a6342a60c34a38f380eaf7b6c173a14b96a9ddb65c0516934",
+          "retrievedAt": "2026-12-03T05:23:16.349Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105550000",
@@ -1648,7 +1737,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "099d06c1bc179e90bf69151619df1d3f4b66acd4c5398123d6067ea458d6e897"
+        "reviewId": "099d06c1bc179e90bf69151619df1d3f4b66acd4c5398123d6067ea458d6e897",
+        "referenceClose": 9.8,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105551008-XMLI",
+          "sourceSha256": "2f4c6a7900a0d3c934b25f43f9d0acdf209647bd748e516f886362d6b2ede562",
+          "retrievedAt": "2026-12-03T05:23:16.541Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105551008",
@@ -1712,7 +1807,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "c419987ccf30a210c6a26770b997bb6fe10b6adcc71e01b30159e61fe6732c1a"
+        "reviewId": "c419987ccf30a210c6a26770b997bb6fe10b6adcc71e01b30159e61fe6732c1a",
+        "referenceClose": 19.3,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105553004-XMLI",
+          "sourceSha256": "b6daeb80a4cac0d593c8a1f24bfa701bd73f22be9431d4794b6fc60ac6119296",
+          "retrievedAt": "2026-12-03T05:23:16.833Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105553004",
@@ -1776,7 +1877,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "c712c26576ecc6a21abd12c41783894325c43515e62b8ce8dc633cf78e5a2f9a"
+        "reviewId": "c712c26576ecc6a21abd12c41783894325c43515e62b8ce8dc633cf78e5a2f9a",
+        "referenceClose": 16.6,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105559001-XMLI",
+          "sourceSha256": "7be82da4f6ca0e3b1516a3ebe416f4425f201f0245cf3e171c2187c954cd2db5",
+          "retrievedAt": "2026-12-03T05:23:16.953Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105559001",
@@ -1840,7 +1947,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "7499f198563d8912429802cc61b0f6adb120add855e6b656d8ea81389b26d83d"
+        "reviewId": "7499f198563d8912429802cc61b0f6adb120add855e6b656d8ea81389b26d83d",
+        "referenceClose": 1250,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105586004-XMLI",
+          "sourceSha256": "e2f97a68c2259264e8d10d1557b5b691e98a485b406de7bd583983c4b7a6ad07",
+          "retrievedAt": "2026-12-03T05:23:17.078Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105586004",
@@ -2050,7 +2163,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "5a15e8617a35af35ef5951251c3f40d656711259be097d6247a23329044efc53"
+        "reviewId": "5a15e8617a35af35ef5951251c3f40d656711259be097d6247a23329044efc53",
+        "referenceClose": 2.98,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105601001-XMLI",
+          "sourceSha256": "cdc3516bee913ff9d54645703c0a0655a8aba026f06fbb1c8d7096251fef29a8",
+          "retrievedAt": "2026-12-03T05:23:16.897Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105601001",
@@ -2114,7 +2233,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "b20187aefd983e8633e99997e3e8d35aca5ef658ff6bd9dccebf3cc1953bc359"
+        "reviewId": "b20187aefd983e8633e99997e3e8d35aca5ef658ff6bd9dccebf3cc1953bc359",
+        "referenceClose": 6,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105623005-XMLI",
+          "sourceSha256": "cd85ad90d4b63748837ef931d92d445934d3eadde71a64ead04c020da030b680",
+          "retrievedAt": "2026-12-03T05:23:17.118Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105623005",
@@ -2196,7 +2321,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "58aa06a48daa36a4990a46ac326b3cd724e38d1276d5530963272cfbb550a374"
+        "reviewId": "58aa06a48daa36a4990a46ac326b3cd724e38d1276d5530963272cfbb550a374",
+        "referenceClose": 1.14,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105651006-XMLI",
+          "sourceSha256": "0265e1e57581785fe32e0a1f580ab9b15dda1693394a7caeb920930a71832586",
+          "retrievedAt": "2026-12-03T05:23:17.434Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105651006",
@@ -2260,7 +2391,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "4556c96dbaebf9d549db68025007eccf0085c580da04954e400c4bd1700af9ec"
+        "reviewId": "4556c96dbaebf9d549db68025007eccf0085c580da04954e400c4bd1700af9ec",
+        "referenceClose": 16.4,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105660007-XMLI",
+          "sourceSha256": "1a6634ad0814b41691c1cd1516dfaa7c2d349cc36a732ebfd84af7b470efbcfc",
+          "retrievedAt": "2026-12-03T05:23:17.493Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105660007",
@@ -2324,7 +2461,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "13dc5afc14c7d53546785cf609517011f3a76d3745f77b4ab8687789e2268214"
+        "reviewId": "13dc5afc14c7d53546785cf609517011f3a76d3745f77b4ab8687789e2268214",
+        "referenceClose": 8.75,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105661005-XMLI",
+          "sourceSha256": "7d45380e03c89a75a4f48006ed2ec043ec52c0be9591be3854d0df184d72c845",
+          "retrievedAt": "2026-12-03T05:23:17.593Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105661005",
@@ -2479,7 +2622,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "1dd8f3c39cb795c5a80add157c2fb46552c8b16078a1d8b496518626ae4f4023"
+        "reviewId": "1dd8f3c39cb795c5a80add157c2fb46552c8b16078a1d8b496518626ae4f4023",
+        "referenceClose": 11.9,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105698007-XMLI",
+          "sourceSha256": "7e729f8f32ab7a7e471d6117c368e315a679ce7f3b613e1c2d5457998d305234",
+          "retrievedAt": "2026-12-03T05:23:17.677Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105698007",
@@ -2500,7 +2649,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor ES0105704003: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor ES0105704003-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor ES0105704003: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor ES0105704003-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "ES0105704003",
+        "mic": "ALXP",
+        "close": 5.35,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105704003-ALXP",
+        "sourceSha256": "d85a568cc5d377ca918a85478450a8fc444095f4a2c01e321347d3e8d9796bed",
+        "retrievedAt": "2026-12-03T05:23:17.780Z"
+      }
     },
     {
       "isin": "ES0105719001",
@@ -2772,7 +2932,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "43189c6af6273c8f4e74afc784fe499e287cd1363eedbf7c3c86afa8a4a8c388"
+        "reviewId": "43189c6af6273c8f4e74afc784fe499e287cd1363eedbf7c3c86afa8a4a8c388",
+        "referenceClose": 3.36,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105748000-XMLI",
+          "sourceSha256": "7cbfb75d6bcf54206f7755099d5ad9d08d307432ccb165216d3dfa50e60c10f0",
+          "retrievedAt": "2026-12-03T05:23:18.110Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105748000",
@@ -2836,7 +3002,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "862995bd03a75a0abcc627415e89825d293c65a4c9cddc2eb494d05063ff47a3"
+        "reviewId": "862995bd03a75a0abcc627415e89825d293c65a4c9cddc2eb494d05063ff47a3",
+        "referenceClose": 3620,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105851002-XMLI",
+          "sourceSha256": "5a226d30161f8048812d619685a501534d3c928426ef57e2e07a2a6412aadce9",
+          "retrievedAt": "2026-12-03T05:23:18.146Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105851002",
@@ -2930,7 +3102,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor ES0105910006: yahoo-chart: Yahoo HTTP 404 voor MLSJA.PA; euronext-live: Geen verhandelde Euronext koershistorie voor ES0105910006-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor ES0105910006: yahoo-chart: Yahoo HTTP 404 voor MLSJA.PA; euronext-live: Geen verhandelde Euronext koershistorie voor ES0105910006-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "ES0105910006",
+        "mic": "XMLI",
+        "close": 10,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105910006-XMLI",
+        "sourceSha256": "1c22caf7d2283406653e6bffc324818745755a181a7681b80bd4c358692a4e4b",
+        "retrievedAt": "2026-12-03T05:23:18.218Z"
+      }
     },
     {
       "isin": "ES0105962007",
@@ -2983,7 +3166,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "c5635fa0cf9bfa384b5c35a2ca969154b9836b2e975d7122b498f7456182c62e"
+        "reviewId": "c5635fa0cf9bfa384b5c35a2ca969154b9836b2e975d7122b498f7456182c62e",
+        "referenceClose": 1,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105962007-XMLI",
+          "sourceSha256": "e34c25c2b354e9250fa8339550cd6a792fb330d6264cc435cf64aa0b98683c0e",
+          "retrievedAt": "2026-12-03T05:23:18.284Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105962007",
@@ -3047,7 +3236,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "4474f60a090d3a656c5d0a98e1f012ad25e10c29a0423461d76ff357fb1a8055"
+        "reviewId": "4474f60a090d3a656c5d0a98e1f012ad25e10c29a0423461d76ff357fb1a8055",
+        "referenceClose": 1.11,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105964003-XMLI",
+          "sourceSha256": "e83d76f76bf0c206f5c034d41e8590ac92eb1ff0feb224871452b0d4dac2f1d0",
+          "retrievedAt": "2026-12-03T05:23:18.282Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105964003",
@@ -3111,7 +3306,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "d7a25c4f4967058fa6535f8fe69580456f472bb187207b16312b161a244c90f9"
+        "reviewId": "d7a25c4f4967058fa6535f8fe69580456f472bb187207b16312b161a244c90f9",
+        "referenceClose": 1.25,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105977005-XMLI",
+          "sourceSha256": "74825e405446ce62125a6547b111c324feac4a2a8991c94b01955505319a20b9",
+          "retrievedAt": "2026-12-03T05:23:18.729Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0105977005",
@@ -3175,7 +3376,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "77c94c65035a70b0190105ba1354c7268e46261ea26a0c0eaf20ad295343aec5"
+        "reviewId": "77c94c65035a70b0190105ba1354c7268e46261ea26a0c0eaf20ad295343aec5",
+        "referenceClose": 15.7,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0106008008-XMLI",
+          "sourceSha256": "2b5412f19d3a211468cafdbce51df433215686665876fbf991e4f8c519a5baed",
+          "retrievedAt": "2026-12-03T05:23:18.677Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0106008008",
@@ -3196,7 +3403,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor ES0106042007: yahoo-chart: Yahoo HTTP 404 voor MLHA2.PA; euronext-live: Geen verhandelde Euronext koershistorie voor ES0106042007-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor ES0106042007: yahoo-chart: Yahoo HTTP 404 voor MLHA2.PA; euronext-live: Geen verhandelde Euronext koershistorie voor ES0106042007-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "ES0106042007",
+        "mic": "XMLI",
+        "close": 38,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0106042007-XMLI",
+        "sourceSha256": "412c475c1a05b1f3598f0b6d0abef1477fc19e4b9f74aa4c0bda5fffffa460dc",
+        "retrievedAt": "2026-12-03T05:23:18.894Z"
+      }
     },
     {
       "isin": "ES0106046008",
@@ -3249,7 +3467,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "222695f645d094262d99663a0832caba75f072a1c926d7a759c936a5183aaad8"
+        "reviewId": "222695f645d094262d99663a0832caba75f072a1c926d7a759c936a5183aaad8",
+        "referenceClose": 290,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0106046008-XMLI",
+          "sourceSha256": "fd7854177ddde0688ffaac68e4fd9482eeb4d39347caa8e9cda22c744b72ec7f",
+          "retrievedAt": "2026-12-03T05:23:19.064Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "ES0106046008",
@@ -3306,7 +3530,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000030769: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000030769-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000030769: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000030769-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000030769",
+        "mic": "XMLI",
+        "close": 640,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000030769-XMLI",
+        "sourceSha256": "db4a0ca965c907e3f0cfe72cf236a05ceaf7c2887957811084638243e1015dc9",
+        "retrievedAt": "2026-12-03T05:23:19.209Z"
+      }
     },
     {
       "isin": "FR0000031023",
@@ -3496,7 +3731,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000033888: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000033888-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000033888: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000033888-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000033888",
+        "mic": "ALXP",
+        "close": 190,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000033888-ALXP",
+        "sourceSha256": "41185e87719bcc36367054bb6f62c19d84566b42c992c832af9f3925d9751e72",
+        "retrievedAt": "2026-12-03T05:23:19.345Z"
+      }
     },
     {
       "isin": "FR0000033904",
@@ -3639,7 +3885,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "e664b32b7b3a513dac8c82462b0b3fa11f9017653bd096303d5c8f27ee40242f"
+        "reviewId": "e664b32b7b3a513dac8c82462b0b3fa11f9017653bd096303d5c8f27ee40242f",
+        "referenceClose": 1.8,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000035719-XPAR",
+          "sourceSha256": "3212b20c5faccead50e27463be3fb579a20b8993044a1ded5beb8fcb663e2b50",
+          "retrievedAt": "2026-12-03T05:23:19.381Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0000035719",
@@ -3775,7 +4027,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "0559d38a8bd85fccfe4b40de16725ccd6881ee8341fc113a32c9f3eb72542c31"
+        "reviewId": "0559d38a8bd85fccfe4b40de16725ccd6881ee8341fc113a32c9f3eb72542c31",
+        "referenceClose": 1160,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000037871-XMLI",
+          "sourceSha256": "d79dec59e74a1bd1e6acd649b110967415e91898b865b637f38e91a852d9efb6",
+          "retrievedAt": "2026-12-03T05:23:19.686Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0000037871",
@@ -4147,7 +4405,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "b94d36332798b8a0192256ef3eef9c88386df0192d6438ece50efeefad63b6a1"
+        "reviewId": "b94d36332798b8a0192256ef3eef9c88386df0192d6438ece50efeefad63b6a1",
+        "referenceClose": 9.7,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000050395-XPAR",
+          "sourceSha256": "263b3b5253d110600d5b2337c06ef036597dfd5b68e4b035fb7cfc512a5c68d3",
+          "retrievedAt": "2026-12-03T05:23:19.697Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0000050395",
@@ -4247,7 +4511,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "5be0ed5adb8de405de1d6346fdad114df7babfa714269fb169abf0d068414ae0"
+        "reviewId": "5be0ed5adb8de405de1d6346fdad114df7babfa714269fb169abf0d068414ae0",
+        "referenceClose": 66,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000051302-XMLI",
+          "sourceSha256": "e868475cfc332c8adc8380720b9bccf04cb6a1230d2e12bed3b8e83a3ac616b5",
+          "retrievedAt": "2026-12-03T05:23:19.725Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0000051302",
@@ -4583,7 +4853,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "1126b695906cc5f28c4fa002ce429868099906a704d3c3970d92ad64386ba4c1"
+        "reviewId": "1126b695906cc5f28c4fa002ce429868099906a704d3c3970d92ad64386ba4c1",
+        "referenceClose": 55.5,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000053738-XMLI",
+          "sourceSha256": "a0d9e9bae6da5dd1d49f5c402ac6ccfcc29b8d57fbfd2f0446950cb4fe9c4f69",
+          "retrievedAt": "2026-12-03T05:23:20.217Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0000053738",
@@ -4756,7 +5032,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "055b076b2a11d9ed16f3e66c41b3755c6311e23131b4841fcc1c4ca72849c7aa"
+        "reviewId": "055b076b2a11d9ed16f3e66c41b3755c6311e23131b4841fcc1c4ca72849c7aa",
+        "referenceClose": 9,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000054371-XMLI",
+          "sourceSha256": "9d438cfd75914bd736bd822ab30b0ab1393430e104dd18a167a4402ad1fbb5d2",
+          "retrievedAt": "2026-12-03T05:23:20.313Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0000054371",
@@ -4939,7 +5221,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000060824: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000060824-XPAR; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000060824: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000060824-XPAR; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000060824",
+        "mic": "XPAR",
+        "close": 1.54,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000060824-XPAR",
+        "sourceSha256": "d2e240c6ff51e31ff4dec8d0355516a974a040793f5649ba94534a6f03c2cc8d",
+        "retrievedAt": "2026-12-03T05:23:20.408Z"
+      }
     },
     {
       "isin": "FR0000060840",
@@ -4949,7 +5242,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000060840: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000060840-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000060840: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000060840-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000060840",
+        "mic": "ALXP",
+        "close": 10.1,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000060840-ALXP",
+        "sourceSha256": "d99bf2eec65a4716bc462f6b3887aa4041217ecd74d91d4b8ee159a1fbc69961",
+        "retrievedAt": "2026-12-03T05:23:20.405Z"
+      }
     },
     {
       "isin": "FR0000060873",
@@ -5195,7 +5499,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000061475: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000061475-XPAR; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000061475: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000061475-XPAR; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000061475",
+        "mic": "XPAR",
+        "close": 0.133,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000061475-XPAR",
+        "sourceSha256": "b0d8a36797e9b8b4956a84f5c3dbdd8603b3b5cafd9604b0300a9510edd07972",
+        "retrievedAt": "2026-12-03T05:23:20.815Z"
+      }
     },
     {
       "isin": "FR0000061608",
@@ -5223,7 +5538,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000061780: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000061780-XPAR; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000061780: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000061780-XPAR; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000061780",
+        "mic": "XPAR",
+        "close": 4.7,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000061780-XPAR",
+        "sourceSha256": "035cb407ad83549a5fe51e031b390d145988338a716fd0cd35f4c3ed04dac3ce",
+        "retrievedAt": "2026-12-03T05:23:20.881Z"
+      }
     },
     {
       "isin": "FR0000062101",
@@ -5294,7 +5620,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "cf503c7c3909b7b9c852d53db4fc82926bffaa16095821a6388307b335dde739"
+        "reviewId": "cf503c7c3909b7b9c852d53db4fc82926bffaa16095821a6388307b335dde739",
+        "referenceClose": 101,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000062150-XPAR",
+          "sourceSha256": "abe838fe7757ddf40f4da7fd486daf147e18954890d35b1d19fb4f32396f2017",
+          "retrievedAt": "2026-12-03T05:23:21.128Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0000062150",
@@ -5369,7 +5701,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000062788: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000062788-XPAR; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000062788: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000062788-XPAR; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000062788",
+        "mic": "XPAR",
+        "close": 3.08,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000062788-XPAR",
+        "sourceSha256": "5a13b2c67fa92dc325170ffaddd303b48b3ba6ce6e62aee3eb3d15b7f39b2c3a",
+        "retrievedAt": "2026-12-03T05:23:21.111Z"
+      }
     },
     {
       "isin": "FR0000062796",
@@ -5487,7 +5830,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000064164: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000064164-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000064164: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000064164-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000064164",
+        "mic": "ALXP",
+        "close": 149,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000064164-ALXP",
+        "sourceSha256": "483ecb168407ed66fadd63534d1c0f70b3a00019bea9067419233a6e23b4e802",
+        "retrievedAt": "2026-12-03T05:23:21.701Z"
+      }
     },
     {
       "isin": "FR0000064271",
@@ -5551,7 +5905,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000064529: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000064529-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000064529: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000064529-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000064529",
+        "mic": "ALXP",
+        "close": 58,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000064529-ALXP",
+        "sourceSha256": "a963fcfb536f878b8f28f1a780b1a04d1a061f4fa63a5533c006ffa55590ae80",
+        "retrievedAt": "2026-12-03T05:23:21.704Z"
+      }
     },
     {
       "isin": "FR0000064578",
@@ -6179,7 +6544,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000066961: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000066961-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000066961: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000066961-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000066961",
+        "mic": "ALXP",
+        "close": 3.7,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000066961-ALXP",
+        "sourceSha256": "5eb4efbf987169e5ec9ffee385773d3b37a0719dad7867c9d12daa5ed643ebb5",
+        "retrievedAt": "2026-12-03T05:23:21.833Z"
+      }
     },
     {
       "isin": "FR0000071797",
@@ -6786,7 +7162,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000077992: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000077992-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000077992: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000077992-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000077992",
+        "mic": "XMLI",
+        "close": 7.2,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000077992-XMLI",
+        "sourceSha256": "b885bbba92199246a5c05c28261a62fe859b7401f1a9538e56cbea1bf5b34753",
+        "retrievedAt": "2026-12-03T05:23:21.641Z"
+      }
     },
     {
       "isin": "FR0000078321",
@@ -7697,7 +8084,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0000185464: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000185464-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0000185464: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0000185464-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0000185464",
+        "mic": "XMLI",
+        "close": 11.7,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000185464-XMLI",
+        "sourceSha256": "f3fe45c4495e97bf25aabb6ca1bc005254e2f4357458cb7e27f080aecb0ec550",
+        "retrievedAt": "2026-12-03T05:23:21.781Z"
+      }
     },
     {
       "isin": "FR0000185480",
@@ -7786,7 +8184,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "19eddad37914080fffa5a94faab211a5aa2558dc2190602c21be0e4446154164"
+        "reviewId": "19eddad37914080fffa5a94faab211a5aa2558dc2190602c21be0e4446154164",
+        "referenceClose": 1.22,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0004010338-XPAR",
+          "sourceSha256": "f4450fb89a40943b0a0ac2ff9488be837d483210932cb96ae03cf8160b7aa138",
+          "retrievedAt": "2026-12-03T05:23:21.973Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0004010338",
@@ -8749,7 +9153,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0005843125: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0005843125-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0005843125: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0005843125-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0005843125",
+        "mic": "XMLI",
+        "close": 100,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0005843125-XMLI",
+        "sourceSha256": "bbf7be6b3767d20ef4451c50c6f5531320d403a0c447c38d9f674af94d3b646a",
+        "retrievedAt": "2026-12-03T05:23:22.369Z"
+      }
     },
     {
       "isin": "FR0005854700",
@@ -9050,7 +9465,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0007080254: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0007080254-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0007080254: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0007080254-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0007080254",
+        "mic": "ALXP",
+        "close": 71.5,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0007080254-ALXP",
+        "sourceSha256": "cf24df6bdd995d5c48af3908ae4d05d5aad5a4705fe996e7fb9c3c61a1a78416",
+        "retrievedAt": "2026-12-03T05:23:22.313Z"
+      }
     },
     {
       "isin": "FR0007200100",
@@ -9103,7 +9529,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "1538969480cc4ed190d3eccba4535d74a22d1cb9843d1eeb68721827396bad5d"
+        "reviewId": "1538969480cc4ed190d3eccba4535d74a22d1cb9843d1eeb68721827396bad5d",
+        "referenceClose": 36.6,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0007200100-XMLI",
+          "sourceSha256": "db9054cc11f8977dcd1b0e19d120d452b77fa61c6b3412d8ccacd7fe2d263e8a",
+          "retrievedAt": "2026-12-03T05:23:22.441Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0007200100",
@@ -9185,7 +9617,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "f1ee3bf3b0ce252fa00ffd3dd5cb2b4201aa0478832ef1394e2d700eba213efc"
+        "reviewId": "f1ee3bf3b0ce252fa00ffd3dd5cb2b4201aa0478832ef1394e2d700eba213efc",
+        "referenceClose": 0.364,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010086371-XMLI",
+          "sourceSha256": "d7ad2e189dab1758aafc58bbb43d7cc6bbcb1818043fb0ab58415452e81d5ae0",
+          "retrievedAt": "2026-12-03T05:23:22.520Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0010086371",
@@ -9268,7 +9706,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "5f0fa07b2ddcd340250b2f4592bbe22c5643c29c64a36b395a43e669cb81664d"
+        "reviewId": "5f0fa07b2ddcd340250b2f4592bbe22c5643c29c64a36b395a43e669cb81664d",
+        "referenceClose": 0.39,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010106039-XMLI",
+          "sourceSha256": "6790618b09e0512fafabf17659caee8a0f6a1645246598f199ec42863c36448e",
+          "retrievedAt": "2026-12-03T05:23:22.962Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0010106039",
@@ -9361,7 +9805,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0010157115: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010157115-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0010157115: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010157115-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0010157115",
+        "mic": "ALXP",
+        "close": 2.58,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010157115-ALXP",
+        "sourceSha256": "3d2463a5b670f56781dcce143868838cbf0a99add71521a8c98603a2cdf64d50",
+        "retrievedAt": "2026-12-03T05:23:23.052Z"
+      }
     },
     {
       "isin": "FR0010169920",
@@ -9444,7 +9899,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0010204453: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010204453-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0010204453: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010204453-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0010204453",
+        "mic": "ALXP",
+        "close": 2.14,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010204453-ALXP",
+        "sourceSha256": "9d5edf55998b0b03129fec7dac997ba0479c4c7f986949d5ac4e13783eb1cf6b",
+        "retrievedAt": "2026-12-03T05:23:23.049Z"
+      }
     },
     {
       "isin": "FR0010208488",
@@ -9732,7 +10198,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "ffd249819bbc69045ef976998bc6877180ce35f5dd737d1f17c619fd2da3b9fc"
+        "reviewId": "ffd249819bbc69045ef976998bc6877180ce35f5dd737d1f17c619fd2da3b9fc",
+        "referenceClose": 4.1,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010312181-XMLI",
+          "sourceSha256": "bcc120fa74f5a713ce8869ecff28a74dde3d435ede525466494aa88cb198afcc",
+          "retrievedAt": "2026-12-03T05:23:23.281Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0010312181",
@@ -9850,7 +10322,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "a314c134b4d19fc4b1712753a2aca519f28b72b22476759960ec3c71f81486d2"
+        "reviewId": "a314c134b4d19fc4b1712753a2aca519f28b72b22476759960ec3c71f81486d2",
+        "referenceClose": 1.64,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010337865-ALXP",
+          "sourceSha256": "e7c539b4a753c989a7049dd54470a33efbcb1afe95390fe7aa490aa5a94a4224",
+          "retrievedAt": "2026-12-03T05:23:23.705Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0010337865",
@@ -10186,7 +10664,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "1032e265325c356224c6dd67008531d72241475ac8892ab76212f7dbd3dc140b"
+        "reviewId": "1032e265325c356224c6dd67008531d72241475ac8892ab76212f7dbd3dc140b",
+        "referenceClose": 53.5,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010447086-XMLI",
+          "sourceSha256": "56b6117cc17ca39835da83769a83f6025b8b08d353bdc552a780749fcf41eea1",
+          "retrievedAt": "2026-12-03T05:23:23.617Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0010447086",
@@ -10280,7 +10764,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0010487272: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010487272-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0010487272: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010487272-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0010487272",
+        "mic": "XMLI",
+        "close": 5.5,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010487272-XMLI",
+        "sourceSha256": "cb69a0841b72d461c1db45a6612683f89d97991976eb469b48d11c23b504e78e",
+        "retrievedAt": "2026-12-03T05:23:23.813Z"
+      }
     },
     {
       "isin": "FR0010490920",
@@ -10470,7 +10965,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0010654087: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010654087-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0010654087: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010654087-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0010654087",
+        "mic": "ALXP",
+        "close": 9.1,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010654087-ALXP",
+        "sourceSha256": "959b2aed00f093781262d7df95cc0d8ee85483440bd6ea0659ac679a92374e52",
+        "retrievedAt": "2026-12-03T05:23:23.779Z"
+      }
     },
     {
       "isin": "FR0010667147",
@@ -10595,7 +11101,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "e7942d847e69ac7b98c4a155b184272c183e228c76196acc6fde594e4339aa30"
+        "reviewId": "e7942d847e69ac7b98c4a155b184272c183e228c76196acc6fde594e4339aa30",
+        "referenceClose": 0.019,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010768770-XMLI",
+          "sourceSha256": "c47de9033d8e7c26e54efc9cfc5559b4794ec9a657cd6e0db84583e9406e37d9",
+          "retrievedAt": "2026-12-03T05:23:24.388Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0010768770",
@@ -10616,7 +11128,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0010776617: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010776617-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0010776617: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010776617-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0010776617",
+        "mic": "ALXP",
+        "close": 4.82,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010776617-ALXP",
+        "sourceSha256": "f70172626d686bda803f2c1679ccba93a8f265deaeaba13810ff139c86f380b5",
+        "retrievedAt": "2026-12-03T05:23:24.352Z"
+      }
     },
     {
       "isin": "FR0010785790",
@@ -10742,7 +11265,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "036ad82094a92de17602f29fa40c10fbe31ccb72de5d976ce6c509ac2836ff84"
+        "reviewId": "036ad82094a92de17602f29fa40c10fbe31ccb72de5d976ce6c509ac2836ff84",
+        "referenceClose": 0.3,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010882886-ALXP",
+          "sourceSha256": "c2cc5d4953ad0a0485bdd075574630cd32da8079914bd288ed0177b94d7a9023",
+          "retrievedAt": "2026-12-03T05:23:24.485Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0010882886",
@@ -10763,7 +11292,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0010889386: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010889386-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0010889386: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010889386-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0010889386",
+        "mic": "ALXP",
+        "close": 1.45,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010889386-ALXP",
+        "sourceSha256": "9b523c8bf7fbcacbe51a32d380389d9df7b5d2e537358e86b97b1f36e18eee74",
+        "retrievedAt": "2026-12-03T05:23:24.512Z"
+      }
     },
     {
       "isin": "FR0010908533",
@@ -10943,7 +11483,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "dfd56e439a84feb276b907ca1ce24fc1e97fdf453c2159893b5e7b4f78144633"
+        "reviewId": "dfd56e439a84feb276b907ca1ce24fc1e97fdf453c2159893b5e7b4f78144633",
+        "referenceClose": 3.6,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010972091-XMLI",
+          "sourceSha256": "a762fb708a00baebb7f03a540444cf5d62beefa577587d237fa56ec1b52d5cab",
+          "retrievedAt": "2026-12-03T05:23:24.975Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0010972091",
@@ -10964,7 +11510,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0010979377: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010979377-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0010979377: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0010979377-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0010979377",
+        "mic": "XMLI",
+        "close": 1.3,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0010979377-XMLI",
+        "sourceSha256": "97204ec50af8b36dc9109909164b25b10e5b8f5329e0edf7988ed731dc3d90b2",
+        "retrievedAt": "2026-12-03T05:23:25.038Z"
+      }
     },
     {
       "isin": "FR0011005933",
@@ -11325,7 +11882,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "8937c1d0efac19f4e0908d0ebec6db3eb37b557e8051a5f8f002db1debcf5ec8"
+        "reviewId": "8937c1d0efac19f4e0908d0ebec6db3eb37b557e8051a5f8f002db1debcf5ec8",
+        "referenceClose": 6.6,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0011100759-XMLI",
+          "sourceSha256": "caabe219549ada0fbbe523b15ba2f86f46d7c6111bd91f9d9a04fb0f294b59de",
+          "retrievedAt": "2026-12-03T05:23:25.028Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0011100759",
@@ -11389,7 +11952,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "1389e625fd9fa555bc1b8068b2f31894fe6b7573ed82c2efea2acab360749f9d"
+        "reviewId": "1389e625fd9fa555bc1b8068b2f31894fe6b7573ed82c2efea2acab360749f9d",
+        "referenceClose": 0.0225,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0011131788-XMLI",
+          "sourceSha256": "da0f4a572cf17887f8eba76588353dbda7c0bbd6c7bbffdf8357b2f3b51eca6c",
+          "retrievedAt": "2026-12-03T05:23:25.201Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0011131788",
@@ -11609,7 +12178,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0011532225: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0011532225-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0011532225: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0011532225-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0011532225",
+        "mic": "ALXP",
+        "close": 1.85,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0011532225-ALXP",
+        "sourceSha256": "d7b8250323edc150e52335d86883ef95032599f3bdb35e83ec24fca9d3b96047",
+        "retrievedAt": "2026-12-03T05:23:25.525Z"
+      }
     },
     {
       "isin": "FR0011605617",
@@ -11662,7 +12242,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "cfe1902fd08b8b4a066409e9ae57b627af5a6c8acd27384e6c20d1cbf4485205"
+        "reviewId": "cfe1902fd08b8b4a066409e9ae57b627af5a6c8acd27384e6c20d1cbf4485205",
+        "referenceClose": 4.5,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0011605617-XMLI",
+          "sourceSha256": "179a98dca6a717d6104c6ef7a5a845b02bbd7a0e738f4162b8b6b799ba47606a",
+          "retrievedAt": "2026-12-03T05:23:25.657Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0011605617",
@@ -11855,6 +12441,17 @@
         "close": 0.4000000059604645,
         "adjustedClose": 0.4000000059604645,
         "volume": 1017
+      },
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0011858190",
+        "mic": "ALXP",
+        "close": 0.4,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0011858190-ALXP",
+        "sourceSha256": "e3e98432a3e5063bcd7e406f3f9275176381fad5d6c2b8b33f26a5700d931101",
+        "retrievedAt": "2026-12-03T05:23:25.649Z"
       }
     },
     {
@@ -12126,7 +12723,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "557a8c28b36c859fa65f354124b7afd875d10ac24cdfea44f1854981cdac0f7f"
+        "reviewId": "557a8c28b36c859fa65f354124b7afd875d10ac24cdfea44f1854981cdac0f7f",
+        "referenceClose": 0.378,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0012300424-XMLI",
+          "sourceSha256": "87d73f6819a92bc15e188c48e1c082c0d697649654f9db306cf61d7f9af15417",
+          "retrievedAt": "2026-12-03T05:23:25.889Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0012300424",
@@ -12642,7 +13245,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "6dc17e5fbcbc11fb2e485e579399cc292313204251a7b76e8b5da4f6c3650ee8"
+        "reviewId": "6dc17e5fbcbc11fb2e485e579399cc292313204251a7b76e8b5da4f6c3650ee8",
+        "referenceClose": 2.26,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0013060100-ALXP",
+          "sourceSha256": "f0cf1b41f915a988ca4b3478a6eb82834bff41acdd4fa7ebe498b08be102511a",
+          "retrievedAt": "2026-12-03T05:23:26.201Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0013060100",
@@ -12905,7 +13514,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "b53f4d58509e517111bad62a85a7c82b3173237456c69cc77daa842b704a51b4"
+        "reviewId": "b53f4d58509e517111bad62a85a7c82b3173237456c69cc77daa842b704a51b4",
+        "referenceClose": 0.07,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0013230067-XMLI",
+          "sourceSha256": "158735278303feed712f65b276b0516aeaa44b90f6ef45ed8af15e7670cfded5",
+          "retrievedAt": "2026-12-03T05:23:26.360Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0013230067",
@@ -13034,7 +13649,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0013256518: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0013256518-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0013256518: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0013256518-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0013256518",
+        "mic": "ALXP",
+        "close": 18400,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0013256518-ALXP",
+        "sourceSha256": "fe3cb7b27a3d815b30954b000cc3904770c1d2a1d529225a340879b30738ac7f",
+        "retrievedAt": "2026-12-03T05:23:26.372Z"
+      }
     },
     {
       "isin": "FR0013257409",
@@ -13087,7 +13713,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "90c91d63ad0f620590ef986ba22ebd62c5d92a15f230472401dfaea31e8882c5"
+        "reviewId": "90c91d63ad0f620590ef986ba22ebd62c5d92a15f230472401dfaea31e8882c5",
+        "referenceClose": 260,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0013257409-ALXP",
+          "sourceSha256": "4049ff3354a52b5c9fa1780d5fa57ac3f8cca4eb1284147e26871f928d1a8ba3",
+          "retrievedAt": "2026-12-03T05:23:26.392Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0013257409",
@@ -13398,7 +14030,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0013340973: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0013340973-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0013340973: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0013340973-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0013340973",
+        "mic": "XMLI",
+        "close": 3.92,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0013340973-XMLI",
+        "sourceSha256": "3be7897229bb9fb1e10ac27cdf356ff9906dae23587db80ebf29258f23168c38",
+        "retrievedAt": "2026-12-03T05:23:26.458Z"
+      }
     },
     {
       "isin": "FR0013341781",
@@ -13498,7 +14141,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0013371507: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0013371507-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0013371507: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0013371507-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0013371507",
+        "mic": "XMLI",
+        "close": 0.066,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0013371507-XMLI",
+        "sourceSha256": "8196c887e2bb9ece044ddb99fdcb09b31cfeed95280dffdb058db0eef8d8994e",
+        "retrievedAt": "2026-12-03T05:23:26.426Z"
+      }
     },
     {
       "isin": "FR0013374667",
@@ -14113,7 +14767,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "826833c6313fd534bd1ff076d1b5b25ca43c57b0963dbdd254fb272bd4c2d478"
+        "reviewId": "826833c6313fd534bd1ff076d1b5b25ca43c57b0963dbdd254fb272bd4c2d478",
+        "referenceClose": 39.4,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0014001PV6-XPAR",
+          "sourceSha256": "12d57afe3aec0c56d200721f57b19fb1c24fb79b38f8cd521a52957ddd6eb4d2",
+          "retrievedAt": "2026-12-03T05:23:26.753Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0014001PV6",
@@ -14912,7 +15572,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR001400AXT1: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR001400AXT1-ALXP; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR001400AXT1: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR001400AXT1-ALXP; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR001400AXT1",
+        "mic": "ALXP",
+        "close": 2.5,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001400AXT1-ALXP",
+        "sourceSha256": "affdf40e3e859a1547646a83dee9af77e7028caeec0e97d39a4e4e86b750a340",
+        "retrievedAt": "2026-12-03T05:23:26.945Z"
+      }
     },
     {
       "isin": "FR001400AYG6",
@@ -15055,7 +15726,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "eb20e3e4dc436191b8b8bfa6958a9fb64349d2f7e77ab7537989e1142b5c790f"
+        "reviewId": "eb20e3e4dc436191b8b8bfa6958a9fb64349d2f7e77ab7537989e1142b5c790f",
+        "referenceClose": 0.79,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001400GO75-ALXP",
+          "sourceSha256": "d226adebd75ca6bbde4cf09652f70751ec8c9eb5c6361e47d22e98201b1fea29",
+          "retrievedAt": "2026-12-03T05:23:26.889Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR001400GO75",
@@ -15421,7 +16098,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR001400QW73: yahoo-chart: Yahoo HTTP 404 voor MLIME.PA; euronext-live: Geen verhandelde Euronext koershistorie voor FR001400QW73-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR001400QW73: yahoo-chart: Yahoo HTTP 404 voor MLIME.PA; euronext-live: Geen verhandelde Euronext koershistorie voor FR001400QW73-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR001400QW73",
+        "mic": "XMLI",
+        "close": 5.45,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001400QW73-XMLI",
+        "sourceSha256": "6da4647d79e8ef5d06e50cf54af7b9b02213610a18b3986ac304840371aea79f",
+        "retrievedAt": "2026-12-03T05:23:27.208Z"
+      }
     },
     {
       "isin": "FR001400RF99",
@@ -15758,7 +16446,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor FR0014010DV3: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0014010DV3-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor FR0014010DV3: yahoo-chart: Provider returned no daily bars; euronext-live: Geen verhandelde Euronext koershistorie voor FR0014010DV3-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR0014010DV3",
+        "mic": "XMLI",
+        "close": 36.8,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0014010DV3-XMLI",
+        "sourceSha256": "4b261fc55220a36cf9c1e7035a8538d74f5cf273b061213ca05683a5dae21ccf",
+        "retrievedAt": "2026-12-03T05:23:27.157Z"
+      }
     },
     {
       "isin": "FR0014010H01",
@@ -16011,7 +16710,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "adc3bab936a72ec949eb0200971cffa3549c06ab5fc0226243cbb776dd7f124b"
+        "reviewId": "adc3bab936a72ec949eb0200971cffa3549c06ab5fc0226243cbb776dd7f124b",
+        "referenceClose": 3.9795,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0014013HG9-ALXP",
+          "sourceSha256": "09ee9c9513bffc8d19530a76f8c1d3235a81913725da0e7ca017892ab9d65998",
+          "retrievedAt": "2026-12-03T05:23:27.401Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "FR0014013HG9",
@@ -16311,6 +17016,17 @@
         "close": 2,
         "adjustedClose": 2,
         "volume": 802
+      },
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "FR001401B5X2",
+        "mic": "ALXP",
+        "close": 2,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001401B5X2-ALXP",
+        "sourceSha256": "65a0d0c7b5f5004333ae8c4ad7311253c1c1b09baaff128fe2136e8be47f8d3a",
+        "retrievedAt": "2026-12-03T05:23:27.669Z"
       }
     },
     {
@@ -16958,7 +17674,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor IT0005613739: yahoo-chart: Yahoo HTTP 404 voor MLGL.PA; euronext-live: Geen verhandelde Euronext koershistorie voor IT0005613739-XMLI; mislukte vensters: 0"
+      "error": "Alle providers faalden voor IT0005613739: yahoo-chart: Yahoo HTTP 404 voor MLGL.PA; euronext-live: Geen verhandelde Euronext koershistorie voor IT0005613739-XMLI; mislukte vensters: 0",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "IT0005613739",
+        "mic": "XMLI",
+        "close": 4.5,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005613739-XMLI",
+        "sourceSha256": "dcba0badd14dccc904015e88a8a878c402442b5ea60d645173431a1ddfb712be",
+        "retrievedAt": "2026-12-03T05:23:27.800Z"
+      }
     },
     {
       "isin": "LU2999653251",
@@ -17264,7 +17991,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "87a10bd7143e1d18bbbe54cbb4be93e836654ac41d3cc4a0ee71a5bab2f15227"
+        "reviewId": "87a10bd7143e1d18bbbe54cbb4be93e836654ac41d3cc4a0ee71a5bab2f15227",
+        "referenceClose": 0.22,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTAZR0AM0006-XMLI",
+          "sourceSha256": "4763df61ba63f7777cf3075e5894bdf80b2515536c2c0d962754e81c678500d7",
+          "retrievedAt": "2026-12-03T05:23:27.769Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "PTAZR0AM0006",
@@ -17426,5 +18159,6 @@
   ],
   "generatedAt": "2026-11-28T06:31:35.727Z",
   "sessionEvidenceReviewedAt": "2026-11-28T06:31:35.727Z",
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
 }

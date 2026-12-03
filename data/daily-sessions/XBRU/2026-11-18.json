@@ -73,6 +73,17 @@
         "close": 2200,
         "adjustedClose": 2200,
         "volume": 1
+      },
+      "sourceClose": {
+        "date": "2026-11-18",
+        "isin": "BE0003519270",
+        "mic": "ALXB",
+        "close": 2200,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003519270-ALXB",
+        "sourceSha256": "bc85ec7da784fadd1f0139b97852905a1af860b1aa63e0813aef6c9582372794",
+        "retrievedAt": "2026-12-03T05:23:09.590Z"
       }
     },
     {
@@ -238,6 +249,17 @@
         "close": 11.300000190734863,
         "adjustedClose": 11.300000190734863,
         "volume": 4
+      },
+      "sourceClose": {
+        "date": "2026-11-18",
+        "isin": "BE0003680916",
+        "mic": "MLXB",
+        "close": 11.3,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003680916-MLXB",
+        "sourceSha256": "5362f95a316704489d24488f6b4fcbdd8b904ef230f9e2733d478c842db8e70b",
+        "retrievedAt": "2026-12-03T05:23:09.749Z"
       }
     },
     {
@@ -2168,5 +2190,6 @@
   ],
   "archiveConflicts": [],
   "previousSnapshotGeneratedAt": "2026-11-19T06:31:38.822Z",
-  "sessionEvidenceReviewedAt": "2026-11-28T06:31:35.727Z"
+  "sessionEvidenceReviewedAt": "2026-11-28T06:31:35.727Z",
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
 }

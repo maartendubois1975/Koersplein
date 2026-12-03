@@ -2,6 +2,26 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Aanvulling van opgeslagen beursdagen tot en met 2 december
+
+Het eigen dagarchief bevat 62 beursdagbestanden over 14 verschillende datums.
+Amsterdam, Brussel en Parijs hebben elk 14 bestanden over 13 november t/m
+2 december. Dublin en Lissabon hebben er elk 10 over 19 november t/m
+2 december. Bij 1.427 bevestigde dagen zonder transacties is de historische
+Euronext-slotreferentie toegevoegd, met bron-URL, hash en ophaaltijd.
+118 andere regels kregen een officiële slotwaarde, terwijl de opening nog
+onbevestigd is. In totaal ontbreken nog 134 paren, gemeten tegen de
+oorspronkelijke dagregisters.
+
+Volledige beursdagen per register na aanvulling: Amsterdam 10, Brussel 7,
+Parijs 0, Dublin 3, Lissabon 10. Onder de resterende regels zitten drie voor
+OCI na de Amsterdamse schrapping en zeven voor Irish Continental Group na
+de schrapping in Dublin. Dit zijn bevindingen voor de registercontrole.
+De bron voor SENUS op 1 december en voor ARTO op 23 november meldde slot
+en positief volume, maar geen opening. De historische route toont de
+beursdag via de datumkiezer op de vijf marktpagina’s.
+[Herstelrapport](../research/admission/2026-12-03/approved-daily-price-recovery.json).
+
 ### Opening en slot op een beursdag zonder handel
 
 De markt- en aandeelpagina gebruiken dezelfde regel. Op een bevestigde dag

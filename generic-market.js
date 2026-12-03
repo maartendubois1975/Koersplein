@@ -1,9 +1,9 @@
-import {approvedMarkets,browserCatalog,browserMarkets,dailyRow,dailyState,dailyStateLabel,carriedDailyPrices,previousConfirmedBar} from './daily-session-view.mjs';
+import {approvedMarkets,browserCatalog,browserMarkets,dailyRow,dailyState,dailyStateLabel,carriedDailyPrices,reviewedSessionClose,validSessionDate,previousConfirmedBar} from './daily-session-view.mjs';
 import {manifestResolver,validTradedBar,sessionChange,collectMarketWeek,lastCompletedAmsterdamWeek,verifiedNoTradeStatus} from './market-week-core.mjs?v=20261026xams-retry1';
 const q=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const code=new URLSearchParams(location.search).get('market');let shares=[],prices=new Map(),states=new Map(),market=null,amsterdamWeek=null,noTradesAudit=null,catalogPreview=false;
+const parameters=new URLSearchParams(location.search),code=parameters.get('market');let shares=[],prices=new Map(),states=new Map(),market=null,amsterdamWeek=null,noTradesAudit=null,catalogPreview=false,sessionMissing=false;
 async function load(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
-const fmt=(n,c)=>Number.isFinite(Number(n))?new Intl.NumberFormat('nl-NL',{style:'currency',currency:c||'EUR',maximumFractionDigits:4}).format(Number(n)):'—';
+const fmt=(n,c)=>Number.isFinite(Number(n))?new Intl.NumberFormat('nl-NL',{style:'currency',currency:c||'EUR',maximumFractionDigits:Number(n)<0.01?8:4}).format(Number(n)):'—';
 
 const fmtXams=n=>n===null||n===undefined||n===''?'—':fmt(n,'EUR');
 // Amsterdam's historical reference week is a five-session table, not a latest-price
@@ -61,20 +61,56 @@ function render(){
  '<div class="table-wrap"><table><thead><tr><th>Bedrijf</th><th>Ticker</th><th>ISIN</th><th>Handelsdatum</th><th>Opening</th><th>Slot</th><th>Verschil</th><th>Status</th></tr></thead><tbody>'+
  rows.map(x=>{
   const price=prices.get(x),state=states.get(x),carried=carriedDailyPrices(state);
-  const previous=price||carried?null:previousConfirmedBar(state);
+  const reviewed=reviewedSessionClose(state);
+  const previous=price||carried||reviewed?null:previousConfirmedBar(state);
+  const listing=state??x;
   const change=price?sessionChange(price.open,price.close):null;
   const diff=change?(change.absolute>=0?'+':'')+change.absolute.toFixed(2)+' '+esc(price.currency)+' / '+(change.percent>=0?'+':'')+change.percent.toFixed(2)+'%':'—';
-  const date=price?.date||(carried?state.date:previous?.date||state?.date)||'Geen geldige koers';
+  const date=price?.date||(carried||reviewed?state.date:previous?.date||state?.date)||'Geen geldige koers';
   const currency=price?.currency||x.currency||market.currency;
-  const status=dailyStateLabel(state)+(carried?' · '+carried.label.toLowerCase():previous?' · laatst bevestigd slot':'');
-  return '<tr><td><a class="share-link" href="share.html?isin='+encodeURIComponent(x.isin||'')+
-   '&mic='+encodeURIComponent(x.primaryMic||x.mic||market.mic)+'&symbol='+encodeURIComponent(x.symbol||x.ticker||'')+'">'+esc(x.name||x.company)+
+  const status=dailyStateLabel(state)+(carried?' · '+carried.label.toLowerCase():reviewed?' · '+reviewed.label.toLowerCase():previous?' · laatst bevestigd slot':'');
+  return '<tr><td><a class="share-link" href="share.html?isin='+encodeURIComponent(listing.isin||'')+
+   '&mic='+encodeURIComponent(listing.primaryMic||listing.mic||market.mic)+'&symbol='+encodeURIComponent(listing.symbol||listing.ticker||'')+
+   (parameters.has('date')?'&date='+encodeURIComponent(state?.date??''):'')+'">'+esc(x.name||x.company)+
    '</a></td><td>'+esc(x.symbol||x.ticker)+'</td><td>'+esc(x.isin||'—')+'</td><td>'+esc(date)+'</td><td>'+
-   fmt(price?.open??carried?.open,currency)+'</td><td>'+fmt(price?.close??carried?.close??previous?.close,currency)+'</td><td>'+diff+'</td><td>'+esc(status)+'</td></tr>';
+   fmt(price?.open??carried?.open,currency)+'</td><td>'+fmt(price?.close??carried?.close??reviewed?.close??previous?.close,currency)+'</td><td>'+diff+'</td><td>'+esc(status)+'</td></tr>';
  }).join('')+'</tbody></table></div></section>';
 }
-async function run(){const plan=await load('data/world-fill-plan.json');market=(await browserMarkets(plan.markets||[],load)).find(x=>x.code===code);if(!market)throw Error('Onbekende beurs');const d=await browserCatalog(market.mic,'data/euronext-'+market.code+'.json',load);shares=Array.isArray(d)?d:(d.shares||[]);catalogPreview=d.catalogPreview===true;document.title='Koersplein — '+market.name;q('#market-name').textContent=market.name;q('#market-country').textContent='Europa · '+market.country;q('#market-meta').textContent=(market.currency||'')+' · '+market.mic;q('#share-count').textContent=shares.length;render();if(catalogPreview){q('#market-meta').textContent=market.mic+' · Bedrijvenregister gecontroleerd · Koersdata in voorbereiding';return;}await (market.mic==='XAMS'&&new URLSearchParams(location.search).get('view')==='week'?loadAmsterdamWeek():approvedMarkets.has(market.mic)?loadDailySession():loadPrices())}
+async function run(){const plan=await load('data/world-fill-plan.json');market=(await browserMarkets(plan.markets||[],load)).find(x=>x.code===code);if(!market)throw Error('Onbekende beurs');const d=await browserCatalog(market.mic,'data/euronext-'+market.code+'.json',load);shares=Array.isArray(d)?d:(d.shares||[]);catalogPreview=d.catalogPreview===true;document.title='Koersplein — '+market.name;q('#market-name').textContent=market.name;q('#market-country').textContent='Europa · '+market.country;q('#market-meta').textContent=(market.currency||'')+' · '+market.mic;q('#share-count').textContent=shares.length;render();if(catalogPreview){q('#market-meta').textContent=market.mic+' · Bedrijvenregister gecontroleerd · Koersdata in voorbereiding';return;}await (market.mic==='XAMS'&&new URLSearchParams(location.search).get('view')==='week'?loadAmsterdamWeek():approvedMarkets.has(market.mic)?loadDailyArchive():loadPrices())}
 async function loadPrices(){const api='https://koersplein.maarten-dubois1975.workers.dev';const manifest=await load(api+'/api/history/manifest.json');const resolve=manifestResolver(manifest,market.mic);let i=0;await Promise.all(Array.from({length:8},async()=>{while(i<shares.length){const x=shares[i++],id=resolve(x);if(!id||!/^[A-Z0-9][A-Z0-9:-]{2,31}$/.test(id))continue;try{const h=await load(api+'/api/history/'+encodeURIComponent(id).replace(/%3A/gi,':'));if(String(h.instrument?.mic||'').toUpperCase()!==String(market.mic).toUpperCase()||String(h.instrument?.symbol||'').toUpperCase()!==String(x.symbol||x.ticker||'').toUpperCase())continue;const b=(h.bars||[]).filter(validTradedBar).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);if(b)prices.set(x,{...b,currency:h.instrument?.currency||market.currency});}catch{}}}));render()}
-q('#search')?.addEventListener('input',render);run().catch(e=>q('#share-groups').innerHTML='<p class="empty-state">Deze beurs kon niet worden geladen: '+esc(e.message)+'</p>');
+q('#search')?.addEventListener('input',()=>{if(!sessionMissing)render();});run().catch(e=>q('#share-groups').innerHTML='<p class="empty-state">Deze beurs kon niet worden geladen: '+esc(e.message)+'</p>');
 
-async function loadDailySession(){try{const snap=await load('data/daily-session-'+market.mic+'.json');if(snap.market!==market.mic||snap.results.length!==shares.length)throw Error('Dagkoersbestand onvolledig');for(const x of shares){states.set(x,dailyState(snap,x,market.mic));const b=dailyRow(snap,x,market.mic);if(b)prices.set(x,{...b,currency:x.currency||market.currency});}q('#market-meta').textContent=market.mic+' · Handelsdatum '+snap.session+' · '+prices.size+'/'+shares.length+' bevestigde koersen · '+(snap.counts?.NO_TRADES||0)+' geen handel · '+(snap.counts?.SESSION_UNVERIFIED||0)+' niet bevestigd';}catch(e){q('#market-meta').textContent=market.mic+' · Dagkoersen niet beschikbaar: '+e.message;}render();}
+async function loadDailyArchive(){
+ const input=q('#session-date');
+ if(input){
+  input.hidden=false;
+  input.addEventListener('change',()=>{
+   const next=new URLSearchParams(location.search);
+   if(input.value)next.set('date',input.value);else next.delete('date');
+   location.search=next.toString();
+  });
+  const label=q('#session-date-label');if(label)label.hidden=false;
+ }
+ try{
+  const requested=parameters.get('date');
+  const latest=await load('data/daily-session-'+market.mic+'.json');
+  if(input){input.max=latest.session;input.value=validSessionDate(requested)?requested:latest.session;}
+  if(requested&&(!validSessionDate(requested)||requested>latest.session))throw Error('Kies een afgesloten beursdag');
+  const snap=requested&&requested!==latest.session
+   ? await load('data/daily-sessions/'+market.mic+'/'+requested+'.json')
+   : latest;
+  if(snap.market!==market.mic||snap.results.length!==shares.length||snap.session!==(requested??latest.session))throw Error('Dagkoersbestand onvolledig');
+  for(const share of shares){
+   const listing=share.previousListing??share;
+   states.set(share,dailyState(snap,listing,market.mic));
+   const bar=dailyRow(snap,listing,market.mic);
+   if(bar)prices.set(share,{...bar,currency:share.currency||market.currency});
+  }
+  q('#market-meta').textContent=market.mic+' · Handelsdatum '+snap.session+' · '+prices.size+'/'+shares.length+' bevestigde koersen · '+(snap.counts?.NO_TRADES||0)+' geen handel · '+(snap.counts?.SESSION_UNVERIFIED||0)+' niet bevestigd';
+  render();
+ }catch(error){
+  sessionMissing=true;
+  q('#market-meta').textContent='Dagkoersen niet beschikbaar';
+  q('#share-groups').innerHTML='<p class="empty-state">'+(error.message==='HTTP 404'?'Voor deze datum staat geen beursdag in het archief.':esc(error.message))+'</p>';
+ }
+}

@@ -142,7 +142,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor GB00BMXH3352: euronext-live: Geen verhandelde Euronext koershistorie voor GB00BMXH3352-XAMS; mislukte vensters: 0; yahoo-chart: Provider returned no daily bars"
+      "error": "Alle providers faalden voor GB00BMXH3352: euronext-live: Geen verhandelde Euronext koershistorie voor GB00BMXH3352-XAMS; mislukte vensters: 0; yahoo-chart: Provider returned no daily bars",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "GB00BMXH3352",
+        "mic": "XAMS",
+        "close": 2.3,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/GB00BMXH3352-XAMS",
+        "sourceSha256": "d0ca3cb8d8dd8533abcb172cc654cdd1f736da8d2a71572844e3d2b07699af4d",
+        "retrievedAt": "2026-12-03T05:23:08.875Z"
+      }
     },
     {
       "isin": "GB00BN0VZ646",
@@ -395,7 +406,13 @@
             "currentHaltReason": null
           }
         },
-        "reviewId": "28fcf33015311b9b388247611c9abff2cd4f22f4b843ca2cd775dbadfb3528f8"
+        "reviewId": "28fcf33015311b9b388247611c9abff2cd4f22f4b843ca2cd775dbadfb3528f8",
+        "referenceClose": 2.6,
+        "referenceRecovery": {
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0000285278-XAMS",
+          "sourceSha256": "758545e4c427fbf1de18f526f7c947f693f503ef23404cd53ac70e084bdc98f1",
+          "retrievedAt": "2026-12-03T05:23:09.100Z"
+        }
       },
       "priorUnverifiedEvidence": {
         "isin": "NL0000285278",
@@ -562,7 +579,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor NL0000378669: euronext-live: Geen verhandelde Euronext koershistorie voor NL0000378669-XAMS; mislukte vensters: 0; yahoo-chart: Provider returned no daily bars"
+      "error": "Alle providers faalden voor NL0000378669: euronext-live: Geen verhandelde Euronext koershistorie voor NL0000378669-XAMS; mislukte vensters: 0; yahoo-chart: Provider returned no daily bars",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "NL0000378669",
+        "mic": "XAMS",
+        "close": 14.4,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0000378669-XAMS",
+        "sourceSha256": "06918a08c3e62896d7006f0eafc18719c5615c51c1833090bd58690c5c324aa0",
+        "retrievedAt": "2026-12-03T05:23:08.517Z"
+      }
     },
     {
       "isin": "NL0000379121",
@@ -1261,7 +1289,18 @@
       "status": "SESSION_UNVERIFIED",
       "bar": null,
       "officialError": null,
-      "error": "Alle providers faalden voor NL00150000S7: euronext-live: Geen verhandelde Euronext koershistorie voor NL00150000S7-XAMS; mislukte vensters: 0; yahoo-chart: Provider returned no daily bars"
+      "error": "Alle providers faalden voor NL00150000S7: euronext-live: Geen verhandelde Euronext koershistorie voor NL00150000S7-XAMS; mislukte vensters: 0; yahoo-chart: Provider returned no daily bars",
+      "sourceClose": {
+        "date": "2026-11-13",
+        "isin": "NL00150000S7",
+        "mic": "XAMS",
+        "close": 2.1,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL00150000S7-XAMS",
+        "sourceSha256": "4fe69ba16de72ab8945420403a104f037a483feb3775ba9b9a330c6c23c36d6a",
+        "retrievedAt": "2026-12-03T05:23:08.614Z"
+      }
     },
     {
       "isin": "NL00150002Q7",
@@ -1482,5 +1521,6 @@
   ],
   "generatedAt": "2026-11-28T06:31:35.727Z",
   "sessionEvidenceReviewedAt": "2026-11-28T06:31:35.727Z",
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
 }

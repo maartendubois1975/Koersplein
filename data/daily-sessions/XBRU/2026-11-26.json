@@ -1905,6 +1905,17 @@
         "close": 3.42,
         "adjustedClose": null,
         "volume": 84
+      },
+      "sourceClose": {
+        "date": "2026-11-26",
+        "isin": "BE0974497290",
+        "mic": "ALXB",
+        "close": 3.42,
+        "volume": 0,
+        "kind": "OFFICIAL_REFERENCE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974497290-ALXB",
+        "sourceSha256": "5f1177df2e32fd0393a118d04b5c74973a12a64f397c1e9179b753deeb18c947",
+        "retrievedAt": "2026-12-03T05:23:11.439Z"
       }
     },
     {
@@ -2088,5 +2099,6 @@
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0015000HT4-XBRU"
     }
   ],
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
 }

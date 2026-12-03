@@ -108,6 +108,17 @@
         "close": 6.15,
         "adjustedClose": null,
         "volume": 1380
+      },
+      "sourceClose": {
+        "date": "2026-12-01",
+        "isin": "IE000O0F49R3",
+        "mic": "XACD",
+        "close": 6.15,
+        "volume": 72332,
+        "kind": "OFFICIAL_CLOSING_VALUE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
+        "sourceSha256": "7d36acaa54d540cb84d0b585de6c2ff169c9b30383b011567ab89e465b227f28",
+        "retrievedAt": "2026-12-03T05:23:12.881Z"
       }
     },
     {
@@ -323,5 +334,6 @@
     "remainingUnverified": 2,
     "results": []
   },
-  "archiveConflicts": []
+  "archiveConflicts": [],
+  "priceHistoryReviewedAt": "2026-12-03T05:25:52.026Z"
 }

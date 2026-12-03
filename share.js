@@ -1,4 +1,4 @@
-import {approvedMarkets,browserCatalog,browserMarkets,dailyRow,dailyHistoryPath,dailyState,dailyStateLabel,carriedDailyPrices,listingForRequest,previousConfirmedBar,historyAvailability,historyAvailabilityText} from './daily-session-view.mjs';
+import {approvedMarkets,browserCatalog,browserMarkets,dailyRow,dailyHistoryPath,dailyState,dailyStateLabel,carriedDailyPrices,reviewedSessionClose,validSessionDate,listingForRequest,previousConfirmedBar,historyAvailability,historyAvailabilityText} from './daily-session-view.mjs';
 import { renderHistoryChart, validateHistoryDocument, periodStartDate, mergeChartHistoryBars, tradedHistoryRows } from './chart.js';
 import { manifestResolver } from './market-week-core.mjs';
 import { assessPeriod, latestCloseChange } from './scripts/research/amsterdam-period-quality.mjs';
@@ -30,14 +30,22 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
   return;
  }
  let current=null,currentState=null;
- if(approvedMarkets.has(market.mic)){try{const snap=await load('data/daily-session-'+market.mic+'.json');currentState=dailyState(snap,share,market.mic);current=dailyRow(snap,share,market.mic);if(current){const fmt=n=>n.toLocaleString('nl-NL',{style:'currency',currency:share.currency||market.currency||'EUR'});detail.querySelector('.latest-price').innerHTML='<span>Opening / slot</span><strong>'+fmt(current.open)+' / '+fmt(current.close)+'</strong><small>'+esc(current.date)+'</small>';}}catch{}}
+ if(approvedMarkets.has(market.mic)){try{
+  const archiveDate=new URLSearchParams(location.search).get('date');
+  const path=validSessionDate(archiveDate)?'data/daily-sessions/'+market.mic+'/'+archiveDate+'.json':'data/daily-session-'+market.mic+'.json';
+  const snap=await load(path);
+  if(archiveDate&&snap.session!==archiveDate)throw Error('Dagkoersdatum wijkt af');currentState=dailyState(snap,share,market.mic);current=dailyRow(snap,share,market.mic);if(current){const fmt=n=>n.toLocaleString('nl-NL',{style:'currency',currency:share.currency||market.currency||'EUR'});detail.querySelector('.latest-price').innerHTML='<span>Opening / slot</span><strong>'+fmt(current.open)+' / '+fmt(current.close)+'</strong><small>'+esc(current.date)+'</small>';}}catch{}}
  const lastConfirmed=previousConfirmedBar(currentState);
  const carried=carriedDailyPrices(currentState);
- const dayPrice=value=>value.toLocaleString('nl-NL',{style:'currency',currency:share.currency||market.currency||'EUR'});
+ const reviewed=reviewedSessionClose(currentState);
+ const dayPrice=value=>value.toLocaleString('nl-NL',{style:'currency',currency:share.currency||market.currency||'EUR',maximumFractionDigits:value<0.01?8:4});
  if(carried){
   detail.querySelector('.latest-price').innerHTML='<span>Opening / slot · '+esc(currentState.date)+'</span><strong>'+
    esc(dayPrice(carried.open))+' / '+esc(dayPrice(carried.close))+'</strong><small>'+
    esc(carried.label+(carried.previousDate?' · laatste handel '+carried.previousDate:''))+'</small>';
+ }else if(reviewed){
+  detail.querySelector('.latest-price').innerHTML='<span>Opening / slot · '+esc(currentState.date)+'</span><strong>— / '+
+   esc(dayPrice(reviewed.close))+'</strong><small>'+esc(reviewed.label)+'</small>';
  }else if(currentState&&!current){
   const savedClose=lastConfirmed?dayPrice(lastConfirmed.close):null;
   detail.querySelector('.latest-price').innerHTML='<span>Handelsdag '+esc(currentState.date)+' · '+esc(dailyStateLabel(currentState))+'</span>'+
@@ -121,7 +129,7 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
   const delta=change.percent;
   const deltaText=delta===null?'—':new Intl.NumberFormat('nl-NL',{signDisplay:'always',minimumFractionDigits:2,maximumFractionDigits:2}).format(delta)+'%';
   const deltaColor=delta===null?'':delta>=0?'#3fc98c':'#ee6677';
-  if(!current&&!carried&&(!lastConfirmed||last.date>lastConfirmed.date))detail.querySelector('.latest-price').innerHTML=`<span>${esc(share.historicalListing?'Historische notering':dailyStateLabel(currentState))} · ${esc(currentState?.date||'')}</span><span>Laatst opgeslagen slot</span><strong>${Number(last.close).toLocaleString('nl-NL',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2})}</strong><span style="color:${deltaColor};font-weight:700">${esc(deltaText)} t.o.v. vorig slot${lastDiscontinuity?' · koerssprong of historiegat niet geverifieerd':''}</span><small>${esc(last.date)} · historie vanaf ${esc(first.date)}</small>`;
+  if(!current&&!carried&&!reviewed&&(!lastConfirmed||last.date>lastConfirmed.date))detail.querySelector('.latest-price').innerHTML=`<span>${esc(share.historicalListing?'Historische notering':dailyStateLabel(currentState))} · ${esc(currentState?.date||'')}</span><span>Laatst opgeslagen slot</span><strong>${Number(last.close).toLocaleString('nl-NL',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2})}</strong><span style="color:${deltaColor};font-weight:700">${esc(deltaText)} t.o.v. vorig slot${lastDiscontinuity?' · koerssprong of historiegat niet geverifieerd':''}</span><small>${esc(last.date)} · historie vanaf ${esc(first.date)}</small>`;
  }catch(e){
   const availability=market.mic==='XPAR'
    ? await load('data/history-availability.json').catch(()=>null) : null;
