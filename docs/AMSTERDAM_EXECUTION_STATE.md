@@ -2,6 +2,15 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Volgende bronproef: Xetra
+
+[Vergelijking koersrechten](../research/europe/2026-12-03/next-market-source-rights.md): Xetra geeft het beste
+kosteloze aanknopingspunt voor vertraagde transacties. Voor geen van de vier
+routes zijn kosteloze openbare dagkoersen én een openbaar archief bewezen.
+Eerst de precieze gebruiksrechten van Xetra vaststellen, daarna de
+officiële openings- en slotdefinitie toetsen vóór het bedrijfsonderzoek.
+Geen koersdata of operationele configuratie gewijzigd.
+
 ### Athene: 89 kandidaten gescreend, publicatierechten blokkeren livegang
 
 [Voorbereidingsdossier XATH/ENAX](../research/admission/athens/README.md):
