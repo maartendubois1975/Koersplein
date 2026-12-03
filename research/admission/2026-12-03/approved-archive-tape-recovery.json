@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "scope": "APPROVED_DAILY_TAPE_REFERENCE_RECOVERY",
+  "reviewedAt": "2026-12-03T05:55:56.121Z",
+  "market": "XPAR",
+  "session": "2026-12-02",
+  "previousSession": "2026-12-01",
+  "sessionInputs": [
+    "bba00afbdf78280ead20ba230067a24d8446913c165f8e01f738e4996801493b",
+    "881ff62fe022d6f4a3ea51b8824bc1d25ed3642dd39de682c82f97c9f4e988b8"
+  ],
+  "sourceUrl": "https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/PREVIOUS_TRADING_DAY/PAR",
+  "tape": {
+    "venueRows": {
+      "XPAR": 369457,
+      "ALXP": 24419,
+      "XMLI": 104,
+      "XPMC": 3
+    },
+    "hits": [],
+    "zipSha256": "c36725599e30a42f526d62504f6d769205dcb969f0ceaf8eebf396582f102830",
+    "csvSha256": "844560734cc03420220d9116e09ce5d53991d2b44d8723eef902e22f9b3b2935"
+  },
+  "actions": [
+    {
+      "isin": "ES0105910006",
+      "mic": "XMLI",
+      "symbol": "MLSJA",
+      "name": "SAJA REAL ESTATE",
+      "reviewId": "a06adf8a2870fd779d98584c82d38a09f22c78c5b0383d3479e30f548046ca63",
+      "sourceCloseSha256": "1c22caf7d2283406653e6bffc324818745755a181a7681b80bd4c358692a4e4b",
+      "displayedOpeningBasis": "MATCHING_PREVIOUS_BEURSDAY_REFERENCE"
+    },
+    {
+      "isin": "ES0106042007",
+      "mic": "XMLI",
+      "symbol": "MLHA2",
+      "name": "HAY 2 SOCIMI",
+      "reviewId": "fa2516a690cbde66ddefa7e8a4ef8e6352ac87e6d280d71f87224377d6872457",
+      "sourceCloseSha256": "412c475c1a05b1f3598f0b6d0abef1477fc19e4b9f74aa4c0bda5fffffa460dc",
+      "displayedOpeningBasis": "MATCHING_PREVIOUS_BEURSDAY_REFERENCE"
+    },
+    {
+      "isin": "FR001400QW73",
+      "mic": "XMLI",
+      "symbol": "MLIME",
+      "name": "IMEON ENERGY",
+      "reviewId": "0f752c1a230f065d37906b3c92e0404bd55dfddecdbd1747fb63503eca0b89db",
+      "sourceCloseSha256": "6da4647d79e8ef5d06e50cf54af7b9b02213610a18b3986ac304840371aea79f",
+      "displayedOpeningBasis": "MATCHING_PREVIOUS_BEURSDAY_REFERENCE"
+    },
+    {
+      "isin": "IT0005613739",
+      "mic": "XMLI",
+      "symbol": "MLGL",
+      "name": "GLASS TO POWER",
+      "reviewId": "e8997d8e3bbae4dc97a0f98275cf0e4c31338279b36a2c0cf2cc04fe687bf224",
+      "sourceCloseSha256": "dcba0badd14dccc904015e88a8a878c402442b5ea60d645173431a1ddfb712be",
+      "displayedOpeningBasis": "MATCHING_PREVIOUS_BEURSDAY_REFERENCE"
+    }
+  ],
+  "blocked": [],
+  "archive": {
+    "markets": [
+      {
+        "market": "XPAR",
+        "session": "2026-12-02",
+        "counts": {
+          "TRADED": 511,
+          "NO_TRADES": 153
+        },
+        "historyDocuments": 0
+      }
+    ],
+    "errors": [],
+    "conflicts": []
+  }
+}

@@ -2,6 +2,37 @@
 
 ## Actueel checkpoint — 3 december 2026
 
+### Parijs 2 december: alle 664 openings- en slotwaarden
+
+Vier Euronext Access-noteringen (MLSJA, MLHA2, MLIME en MLGL) hadden beide
+dagen een identieke officiële waarderingsreferentie en nul volume op
+2 december. De officiële Parijse tape van 2 december had 104 transactieregels
+op hun segment en geen enkele regel voor de vier ISIN's, ook niet buiten
+het segment. De vorige slotreferentie wordt daarom vanaf deze beoordeling
+afzonderlijk als openingswaarde getoond; de bronreferentie van die dag
+blijft het slot. Geen extra transacties, historische grafiekpunten of
+voorspellingsgegevens toegevoegd.
+[Bronhashes en replay](../research/admission/2026-12-03/approved-archive-tape-recovery.json).
+
+Op de ontwikkelbranch zijn nu **40 van 62** opgeslagen beursdagbestanden
+volledig: Amsterdam 13/14, Brussel 7/14, Parijs 1/14, Dublin 9/10 en
+Lissabon 10/10. Alle actieve regels hebben een slotwaarde. Er ontbreken
+**116** openingswaarden: 3 Amsterdam, 21 Brussel, 91 Parijs en 1 Dublin.
+De Euronext-historie en de actuele beursquote zijn voor alle 56 betrokken
+noteringen opnieuw opgehaald; geen van de oorspronkelijk open dagen
+had daarin alsnog een uitgevoerde openingsprijs met positief volume.
+
+Voor SENUS op 1 december en ARTO op 23 november meldde de historische
+bron wel positief volume. De herstelroute mag dit niet als nul handel
+classificeren op grond van een latere quote; voor SENUS trad dit
+bronconflict aantoonbaar op. Voor de overige gaten is afzonderlijk
+daggebonden transactiebewijs of een expliciete openingsreferentie nodig.
+Het vrij downloadbare bestand voor 2 december is geen bewijs voor oudere
+dagen. Zoek vervolgens gericht naar bewaarde volledige tapes of eigen
+dagopnamen voor de overige dertien datums, beginnend bij Parijs, en naar
+gedateerd uitvoeringsbewijs voor SENUS en ARTO. De vorige testpublicatie
+blijft leidend tot de exacte nieuwe commit is geverifieerd.
+
 ### Gecorrigeerde noteringshistorie tot en met 2 december
 
 Vier ontbrekende Parijse handelsparen en twee slotreferenties zijn in de

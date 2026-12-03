@@ -190,6 +190,36 @@ async function reviewPublicationFile(source, catalog, session) {
   return tape;
 }
 
+// Absence must not be inferred from the eligible trade projection: a row
+// with an unsupported currency, a modification or an off-venue print is
+// still evidence and must veto an absence-based decision.
+export function inspectPublishedTapeCoverage(lines, session, isins) {
+  if (!validSessionDate(session) || !Array.isArray(isins) || !isins.length) throw Error('TAPE_COVERAGE_SCOPE_INVALID');
+  const required = ['TradingDateTime', 'PublicationDateTime', 'MifidInstrumentID', 'Venue'];
+  const header = csvRow((lines[1] ?? '').replace(/^\uFEFF/, '').trim());
+  const columns = required.map(name => header.indexOf(name));
+  if (columns.includes(-1) || new Set(header).size !== header.length) throw Error('TAPE_COVERAGE_SCHEMA_INVALID');
+  const targets = new Set(isins), hits = new Set(), venueRows = {};
+  for (const line of lines.slice(2)) {
+    if (!line.trim()) continue;
+    const row = csvRow(line);
+    if (row.length !== header.length) throw Error('TAPE_COVERAGE_ROW_INVALID');
+    const [execution, publication, isin, venue] = columns.map(i => row[i]);
+    if (!Number.isFinite(Date.parse(execution)) || !Number.isFinite(Date.parse(publication)) ||
+        publication.slice(0, 10) !== session || execution.slice(0, 10) > session ||
+        !/^[A-Z0-9]{4}$/.test(venue)) throw Error('TAPE_COVERAGE_DATE_OR_VENUE_MISMATCH');
+    if (targets.has(isin)) hits.add(isin);
+    if (execution.startsWith(session + 'T')) venueRows[venue] = (venueRows[venue] ?? 0) + 1;
+  }
+  if (!Object.keys(venueRows).length) throw Error('TAPE_COVERAGE_EMPTY');
+  return { venueRows, hits: [...hits].sort() };
+}
+
+export async function auditPublishedTapeCoverage(filename, session, isins) {
+  const { lines, zipSha256, csvSha256 } = await readTapeZip(filename);
+  return { ...inspectPublishedTapeCoverage(lines, session, isins), zipSha256, csvSha256 };
+}
+
 export async function auditEuronextTapeZip(filename, catalog, session, { laterPublications = [] } = {}) {
   const source = await readTapeZip(filename);
   let tape = await reviewPublicationFile(source, catalog, session);

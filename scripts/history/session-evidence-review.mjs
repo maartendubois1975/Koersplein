@@ -5,12 +5,16 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { approvedCompanyUniverse } from './company-register.mjs';
 import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
-import { listingIdentity, validSessionDate } from '../../daily-session-view.mjs';
+import { listingIdentity, reviewedSessionClose, validSessionDate } from '../../daily-session-view.mjs';
 import { validateSnapshot, archiveApprovedSessions, writeArchiveDocument } from '../cloudflare/archive-approved-session.mjs';
 
 const hash = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
 const read = async file => { try { return JSON.parse(await fs.readFile(file, 'utf8')); }
   catch (error) { if (error.code === 'ENOENT') return null; throw error; } };
+
+export function officialVolumeContradictsNoTrade(row, date) {
+  return reviewedSessionClose({ ...row, date }) !== null && row.sourceClose.volume > 0;
+}
 
 export async function planNoTradeIntervals({ dataDir = 'data', now = new Date(), loadUniverse = approvedCompanyUniverse } = {}) {
   const actions = [], blocked = [], inputs = [];
@@ -52,6 +56,13 @@ export async function planNoTradeIntervals({ dataDir = 'data', now = new Date(),
             latestClosedSession(market, new Date(observed)) < source.session ||
             listingIdentity(share, market, source.session).storageKey !== identity.storageKey ||
             proof.quoteSourceUrl !== 'https://live.euronext.com/en/ajax/getDetailedQuote/' + identity.isin + '-' + identity.mic) continue;
+        // A post-trade-only report can have positive volume without a chart candle.
+        // Do not turn that contradiction into a zero-volume day.
+        const targetClose = reviewedSessionClose({ ...before, date: target.session });
+        if (officialVolumeContradictsNoTrade(before, target.session)) {
+          blocked.push({ market, isin: identity.isin, session: target.session, reason: 'OFFICIAL_POSITIVE_VOLUME_CONTRADICTS_NO_TRADE' });
+          break;
+        }
         const contradicts = snapshots.some(snapshot => snapshot.session > proof.lastTradeDate && snapshot.session <= source.session &&
           snapshot.results.some(item => item.isin === identity.isin && item.mic === identity.mic && item.status === 'TRADED')) ||
           histories.get(identity.storageKey).some(bar => bar.date > proof.lastTradeDate && bar.date <= source.session && Number(bar.volume) > 0);
@@ -60,6 +71,7 @@ export async function planNoTradeIntervals({ dataDir = 'data', now = new Date(),
         const after = { ...identity, status: 'NO_TRADES', bar: null, provider: row.provider, sourceUrl: row.sourceUrl,
           evidence: { date: target.session, isin: identity.isin, mic: identity.mic, provider: proof.provider,
             status: 'NO_TRADES', lastTradeDate: proof.lastTradeDate, volume: 0,
+            ...(targetClose ? { referenceClose: targetClose.close, referenceSource: before.sourceClose } : {}),
             verification: 'RETAINED_OFFICIAL_NO_TRADE_INTERVAL', observedAt: observed, reviewedAt: now.toISOString(),
             knownAt: now.toISOString(), scope: 'RETROSPECTIVE_SESSION_STATUS_ONLY',
             sourceSession: source.session, sourceRowHash, sourceRow: row, reviewId }, priorUnverifiedEvidence: before };

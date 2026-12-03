@@ -71,6 +71,10 @@ export function carriedDailyPrices(state) {
  const reference = evidence?.date === state.date && Number.isFinite(evidence.referenceClose) && evidence.referenceClose > 0
   ? evidence.referenceClose : null;
  if (!previous && reference === null) return null;
+ if (reference !== null && evidence.verification === 'OFFICIAL_ZERO_VOLUME_AND_DATED_TRADE_TAPE' &&
+     validSessionDate(evidence.previousSession) && evidence.previousSession < state.date &&
+     evidence.openingReference === reference) return { open: evidence.openingReference, close: reference,
+       previousDate: null, label: 'Vorige slotreferentie als opening · officiële slotreferentie' };
  return {
   open: previous?.close ?? reference,
   close: reference ?? previous.close,
