@@ -6,6 +6,8 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { archiveCandidateReviews, candidateReviewContext, completedCandidateReview, publicCandidateReview } from './archive-candidate-session-reviews.mjs';
 
+import { archivedCandidateHistoryStatuses } from './review-candidate-refresh.mjs';
+
 const run = promisify(execFile);
 const root = await fs.mkdtemp(join(tmpdir(), 'candidate-daily-'));
 const inputDir = join(root, 'input');
@@ -37,6 +39,44 @@ try {
     assert.equal(stored.review.counts.SESSION_UNVERIFIED, 0);
     assert.equal((await completedCandidateReview(mic, session, { root })).status, 'REVIEWED');
   }
+  const enriched = JSON.parse(await fs.readFile(join(inputDir, 'XMIL.json')));
+  const original = structuredClone(enriched);
+  const report = enriched.reports[0];
+  const { catalog, catalogSha256 } = await candidateReviewContext('XMIL', report.session);
+  report.noTradeListings = catalog.shares.slice(0, report.counts.NO_TRADES).map(share => ({
+    isin: share.isin, mic: share.primaryMic, symbol: share.symbol, lastTradeDate: '2026-11-27',
+    quoteSha256: 'a'.repeat(64), raw: 'private quote', close: 999,
+  }));
+  const proof = publicCandidateReview(report, catalog, report.session, catalogSha256);
+  assert.equal(proof.noTradeListings.length, report.counts.NO_TRADES);
+  assert(!JSON.stringify(proof.noTradeListings).includes('private quote'));
+  assert(proof.noTradeListings.every(row => !Object.hasOwn(row, 'close')));
+  const duplicate = structuredClone(report);
+  duplicate.noTradeListings[1] = duplicate.noTradeListings[0];
+  assert.throws(() => publicCandidateReview(duplicate, catalog, report.session, catalogSha256), /NO_TRADE_IDENTITY_MISMATCH/);
+  const future = structuredClone(report);
+  future.noTradeListings[0].lastTradeDate = report.session;
+  assert.throws(() => publicCandidateReview(future, catalog, report.session, catalogSha256), /NO_TRADE_EVIDENCE_INVALID/);
+  await fs.writeFile(join(inputDir, 'XMIL.json'), JSON.stringify(enriched));
+  assert.equal((await archiveCandidateReviews(inputDir, [expected[0]], sourceCommit, { outputRoot: root })).files.length, 1);
+  await fs.writeFile(join(inputDir, 'XMIL.json'), JSON.stringify(original));
+  assert.deepEqual((await archiveCandidateReviews(inputDir, [expected[0]], sourceCommit, { outputRoot: root })).files, []);
+
+  const key = proof.noTradeListings[0].mic + ':' + proof.noTradeListings[0].isin;
+  const context = { catalog, catalogSha256, end: report.session, now: new Date('2026-12-03T08:00:00Z'), root };
+  const withoutNotice = await archivedCandidateHistoryStatuses(context);
+  assert.equal(withoutNotice.listings.get(key).get(report.session).status, 'NO_TRADES');
+  const lateSession = '2026-12-02';
+  const notice = { ...original.reports[0], session: lateSession, otherSessionNotices: [{
+    isin: proof.noTradeListings[0].isin, mic: proof.noTradeListings[0].mic, executionDate: report.session,
+    publicationDate: lateSession, tradeId: '123DEF', modification: 'CANC',
+  }] };
+  await fs.writeFile(join(inputDir, 'XMIL.json'), JSON.stringify({ reports: [notice] }));
+  assert.equal((await archiveCandidateReviews(inputDir, [{ mic: 'XMIL', session: lateSession }], sourceCommit, { outputRoot: root })).files.length, 1);
+  const withNotice = await archivedCandidateHistoryStatuses(context);
+  assert.equal(withNotice.listings.get(key).get(report.session).status, 'SESSION_UNVERIFIED');
+  assert.equal(withNotice.evidence.find(row => row.date === lateSession).laterNotices, 1);
+  await fs.writeFile(join(inputDir, 'XMIL.json'), JSON.stringify(original));
   const bad = JSON.parse(await fs.readFile(join(inputDir, 'XMIL.json')));
   bad.reports[0].catalogSha256 = 'f'.repeat(64);
   await fs.writeFile(join(inputDir, 'XMIL.json'), JSON.stringify(bad));

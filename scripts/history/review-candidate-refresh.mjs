@@ -6,13 +6,14 @@ import { gunzipSync } from 'node:zlib';
 import { mergeChartHistoryBars, sameSourcePrice, tradedHistoryRows } from '../../chart.js';
 import { listingIdentity, validSessionDate } from '../../daily-session-view.mjs';
 import { validateSnapshot } from '../cloudflare/archive-approved-session.mjs';
+import { candidateRetirement } from './candidate-listing-history.mjs';
 import { historyCoverage } from './history-coverage.mjs';
 import { retainedHistorySource } from './retained-history-review.mjs';
 import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
 import {
   corroboratedEuronextNoTrade, decodeEuronextBody, parseEuronextHistoryRows, parseEuronextQuoteHeader,
 } from './providers/euronext-live.mjs';
-import { candidateReviewContext } from './archive-candidate-session-reviews.mjs';
+import { candidateReviewContext, publicCandidateReview } from './archive-candidate-session-reviews.mjs';
 
 const base = 'research/connection/2026-11-29';
 const exchange = 'https://live.euronext.com/en/ajax/';
@@ -122,14 +123,58 @@ function openSessions(mic, start, end) {
   }
 }
 
+export async function archivedCandidateHistoryStatuses({ catalog, catalogSha256, end, now, root = '.' }) {
+  const market = catalog.mic, directory = join(root, 'research/admission/daily');
+  const latest = latestClosedSession(market, now);
+  const days = await fs.readdir(directory).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  const evidence = [], listings = new Map(), notices = [];
+  function record(key, session, status) {
+    if (!listings.has(key)) listings.set(key, new Map());
+    listings.get(key).set(session, { status });
+  }
+  for (const date of days.filter(date => validSessionDate(date) && date <= latest).sort()) {
+    const bytes = await fs.readFile(join(directory, date, market + '.json')).catch(error => {
+      if (error.code === 'ENOENT') return null;
+      throw error;
+    });
+    if (!bytes) continue;
+    const saved = JSON.parse(bytes);
+    if (saved.catalogSha256 !== catalogSha256) continue;
+    if (saved.schemaVersion !== 1 || saved.scope !== 'CANDIDATE_DAILY_REVIEW' ||
+        saved.market !== market || saved.session !== date || !sessionCalendar(market, date).open) {
+      throw Error('CANDIDATE_HISTORY_DAILY_CONTEXT_INVALID');
+    }
+    const review = publicCandidateReview({ ...saved.review, catalogSha256 }, catalog, date, catalogSha256);
+    if (review.status !== 'REVIEWED') continue;
+    const noTrades = date <= end ? review.noTradeListings ?? [] : [];
+    const uncertain = date <= end ? review.unresolved : [];
+    const late = review.otherSessionNotices.filter(row => row.publicationDate === date &&
+      validSessionDate(row.executionDate) && row.executionDate < date && row.executionDate <= end);
+    for (const row of noTrades) record(row.mic + ':' + row.isin, date, 'NO_TRADES');
+    for (const row of uncertain) record(row.mic + ':' + row.isin, date, 'SESSION_UNVERIFIED');
+    notices.push(...late);
+    if (noTrades.length || uncertain.length || late.length) {
+      evidence.push({ date, sourceSha256: hash(bytes), noTrades: noTrades.length, unresolved: uncertain.length, laterNotices: late.length });
+    }
+  }
+  // An older "no trades" finding must be reopened if a subsequent tape
+  // publishes a trade or correction for that exact identity and execution day.
+  for (const row of notices) record(row.mic + ':' + row.isin, row.executionDate, 'SESSION_UNVERIFIED');
+  return { evidence, listings };
+}
+
 export async function reviewCandidateRefresh({ officialDir, retainedDir, end, now = new Date() }) {
   if (!validSessionDate(end)) throw Error('CANDIDATE_REFRESH_DATE_INVALID');
   const results = [];
-  const cadeler = await read('research/admission/2026-12-02/cadeler-correction.json');
   for (const [market, name] of [['XMIL', 'milan'], ['XOSL', 'oslo']]) {
     const { catalog, catalogSha256 } = await candidateReviewContext(market, end);
     if (end > latestClosedSession(market, now)) throw Error('CANDIDATE_REFRESH_SESSION_FUTURE');
     const [priorRaw, dailyRaw] = await Promise.all(['retained-coverage.json', 'snapshot.json'].map(file => fs.readFile(join(base, name, file))));
+    const retirement = await candidateRetirement(catalog);
+    const currentStatuses = await archivedCandidateHistoryStatuses({ catalog, catalogSha256, end, now });
     const prior = JSON.parse(priorRaw);
     const snapshot = validateSnapshot(JSON.parse(dailyRaw), catalog, market);
     const daily = new Map(snapshot.results.map(row => [row.mic + ':' + row.isin, row]));
@@ -165,13 +210,16 @@ export async function reviewCandidateRefresh({ officialDir, retainedDir, end, no
         proof.quoteSha256 = source.quote.sourceSha256;
         proof.quoteObservedAt = source.quote.retrievedAt;
         step = 'REVIEW';
-        const statuses = new Map([[snapshot.session, daily.get(storageKey)]]);
-        if (isin === cadeler.isin && mic === cadeler.market && !cadeler.correctedTapeMatchesOfficial) {
-          statuses.set(cadeler.session, { status: 'SESSION_UNVERIFIED' });
-        }
-        const assessment = reconcileCandidateRefresh({ identity, overlap, rows: officialRows, sessions: openSessions(mic, start, end),
+        const statuses = new Map([[snapshot.session, daily.get(storageKey)], ...(currentStatuses.listings.get(storageKey) ?? [])]);
+        const retired = retirement?.isin === isin && retirement.mic === mic && retirement.effectiveDate <= end;
+        const eligibleRows = retired ? officialRows.filter(row => row.date < retirement.effectiveDate) : officialRows;
+        const sessions = openSessions(mic, start, end).filter(date => !retired || date < retirement.effectiveDate);
+        const assessment = reconcileCandidateRefresh({ identity, overlap, rows: eligibleRows, sessions,
           quote: source.quote, archivedStatuses: statuses, start, end });
-        rows.push({ ...key, ...proof, ...assessment });
+        rows.push({ ...key, ...proof, ...assessment, ...(retired ? { retiredFrom: retirement.effectiveDate,
+          retirementSourceSha256: retirement.sourceSha256, successorIsin: retirement.successorIsin,
+          quarantinedPostRetirementDates: [...new Set(officialRows.filter(row => row.date >= retirement.effectiveDate)
+            .map(row => row.date))].sort() } : {}) });
       } catch (error) {
         rows.push({ ...key, ...proof, status: step + '_UNAVAILABLE',
           reason: error.code ?? error.message.match(/^[A-Z][A-Z_]+$/)?.[0] ?? 'SOURCE_RESPONSE_INVALID' });
@@ -185,7 +233,7 @@ export async function reviewCandidateRefresh({ officialDir, retainedDir, end, no
     const sessionTotals = Object.fromEntries(fields.map(field => [field, rows.reduce((total, row) =>
       total + (Array.isArray(row[field]) ? row[field].length : row[field] ?? 0), 0)]));
     results.push({ market, catalogSha256, retainedAssessmentSha256: hash(priorRaw), dailySnapshotSha256: hash(dailyRaw),
-      companies: rows.length, counts, rows: rows.map(row =>
+      companies: rows.length, counts, dailyStatusEvidence: currentStatuses.evidence, rows: rows.map(row =>
         Object.fromEntries(Object.entries(row).filter(([, value]) => !Array.isArray(value) || value.length))), sessionTotals });
   }
   return { schemaVersion: 1, scope: 'CANDIDATE_HISTORY_BRIDGE_REVIEW', publicationApproved: false, end, results };

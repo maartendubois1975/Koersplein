@@ -20,6 +20,20 @@ export async function loadCandidateListingBoundaries(root = '.') {
   if (document.schemaVersion !== 1 || document.publicationApproved !== false || document.events.length !== proof.expectedCount) throw Error('LISTING_BOUNDARY_REVIEW_INVALID');
   return document;
 }
+export async function candidateRetirement(catalog, root = '.') {
+  if (catalog.mic !== 'XMIL') return null;
+  const contracts = JSON.parse(await fs.readFile(root + '/data/company-register-contracts.json'));
+  const { file, sha256 } = contracts.candidateRetirement;
+  const raw = await fs.readFile(root + '/' + file);
+  if (hash(raw) !== sha256) throw Error('CANDIDATE_RETIREMENT_PROOF_CHANGED');
+  const event = JSON.parse(raw);
+  if (event.scope !== 'CANDIDATE_LISTING_RETIREMENT' || event.market !== catalog.mic ||
+      event.publicationApproved !== false || !validSessionDate(event.effectiveDate) ||
+      !catalog.shares.some(row => row.isin === event.isin && row.primaryMic === event.mic && row.symbol === event.symbol) ||
+      !catalog.shares.some(row => row.isin === event.successorIsin && row.primaryMic === event.mic) ||
+      event.isin === event.successorIsin || !/^[a-f0-9]{64}$/.test(event.sourceSha256)) throw Error('CANDIDATE_RETIREMENT_INVALID');
+  return event;
+}
 export function reviewListingHistory(share, source, event, { now = new Date() } = {}) {
   const mic = share.primaryMic || share.mic;
   if (source.instrument.isin !== share.isin || source.instrument.mic !== mic ||

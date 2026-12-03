@@ -7,7 +7,7 @@ import { validSessionDate } from '../../daily-session-view.mjs';
 import { latestClosedSession } from './trading-calendar.mjs';
 import { collectApprovedSession } from '../cloudflare/approved-daily-session.mjs';
 import { parseEuronextHistoryRows, decodeEuronextBody, corroboratedEuronextNoTrade, parseEuronextQuoteHeader } from './providers/euronext-live.mjs';
-import { loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
+import { candidateRetirement, loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
 import { reconcileTradeDetails } from '../audit/reconcile-euronext-trade-details.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -26,6 +26,9 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
       evidence.session > latestClosedSession(market, now) ||
       !Number.isFinite(Date.parse(evidence.observedAt)) || new Date(evidence.observedAt) > now ||
       evidence.results.length !== catalog.shares.length) throw Error('CANDIDATE_SESSION_CONTEXT_MISMATCH');
+  const retirement = await candidateRetirement(catalog);
+  const isRetired = listing => retirement && evidence.session >= retirement.effectiveDate &&
+    retirement.isin === listing.isin && retirement.mic === listing.mic;
   const laterNoticeListings = new Set();
   for (const notice of laterTradeNotices) {
     if (!validSessionDate(notice.publicationDate) || notice.executionDate !== evidence.session || notice.publicationDate <= evidence.session ||
@@ -44,7 +47,7 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
     if (!share || byIsin.has(source.isin) || source.symbol !== share.symbol ||
         source.mic !== share.primaryMic || source.currency !== share.currency) throw Error('CANDIDATE_SOURCE_IDENTITY_MISMATCH');
     byIsin.set(source.isin, source);
-    if (source.error) { official.push({ ...share, mic: share.primaryMic, bar: null }); continue; }
+    if (source.error || isRetired(source)) { official.push({ ...share, mic: share.primaryMic, bar: null }); continue; }
     const expectedUrl = 'https://live.euronext.com/en/ajax/getHistoricalPricePopup/' + share.isin + '-' + share.primaryMic;
     if (source.sourceUrl !== expectedUrl || hash(source.raw) !== source.sourceSha256) throw Error('CANDIDATE_SOURCE_BYTES_CHANGED');
     const quote = source.quote;
@@ -99,6 +102,8 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
     official: async instrument => {
       const source = byIsin.get(instrument.isin), row = reviewed.get(instrument.isin);
       const common = { date: evidence.session, provider: 'euronext-live', sourceUrl: source.sourceUrl };
+      if (isRetired(instrument)) return { ...common, status: 'SESSION_UNVERIFIED',
+        reasonCode: row.trades ? 'CANDIDATE_RETIRED_LISTING_TAPE_CONFLICT' : 'CANDIDATE_LISTING_RETIRED' };
       if (source.error) return { ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_SOURCE_ERROR' };
       if (laterNoticeListings.has(instrument.mic + ':' + instrument.isin)) return {
         ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_LATER_TRADE_NOTICE_REQUIRES_REVIEW',
@@ -107,6 +112,11 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
         return { ...common, status: 'NO_TRADES', verification: 'OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION',
           lastTradeDate: source.quote.lastTradeDate, quoteSourceUrl: source.quote.sourceUrl,
           quoteSha256: source.quote.sourceSha256 };
+      }
+      const trades = row.trades, officialRow = row.official;
+      if (row.volumeMatches && trades?.totalVolume > 0 && trades.offBookVolume === trades.totalVolume &&
+          !trades.first && officialRow?.open === null && officialRow.high === null && officialRow.low === null) {
+        return { ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_OFF_BOOK_ONLY_OHLC_UNAVAILABLE' };
       }
       const corroboration = promoted.get(instrument.isin);
       if (!corroboration && (!row.executionMatches || !row.volumeMatches)) return {

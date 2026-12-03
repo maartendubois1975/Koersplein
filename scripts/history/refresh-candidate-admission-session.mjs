@@ -81,15 +81,21 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout) {
     await saveNew(officialFile, officialBytes);
   }
   const evidence = JSON.parse(gunzipSync(officialBytes));
-  const { summary, snapshot, listings } = await reviewCandidateSession(catalog, evidence, tape, { now: new Date() });
+  const exchangeReview = options['exchange-review']
+    ? JSON.parse(await fs.readFile(options['exchange-review'])) : null;
+  const { summary, snapshot, listings } = await reviewCandidateSession(catalog, evidence, tape, { now: new Date(), exchangeReview });
   return { market, session, status: 'REVIEWED', counts: snapshot.counts, tapeRows: summary.sourceRows,
     identityChecks: summary.identitiesVerified,
+    ...(exchangeReview ? { exchangeCorroborated: exchangeReview.listings.map(({ isin, mic, symbol }) => ({ isin, mic, symbol })) } : {}),
     darkExtremeCorroborated: listings.filter(row => row.darkExtremeMatches?.length)
       .map(({ isin, mic, symbol, darkExtremeMatches }) => ({ isin, mic, symbol, fields: darkExtremeMatches })),
     otherSessionNotices: tape.otherSessionNotices,
     cancelledTradeIds: tape.cancelledTradeIds,
     tradeConflicts: tape.listings.filter(row => row.conflictingTradeIds?.length)
       .map(({ isin, mic, symbol, conflictingTradeIds }) => ({ isin, mic, symbol, conflictingTradeIds })),
+    noTradeListings: snapshot.results.filter(row => row.status === 'NO_TRADES')
+      .map(({ isin, mic, symbol, evidence }) => ({ isin, mic, symbol,
+        lastTradeDate: evidence.lastTradeDate, quoteSha256: evidence.quoteSha256 })),
     unresolved: snapshot.results.filter(row => row.status === 'SESSION_UNVERIFIED')
       .map(({ isin, mic, symbol, reasonCode }) => ({ isin, mic, symbol, reasonCode })), publicationApproved: false, provenance: {
       tapeZipSha256: digest(tapeBytes), tapeCsvSha256: csvSha256, officialSha256: digest(officialBytes),
@@ -98,8 +104,11 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout) {
 }
 
 const { values } = parseArgs({ options: {
-  output: { type: 'string' }, session: { type: 'string' }, market: { type: 'string' }, offline: { type: 'boolean' }, 'reuse-reviewed': { type: 'boolean' },
+  output: { type: 'string' }, 'exchange-review': { type: 'string' }, session: { type: 'string' }, market: { type: 'string' }, offline: { type: 'boolean' }, 'reuse-reviewed': { type: 'boolean' },
 } });
+if (values['exchange-review'] && (values.market !== 'XMIL' || !values.offline || values['reuse-reviewed'])) {
+  throw Error('CANDIDATE_EXCHANGE_REVIEW_REQUIRES_MILAN_OFFLINE_REPLAY');
+}
 if (!values.output || (values.session && !validSessionDate(values.session)) ||
     (values.market && !Object.hasOwn(candidateSessionMarkets, values.market))) {
   throw Error('Usage: node scripts/history/refresh-candidate-admission-session.mjs --output /outside/checkout [--session YYYY-MM-DD] [--market XMIL|XOSL] [--offline]');
@@ -117,7 +126,9 @@ for (const [market, config] of Object.entries(candidateSessionMarkets)) {
   const catalogSha256 = digest(await fs.readFile(config.catalogFile));
   try {
     const reused = values['reuse-reviewed'] ? await completedCandidateReview(market, session) : null;
-    const report = reused ?? await refreshMarket(market, config, values, evidenceRoot, checkout);
+    const canReuse = reused && (values.offline || reused.noTradeListings ||
+      session !== latestClosedSession(market));
+    const report = canReuse ? reused : await refreshMarket(market, config, values, evidenceRoot, checkout);
     reports.push({ ...report, catalogSha256 });
   } catch (error) { reports.push({ market, session, catalogSha256, status: 'BLOCKED', reason: error.message, publicationApproved: false }); }
 }

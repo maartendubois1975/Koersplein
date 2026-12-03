@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { validSessionDate } from '../../daily-session-view.mjs';
 import { candidateSessionMarkets } from './fetch-candidate-session-evidence.mjs';
 import { validateCompanyCatalog } from './company-register.mjs';
 import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
@@ -66,7 +67,33 @@ export function publicCandidateReview(report, catalog, session, catalogSha256) {
       }));
     });
   }
-  if (result.unresolved.length !== result.counts.SESSION_UNVERIFIED) throw Error('CANDIDATE_REVIEW_UNRESOLVED_MISMATCH');
+  if (report.exchangeCorroborated !== undefined) {
+    if (!Array.isArray(report.exchangeCorroborated) || report.exchangeCorroborated.some(row => !catalog.shares.some(share =>
+      share.isin === row.isin && share.primaryMic === row.mic && share.symbol === row.symbol))) {
+      throw Error('CANDIDATE_REVIEW_EXCHANGE_IDENTITIES_INVALID');
+    }
+    result.exchangeCorroborated = report.exchangeCorroborated.map(({ isin, mic, symbol }) => ({ isin, mic, symbol }));
+  }
+  const uncertain = new Set(result.unresolved.map(row => row.mic + ':' + row.isin));
+  if (result.unresolved.length !== result.counts.SESSION_UNVERIFIED || uncertain.size !== result.unresolved.length) {
+    throw Error('CANDIDATE_REVIEW_UNRESOLVED_MISMATCH');
+  }
+  if (report.noTradeListings !== undefined) {
+    if (!Array.isArray(report.noTradeListings) || report.noTradeListings.length !== result.counts.NO_TRADES) {
+      throw Error('CANDIDATE_REVIEW_NO_TRADE_COUNT_MISMATCH');
+    }
+    const seen = new Set();
+    result.noTradeListings = report.noTradeListings.map(({ isin, mic, symbol, lastTradeDate, quoteSha256 }) => {
+      const key = mic + ':' + isin;
+      if (seen.has(key) || uncertain.has(key) || !catalog.shares.some(row =>
+        row.isin === isin && row.primaryMic === mic && row.symbol === symbol)) throw Error('CANDIDATE_REVIEW_NO_TRADE_IDENTITY_MISMATCH');
+      if (!validSessionDate(lastTradeDate) || lastTradeDate >= session || !/^[a-f0-9]{64}$/.test(quoteSha256 ?? '')) {
+        throw Error('CANDIDATE_REVIEW_NO_TRADE_EVIDENCE_INVALID');
+      }
+      seen.add(key);
+      return { isin, mic, symbol, lastTradeDate, quoteSha256 };
+    }).sort((a, b) => a.isin.localeCompare(b.isin));
+  }
   return result;
 }
 
@@ -108,7 +135,8 @@ export async function archiveCandidateReviews(inputDir, expected, sourceCommit, 
         if (previous?.catalogSha256 === catalogSha256) previousReview = publicCandidateReview({ ...previous.review, catalogSha256 }, catalog, session, catalogSha256);
       } catch { /* A valid incoming summary repairs a malformed derived file. */ }
       if (previousReview && (JSON.stringify(previousReview) === JSON.stringify(review) ||
-          previousReview.status === 'REVIEWED' && review.status === 'BLOCKED')) continue;
+          previousReview.status === 'REVIEWED' && review.status === 'BLOCKED' ||
+          previousReview.noTradeListings && !review.noTradeListings)) continue;
       const record = { schemaVersion: 1, scope: 'CANDIDATE_DAILY_REVIEW', market: mic, session,
         companies: catalog.shares.length, catalogSha256, sourceCommit, review };
       await fs.mkdir(join(outputRoot, 'research/admission/daily', session), { recursive: true });

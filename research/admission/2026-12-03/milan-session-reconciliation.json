@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "scope": "MILAN_CANDIDATE_SESSION_RECONCILIATION",
+  "market": "XMIL",
+  "session": "2026-12-02",
+  "publicationApproved": false,
+  "corroborated": [
+    {
+      "isin": "IT0000072618",
+      "mic": "MTAA",
+      "symbol": "ISP",
+      "sourceUrl": "https://www.borsaitaliana.it/borsa/azioni/listino-ufficiale.html?isin=IT0000072618&mic=MTAA&lang=it",
+      "sourceSha256": "47e11a0187d3167d1541823b422f9537d2c4e614ed9a538f1ff5f2fdfbcce916",
+      "officialTableSha256": "24aa45c7e233b1df1965185e709b55456f1966eb2c7531252ebaa95269df495c",
+      "volumeMatched": true,
+      "additionalExchangeTrades": 1
+    },
+    {
+      "isin": "IT0005218380",
+      "mic": "MTAA",
+      "symbol": "BAMI",
+      "sourceUrl": "https://www.borsaitaliana.it/borsa/azioni/listino-ufficiale.html?isin=IT0005218380&mic=MTAA&lang=it",
+      "sourceSha256": "b0f6a6d2853c03245d769a5b7163a22665d7545c12d6f9ab336789b56994e9d6",
+      "officialTableSha256": "b068909b3c9d2df772100b6405c93964e3457a60c38222ac439a7b07e315abfc",
+      "volumeMatched": true,
+      "additionalExchangeTrades": 1
+    }
+  ],
+  "otherDecisions": [
+    {
+      "isin": "IT0005421885",
+      "symbol": "ESIGM",
+      "status": "LISTING_RETIRED",
+      "evidenceFile": "esi-identity-transition.json"
+    },
+    {
+      "isin": "IT0005663361",
+      "symbol": "OTO",
+      "status": "OFF_BOOK_ONLY_NO_EXECUTED_ORDER_BOOK_OHLC",
+      "sourceUrl": "https://www.borsaitaliana.it/borsa/azioni/listino-ufficiale.html?isin=IT0005663361&mic=EXGM&lang=it",
+      "sourceSha256": "0548c52ce61a51c9650973f0b489fcf5ac5df08e798782d2179a07c62ac2c4df",
+      "observedOffBookTrades": 2
+    }
+  ]
+}
