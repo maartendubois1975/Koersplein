@@ -103,7 +103,9 @@ try {
 const workflow = await fs.readFile('.github/workflows/approved-daily-session.yml', 'utf8');
 const approvedJobs = workflow.slice(0, workflow.indexOf('\n  candidate-collect:'));
 assert(!/needs:.*candidate-collect/.test(approvedJobs));
-assert(workflow.includes('needs: [register, candidate-collect, deploy-test]'));
+assert.match(workflow, /^  candidate-archive:\n    needs: \[register, candidate-collect\]$/m);
+const regression = await fs.readFile('.github/workflows/approved-regression-check.yml', 'utf8');
+assert(regression.includes("inputs.archived_commit && (inputs.evidence_name || 'approved-regression-evidence')"));
 assert(workflow.includes('evidence_name: candidate-regression-evidence'));
 assert(workflow.includes('path: ${{ runner.temp }}/candidate-reviews/${{ matrix.mic }}.json'));
 assert(!workflow.includes('path: ${{ runner.temp }}/candidate-evidence'));

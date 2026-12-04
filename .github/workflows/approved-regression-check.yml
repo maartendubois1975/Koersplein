@@ -23,7 +23,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: approved-regression-${{ inputs.archived_commit && 'daily' || 'change' }}-${{ github.event.pull_request.number || github.ref }}
+  # Daily publication and candidate research preserve separate evidence artifacts.
+  group: approved-regression-${{ inputs.archived_commit && (inputs.evidence_name || 'approved-regression-evidence') || 'change' }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   regression:

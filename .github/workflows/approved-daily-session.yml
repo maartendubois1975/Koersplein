@@ -321,7 +321,7 @@ jobs:
           path: ${{ runner.temp }}/candidate-reviews/${{ matrix.mic }}.json
           if-no-files-found: warn
   candidate-archive:
-    needs: [register, candidate-collect, deploy-test]
+    needs: [register, candidate-collect]
     if: always() && needs.register.result == 'success'
     permissions:
       contents: write

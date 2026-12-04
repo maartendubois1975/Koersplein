@@ -1,6 +1,33 @@
 # Koersplein ontwikkeloverdracht
 
-## Actueel checkpoint — 3 december 2026
+## Actueel checkpoint — 4 december 2026
+
+### Dagverwerking: Milaan en Oslo kunnen eerder archiveren
+
+Binnen de bestaande dagworkflow start het kandidaatarchief zodra de
+verzameling voor Milaan en Oslo klaar is. Voorheen wachtte deze stap ook
+op de Render-publicatie van de vijf toegelaten markten. Beide
+archiefstappen blijven concurrente branch-updates afhandelen via
+fast-forward met herverwerking. De twee aangeroepen regressies hebben
+ieder hun eigen verzameling bewijs en kunnen elkaar niet annuleren.
+De bestaande Render-poort blijft de dagcontrole en regressie voor de
+exacte publicatiecommit eisen.
+
+De testsite draaide om 14.21 uur Nederlandse tijd live op commit
+`f2a5f4773d7d5a330b3d1324371271ef9d7dfa39`. Het publieke
+operationele rapport vermeldt `HISTORY_TEST_PASSED` en voor Amsterdam,
+Brussel, Parijs, Dublin en Lissabon de gearchiveerde en gepubliceerde
+sessie van 3 december. Die vijf registers tellen samen 899 bedrijven.
+Voor 3 december bevat GitHub ook beide versleutelde kandidaatarchieven:
+Milaan 308 verhandeld, 51 zonder handel, 1 onbevestigd. Oslo 234
+verhandeld, 9 zonder handel, 1 onbevestigd.
+
+De eerstvolgende gesloten sessie toetst de nieuwe volgorde in GitHub
+Actions. Openstaand brononderzoek: de twee onbevestigde noteringen
+(IT0005421885 en NO0013536151) en de officiële Xetra-prijsvelden met
+bijbehorende rechten voor langdurige openbare opslag.
+
+## Eerder checkpoint — 3 december 2026
 
 ### Volgende bronproef: Xetra
 
