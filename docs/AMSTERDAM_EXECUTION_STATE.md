@@ -2,6 +2,47 @@
 
 ## Actueel checkpoint — 4 december 2026
 
+### Vastgelopen dagregels gericht herhalen
+
+De bestaande kandidaatcollector voor Milaan en Oslo kan per beursdag
+één extra uitvraag doen voor maximaal twaalf officiële dagregels die
+niet met de transacties overeenkomen. Dezelfde tape blijft het
+referentiepunt. De nieuwe bronregel wordt alleen opgenomen als die via
+de bestaande controles een bevestigde transactie oplevert. De eerste
+bronopname en herhaling blijven buiten de checkout beschikbaar voor
+replay. Reeds gearchiveerde broninhoud wordt niet overschreven.
+De aanleiding is Kongsberg op 3 december, waarvoor de latere officiële
+dagregel met exact dezelfde tape wel overeenkwam. De beëindigde
+ESIGM-notering komt niet in aanmerking voor de herhaling.
+
+De gerichte lokale regressies voor beide kandidaatmarkten zijn
+geslaagd. De eerste geplande beursdag na de workflowwijziging was bij
+dit onderzoek nog niet gesloten. De timing en de nieuw verzamelde
+archieven worden bij die run beoordeeld.
+
+### Publicatiebesluit en Xetra-bronproef
+
+- **Milaan en Oslo.** De [actuele Euronext-voorwaarden van oktober 2026](https://connect2.euronext.com/sites/default/files/documentation/data/EMDA%20General%20Terms%20and%20Conditions%20and%20Policies%20%28effective%201%20October%202026%29_3.pdf)
+  maken onderscheid tussen intern gebruik, gelicentieerde distributie
+  en distributie tegen vergoeding. De [uitleg van Euronext](https://www.euronext.com/en/data/pricing-specs-agreements/data-agreements-types)
+  behandelt levering aan derden als afzonderlijk licentiegebruik.
+  Geen concrete toestemming gevonden die de door Koersplein gebruikte
+  ongecorrigeerde dagregels én een blijvend openbaar archief voor beide
+  segmenten dekt. Versleutelde verzameling loopt door, publieke
+  koerspublicatie wacht op die specifieke bronbevestiging.
+- **Xetra.** De [voorwaarden bij de vertraagde Xetra-transactiestroom](https://mfs.deutsche-boerse.com/DETR-posttrade)
+  bieden kosteloos niet-gecommercialiseerd gebruik en noemen betaalde
+  verspreiding en betaalde toegevoegde diensten als licentieplichtige
+  voorbeelden. De gegevensbron wordt omschreven als vertraagde
+  transparantiedata. De documentatie bewijst geen veld voor het
+  officiële slot van een instrument zonder uitvoering in de slotveiling.
+  Het [marktmodel](https://www.xetra.com/resource/blob/4209810/f7de0c70add5281e323d151e8a53fb5e/data/T7_Release_13.1_-_Market_Model%20_Xetra.pdf#page=29)
+  laat zien dat een afzonderlijke veilingreferentie zonder omzet mogelijk
+  is. Zo'n referentie volgt niet uit een bestand met uitsluitend
+  transacties. De bronproef blijft daarom bij de vraag welk exact product
+  de officiële dagvelden levert en onder welke rechten afgeleide
+  dagreeksen blijvend openbaar mogen worden aangeboden.
+
 ### Dagverwerking: Milaan en Oslo kunnen eerder archiveren
 
 Binnen de bestaande dagworkflow start het kandidaatarchief zodra de

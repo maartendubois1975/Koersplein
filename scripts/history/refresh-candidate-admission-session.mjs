@@ -81,10 +81,48 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout, ca
     officialBytes = gzipSync(JSON.stringify(evidence));
     await saveNew(officialFile, officialBytes);
   }
-  const evidence = JSON.parse(gunzipSync(officialBytes));
+  let evidence = JSON.parse(gunzipSync(officialBytes));
   const exchangeReview = options['exchange-review']
     ? JSON.parse(await fs.readFile(options['exchange-review'])) : null;
-  const { summary, snapshot, listings } = await reviewCandidateSession(catalog, evidence, tape, { now: new Date(), exchangeReview });
+  const review = input => reviewCandidateSession(catalog, input, tape, { now: new Date(), exchangeReview });
+  let reviewed = await review(evidence);
+
+  // A fresh official day row can reconcile with the same tape after a
+  // source update. Retry only mismatches and keep both captures for replay.
+  const retryIsins = new Set(reviewed.snapshot.results
+    .filter(row => row.reasonCode === 'CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED')
+    .slice(0, 12).map(row => row.isin));
+  if (retryIsins.size && !exchangeReview) {
+    const retryFile = join(folder, 'official-retry.json.gz');
+    let retryBytes = await read(retryFile);
+    if (!retryBytes && !options.offline) {
+      const shares = catalog.shares.filter(share => retryIsins.has(share.isin));
+      const retry = await fetchCandidateSessionEvidence({ ...catalog, shares }, session, { retainQuote: true });
+      retryBytes = gzipSync(JSON.stringify(retry));
+      await saveNew(retryFile, retryBytes);
+    }
+    if (retryBytes) {
+      const retry = JSON.parse(gunzipSync(retryBytes));
+      if (retry.market !== market || retry.session !== session || retry.results.length !== retryIsins.size ||
+          new Set(retry.results.map(row => row.isin)).size !== retryIsins.size ||
+          retry.results.some(row => !retryIsins.has(row.isin))) throw Error('CANDIDATE_RETRY_CONTEXT_MISMATCH');
+      const replacements = new Map(retry.results.filter(row => !row.error && row.quote?.identityMatch)
+        .map(row => [row.isin, row]));
+      const amended = rows => ({
+        ...evidence, observedAt: retry.observedAt,
+        results: evidence.results.map(row => rows.get(row.isin) ?? row),
+      });
+      const second = await review(amended(replacements));
+      const recovered = new Map(second.snapshot.results.filter(row => row.status === 'TRADED' && replacements.has(row.isin))
+        .map(row => [row.isin, replacements.get(row.isin)]));
+      if (recovered.size) {
+        evidence = amended(recovered);
+        officialBytes = gzipSync(JSON.stringify(evidence));
+        reviewed = await review(evidence);
+      }
+    }
+  }
+  const { summary, snapshot, listings } = reviewed;
   const provenance = { tapeZipSha256: digest(tapeBytes), tapeCsvSha256: csvSha256, officialSha256: digest(officialBytes),
     entriesWithRawQuote: evidence.results.filter(row => typeof row.quote?.raw === 'string').length };
   const forwardArchive = options['forward-archive'] && forwardArchiveEnabled(market, session)
