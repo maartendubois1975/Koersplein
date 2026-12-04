@@ -13,19 +13,47 @@ ieder hun eigen verzameling bewijs en kunnen elkaar niet annuleren.
 De bestaande Render-poort blijft de dagcontrole en regressie voor de
 exacte publicatiecommit eisen.
 
-De testsite draaide om 14.21 uur Nederlandse tijd live op commit
-`f2a5f4773d7d5a330b3d1324371271ef9d7dfa39`. Het publieke
-operationele rapport vermeldt `HISTORY_TEST_PASSED` en voor Amsterdam,
-Brussel, Parijs, Dublin en Lissabon de gearchiveerde en gepubliceerde
-sessie van 3 december. Die vijf registers tellen samen 899 bedrijven.
-Voor 3 december bevat GitHub ook beide versleutelde kandidaatarchieven:
-Milaan 308 verhandeld, 51 zonder handel, 1 onbevestigd. Oslo 234
-verhandeld, 9 zonder handel, 1 onbevestigd.
+In de geplande run van 3 december startte kandidaatarchivering 3 minuten
+en 43 seconden na de laatste kandidaatcollector. De nieuwe afhankelijkheid
+verwijdert de wachttijd op de toegelaten markten. Meet de gerealiseerde
+doorlooptijd in de volgende geplande run. De deployjob van die vorige
+run eindigde met `READY_FOR_RENDER_CONNECTOR`; de bestaande
+Render-koppeling verzorgt in dat geval de publicatie.
 
-De eerstvolgende gesloten sessie toetst de nieuwe volgorde in GitHub
-Actions. Openstaand brononderzoek: de twee onbevestigde noteringen
-(IT0005421885 en NO0013536151) en de officiële Xetra-prijsvelden met
-bijbehorende rechten voor langdurige openbare opslag.
+`5f1664d38c98ebd62cbfff564475129e74b5a72f` is om 15.01 uur Nederlandse
+tijd live gegaan op de [testsite](https://koersplein-test.onrender.com).
+De [volledige regressie](https://github.com/maartendubois1975/Koersplein/actions/runs/47348831571)
+slaagde met `TEST_PUBLICATION_EVIDENCE READY` voor deze commit. Render-deploy
+`dep-dc9ceb59el5s73baijog`, `HISTORY_TEST_PASSED`, het publieke bewijs en de
+hashes van alle vijf dagbestanden zijn met elkaar vergeleken. Amsterdam,
+Brussel, Parijs, Dublin en Lissabon tonen de sessie van 3 december
+voor hun vijf registers met samen 899 bedrijven.
+
+Beide kandidaatarchieven voor 3 december zijn versleuteld aanwezig in
+GitHub. De oorspronkelijke review telt voor Milaan 308 verhandeld,
+51 zonder handel en 1 onbevestigd. Oslo telt 234 verhandeld, 9 zonder
+handel en 1 onbevestigd. De opgeslagen review is het verslag van die
+verzameling.
+
+- **Milaan, ESIGM (IT0005421885).** De regel betreft een
+  [beëindigde notering](../research/admission/2026-12-03/esi-identity-transition.json)
+  per 1 december. De opvolger ESI heeft ISIN IT0005412298.
+- **Oslo, Kongsberg (NO0013536151).** Op 4 december is de
+  [ongecorrigeerde officiële dagregel](https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0013536151-XOSL)
+  van 3 december opnieuw opgehaald. De transacties komen overeen op opening,
+  hoog, laag, laatste transactie, slot en volume. De quote bevestigt ISIN,
+  handelsplaats en NOK. De CSV-hash komt overeen met de oorspronkelijke
+  Oslo-review: `5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552`.
+  Hash van de opnieuw opgehaalde dagbron:
+  `62bda773d5625aeb5969766dd77c116c9481af1a74a904408128b906e69f6df3`.
+  De oorspronkelijke versleutelde verzameling blijft bewaard. De
+  hercontrole geeft bronbewijs voor deze ene regel.
+
+Hervat bij de eerstvolgende geplande dagrun met de tijdstippen van
+`candidate-collect` en `candidate-archive`, de regresresultaten van beide
+routes en het versleutelde archief per markt. Voor uitbreiding is de
+onafhankelijke bronvraag welke kosteloze Xetra-stroom de officiële
+dagvelden en langdurige openbare opslag dekt.
 
 ## Eerder checkpoint — 3 december 2026
 
