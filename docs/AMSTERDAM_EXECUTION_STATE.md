@@ -16,9 +16,19 @@ dagregel met exact dezelfde tape wel overeenkwam. De beëindigde
 ESIGM-notering komt niet in aanmerking voor de herhaling.
 
 De gerichte lokale regressies voor beide kandidaatmarkten zijn
-geslaagd. De eerste geplande beursdag na de workflowwijziging was bij
-dit onderzoek nog niet gesloten. De timing en de nieuw verzamelde
-archieven worden bij die run beoordeeld.
+geslaagd. De [volledige GitHub-regressie](https://github.com/maartendubois1975/Koersplein/actions/runs/47352752515)
+is geslaagd voor `f4c65253c3f371cb85825c469e18dc9f0f85727f`. Met het Oslo-transactiebestand van 3 december leverden de
+online verzameling en de offline replay dezelfde payloadhash op.
+ABS en BIEN weken ook na een tweede uitvraag af en bleven onbevestigd
+in de hercontrole. Een tweede offline proef simuleerde een ontbrekende
+eerste dagregel voor Kongsberg. Met de echte herhaalde bronregel
+werd Kongsberg bevestigd zonder ABS en BIEN te promoveren.
+De oorspronkelijke dagarchieven zijn behouden.
+
+De beursdag van 4 december was bij dit onderzoek nog niet gesloten.
+De timing en de nieuw verzamelde archieven worden bij de volgende
+geplande run beoordeeld. De collectorwijziging draait via de
+ontwikkelbranch. De huidige live testversie staat hieronder.
 
 ### Publicatiebesluit en Xetra-bronproef
 
@@ -42,6 +52,15 @@ archieven worden bij die run beoordeeld.
   transacties. De bronproef blijft daarom bij de vraag welk exact product
   de officiële dagvelden levert en onder welke rechten afgeleide
   dagreeksen blijvend openbaar mogen worden aangeboden.
+  De [T7 14.0 functionele specificatie, §13.3.3](https://www.cashmarket.deutsche-boerse.com/resource/blob/4591804/a3209e00271dc60f84539e042cddcda5/data/T7_Release_14.0_-_Functional_Reference_Version_3.pdf#page=216)
+  plaatst het officiële slot bij de overgang naar Post-Trading of
+  Late-Retail-Trading. Dat maakt een prijs uit de laatste retailtransactie
+  ongeschikt als slot. De [WSS-productbijlage](https://www.mds.deutsche-boerse.com/resource/blob/1335198/de12467f774b7ef72f69d3ae8fe46317/data/WSS%20agreement%20%28schedule%20of%20services%20%E2%80%93%20WSS%20batch%29.pdf#page=2)
+  noemt Xetra Daily Statistics als afzonderlijk dagbestand en de
+  [tariefbijlage](https://www.mds.deutsche-boerse.com/resource/blob/1335206/407d1e73d82be81b55995bedc7730d1b/data/WSS%20agreement%20%28schedule%20of%20fees%20%E2%80%93%20WSS%20batch%29.pdf#page=2)
+  vermeldt er €12.012 per jaar voor. Dit product valt buiten de
+  kosteloze opdracht. De vertraagde feed blijft de bronvraag voor
+  een kosteloze variant.
 
 ### Dagverwerking: Milaan en Oslo kunnen eerder archiveren
 
