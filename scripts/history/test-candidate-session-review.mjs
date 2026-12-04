@@ -24,6 +24,16 @@ try {
     const evidence = JSON.parse(gunzipSync(await fs.readFile(base + '/official-source.json.gz')));
     const result = await reviewCandidateSession(catalog, evidence, tape, { now });
     assert.deepEqual(result.snapshot.counts, expected);
+    const noTrade = result.snapshot.results.find(row => row.status === 'NO_TRADES');
+    const laterQuote = structuredClone(evidence);
+    const zeroVolumeSource = laterQuote.results.find(row => row.isin === noTrade.isin);
+    zeroVolumeSource.quote.lastTradeDate = '2026-11-28';
+    const afterLaterTrade = await reviewCandidateSession(catalog, laterQuote, tape, { now });
+    const unconfirmed = afterLaterTrade.snapshot.results.find(row => row.isin === noTrade.isin);
+    assert.equal(unconfirmed.status, 'SESSION_UNVERIFIED');
+    assert.equal(unconfirmed.reasonCode, 'CANDIDATE_ZERO_VOLUME_NEEDS_DATED_TRADE_PROOF');
+    assert.equal(unconfirmed.bar, null);
+
     const traded = result.snapshot.results.find(row => row.status === 'TRADED');
     const laterNotice = { isin: traded.isin, mic: traded.mic, executionDate: evidence.session,
       publicationDate: '2026-11-28', tradeId: 'regression-later-cancellation', modification: 'CANC' };

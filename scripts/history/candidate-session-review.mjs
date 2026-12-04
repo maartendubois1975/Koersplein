@@ -114,6 +114,9 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
           quoteSha256: source.quote.sourceSha256 };
       }
       const trades = row.trades, officialRow = row.official;
+      if (row.status === 'ZERO_VOLUME_WITHOUT_TAPE') return {
+        ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_ZERO_VOLUME_NEEDS_DATED_TRADE_PROOF',
+      };
       if (row.volumeMatches && trades?.totalVolume > 0 && trades.offBookVolume === trades.totalVolume &&
           !trades.first && officialRow?.open === null && officialRow.high === null && officialRow.low === null) {
         return { ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_OFF_BOOK_ONLY_OHLC_UNAVAILABLE' };

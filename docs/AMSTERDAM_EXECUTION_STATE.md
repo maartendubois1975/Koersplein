@@ -2,6 +2,48 @@
 
 ## Actueel checkpoint — 4 december 2026
 
+### Oslo: nul volume met onbruikbare latere quote
+
+De hercontrole van 3 december voor **Arctic Bioscience** (ABS,
+NO0010859580, MERK) en **Bien Sparebank** (BIEN, NO0012706763, XOSL)
+liet voor beide noteringen nul officieel volume en geen uitvoering in
+de Oslo-tape zien. De tape-CSV heeft dezelfde SHA-256 als de opgeslagen
+dagreview: `5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552`.
+De quotes bevestigen de noteringsidentiteiten, maar hun laatste
+handelsdatum staat inmiddels op 4 december. Daarmee zijn ze niet
+bruikbaar als gedateerd bewijs dat er op 3 december geen handel was.
+De bronhashes van de nieuwe dagregels zijn
+`3c6d24ab4e7d0d13a633441e23e6cf4553756d7b534b7ae187710e0d2c274312`
+(ABS) en `98710786b517dc50d874ac122ab0c6a19e1b9b686384271dd5ad12f19e8a9e92`
+(BIEN). Kongsberg matchte in dezelfde hercontrole op prijsvelden en volume.
+
+De [oorspronkelijke dagreview](../research/admission/daily/2026-12-03/XOSL.json)
+bevat voor beide noteringen wél de juiste gedateerde quote, met laatste
+handel op **2 december**, en heeft daarom voor beide al `NO_TRADES`
+vastgelegd. ABS-quotehash:
+`2f6da609d43c0878c657ef3da9e527a276683111d2e5b69ba212b41df1878e34`.
+BIEN-quotehash:
+`aca337808e9a8d7f856d89a69d9824fe3c83897286c1f1ba81b1178045f9bdd8`.
+De twee onbevestigde regels uit de latere replay zijn dus geen gaten in
+de oorspronkelijke dagreview. Kongsberg is de enige onbevestigde regel
+van die oorspronkelijke review. Daarvoor is onafhankelijk bronbewijs
+vastgelegd in de eerdere sectie hieronder.
+
+
+De kandidaatcollector benoemt dit geval voortaan met
+`CANDIDATE_ZERO_VOLUME_NEEDS_DATED_TRADE_PROOF`. De rij blijft
+onbevestigd en wordt niet meer meegenomen in de gerichte retry voor
+prijs- of volumeverschillen. Het bestaande pad met een passende,
+gedateerde quote kan nog steeds `NO_TRADES` opleveren. De regressie
+toetst beide uitkomsten met echte dagbestanden en een gesimuleerde
+latere handelsdatum. Het oorspronkelijke dagarchief blijft bewaard.
+
+Op het moment van deze controle was de laatste geplande GitHub-run de
+[run van 3 december](https://github.com/maartendubois1975/Koersplein/actions/runs/47178496564).
+Zodra de volgende geplande run een gesloten sessie verwerkt, vergelijk
+de kandidaatcollectie- en archieftijdstippen en controleer voor beide
+markten de nieuwe versleutelde payload.
+
 ### Vastgelopen dagregels gericht herhalen
 
 De bestaande kandidaatcollector voor Milaan en Oslo kan per beursdag
