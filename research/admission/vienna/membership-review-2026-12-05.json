@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "scope": "RESEARCH_MEMBERSHIP_EXCLUSIONS_ONLY",
+  "mic": "XWBO",
+  "reviewedAt": "2026-12-05T13:14:53.732Z",
+  "baseCandidates": 54,
+  "retainedCandidates": 53,
+  "exclusions": [
+    {
+      "isin": "AT0000A325L0",
+      "symbol": "ACAG",
+      "issuerId": "LEI:529900QI445M00DK4407",
+      "reason": "DUAL_LISTING_AND_ANNOUNCED_DELISTING_REVIEW",
+      "currentlyListed": true,
+      "primaryListingResolved": false,
+      "effectiveDelistingDate": null,
+      "reportedTenderedStakePercent": 98.2,
+      "explanation": "De eerdere juridische bron benoemt Athene als primair en Wenen als secundair. De actuele uitgeversaankondiging meldt een voorgenomen squeeze-out en delisting op beide beurzen. De huidige primaire markt is niet opnieuw definitief vastgesteld; geen effectieve delistingdatum uit het voornemen afleiden. Athene blijft eveneens in afzonderlijk transactieonderzoek.",
+      "candidate": {
+        "name": "AUSTRIACARD HOLDINGS AG",
+        "company": "AUSTRIACARD HOLDINGS AG",
+        "isin": "AT0000A325L0",
+        "symbol": "ACAG",
+        "ticker": "ACAG",
+        "primaryMic": "XWBO",
+        "mic": "XWBO",
+        "currency": "EUR",
+        "segment": "prime market",
+        "instrumentType": "Equity Share",
+        "primaryListingStatus": "RESEARCH_CANDIDATE",
+        "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000A325L0&page%5Bsize%5D=100",
+        "listingSourceUrl": "https://www.wienerborse.at/en/stock-prime-market/austriacard-holdings-ag-AT0000A325L0/",
+        "listingSourceSha256": "9ae77eb178d3acb20ab982fb7d5020d99f696413992d4f6cec1641b463e6c0ad",
+        "operatingCompanyStatus": "REVIEW_PENDING",
+        "issuerId": "LEI:529900QI445M00DK4407",
+        "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
+        "issuerLegalName": "AUSTRIACARD HOLDINGS AG"
+      },
+      "evidence": [
+        {
+          "url": "https://www.austriacard.com/wp-content/uploads/2023/01/Legal-Due-Diligence-Letter-Austria-23.01.2023.pdf",
+          "sourceDate": "2023-01-23",
+          "role": "HISTORICAL_PRIMARY_SECONDARY_DESIGNATION",
+          "excerpt": "Athens Exchange (\"ATHEX\") (primary market) and Vienna's Stock Exchange (secondary market)",
+          "retrievedAt": "2026-12-05T13:14:48.584Z",
+          "sourceSha256": "90116c104dfa8b4e0df6de3cdbf5175327491fa7e03675a15d000156fd20898a",
+          "metadataSha256": "8a38dd51fb961e1873344ef866641d71dc02ebb6034712f4e8bc59d89fa64d33"
+        },
+        {
+          "url": "https://www.eqs-news.com/de/news/corporate/austriacard-holdings-ag-dnps-voluntary-takeover-offer-results-of-the-additional-acceptance-period/3f00fd43-106e-4562-b7b7-d8d40131475a_en?redirect=true",
+          "sourceDate": "2026-12-01",
+          "role": "ISSUER_ANNOUNCEMENT_PENDING_SQUEEZE_OUT",
+          "excerpt": "The implementation of this squeeze-out will also lead to the delisting of the Company from the Vienna Stock Exchange and Euronext Athens.",
+          "retrievedAt": "2026-12-05T13:14:53.732Z",
+          "sourceSha256": "059bba2a5cdb02302a58de5175c08c2d5bb292b60af5ae2485f6c33ca71155c1",
+          "metadataSha256": "ceece90b67dfebb016f768f872ede5a8abfc03f52b7cfb583a036540d23964db"
+        }
+      ]
+    }
+  ]
+}

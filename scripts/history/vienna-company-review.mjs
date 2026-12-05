@@ -33,10 +33,10 @@ export function selectViennaCandidates(rows){
  }
  return {selected:selected.sort((a,b)=>a.isin.localeCompare(b.isin)),excluded};
 }
-export function parseViennaListingHeader(html,isin){
+export function parseViennaListingHeader(html,isin,{allowGerman=false}={}){
  const summary=html.match(/<span\b[^>]*class="header-summary"[^>]*>([\s\S]*?)<\/div>/i)?.[1];
- const text=clean(summary),match=text.match(/ISIN:\s*([A-Z0-9]{12})\s*·\s*Symbol:\s*([A-Z0-9._-]+)/);
+ const text=clean(summary),match=text.match(/ISIN:\s*([A-Z0-9]{12})\s*·\s*(?:Symbol|Kürzel):\s*([A-Z0-9._-]+)/);
  const canonical=html.match(/<meta\b[^>]*property="og:url"[^>]*content="([^"]+)"/i)?.[1];
- if(!match||match[1]!==isin||!canonical?.startsWith('https://www.wienerborse.at/en/')||!canonical.includes(isin))throw Error('VIENNA_HEADER_IDENTITY_MISMATCH');
+ if(!match||match[1]!==isin||!(canonical?.startsWith('https://www.wienerborse.at/en/')||allowGerman&&canonical?.startsWith('https://www.wienerborse.at/aktien-'))||!canonical.includes(isin))throw Error('VIENNA_HEADER_IDENTITY_MISMATCH');
  return {isin,symbol:match[2],listingSourceUrl:canonical};
 }

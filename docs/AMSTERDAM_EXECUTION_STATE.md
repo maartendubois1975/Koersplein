@@ -2,6 +2,76 @@
 
 ## Actueel checkpoint — 5 december 2026
 
+### Bedrijfsactiviteit voor 151 kandidaten bevestigd; AUSTRIACARD apartgezet
+
+De officiële bedrijfsprofielen zijn inhoudelijk beoordeeld voor **109 Madrid-
+en 54 oorspronkelijke Weense kandidaten**. Het actuele kandidaatregister van
+Wenen telt nu **53** regels. De vijf bestaande registers, prijzen, dagarchieven,
+bevroren voorspellingen en de dagelijkse collectie/publicatieketen blijven
+ongewijzigd.
+
+| Onderdeel | Bevestigde bedrijfsactiviteit | Nog bedrijfsbewijs nodig | Hoofdnotering nog te bewijzen |
+| --- | --- | --- | --- |
+| Madrid | 108 van 109 | 1 | 109 |
+| Wenen | 43 van 53 | 10 | 53 |
+
+De onderbouwing staat in `research/admission/madrid/business-review-2026-12-05.json`
+en `research/admission/vienna/business-review-2026-12-05.json`. De controle betreft
+**bedrijfsactiviteit**, geen financiële gezondheid, levensvatbaarheid,
+publicatierechten of goedkeuring van de hoofdnotering. Vermogensbeheerders en
+bank-/industriële holdings met beschreven operationele dienstverlening via
+dochters zijn afzonderlijk van passieve belangen behandeld.
+
+Voor zeven Weense bedrijven ontbreekt de Engelse beschrijving maar biedt het
+Duitse officiële profiel bruikbaar bewijs: BKS, Linz Textil, Andritz, Wiener
+Privatbank, SW Umwelttechnik, DO & CO en Gurktaler. De headerparser controleert
+ook daar de exacte ISIN, het Kürzel en de canonieke bron. De overige open
+gevallen zijn zes ontbrekende Weense profielen (FLU, OBS, BTS, HED, MAN, STM),
+een onbewezen operationele zeggenschap bij het 49%-belang van Burgenland Holding,
+twee expliciet verouderde profielen (Frauenthal en Wolford), vroege technologie-
+ontwikkeling bij Emerald Horizon en het ontbrekende Madrid-profiel van PVA.
+Deze elf krijgen geen bevestigde operationele status uit alleen hun naam,
+LEI of genoteerde aandeel.
+
+**AUSTRIACARD (AT0000A325L0)** wordt niet langer als Weense hoofdnoteringskandidaat
+meegenomen. De juridische uitgeversbron van 23 januari 2023 benoemde Athene
+als primair en Wenen als secundair. De uitgeversaankondiging van **1 december
+2026** meldt 98,2% aangemelde aandelen bij het DNP-bod en een voorgenomen squeeze-
+out met daaropvolgende delisting op beide beurzen. Dit is **geen reeds effectieve
+delisting** en levert geen effectieve delistingdatum op. Een actuele primaire
+markt is hiermee evenmin definitief opnieuw vastgesteld. Het aandeel blijft
+in afzonderlijk dubbelnoterings-/transactieonderzoek; de bestaande Athene-
+uitstelbeslissing blijft gehandhaafd. Bronverwijzingen, originele bestandhashes,
+korte letterlijke passages en de oorspronkelijke kandidaat staan in
+`research/admission/vienna/membership-review-2026-12-05.json`. De 54 eerdere
+GLEIF-identiteitsbewijzen blijven intact als oorspronkelijk onderzoeksbewijs.
+
+Nieuw herbruikbaar onderzoekswerk:
+- `company-profile-review.mjs`: brongebonden metadata, exacte identiteit,
+  beoordeling van concrete activiteit, ontbrekend/verouderd bewijs gescheiden,
+  ongewijzigde hoofdnoteringsstatus en maximaal 25 woorden bronpassage.
+- `collect-company-profiles.mjs`: twee begrensde onderzoekswerkers, timeout en
+  foutisolatie per bedrijf; Duitse fallback uitsluitend via de aangeboden
+  officiële taalverwijzing met dezelfde ISIN. Uitvoer is ongereviewd, bevat
+  geen ruwe koerspagina en verleent geen automatische toelating.
+- `candidate-membership-review.mjs`: expliciete kandidaatuitsluiting met
+  bronhashes en datumcontrole; een aangekondigde toekomstige delisting kan
+  geen historische of effectieve delisting worden.
+
+De bewaarde bedrijfsprofielen bevatten uitsluitend referentiemetadata,
+originele bronhashes, een afzonderlijke hash van de bewaarde projectie en een
+begrensde bewijszin. Volledige koerspagina's en lange bedrijfsbeschrijvingen
+worden niet hergepubliceerd. Er is geen nieuwe scheduler, betaalde bron,
+openbare koersfeed of externe e-mail toegevoegd.
+
+**Validatie/publicatie:** gerichte toetsen geslaagd; volledige regressie en
+exacte liveverificatie worden hieronder pas na daadwerkelijk slagen vastgelegd.
+**Eerste onafhankelijke vervolg:** actuele uitgeverdocumenten voor de elf
+open bedrijfsgevallen en officiële hoofdnoteringsbewijzen voor Wenen/Madrid;
+geen herhaling van de afgeronde profielen of Artois/Senus zonder nieuw bewijs.
+Rechtenvragen blokkeren alleen de daarvan afhankelijke openbare koersfeed.
+
+
 ### Madrid: 109 kandidaten; Wenen: 54 juridische identiteiten; vaste Work-opdracht vervangen
 
 Het volgende bouwblok heeft **122 officiële BME SIBE-regels** verwerkt.

@@ -5,7 +5,7 @@ const report=await read(dir+'gleif-review-2026-12-05.json'),saved=await read(dir
 const responses=JSON.parse(gunzipSync(await fs.readFile(saved.sourceFile))).responses,options={asOf:report.reviewedAt};
 const decisions=report.results.map(e=>verifyGleifIssuer(e,responses,options));assert.deepEqual(decisions,saved.results);
 assert.equal(decisions.length,54);assert(decisions.every(d=>d.status==='VERIFIED_ISSUER_IDENTITY'&&!d.currentPrimaryListingVerified&&!d.operatingCompanyVerified));assert.equal(new Set(decisions.map(d=>d.issuerId)).size,54);
-const catalog=await read(dir+'candidate-companies.json');for(const s of catalog.shares){const d=decisions.find(d=>d.isin===s.isin);assert.equal(s.issuerId,d.issuerId);assert.equal(s.issuerEvidence,d.sourceUrl);assert.equal(s.operatingCompanyStatus,'REVIEW_PENDING');}
+const catalog=await read(dir+'candidate-companies.json');for(const s of catalog.shares){const d=decisions.find(d=>d.isin===s.isin);assert.equal(s.issuerId,d.issuerId);assert.equal(s.issuerEvidence,d.sourceUrl);assert(['REVIEW_PENDING','VERIFIED_OPERATING'].includes(s.operatingCompanyStatus));}
 const bank=decisions.find(d=>!d.inverseConfirmed);assert(bank,'Incomplete inverse first pages do not invalidate documented exact root mappings');
 const entry=report.results[0];assert.throws(()=>verifyGleifIssuer({...entry,isin:'AT0000000000'},responses,options),/REQUEST_MISMATCH/);
 assert.throws(()=>verifyGleifIssuer(entry,responses,{asOf:'2026-12-04T00:00:00Z'}),/FUTURE_OR_INVALID_COPY/);
