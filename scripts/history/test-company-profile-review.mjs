@@ -4,7 +4,7 @@ import {projectCompanyProfile,applyCompanyProfileReview} from './company-profile
 import {applyCandidateMembershipReview,membershipEvidenceHash} from './candidate-membership-review.mjs';
 import {parseViennaListingHeader} from './vienna-company-review.mjs';
 const read=async p=>JSON.parse(await fs.readFile(p));const hash=s=>createHash('sha256').update(s).digest('hex');
-for(const [mic,place,operating,pending] of [['XWBO','vienna',44,9],['XMAD','madrid',108,1]]){
+for(const [mic,place,operating,pending] of [['XWBO','vienna',48,5],['XMAD','madrid',108,1]]){
  const dir='research/admission/'+place+'/',catalog=await read(dir+'candidate-companies.json'),report=await read(dir+'business-review-2026-12-05.json');
  const reviewed=applyCompanyProfileReview(catalog,report);assert.deepEqual(mic==='XWBO'?applyIssuerDocumentReviews(reviewed,await read(dir+'issuer-document-review-2026-12-05.json')):reviewed,catalog);assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,operating);assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='REVIEW_PENDING').length,pending);
  assert(report.results.every(r=>r.profile.profileExcerpt.split(/\s+/).filter(Boolean).length<=25));assert(!/"(?:lastClosePrice|marketCap|lastPrice|volume|openingPrice)"\s*:/.test(JSON.stringify(report)));
@@ -32,4 +32,4 @@ assert.throws(()=>applyCandidateMembershipReview(reconstructed,review,{asOf:'202
 const reports=await read(dir+'business-review-2026-12-05.json');assert(reports.results.some(r=>r.decision==='OPERATING_BUSINESS'&&r.profile.sourceUrl.includes('/aktien-')));
 const g=reports.results.find(r=>r.profile.sourceUrl.includes('/aktien-'));const header='<meta property="og:url" content="'+g.profile.sourceUrl+'"><span class="header-summary"><span>ISIN: '+g.isin+' · Kürzel: '+g.symbol+'</span></div>';
 assert.equal(parseViennaListingHeader(header,g.isin,{allowGerman:true}).symbol,g.symbol);assert.throws(()=>parseViennaListingHeader(header,g.isin),/IDENTITY_MISMATCH/);
-console.log('152 business activities confirmed; 10 unresolved, English/German identifier binding, bounded metadata proof, missing/future/changed evidence rejection and ACAG transaction exclusion PASS');
+console.log('156 business activities confirmed; 6 unresolved, English/German identifier binding, bounded metadata proof, missing/future/changed evidence rejection and ACAG transaction exclusion PASS');

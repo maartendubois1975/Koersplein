@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "scope": "BUSINESS_REVIEW_FOLLOWUP_ONLY",
+  "mic": "XWBO",
+  "reviewedAt": "2026-12-05T19:18:35.884Z",
+  "results": [
+    {
+      "isin": "AT0000625108",
+      "symbol": "OBS",
+      "issuerWebsite": "http://www.oberbank.at/",
+      "decision": "BUSINESS_ACTIVITY_VERIFIED"
+    },
+    {
+      "isin": "AT0000625504",
+      "symbol": "BTS",
+      "issuerWebsite": "http://www.btv.at/",
+      "decision": "BUSINESS_ACTIVITY_VERIFIED"
+    },
+    {
+      "isin": "AT0000640552",
+      "symbol": "BHD",
+      "issuerWebsite": "http://www.buho.at/",
+      "decision": "HOLDING_CONTROL_UNPROVEN"
+    },
+    {
+      "isin": "AT0000690151",
+      "symbol": "HED",
+      "issuerWebsite": "http://www.heid.info/",
+      "decision": "CURRENT_OPERATING_MODEL_UNVERIFIED"
+    },
+    {
+      "isin": "AT0000728209",
+      "symbol": "MAN",
+      "issuerWebsite": "http://www.manner.at/",
+      "decision": "EXCHANGE_WEBSITE_DOMAIN_TRANSITION_UNRESOLVED"
+    },
+    {
+      "isin": "AT0000762406",
+      "symbol": "FKA",
+      "issuerWebsite": "http://www.frauenthal.at/",
+      "decision": "BUSINESS_ACTIVITY_VERIFIED"
+    },
+    {
+      "isin": "AT0000797303",
+      "symbol": "STM",
+      "issuerWebsite": "http://www.malzfabrik-ag.at/",
+      "decision": "PROPERTY_AND_OPERATING_RELATIONSHIP_REVIEW_REQUIRED"
+    },
+    {
+      "isin": "AT0000834007",
+      "symbol": "WOL",
+      "issuerWebsite": "http://www.wolford.com/",
+      "decision": "BUSINESS_ACTIVITY_VERIFIED"
+    },
+    {
+      "isin": "AT0000A3UZE1",
+      "symbol": "SMRX",
+      "issuerWebsite": "https://www.emerald-horizon.com/",
+      "decision": "EARLY_STAGE_ACTIVITY_REVIEW"
+    }
+  ],
+  "notes": [
+    "Manner: exchange issuer website www.manner.at failed for both HTTPS and the original HTTP URL; the distinct manner.com investor site is not automatically admitted without a verified domain chain.",
+    "Pescanova: direct CNMV page returned HTTP 500; no classification change is made from secondary press reports."
+  ]
+}

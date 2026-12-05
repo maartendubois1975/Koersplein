@@ -214,11 +214,14 @@
       "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000625108&page%5Bsize%5D=100",
       "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/oberbank-ag-AT0000625108/",
       "listingSourceSha256": "19dafddd1a4539e6899dbabcc3882f649f31a9a579e87f16fd492ca1afab1bd6",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "issuerId": "LEI:RRUN0TCQ1K2JDV7MXO75",
       "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
       "issuerLegalName": "Oberbank AG",
-      "operatingCompanyReviewDecision": "SOURCE_PROFILE_MISSING"
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyEvidence": "https://www.oberbank.at/medieninformation-26112026",
+      "operatingActivity": "bankdiensten voor particuliere en zakelijke klanten",
+      "operatingCompanyDocumentSha256": "2f9eea0136cec16d709c50031262614b1ae21512e3c4743a9bd0d595ac70ec85"
     },
     {
       "name": "BTV Vier Länder Bank AG",
@@ -235,11 +238,14 @@
       "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000625504&page%5Bsize%5D=100",
       "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/btv-vier-laender-bank-ag-AT0000625504/",
       "listingSourceSha256": "e42dca5fa6a33eb9ea6cbb0baa4887fa53a33fb65502a00b4d37428e4a066f01",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "issuerId": "LEI:5299003ATVTQVPTW4735",
       "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
       "issuerLegalName": "BTV Vier Länder Bank AG",
-      "operatingCompanyReviewDecision": "SOURCE_PROFILE_MISSING"
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyEvidence": "https://btv.at/ueber-uns/",
+      "operatingActivity": "bankdiensten voor beleggers en zakelijke klanten",
+      "operatingCompanyDocumentSha256": "11c79cb3d848368b19c9713aec9773496864112e87768c0b8a8cc3133ce61b43"
     },
     {
       "name": "Burgenland Holding AG",
@@ -583,11 +589,14 @@
       "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000762406&page%5Bsize%5D=100",
       "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/frauenthal-holding-ag-AT0000762406/",
       "listingSourceSha256": "61e5fb824065d34b6265b7c6f8825f6664e6444b46143d252db554d7bc439170",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "issuerId": "LEI:52990038OKF8UAD5LA12",
       "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
       "issuerLegalName": "Frauenthal Holding AG",
-      "operatingCompanyReviewDecision": "STALE_PROFILE_REVIEW_REQUIRED"
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyEvidence": "https://www.frauenthal.at/de/frauenthal-handel.html",
+      "operatingActivity": "groothandel in sanitair, verwarming en installatietechniek via operationele dochterondernemingen",
+      "operatingCompanyDocumentSha256": "6cec0acab397069a749da59d5111e8ca84b3d73699c8b629429c66fb4f5fbfe9"
     },
     {
       "name": "Rath AG",
@@ -817,11 +826,14 @@
       "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000834007&page%5Bsize%5D=100",
       "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/wolford-ag-AT0000834007/",
       "listingSourceSha256": "e98ef56a2557f16a023787af7e23fb847dbec47c475b2612750a5e257b92d6fe",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "issuerId": "LEI:529900CPC3UZMJ3DTN75",
       "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
       "issuerLegalName": "Wolford Aktiengesellschaft",
-      "operatingCompanyReviewDecision": "STALE_PROFILE_REVIEW_REQUIRED"
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyEvidence": "https://company.wolford.com/wolford-company/",
+      "operatingActivity": "ontwerp, productie en verkoop van kleding en beenmode",
+      "operatingCompanyDocumentSha256": "39b714845b685a0bce4fdc55a4c208d4da801c9d2c087ad20602184230deb688"
     },
     {
       "name": "Zumtobel Group AG",

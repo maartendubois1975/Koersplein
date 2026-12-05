@@ -1,3 +1,4 @@
+import {viennaIssuerReferenceFields} from './vienna-issuer-reference.mjs';
 import {createHash} from 'node:crypto';import {cleanProfile} from './company-profile-review.mjs';import {parseViennaListingHeader} from './vienna-company-review.mjs';
 const hash=value=>createHash('sha256').update(typeof value==='string'?value:JSON.stringify(value)).digest('hex');
 // Explicit issuer facts supplement an exchange profile; they never infer a
@@ -11,9 +12,10 @@ export function projectIssuerDocument(source,authority,share,{mic,excerpts,prima
   if(authoritySupplement.url!==authority.url||authoritySupplement.method!=='POST'||authoritySupplement.form?.type!=='1'||authoritySupplement.form?.['ajax-call']!=='1'||authoritySupplement.form?.['params[c2097][action]']!=='index'||hash(authoritySupplement.raw)!==authoritySupplement.sha256)throw Error('ISSUER_DOCUMENT_AJAX_AUTHORITY');
   const content=JSON.parse(authoritySupplement.raw).c2097?.content;if(typeof content!=='string'||!cleanProfile(content).includes(share.name))throw Error('ISSUER_DOCUMENT_AJAX_IDENTITY');issuerHtml+=' '+content;
  }
- const domains=[...issuerHtml.matchAll(/href="(https?:\/\/[^"\s]+)"/g)].map(m=>{try{return new URL(m[1].replaceAll('&amp;','&')).hostname.replace(/^www\./,'');}catch{return '';}});
+ const {website}=viennaIssuerReferenceFields(issuerHtml);
+ const domain=website?new URL(website).hostname.replace(/^www\./,''):null;
  const host=url.hostname.replace(/^www\./,'');
- if(!domains.some(d=>host===d||host.endsWith('.'+d)))throw Error('ISSUER_DOCUMENT_UNBOUND_DOMAIN');
+ if(!domain||!(host===domain||host.endsWith('.'+domain)))throw Error('ISSUER_DOCUMENT_UNBOUND_DOMAIN');
  const text=cleanProfile(source.raw);
  if(!Array.isArray(excerpts)||!excerpts.length||excerpts.some(e=>!e||!text.includes(e))||excerpts.join(' ').split(/\s+/).length>25)throw Error('ISSUER_DOCUMENT_FACTS');
  if(primaryListing&&primaryListing!=='XWBO')throw Error('ISSUER_DOCUMENT_PRIMARY_SCOPE');

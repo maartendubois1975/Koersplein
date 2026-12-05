@@ -2,6 +2,66 @@
 
 ## Actueel checkpoint — 5 december 2026
 
+### Vier open bedrijfsgevallen opgelost; negen uitgeverswebsites aan beursidentiteit gekoppeld
+
+Oberbank (OBS), BTV Vier Länder Bank (BTS), Frauenthal Holding (FKA) en
+Wolford (WOL) hebben nu aanvullende officiële uitgeversbewijzen voor hun
+bedrijfsactiviteit. Wenen telt **48 bevestigde bedrijfsactiviteiten van 53
+kandidaten**, tegenover 44 in het vorige checkpoint. De ene reeds bevestigde
+primaire notering van Flughafen Wien blijft behouden; andere hoofdnoteringen
+zijn niet afgeleid uit de bedrijfsactiviteit.
+
+De nieuwe herbruikbare `scripts/history/vienna-issuer-reference.mjs` leest
+het officiële beursprofiel en diens gedocumenteerde POST-bedrijfsmodule.
+De exacte ISIN/ticker wordt vóór de tweede aanvraag gecontroleerd. De
+projectie bewaart uitsluitend bedrijfsnaam, uitgeverswebsite, bronhashes en
+het reproduceerbare aanvraagprotocol. Er zijn **negen oorspronkelijke open
+gevallen** opgehaald en alle negen websites zijn gekoppeld aan hun
+beursidentiteit. HTTP-fouten blijven beperkt tot het betreffende bedrijf;
+een bron buiten de officiële beursroute wordt vóór een aanvraag geweigerd.
+Zie `research/admission/vienna/open-issuer-reference-2026-12-05.json`.
+
+Ook de bestaande uitgeversdocumentcontrole is aangescherpt: het expliciete
+veld **Website** bepaalt het toegestane uitgeversdomein. Een link naar een
+andere dienstverlener in een footer of navigatiemenu kan geen uitgeversbron
+meer legitimeren. De gewijzigde parser en een regressie met een misleidende
+footerlink bewaken dit onderscheid. De bronbewijzen voor Flughafen Wien en
+de vier aanvullingen blijven geldig onder deze strengere controle.
+
+De aanvullende bronnen bewijzen respectievelijk bankdiensten voor particuliere
+en zakelijke klanten (Oberbank), bankdiensten voor beleggers en zakelijke
+klanten (BTV), operationele groothandelsdivisies voor sanitair/verwarming/
+installatietechniek (Frauenthal) en eigen kleding-/beenmodeproductie (Wolford).
+Het gaat om bedrijfsactiviteit, geen beoordeling van financiële gezondheid.
+Bronverwijzingen, oorspronkelijke hashes en bewijszinnen van maximaal 25
+woorden staan in `issuer-document-review-2026-12-05.json`.
+
+**Nog open binnen Wenen/Madrid: zes bedrijfsgevallen.** In Wenen blijven
+Burgenland Holding, Heid, Manner, Stadlauer Malzfabrik en Emerald Horizon
+in afzonderlijk onderzoek; in Madrid blijft Pescanova open. Manner heeft
+een concreet domeinprobleem: de beurs verwijst naar `www.manner.at`, maar
+zowel de oorspronkelijke HTTP-verwijzing als HTTPS werkte niet. De
+verschillende `manner.com`-investeerderswebsite is daarom niet zonder een
+geverifieerde domeinketen toegelaten. De directe CNMV-pagina voor Pescanova
+antwoordde HTTP 500; secundaire persberichten veranderen de selectie niet.
+De afzonderlijke uitkomsten staan in `business-review-followup-2026-12-05.json`.
+
+De Duitse 341 kandidaten, de vijf operationele registers, de twee bestaande
+kandidaatcollecties, historische prijsarchieven, voorspellingen en de centrale
+scheduler/publicatieketen blijven intact. Er is geen nieuwe openbare
+koersfeed, betaalde bron of externe e-mail toegevoegd.
+
+**Validatie/publicatie:** gerichte bron-, domein-, review- en
+statusweergaveproeven geslaagd; volledige regressie en exacte liveverificatie
+volgen pas nadat zij werkelijk zijn uitgevoerd.
+**Eerste onafhankelijke vervolg:** actuele notering/valuta en operationele
+bedrijfsselectie voor Duitsland, de afzonderlijke BayWa/AGROB- en ELB-
+conflicten, en primaire bronnen voor de zes resterende bedrijfsgevallen.
+Manner vraagt een onafhankelijke juridische/domeinkoppeling; een andere
+website mag niet als geslaagde redirect worden opgevoerd. Herhaal de vier
+nu opgeloste bedrijfsonderzoeken en Artois/Senus niet zonder nieuw bewijs.
+
+
 ### Frankfurt/Xetra gevuld met 341 unieke kandidaten; eerste Weense hoofdnotering bewezen
 
 Het Duitse kandidaatregister is vanuit het officiële **Listed Companies**-
