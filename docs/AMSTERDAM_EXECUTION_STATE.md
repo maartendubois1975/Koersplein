@@ -55,7 +55,17 @@ De end-to-end proef gebruikt gegenereerde prijsregels voor alle
 identiteitsfouten, ontbrekende regels, referentiedagen en kalendergrenzen
 zijn beproefd. De drie catalogusvoorbeelden (Milaan, Oslo en Athene)
 zijn via de normale browseringangen getest. De lokale `npm test`
-is geslaagd. Werkelijke automatische Athene-invoer blijft afhankelijk
+is geslaagd. De [volledige GitHub-regressie](https://github.com/maartendubois1975/Koersplein/actions/runs/47484580450)
+slaagde voor `a4ed0d2c5d06bb9754467d8f9c29422743a05d7f` met READY.
+Deze software staat sinds **5 december, 06.40 uur Nederlandse tijd**
+live op de testsite, Render `dep-dc9q6gu8bjmc73801pgg`.
+De exacte SHA, het publicatiebewijs, HISTORY_TEST_PASSED en de vijf
+dagbestandhashes zijn live geverifieerd. De publieke status bevat
+26 Europese inventarissen en drie beoordeelde catalogi. De publiek
+geladen Athene-catalogus bevat 89 kandidaten. Ook de normale CLI met
+twee gegenereerde invoerbestanden, uitsluitend versleutelde uitvoer,
+bestandsrechten 0600 en afwijzing van een symlink naar de checkout
+zijn beproefd. Werkelijke automatische Athene-invoer blijft afhankelijk
 van de toegestane bronroute. De centrale marktmatrix voert voorlopig
 Milaan en Oslo automatisch uit.
 
@@ -65,6 +75,25 @@ hebben per beurs concrete ontbrekende onderdelen. Voor de volgende
 bronproef zijn de officiële Xetra-instrumentenbestanden, BME EOD,
 Wiener Börse Market Data Sales en Nasdaq Nordic Reference/EOD als
 afzonderlijke productroutes vastgelegd.
+
+Een [nieuwe Xetra-bronmeting](../research/europe/2026-12-05/xetra-reference-review.json)
+bevat 5.585 instrumenten in het officiële referentiebestand.
+Het bronbestand is gedateerd op **7 december 2026** en daarom uitsluitend
+voorbereidingsbewijs voor een volgende sessie. Er staan 1.744 actieve
+gewone-aandelenregels in, waaronder 234 met XFRA als primaire MIC.
+Een primaire MIC XFRA en handel op XETR moeten expliciet op
+beursgroepniveau worden beoordeeld. Alleen filteren op primaire MIC
+XETR levert één regel op en zou veel Duitse hoofdnoteringen missen.
+ETF's, ETN's en ETC's zijn afzonderlijk geteld. De bronhash en exacte
+downloadlink zijn vastgelegd.
+
+De [broncontacten voor vijf leveranciers](../research/europe/2026-12-05/source-contacts.json)
+zijn aan officiële contactpagina's of documenten gekoppeld. De vraag
+om toestemming voor die extra e-mailaanvragen staat nog open.
+De eerdere aanvraag voor Milaan en Oslo was al verzonden.
+De volgende onafhankelijke stap is Xetra-issuerselectie op de bewezen
+beursgroeptoewijzing en een toegestane Athene-bronroute vaststellen.
+
 
 ### Zes openings- en slotparen hersteld bij afwijkend volume
 

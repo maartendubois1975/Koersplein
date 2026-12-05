@@ -1,3 +1,17 @@
+## Aansluiting van 5 december 2026
+
+De bestaande website toont de 89 beoordeelde kandidaten uit
+[candidate-companies.json](candidate-companies.json). Het registercontract
+borgt ISIN, ticker en handelssegment. De kalenderroute ondersteunt 2026
+en 2027 voor XATH en ENAX.
+
+De lokale dagbestandsverwerking staat in
+[collect-athens-session.mjs](../../../scripts/history/collect-athens-session.mjs).
+Zij verwerkt beide officiële layouts, geeft bron- en identiteitsstatus
+terug en bewaart de prijzen met de bestaande archiefversleuteling.
+De invoerproeven gebruiken gegenereerde prijsregels. Automatische
+broninvoer en openbare koerspublicatie wachten op de toegestane bronroute.
+
 # Athene: voorbereidingsdossier, geen toelating
 
 Gescreend op 3 december 2026. Zie [bronnen, kalender, beslissingen en bronmetingen](preparation.json).
