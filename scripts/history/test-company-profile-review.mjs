@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {createHash} from 'node:crypto';
+import {applyIssuerDocumentReviews} from './issuer-document-review.mjs';
 import {projectCompanyProfile,applyCompanyProfileReview} from './company-profile-review.mjs';
 import {applyCandidateMembershipReview,membershipEvidenceHash} from './candidate-membership-review.mjs';
 import {parseViennaListingHeader} from './vienna-company-review.mjs';
 const read=async p=>JSON.parse(await fs.readFile(p));const hash=s=>createHash('sha256').update(s).digest('hex');
-for(const [mic,place,operating,pending] of [['XWBO','vienna',43,10],['XMAD','madrid',108,1]]){
+for(const [mic,place,operating,pending] of [['XWBO','vienna',44,9],['XMAD','madrid',108,1]]){
  const dir='research/admission/'+place+'/',catalog=await read(dir+'candidate-companies.json'),report=await read(dir+'business-review-2026-12-05.json');
- assert.deepEqual(applyCompanyProfileReview(catalog,report),catalog);assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,operating);assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='REVIEW_PENDING').length,pending);
+ const reviewed=applyCompanyProfileReview(catalog,report);assert.deepEqual(mic==='XWBO'?applyIssuerDocumentReviews(reviewed,await read(dir+'issuer-document-review-2026-12-05.json')):reviewed,catalog);assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,operating);assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='REVIEW_PENDING').length,pending);
  assert(report.results.every(r=>r.profile.profileExcerpt.split(/\s+/).filter(Boolean).length<=25));assert(!/"(?:lastClosePrice|marketCap|lastPrice|volume|openingPrice)"\s*:/.test(JSON.stringify(report)));
- assert.equal(catalog.publicationApproved,false);assert(catalog.shares.every(s=>s.primaryListingStatus==='RESEARCH_CANDIDATE'));
+ assert.equal(catalog.publicationApproved,false);assert(catalog.shares.every(s=>s.primaryListingStatus==='RESEARCH_CANDIDATE'||mic==='XWBO'&&s.symbol==='FLU'&&s.primaryListingStatus==='VERIFIED_PRIMARY'));
  assert.throws(()=>applyCompanyProfileReview(catalog,{...report,results:report.results.slice(1)}),/COMPLETENESS/);
  assert.throws(()=>applyCompanyProfileReview(catalog,report,{asOf:'2026-12-04'}),/SCOPE_OR_COMPLETENESS/);
  let bad=structuredClone(report);bad.results[0].profile.profileExcerpt='Changed activity evidence';assert.throws(()=>applyCompanyProfileReview(catalog,bad),/PROOF_CHANGED/);
@@ -31,4 +32,4 @@ assert.throws(()=>applyCandidateMembershipReview(reconstructed,review,{asOf:'202
 const reports=await read(dir+'business-review-2026-12-05.json');assert(reports.results.some(r=>r.decision==='OPERATING_BUSINESS'&&r.profile.sourceUrl.includes('/aktien-')));
 const g=reports.results.find(r=>r.profile.sourceUrl.includes('/aktien-'));const header='<meta property="og:url" content="'+g.profile.sourceUrl+'"><span class="header-summary"><span>ISIN: '+g.isin+' · Kürzel: '+g.symbol+'</span></div>';
 assert.equal(parseViennaListingHeader(header,g.isin,{allowGerman:true}).symbol,g.symbol);assert.throws(()=>parseViennaListingHeader(header,g.isin),/IDENTITY_MISMATCH/);
-console.log('151 business profiles confirmed; 11 unresolved, English/German identifier binding, bounded metadata proof, missing/future/changed evidence rejection and ACAG transaction exclusion PASS');
+console.log('152 business activities confirmed; 10 unresolved, English/German identifier binding, bounded metadata proof, missing/future/changed evidence rejection and ACAG transaction exclusion PASS');

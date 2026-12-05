@@ -39,6 +39,10 @@ export function operationalMarketIssues(catalog, contract, { sources = marketSou
     if ((calendars.segments[listing] || listing) !== mic || !/^[A-Z]{3}$/.test(share.currency || exchange?.currency) ||
         !share.issuerId || issuerIds.has(share.issuerId)) issues.push('INVALID_ADMITTED_LISTING ' + share.isin);
     issuerIds.add(share.issuerId);
+    if (share.currentListingStatus && (share.currentListingStatus !== 'VERIFIED_ACTIVE' ||
+        !/^https:\/\//.test(share.currentListingEvidence ?? ''))) issues.push('UNVERIFIED_CURRENT_LISTING ' + share.isin);
+    if (share.currencyStatus && (share.currencyStatus !== 'VERIFIED_CURRENCY' ||
+        !/^https:\/\//.test(share.currencyEvidence ?? ''))) issues.push('UNVERIFIED_LISTING_CURRENCY ' + share.isin);
     // Candidate legal-entity identity is separate from primary-listing and
     // operating-business evidence. Explicit research flags cannot activate a feed.
     if (share.primaryListingStatus && (share.primaryListingStatus !== 'VERIFIED_PRIMARY' ||

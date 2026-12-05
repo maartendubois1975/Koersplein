@@ -112,15 +112,20 @@
       "currency": "EUR",
       "segment": "prime market",
       "instrumentType": "Equity Share",
-      "primaryListingStatus": "RESEARCH_CANDIDATE",
+      "primaryListingStatus": "VERIFIED_PRIMARY",
       "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT00000VIE62&page%5Bsize%5D=100",
       "listingSourceUrl": "https://www.wienerborse.at/en/stock-prime-market/flughafen-wien-ag-AT00000VIE62/",
       "listingSourceSha256": "9789c24b38037c5fbd0c0b5e45915ad6236bfe4ef4ad72d48ae9995074a1c185",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "issuerId": "LEI:549300FQ2ILBH7DJ6I45",
       "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
       "issuerLegalName": "Flughafen Wien Aktiengesellschaft",
-      "operatingCompanyReviewDecision": "SOURCE_PROFILE_MISSING"
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "primaryListingEvidence": "https://viennaairport.com/en/company/investor_relations/company",
+      "primaryListingDocumentSha256": "4190c7f082ab72b543ca18e4e12385920c3b99238ca113f128df7c9728e4680a",
+      "operatingCompanyEvidence": "https://viennaairport.com/en/company/investor_relations/company",
+      "operatingActivity": "luchthavenexploitatie en operationele luchthavendiensten",
+      "operatingCompanyDocumentSha256": "4190c7f082ab72b543ca18e4e12385920c3b99238ca113f128df7c9728e4680a"
     },
     {
       "name": "Raiffeisen Bank International AG",

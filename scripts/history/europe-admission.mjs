@@ -36,14 +36,17 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
     const input = JSON.parse(await fs.readFile(resolve(root, row.inventoryFile)));
     const inventory = input.shares ?? [];
     const contract = contracts.catalogPreviews[row.mic];
-    let reviewedCompanies = null, reviewedIdentityIssues = 0, reviewedPrimaryIssues = 0, reviewedBusinessIssues = 0, reviewedOverlap = 0;
+    let reviewedCompanies = null, reviewedIdentityIssues = 0, reviewedPrimaryIssues = 0, reviewedBusinessIssues = 0, reviewedOverlap = 0, reviewedListingIssues = 0, reviewedCurrencyIssues = 0, catalogReferenceDate = null;
     if (row.catalogFile) {
       const bytes = await fs.readFile(resolve(root, row.catalogFile));
       const catalog = validateCompanyCatalog(JSON.parse(bytes), contract);
       reviewedCompanies = catalog.shares.length;
+      catalogReferenceDate = catalog.referenceDate ?? null;
       const issues = operationalMarketIssues(catalog, contract);
       reviewedIdentityIssues = issues.filter(issue => issue.startsWith('INVALID_ADMITTED_LISTING')).length;
       reviewedPrimaryIssues = issues.filter(issue => issue.startsWith('UNVERIFIED_PRIMARY_LISTING')).length;
+      reviewedListingIssues = issues.filter(issue => issue.startsWith('UNVERIFIED_CURRENT_LISTING')).length;
+      reviewedCurrencyIssues = issues.filter(issue => issue.startsWith('UNVERIFIED_LISTING_CURRENCY')).length;
       reviewedBusinessIssues = issues.filter(issue => issue.startsWith('UNVERIFIED_OPERATING_COMPANY')).length;
       reviewedOverlap = catalog.shares.filter(share => admittedIsins.has(share.isin)).length;
     }
@@ -60,7 +63,7 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
     }
     const calendar = tradingCalendars.calendars[tradingCalendars.markets[row.mic]];
     const blockers = [];
-    if (!reviewedCompanies || reviewedIdentityIssues || reviewedPrimaryIssues || reviewedBusinessIssues || reviewedOverlap) blockers.push('COMPANY_REVIEW_REQUIRED');
+    if (!reviewedCompanies || reviewedIdentityIssues || reviewedPrimaryIssues || reviewedBusinessIssues || reviewedListingIssues || reviewedCurrencyIssues || reviewedOverlap) blockers.push('COMPANY_REVIEW_REQUIRED');
     if (!calendar) blockers.push('SESSION_CALENDAR_REQUIRED');
     if (!row.adapter) blockers.push('DAY_SOURCE_ADAPTER_REQUIRED');
     if (!active[row.mic]) blockers.push('AUTOMATIC_COLLECTION_PENDING');
@@ -68,7 +71,7 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
     const permissions = Object.values(marketSources.markets[row.mic]?.publication ?? {});
     const publicRights = permissions.some(p => p.free === true && p.publicArchive === true && p.publicDisplay === true && /^https:\/\//.test(p.evidenceUrl ?? ''));
     if (!publicRights) blockers.push('PUBLICATION_RIGHTS_UNVERIFIED');
-    rows.push({ mic: row.mic, name: row.name, reviewedCompanies, reviewedIdentityIssues, reviewedPrimaryIssues, reviewedBusinessIssues, reviewedOverlap, inventoriedInstruments: inventory.length,
+    rows.push({ mic: row.mic, name: row.name, reviewedCompanies, reviewedIdentityIssues, reviewedPrimaryIssues, reviewedBusinessIssues, reviewedListingIssues, reviewedCurrencyIssues, catalogReferenceDate, reviewedOverlap, inventoriedInstruments: inventory.length,
       overlapsWithApproved: inventory.filter(share => admittedIsins.has(share.isin)).length,
       duplicateInventoryIsins: inventory.length - new Set(inventory.map(share => share.isin)).size,
       calendarYears: Object.keys(calendar?.years ?? {}), adapter: row.adapter, automaticCollection: Boolean(active[row.mic]),

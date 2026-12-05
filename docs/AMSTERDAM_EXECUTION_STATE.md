@@ -2,6 +2,76 @@
 
 ## Actueel checkpoint — 5 december 2026
 
+### Frankfurt/Xetra gevuld met 341 unieke kandidaten; eerste Weense hoofdnotering bewezen
+
+Het Duitse kandidaatregister is vanuit het officiële **Listed Companies**-
+werkboek van Deutsche Börse opgebouwd. Het werkboek is gedateerd op
+**1 november 2026** en bevat **465 regels** in Prime Standard, General
+Standard, Scale en Basic Board. Dit is een gedateerde referentie, geen
+verklaring dat elke notering op 5 december nog actief is. De eerdere
+T7-bronversie van 7 december blijft afzonderlijk toekomstig onderzoeksbewijs;
+zij is niet gebruikt om actuele notering, valuta of hoofdnotering te bewijzen.
+
+De nieuwe parser leest het originele XLSX zonder aanvullende afhankelijkheden,
+controleert ZIP-structuur, CRC, omvang, referentiedatum, kolomnamen en aantallen
+per werkblad. Er zijn **117 regels apartgezet**: 39 buitenlandse uitgevers
+voor apart hoofdnoteringsonderzoek, 60 uitsluitend Frankfurt-vloerregels,
+14 expliciet preferente lijnen, 2 bestaande registeroverlaps en 2 regels
+voor dezelfde Planethic-ISIN in verschillende segmenten.
+
+De resterende **348 aandelenregels** zijn via GLEIFs exacte ISIN-filter
+onderzocht. **347 juridische identiteiten** zijn bevestigd; één ISIN heeft
+geen mapping (NAKIKI, DE000WNDL300). BayWa en AGROB hebben elk twee lijnen
+met dezelfde LEI; deze vier lijnen blijven in aandelenklassenonderzoek.
+Daarnaast gebruiken elumeo en Arzneiwerk AG VIDA in het bronwerkboek dezelfde
+ticker ELB. Beide regels zijn apartgezet, zonder de ticker zelf te corrigeren.
+Er blijven **341 unieke ISIN/ticker/uitgever-kandidaten** over.
+
+Bronwerkboek, parseruitkomst, alle 348 GLEIF-beslissingen, oorspronkelijke
+GLEIF-antwoorden en afzonderlijke uitsluitingen staan onder
+`research/admission/frankfurt/`. De herhaalbare parser en selectie staan in
+`scripts/history/frankfurt-company-review.mjs`.
+
+Frankfurt/Xetra heeft nu een eigen kandidaatcontract, navigatie en
+bedrijfsdetailweergave. **Geen Duitse koersfeed is geactiveerd.** Alle 341
+hoofdnoteringen en operationele bedrijfsactiviteiten moeten nog worden
+bewezen. De EUR-marktstandaard is expliciet als onbewezen noteringsvaluta
+vastgelegd. Nieuwe controles bewaken ook actuele notering en valuta;
+alleen juridische identiteit kan geen prijsverwerking toelaten. Het
+beursoverzicht toont de datum van de registerbron en de afzonderlijke
+open controles. De bestaande vijf registers en twee kandidaatcollecties
+blijven behouden.
+
+**Flughafen Wien (FLU, AT00000VIE62)** is aangevuld met een officiële
+uitgeversbron die letterlijk de primaire notering op de Vienna Stock
+Exchange benoemt en concrete luchthavenactiviteiten beschrijft. De exacte
+ISIN/ticker is aan het officiële beursprofiel gekoppeld; diens AJAX-
+bedrijfsmodule wijst naar de uitgeverswebsite. De projectie bewaart bronhashes,
+identiteit en maximaal 25 woorden bewijs, geen volledige koerspagina.
+Het aanvullende bewijs staat in
+`research/admission/vienna/issuer-document-review-2026-12-05.json`; verwerking
+via `issuer-document-review.mjs`. Het Weense register telt nog steeds 53
+kandidaten, nu **44 bevestigde bedrijfsactiviteiten en 1 bevestigde
+hoofdnotering**. Er blijven 9 Weense bedrijfsgevallen en het ene Madrid-
+geval open. Eerdere bedrijfsreviews blijven als oorspronkelijk bewijs intact.
+
+Voor **Milaan en Oslo** meldt de technische toelatingscontrole alleen nog
+`UNVERIFIED_PUBLICATION_RIGHTS`. Er is geen nieuwe rechtenbevestiging
+vastgelegd en geen openbare feed ingeschakeld op basis van aannames.
+Artois/Senus zijn niet opnieuw bevraagd. Main, productie, Cloudflare,
+bevroren voorspellingen, de bestaande vijf dagarchieven en de centrale
+scheduler/publicatieketen blijven onaangetast.
+
+**Validatie/publicatie:** gerichte bron-, register-, browser- en
+bewijscontroles geslaagd; volledige regressie en liveverificatie worden
+pas na werkelijk slagen hieronder vastgelegd.
+**Eerste onafhankelijke vervolg:** actuele notering/valuta en operationele
+bedrijfsselectie voor Duitsland; BayWa/AGROB-klassen, ELB-tickerconflict en
+NAKIKI-mapping afzonderlijk oplossen. Rond de resterende tien bedrijfsgevallen
+en actuele hoofdnoteringsbewijzen voor Wenen/Madrid af. Rechtenvragen
+blokkeren uitsluitend de daarvan afhankelijke openbare koersfeed.
+
+
 ### Bedrijfsactiviteit voor 151 kandidaten bevestigd; AUSTRIACARD apartgezet
 
 De officiële bedrijfsprofielen zijn inhoudelijk beoordeeld voor **109 Madrid-

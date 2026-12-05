@@ -42,10 +42,10 @@
       "name": "Xetra",
       "code": "frankfurt",
       "inventoryFile": "data/euronext-frankfurt.json",
-      "catalogFile": null,
+      "catalogFile": "research/admission/frankfurt/candidate-companies.json",
       "adapter": null,
       "collectEnabled": false,
-      "catalogSource": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/Tradable-Instruments-Xetra/Downloads/xetra-downloads",
+      "catalogSource": "https://www.cashmarket.deutsche-boerse.com/cash-en/Data-Tech/statistics/listed-companies",
       "daySource": "https://mfs.deutsche-boerse.com/DETR-posttrade",
       "referenceReview": {
         "file": "research/europe/2026-12-05/xetra-identity-review.json",
@@ -120,7 +120,7 @@
     },
     {
       "mic": "XSWX",
-      "name": "Z\u00fcrich",
+      "name": "Zürich",
       "code": "zurich",
       "inventoryFile": "data/euronext-zurich.json",
       "catalogFile": null,
