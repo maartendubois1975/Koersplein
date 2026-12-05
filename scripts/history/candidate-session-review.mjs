@@ -122,6 +122,14 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
         return { ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_OFF_BOOK_ONLY_OHLC_UNAVAILABLE' };
       }
       const corroboration = promoted.get(instrument.isin);
+      const priceConfirmed = row.differences.length === 1 && row.differences[0] === 'volume' &&
+        row.lastTradeMatches === true && !trades.modifications && !trades.conflictingTradeIds?.length &&
+        !row.officialIntegrityIssues.length;
+      if (!corroboration && priceConfirmed) return {
+        ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_VOLUME_UNVERIFIED_PRICE_CONFIRMED',
+        priceVerification: { method: 'OFFICIAL_OHLC_MATCHES_TRADE_TAPE', open: officialRow.open, close: officialRow.close },
+      };
+
       if (!corroboration && (!row.executionMatches || !row.volumeMatches)) return {
         ...common, status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED',
       };

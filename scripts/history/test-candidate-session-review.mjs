@@ -51,8 +51,17 @@ try {
     const volumeConflict = await reviewCandidateSession(catalog, evidence, appliedTape, { now, laterTradeNotices: [laterNotice] });
     const conflicted = volumeConflict.snapshot.results.find(row => row.isin === traded.isin);
     assert.equal(conflicted.status, 'SESSION_UNVERIFIED');
-    assert.equal(conflicted.reasonCode, 'CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED');
+    assert.equal(conflicted.reasonCode, 'CANDIDATE_VOLUME_UNVERIFIED_PRICE_CONFIRMED');
+    assert.equal(conflicted.evidence.priceVerification.open, traded.bar.open);
+    assert.equal(conflicted.evidence.priceVerification.close, traded.bar.close);
     assert.equal(conflicted.bar, null);
+    const priceConflictTape = structuredClone(appliedTape);
+    priceConflictTape.listings.find(row => row.isin === traded.isin).first.price += 1;
+    const priceConflict = await reviewCandidateSession(catalog, evidence, priceConflictTape, { now });
+    const unsafe = priceConflict.snapshot.results.find(row => row.isin === traded.isin);
+    assert.equal(unsafe.reasonCode, 'CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED');
+    assert.equal(unsafe.evidence.priceVerification, undefined);
+
 
     await assert.rejects(reviewCandidateSession(catalog, evidence, tape, { now,
       laterTradeNotices: [{ ...laterNotice, executionDate: '2026-11-26' }] }), /LATER_NOTICE_CONTEXT_MISMATCH/);

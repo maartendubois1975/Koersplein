@@ -216,6 +216,21 @@ export async function operationsReport({ dataDir = 'data', now = new Date(), com
           if (review.status === 'REVIEWED') checkedForwardArchive(record.forwardArchive, mic, session, catalogSha256);
           dailyArchive = { session, status: review.status, archiveValidated: review.status === 'REVIEWED',
             counts: review.counts ?? null, unresolved: review.unresolved ?? [], reason: review.reason ?? null };
+          try {
+            const supplement = await json(join(dataDir, '../research/admission/daily', session, mic + '-price-confirmations.json'));
+            if (supplement) {
+              if (supplement.scope !== 'CANDIDATE_CONFIRMED_PRICES_VOLUME_UNVERIFIED' ||
+                  supplement.market !== mic || supplement.session !== session || supplement.catalogSha256 !== catalogSha256 ||
+                  supplement.publicationApproved !== false || !Array.isArray(supplement.listings) ||
+                  new Set(supplement.listings.map(row => row.isin)).size !== supplement.listings.length ||
+                  supplement.provenance?.tapeCsvSha256 !== review.provenance.tapeCsvSha256 ||
+                  supplement.listings.some(row => !review.unresolved.some(old =>
+                    old.isin === row.isin && old.mic === row.mic && old.symbol === row.symbol) ||
+                    !/^[a-f0-9]{64}$/.test(row.sourceSha256))) throw Error('CANDIDATE_PRICE_SUPPLEMENT_INVALID');
+              checkedForwardArchive(supplement.forwardArchive, mic, session, catalogSha256);
+              dailyArchive.additionalConfirmedPrices = supplement.listings.map(({isin,mic,symbol}) => ({isin,mic,symbol}));
+            }
+          } catch (error) { dailyArchive.priceReviewError = error.message; }
         }
       } catch (error) {
         dailyArchive = { session, status: 'INVALID', archiveValidated: false, reason: error.message };

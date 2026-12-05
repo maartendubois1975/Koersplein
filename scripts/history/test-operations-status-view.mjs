@@ -39,6 +39,11 @@ for (const preview of report.previews) {
   assert(nodes.get('previews').textContent.includes('versleuteld opgeslagen'));
   assert(!JSON.stringify(preview.dailyArchive).includes('ciphertext'));
   assert(!JSON.stringify(preview.dailyArchive).includes('wrappedKey'));
+  if (preview.dailyArchive.session === '2026-12-04') {
+    assert.equal(preview.dailyArchive.additionalConfirmedPrices.length, preview.mic === 'XMIL' ? 2 : 4);
+    assert(nodes.get('previews').textContent.includes('aanvullende openings- en slotparen bevestigd'));
+  }
+
   const window = preview.sourceReview.admissionWindow;
   assert.equal(window.publicationApproved, false);
   assert.deepEqual(window.sessions.map(row => row.session), ['2026-11-27', '2026-11-30']);

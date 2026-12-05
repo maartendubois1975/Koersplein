@@ -2,6 +2,51 @@
 
 ## Actueel checkpoint — 5 december 2026
 
+### Zes openings- en slotparen hersteld bij afwijkend volume
+
+De zes vrijdagregels BPE, ENI, YAR, SALM, GJF en KID hebben bevestigde
+open/hoog/laag/slotwaarden en een bevestigde laatste transactie tegen
+de oorspronkelijke tape. Alleen het volume wijkt af. De collector
+bewaart voortaan de gecontroleerde opening en het officiële slot in
+het versleutelde archief, met een afzonderlijke verificatiemethode,
+`volume: null` en `volumeStatus: UNVERIFIED`. De volledige
+OHLCV-status blijft `SESSION_UNVERIFIED`. Een koersverschil,
+transactiewijziging, conflict of ongeldige dagregel kan dit pad niet
+gebruiken.
+
+Voor vrijdag 4 december zijn de zes koersparen versleuteld
+aanvullend opgeslagen:
+[Milaan](../research/admission/daily/2026-12-04/XMIL-price-confirmations.json)
+en [Oslo](../research/admission/daily/2026-12-04/XOSL-price-confirmations.json).
+De controle gebruikte dezelfde CSV-hashes als het oorspronkelijke
+dagarchief en opnieuw opgehaalde ongecorrigeerde beursregels.
+Beide payloads zijn met tijdelijke sleutels versleuteld en
+teruggelezen. Voor de permanente opslag is de bestaande archiefsleutel
+gebruikt. De oorspronkelijke dagarchieven blijven als eerste opname
+bewaard. De statuspagina toont de zes aanvullende bevestigingen.
+Een fout in een aanvulling geeft een afzonderlijke melding bij het
+oorspronkelijke archief.
+
+De gerichte regressies bevestigen prijsbehoud bij uitsluitend
+volumeverschil, afwijzing van prijsconflict, gewijzigde bronwaarden,
+en de statusweergave. Volledige GitHub-regressie en livegang volgen
+voor deze softwarewijziging.
+
+### Bronrechten per product beoordeeld
+
+De [actuele voorwaarden van de vertraagde transactiebestanden](https://marketdata.euronext.com/data-reporting-service/trades-file)
+behandelen kosteloos gebruik en distributie afzonderlijk. Bij
+distributie gelden bronvermelding en een disclaimer. Betaalde toegang
+en commercieel voordeel kunnen een overeenkomst vereisen. De oude
+algemene formulering dat Euronext-data uitsluitend intern kosteloos
+bruikbaar is, is daarom te ruim. Deze voorwaarden horen specifiek bij
+de vertraagde pre- en post-tradebestanden. Zij bevestigen op zichzelf
+geen recht voor de historische Euronext Live-dagtabellen die de
+officiële slotreferenties leveren. De resterende publicatievraag gaat
+over dat exacte product en blijvende openbare dagreeksen. Een
+herbeoordeling van een specifieke bron heeft geen effect op de vijf
+bestaande operationele broncontracten.
+
 ### Vrijdagverwerking en dagelijkse archiefstatus
 
 De [geplande vrijdagrun](https://github.com/maartendubois1975/Koersplein/actions/runs/47400993719)

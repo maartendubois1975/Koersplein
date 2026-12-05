@@ -18,18 +18,26 @@ export async function forwardSession(catalog, snapshot, evidence, provenance) {
   const retirement = await candidateRetirement(catalog);
   const byIsin = new Map(evidence.results.map(source => [source.isin, source]));
   const shares = new Map(catalog.shares.map(share => [share.isin, share]));
-  const rows = snapshot.results.flatMap(({ isin, mic, symbol, status, bar, reasonCode }) => {
+  const rows = snapshot.results.flatMap(({ isin, mic, symbol, status, bar, reasonCode, evidence: reviewEvidence }) => {
     if (retirement?.effectiveDate <= session && mic === retirement.mic && isin === retirement.isin) return [];
     const source = byIsin.get(isin);
     const reference = status === 'NO_TRADES' && source?.rows.find(row => row.date === session && row.volume === 0);
+    const prices = status === 'SESSION_UNVERIFIED' &&
+      reasonCode === 'CANDIDATE_VOLUME_UNVERIFIED_PRICE_CONFIRMED' && reviewEvidence?.priceVerification;
+    const official = prices && source?.rows.find(row => row.date === session);
+    if (prices && (prices.method !== 'OFFICIAL_OHLC_MATCHES_TRADE_TAPE' ||
+        !Number.isFinite(prices.open) || prices.open <= 0 || !Number.isFinite(prices.close) || prices.close <= 0 ||
+        prices.open !== official?.open || prices.close !== official?.close)) throw Error('CANDIDATE_CONFIRMED_PRICE_SOURCE_MISMATCH');
+
     return [{
       isin, mic, symbol: retirement?.effectiveDate <= session && isin === retirement.successorIsin
         ? retirement.successorSymbol : symbol,
       currency: shares.get(isin).currency,
-      status, open: status === 'TRADED' ? bar.open : null,
-      close: status === 'TRADED' ? bar.close : reference ? reference.close : null,
-      closeType: status === 'TRADED' ? 'EXCHANGE_SESSION_CLOSE' : reference ? 'EXCHANGE_REFERENCE' : null,
+      status, open: status === 'TRADED' ? bar.open : prices ? prices.open : null,
+      close: status === 'TRADED' ? bar.close : prices ? prices.close : reference ? reference.close : null,
+      closeType: status === 'TRADED' || prices ? 'EXCHANGE_SESSION_CLOSE' : reference ? 'EXCHANGE_REFERENCE' : null,
       volume: status === 'TRADED' ? bar.volume : status === 'NO_TRADES' ? 0 : null,
+      ...(prices ? { priceVerification: prices.method, volumeStatus: 'UNVERIFIED' } : {}),
       ...(reasonCode ? { reasonCode } : {}), ...(source?.sourceSha256 ? { sourceSha256: source.sourceSha256 } : {}),
     }];
   });

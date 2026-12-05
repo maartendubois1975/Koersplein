@@ -90,7 +90,7 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout, ca
   // A fresh official day row can reconcile with the same tape after a
   // source update. Retry only mismatches and keep both captures for replay.
   const retryIsins = new Set(reviewed.snapshot.results
-    .filter(row => row.reasonCode === 'CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED')
+    .filter(row => ['CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED', 'CANDIDATE_VOLUME_UNVERIFIED_PRICE_CONFIRMED'].includes(row.reasonCode))
     .slice(0, 12).map(row => row.isin));
   if (retryIsins.size && !exchangeReview) {
     const retryFile = join(folder, 'official-retry.json.gz');

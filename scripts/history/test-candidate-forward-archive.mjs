@@ -19,6 +19,20 @@ assert.equal(payload.rows[0].closeType, 'EXCHANGE_SESSION_CLOSE');
 assert.equal(payload.rows[1].open, null);
 assert.equal(payload.rows[1].close, 2.43);
 assert.equal(payload.rows[1].closeType, 'EXCHANGE_REFERENCE');
+const confirmed = { method: 'OFFICIAL_OHLC_MATCHES_TRADE_TAPE', open: 2.4, close: 2.43 };
+const partialSnapshot = { market, session, results: [row(other, {
+  status: 'SESSION_UNVERIFIED', reasonCode: 'CANDIDATE_VOLUME_UNVERIFIED_PRICE_CONFIRMED',
+  evidence: { priceVerification: confirmed },
+})] };
+const partialSource = { results: [{ isin: other.isin, rows: [{ date: session, open: 2.4, close: 2.43 }] }] };
+const partial = await forwardSession(catalog, partialSnapshot, partialSource, {});
+assert.equal(partial.rows[0].open, 2.4);
+assert.equal(partial.rows[0].close, 2.43);
+assert.equal(partial.rows[0].volume, null);
+assert.equal(partial.rows[0].volumeStatus, 'UNVERIFIED');
+assert.equal(partial.rows[0].status, 'SESSION_UNVERIFIED');
+await assert.rejects(forwardSession(catalog, partialSnapshot,
+  { results: [{ isin: other.isin, rows: [{ date: session, open: 2.5, close: 2.43 }] }] }, {}), /PRICE_SOURCE_MISMATCH/);
 assert(!forwardArchiveEnabled('XMIL', '2026-12-02'));
 assert(forwardArchiveEnabled('XMIL', session));
 assert(forwardArchiveEnabled('XOSL', session));

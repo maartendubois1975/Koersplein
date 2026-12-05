@@ -181,6 +181,10 @@ async function start() {
       INCOMPLETE_OPERATIONAL_SOURCE_ROUTES: 'Dag- of historische bronroute nog niet toegelaten',
       UNVERIFIED_PUBLICATION_RIGHTS: 'Herpublicatierechten niet bewezen',
       INVALID_ADMITTED_LISTING: 'Uitgeveridentiteit of noteringsvelden nog niet operationeel toegelaten',
+      CANDIDATE_VOLUME_UNVERIFIED_PRICE_CONFIRMED: 'Opening en slot bevestigd; volume nog onbevestigd',
+      CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED: 'Koers- of volumeverschil vraagt broncontrole',
+      CANDIDATE_LISTING_RETIRED: 'Notering beëindigd',
+      CANDIDATE_ZERO_VOLUME_NEEDS_DATED_TRADE_PROOF: 'Nul volume; gedateerd handelsbewijs ontbreekt',
       CATALOG_UNAVAILABLE: 'Catalogus niet beschikbaar',
       CATALOG_IDENTITY_MISMATCH: 'Catalogus wijkt af van de vastgelegde selectie',
     };
@@ -194,8 +198,14 @@ async function start() {
         ...(row.dailyArchive.counts ? [show(row.dailyArchive.counts.TRADED) + ' verhandeld · ' +
           show(row.dailyArchive.counts.NO_TRADES) + ' geen handel · ' +
           show(row.dailyArchive.counts.SESSION_UNVERIFIED) + ' onbevestigd'] : []),
-        ...row.dailyArchive.unresolved?.map(item => item.symbol + ' · ' + item.reasonCode) ?? [],
+        ...(row.dailyArchive.additionalConfirmedPrices?.length ? [
+          row.dailyArchive.additionalConfirmedPrices.length + ' aanvullende openings- en slotparen bevestigd; volume nog onbevestigd',
+        ] : []),
+        ...row.dailyArchive.unresolved?.map(item => item.symbol + ' · ' +
+          (row.dailyArchive.additionalConfirmedPrices?.some(price => price.isin === item.isin)
+            ? labels.CANDIDATE_VOLUME_UNVERIFIED_PRICE_CONFIRMED : labels[item.reasonCode] || item.reasonCode)) ?? [],
         ...(row.dailyArchive.reason ? [row.dailyArchive.reason] : []),
+        ...(row.dailyArchive.priceReviewError ? ['Aanvullende prijscontrole ongeldig · ' + row.dailyArchive.priceReviewError] : []),
       ] : []), ...Object.entries(row.admissionBlockers || {}).map(([code, count]) => (labels[code] || code) + ' · ' + show(count)),
         ...(row.sourceReview ? ['Bronproef ' + row.sourceReview.session + ' · ' + show(row.sourceReview.observed) +
           ' verhandelde ondernemingen · ' + show(row.sourceReview.lastTradeMatches) + ' laatste prijzen bevestigd · ' +
