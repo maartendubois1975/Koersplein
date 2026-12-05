@@ -64,8 +64,20 @@ begrensde bewijszin. Volledige koerspagina's en lange bedrijfsbeschrijvingen
 worden niet hergepubliceerd. Er is geen nieuwe scheduler, betaalde bron,
 openbare koersfeed of externe e-mail toegevoegd.
 
-**Validatie/publicatie:** gerichte toetsen geslaagd; volledige regressie en
-exacte liveverificatie worden hieronder pas na daadwerkelijk slagen vastgelegd.
+**Validatie/publicatie:** volledige lokale `npm test` en GitHub-regressie
+[47524444110](https://github.com/maartendubois1975/Koersplein/actions/runs/47524444110)
+geslaagd. `TEST_PUBLICATION_EVIDENCE READY` geldt voor softwarecommit
+`29b94a2f5e76de2a993cc0e72de95b0f2e46aadb`. Render-deploy
+`dep-dca1043m8hqs739ueipg` werd live om **14:24:43 Nederlandse tijd**.
+De livecontrole om **14:25:22** bevestigde dezelfde SHA,
+`HISTORY_TEST_PASSED`, het publicatiebewijs en alle vijf byte-exacte
+operationele dagbestanden. Beide kandidaatregisters, beide bedrijfsreviews
+en het Weense uitsluitingsdossier komen byte-exact met GitHub overeen.
+Het live overzicht toont Madrid 109 kandidaten met 108 bevestigde activiteiten
+en 1 open bedrijfsgeval, en Wenen 53 kandidaten met 43 bevestigde activiteiten
+en 10 open bedrijfsgevallen. Beide markten hebben nul ontbrekende uitgever-
+identiteiten, maar alle hoofdnoteringsbewijzen staan nog open. Geen nieuwe
+publieke koersfeed of automatische collectie geactiveerd.
 **Eerste onafhankelijke vervolg:** actuele uitgeverdocumenten voor de elf
 open bedrijfsgevallen en officiële hoofdnoteringsbewijzen voor Wenen/Madrid;
 geen herhaling van de afgeronde profielen of Artois/Senus zonder nieuw bewijs.
