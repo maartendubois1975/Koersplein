@@ -71,10 +71,26 @@ De bestaande vijf registers, dag-/prijsarchieven, voorspellingen, de twee
 kandidaatcollecties en de centrale scheduler/publicatieketen blijven intact.
 Artois/Senus zijn niet bevraagd en er is geen externe e-mail verstuurd.
 
-**Validatie/publicatie:** gerichte bron-, register- en grensproeven geslaagd;
-volledige regressie en exacte testlivegang worden na werkelijke uitvoering
-hier vastgelegd. De eerder geverifieerde live software-SHA is voorlopig
-`a86700a3237a36b58fbc5458a52e3a3ee5cce4ce`.
+**Validatie/publicatie werkelijk afgerond:** volledige lokale `npm test`
+en `npm run history:test` geslaagd. [GitHub-regressie 47570216041](https://github.com/maartendubois1975/Koersplein/actions/runs/47570216041)
+geslaagd voor softwarecommit `79ef1be946252cb028e406ef328463376ca6a49a`;
+`TEST_PUBLICATION_EVIDENCE READY` voor exact die SHA. Testdeploy
+`dep-dca7vmflk1mc739c84n0` werd op **5 december 2026 om 22:21:41 CET**
+live. De onafhankelijke livecontrole om **22:21:54 CET** bevestigde dezelfde
+SHA, `HISTORY_TEST_PASSED`, volledig publicatiebewijs en alle vijf
+hash-exacte dagbestanden van 4 december (899 bedrijven). Registercontracten,
+Duits kandidaatregister, de drie nieuwe bedrijfs-/selectie-/beëindigingsdossiers,
+bronbeschikbaarheidsbewijs en de aangepaste referentieparser zijn byte-exact
+met de commit vergeleken. De live status meldt 335 kandidaten, zeven bewezen
+bedrijfsactiviteiten, 328 open activiteiten, 335 open hoofdnoteringen en
+actuele handelsstatussen, plus één open valuta/ticker (PEH). De 334
+lijstvermeldingen zijn bewust alleen metadata, geen bewezen actieve handel.
+Acht beëindigingsbesluiten staan apart; geen Duitse openbare feed of
+automatische Duitse verzameling is geactiveerd.
+Bewijs met CI-, deploy- en livechecksums staat in
+`research/admission/frankfurt/test-publication-verification-2026-12-05-notices.json`.
+Dit laatste bewijs/checkpoint wordt apart vastgelegd; de werkelijk live
+software-SHA blijft de hierboven genoemde commit.
 
 **Eerste onafhankelijke vervolg:** verdere Duitse bedrijfsprofielen en
 expliciete hoofdnoteringen, actuele PEH-notering en bredere controle op
