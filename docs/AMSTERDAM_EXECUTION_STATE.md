@@ -2,6 +2,56 @@
 
 ## Actueel checkpoint — 5 december 2026
 
+### Madrid: 109 kandidaten; Wenen: 54 juridische identiteiten; vaste Work-opdracht vervangen
+
+Het volgende bouwblok heeft **122 officiële BME SIBE-regels** verwerkt.
+De herhaalbare controle houdt **109 Madrid-kandidaten** over: vier bestaande
+registeroverlaps, vijf buitenlandse ISINs met nog te bewijzen hoofdnotering
+en vier afwijkende activiteitsvlaggen blijven buiten dit register.
+De vijf buitenlandse gevallen zijn uitgesteld, niet definitief als een
+buitenlandse hoofdnotering aangemerkt. Elk geselecteerd aandeel heeft een
+exacte officiële `companyKey`, hoofd-aandeel-ISIN, ticker, EUR en een
+momenteel genoteerde uitgevende instelling. Het gepubliceerde bronbewijs
+bevat uitsluitend identificatiemetadata, oorspronkelijke bronhashes en
+controleerbare hashes van de bewaarde metadata; BME-koersvelden zijn verwijderd.
+Zie `research/admission/madrid/` en `scripts/history/madrid-company-review.mjs`.
+
+Voor **alle 54 Weense kandidaten** is de juridische uitgevende instelling
+vastgesteld via GLEIFs exacte ISIN-filter en een geldige unieke LEI.
+Alle entiteiten hebben status ACTIVE. Ruwe GLEIF-antwoorden en afzonderlijke
+beslissingen zijn bewaard onder `research/admission/vienna/gleif-*`.
+De eerste inverse ISIN-pagina bij banken is niet compleet; het ontbreken
+van het aandeel op die pagina ontkracht de exacte gecertificeerde mapping
+niet. Drie bronfouten kregen één begrensde succesvolle herhaling.
+Deze identiteit bewijst **geen hoofdnotering of operationele activiteit**.
+
+De toelatingscontrole bewaakt nu expliciete onderzoeksstatussen voor
+hoofdnotering én bedrijfsactiviteit. Het overzicht toont deze afzonderlijk
+van ontbrekende uitgeveridentiteit. Voor Madrid staan 109/109 van die
+inhoudelijke controles open, voor Wenen 54/54. Beide krijgen geen dagfeed
+of publieke koersweergave zolang bedrijfsselectie en gebruiksrechten open
+staan. De bestaande vijf registers en de twee kandidaat-archiefroutes
+(Milaan/Oslo) behouden hun inrichting.
+
+De oude centrale bouwtaak is gepauzeerd en vanuit deze Workchat vervangen
+door **Koersplein grote bouwblokken**, ieder uur rond minuut 08. Er is één
+actieve centrale taak. De handmatige start daarvan wordt in deze Workchat
+uitgevoerd. De taakinterface geeft geen instelbare Work-runtime of minimale
+uitvoeringsduur; de overgenomen omgevingsdetails zijn niet beschikbaar.
+Een grote toekomstige automatische Work-run is dus nog niet bewezen.
+Dit moet aan de eerstvolgende werkelijk uitgevoerde run worden vastgesteld,
+niet uit de taaknaam of opdrachttekst worden afgeleid.
+
+**Validatie en publicatie:** gerichte bron- en toelatingsproeven geslaagd;
+volledige regressie en exacte testpublicatie volgen hieronder zodra bewezen.
+**Eerste onafhankelijke vervolg:** bewijs hoofdnotering en operationele
+activiteit voor Wenen/Madrid met officiële beurs-/uitgeverdocumenten; werk
+vervolgens het volgende vrije Europese register uit. Herhaal Artois/Senus
+niet zonder nieuw bronbewijs. Open publicatierechten blokkeren alleen de
+ervan afhankelijke openbare koersfeed. Stuur geen extra rechtenmails zonder
+de nog ontbrekende toestemming.
+
+
 
 ### Vier dagarchieven herbouwd, 104 open prijsregels opgelost en Wenen gevuld
 

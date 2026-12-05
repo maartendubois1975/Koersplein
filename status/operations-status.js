@@ -192,13 +192,14 @@ async function start() {
     };
     table(element('europe-admission'), [
       'Beurs', 'Geïnventariseerde instrumenten', 'Beoordeelde bedrijven', 'Overlap met actieve registers',
-      'Kalenderjaren', 'Dagverwerking', 'Nieuwe bronmeting', 'Open aansluitwerk',
+      'Kalenderjaren', 'Dagverwerking', 'Nieuwe bronmeting', 'Open bedrijfscontroles', 'Open aansluitwerk',
     ], report.europeAdmission.map(row => [
       row.name, row.inventoriedInstruments, row.reviewedCompanies, row.overlapsWithApproved,
       row.calendarYears.length ? row.calendarYears[0] + '–' + row.calendarYears.at(-1) : 'Open',
       row.automaticCollection ? 'Dagelijks' : row.adapter ? 'Bestandsverwerking gereed' : 'In voorbereiding',
       row.referenceResearch ? row.referenceResearch.shareSeries + ' aandelenreeksen · bron ' + row.referenceResearch.sourceDate +
         (row.referenceResearch.status === 'FUTURE_DATED_REFERENCE_ONLY' ? ' · toekomstige bronversie' : '') + ' · hoofdnoteringen nog toetsen' : null,
+      row.reviewedCompanies == null ? null : 'Uitgever ' + row.reviewedIdentityIssues + ' · hoofdnotering ' + row.reviewedPrimaryIssues + ' · activiteit ' + row.reviewedBusinessIssues,
       row.blockers.map(code => labels[code] || code).join(' · '),
     ]));
   }
@@ -206,6 +207,8 @@ async function start() {
     const previews = element('previews');
     previews.hidden = false;
     const labels = {
+      UNVERIFIED_PRIMARY_LISTING: 'Hoofdnotering nog bewijzen',
+      UNVERIFIED_OPERATING_COMPANY: 'Operationele activiteit nog bewijzen',
       INCOMPLETE_MARKET_DEFINITION: 'Operationele beursconfiguratie ontbreekt',
       INCOMPLETE_OPERATIONAL_SOURCE_ROUTES: 'Dag- of historische bronroute nog niet toegelaten',
       UNVERIFIED_PUBLICATION_RIGHTS: 'Herpublicatierechten niet bewezen',

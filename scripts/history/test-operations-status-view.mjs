@@ -42,8 +42,8 @@ assert(nodes.get('market-info').textContent.includes('herpublicatierechten nog n
 assert(nodes.get('previews').textContent.includes(report.previews[0].sourceReview.lastTradeMatches + ' laatste prijzen bevestigd'));
 assert(nodes.get('previews').textContent.includes('Herpublicatierechten niet bewezen'));
 for (const preview of report.previews) {
-  if (['XATH','XWBO'].includes(preview.mic)) {
-    assert.equal(preview.companies, preview.mic === 'XATH' ? 89 : 54);
+  if (['XATH','XWBO','XMAD'].includes(preview.mic)) {
+    assert.equal(preview.companies, {XATH:89,XWBO:54,XMAD:109}[preview.mic]);
     assert.equal(preview.dailyArchive, null);
     continue;
   }

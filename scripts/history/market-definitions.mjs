@@ -39,6 +39,12 @@ export function operationalMarketIssues(catalog, contract, { sources = marketSou
     if ((calendars.segments[listing] || listing) !== mic || !/^[A-Z]{3}$/.test(share.currency || exchange?.currency) ||
         !share.issuerId || issuerIds.has(share.issuerId)) issues.push('INVALID_ADMITTED_LISTING ' + share.isin);
     issuerIds.add(share.issuerId);
+    // Candidate legal-entity identity is separate from primary-listing and
+    // operating-business evidence. Explicit research flags cannot activate a feed.
+    if (share.primaryListingStatus && (share.primaryListingStatus !== 'VERIFIED_PRIMARY' ||
+        !/^https:\/\//.test(share.primaryListingEvidence ?? ''))) issues.push('UNVERIFIED_PRIMARY_LISTING ' + share.isin);
+    if (share.operatingCompanyStatus && (share.operatingCompanyStatus !== 'VERIFIED_OPERATING' ||
+        !/^https:\/\//.test(share.operatingCompanyEvidence ?? ''))) issues.push('UNVERIFIED_OPERATING_COMPANY ' + share.isin);
   }
   return issues;
 }
