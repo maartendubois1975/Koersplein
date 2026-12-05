@@ -51,9 +51,21 @@ kandidaatcollecties, historische prijsarchieven, voorspellingen en de centrale
 scheduler/publicatieketen blijven intact. Er is geen nieuwe openbare
 koersfeed, betaalde bron of externe e-mail toegevoegd.
 
-**Validatie/publicatie:** gerichte bron-, domein-, review- en
-statusweergaveproeven geslaagd; volledige regressie en exacte liveverificatie
-volgen pas nadat zij werkelijk zijn uitgevoerd.
+**Validatie/publicatie daadwerkelijk afgerond:** volledige lokale `npm test`
+geslaagd. [GitHub-regressie 47559296235](https://github.com/maartendubois1975/Koersplein/actions/runs/47559296235)
+geslaagd voor softwarecommit `ed31922026694225b8e17d01f88c9474516ff255`;
+`TEST_PUBLICATION_EVIDENCE READY` voor exact die commit. Testdeploy
+`dep-dca6at8u01pc73c35v80` werd op **5 december 2026 om 20:29:05 CET**
+live. Om **20:29:40 CET** zijn de live SHA, `HISTORY_TEST_PASSED`,
+het volledige publicatiebewijs en alle vijf dagbestanden van 4 december
+hash-exact bevestigd (`LIVE_VERIFIED`, 899 bedrijven). Het Weense
+kandidaatregister en alle drie bijgewerkte bron-/vervolgdossiers zijn
+byte-exact met de commit vergeleken. De live status meldt Wenen 53
+kandidaten/5 open bedrijfsgevallen/52 open hoofdnoteringen, Madrid
+109/1/109 en Duitsland 341 met de bestaande onderzoeksgates; voor deze
+drie markten staat automatische verzameling uit. Dit checkpoint wordt
+apart als documentatie vastgelegd; de werkelijk live software-SHA blijft
+de hierboven genoemde commit.
 **Eerste onafhankelijke vervolg:** actuele notering/valuta en operationele
 bedrijfsselectie voor Duitsland, de afzonderlijke BayWa/AGROB- en ELB-
 conflicten, en primaire bronnen voor de zes resterende bedrijfsgevallen.
