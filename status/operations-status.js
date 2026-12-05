@@ -187,7 +187,16 @@ async function start() {
     previews.replaceChildren(...report.previews.map(row => expandable(
       row.mic + ' · ' + show(row.companies) + ' bedrijven in catalogus · ' +
       (row.operational ? 'Technische toelatingscontrole geslaagd' : 'Koerspublicatie in voorbereiding'),
-      [...Object.entries(row.admissionBlockers || {}).map(([code, count]) => (labels[code] || code) + ' · ' + show(count)),
+      [...(row.dailyArchive ? [
+        'Dagarchief ' + row.dailyArchive.session + ' · ' +
+        (row.dailyArchive.archiveValidated ? 'versleuteld opgeslagen' :
+          row.dailyArchive.status === 'MISSING' ? 'ontbreekt' : 'controle vereist'),
+        ...(row.dailyArchive.counts ? [show(row.dailyArchive.counts.TRADED) + ' verhandeld · ' +
+          show(row.dailyArchive.counts.NO_TRADES) + ' geen handel · ' +
+          show(row.dailyArchive.counts.SESSION_UNVERIFIED) + ' onbevestigd'] : []),
+        ...row.dailyArchive.unresolved?.map(item => item.symbol + ' · ' + item.reasonCode) ?? [],
+        ...(row.dailyArchive.reason ? [row.dailyArchive.reason] : []),
+      ] : []), ...Object.entries(row.admissionBlockers || {}).map(([code, count]) => (labels[code] || code) + ' · ' + show(count)),
         ...(row.sourceReview ? ['Bronproef ' + row.sourceReview.session + ' · ' + show(row.sourceReview.observed) +
           ' verhandelde ondernemingen · ' + show(row.sourceReview.lastTradeMatches) + ' laatste prijzen bevestigd · ' +
           show(row.sourceReview.volumeMatches) + ' volumes bevestigd · ' + show(row.sourceReview.referenceCloseDifferences) +

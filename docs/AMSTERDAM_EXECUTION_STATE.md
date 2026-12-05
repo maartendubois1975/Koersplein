@@ -1,6 +1,41 @@
 # Koersplein ontwikkeloverdracht
 
-## Actueel checkpoint — 4 december 2026
+## Actueel checkpoint — 5 december 2026
+
+### Vrijdagverwerking en dagelijkse archiefstatus
+
+De [geplande vrijdagrun](https://github.com/maartendubois1975/Koersplein/actions/runs/47400993719)
+slaagde voor alle vijf operationele markten, de twee kandidaatcollectors,
+beide archieven en beide volledige regressies. Kandidaatcollectie eindigde
+om 18.46.16 UTC, archivering startte om 18.46.18 UTC. De wachttijd is
+**2 seconden**, tegenover 3 minuten en 43 seconden op 3 december.
+
+De vijf operationele dagbestanden in GitHub staan op **4 december**.
+Milaan heeft 294 bevestigde transactieregels, 63 zonder handel en
+3 onbevestigd. Oslo heeft 223 bevestigde transactieregels, 17 zonder
+handel en 4 onbevestigd. Beide versleutelde archieven zijn aanwezig.
+
+De [hercontrole van zes volumeverschillen](../research/admission/2026-12-05/friday-volume-review.json)
+bevestigt de oorspronkelijke tape-CSV-hashes. Bij BPE en ENI in Milaan
+en YAR, SALM, GJF en KID in Oslo komen alle prijsvelden overeen met
+de tape. Het officiële volume wijkt af. Er zijn geen
+transactiewijzigingen gerapporteerd. De regels blijven onbevestigd.
+ESIGM betreft daarnaast de eerder bewezen beëindigde notering.
+
+De statuspagina toont voortaan per kandidaatmarkt de laatst gesloten
+sessie, controle van de versleutelde archiefstructuur, aantallen en
+openstaande identiteit/statusredenen. Ontbrekend of ongeldig archief
+krijgt een eigen melding. De projectie bevat geen koersinhoud of
+sleutelmateriaal. De controle gebruikt de bestaande register- en
+archiefvalidatie. Structuurvalidatie bewijst geen ontsleuteling van de
+payload. Dezelfde bestaande Render-build genereert het statusrapport.
+
+De vrijdagregressie bevestigde publicatiecommit
+`4c2072581bfd61ce8cee6331627fcc48f92ab4eb` met READY. Render-build
+`dep-dc9p2nrm8hqs73986gdg` is in deze uitvoering gestart voor die SHA.
+Live verificatie en de regressie van de statusuitbreiding volgen.
+
+## Vorig checkpoint — 4 december 2026
 
 ### Oslo: nul volume met onbruikbare latere quote
 

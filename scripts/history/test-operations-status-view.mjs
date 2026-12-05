@@ -33,6 +33,12 @@ assert(nodes.get('market-info').textContent.includes('herpublicatierechten nog n
 assert(nodes.get('previews').textContent.includes(report.previews[0].sourceReview.lastTradeMatches + ' laatste prijzen bevestigd'));
 assert(nodes.get('previews').textContent.includes('Herpublicatierechten niet bewezen'));
 for (const preview of report.previews) {
+  assert.equal(preview.dailyArchive.status, 'REVIEWED');
+  assert.equal(preview.dailyArchive.archiveValidated, true);
+  assert(nodes.get('previews').textContent.includes('Dagarchief ' + preview.dailyArchive.session));
+  assert(nodes.get('previews').textContent.includes('versleuteld opgeslagen'));
+  assert(!JSON.stringify(preview.dailyArchive).includes('ciphertext'));
+  assert(!JSON.stringify(preview.dailyArchive).includes('wrappedKey'));
   const window = preview.sourceReview.admissionWindow;
   assert.equal(window.publicationApproved, false);
   assert.deepEqual(window.sessions.map(row => row.session), ['2026-11-27', '2026-11-30']);

@@ -15,6 +15,8 @@ import { auditStoredForecastInput } from '../research/forecast-input-review.mjs'
 import { verifyOpportunity, opportunityScoreboard } from '../research/prediction-ledger-core.mjs';
 import { historyCoverage } from './history-coverage.mjs';
 import { marketSources } from './market-definitions.mjs';
+import { publicCandidateReview } from './archive-candidate-session-reviews.mjs';
+import { checkedForwardArchive, forwardArchiveEnabled } from './candidate-forward-archive.mjs';
 
 async function json(file) {
   try { return JSON.parse(await fs.readFile(file, 'utf8')); }
@@ -200,8 +202,27 @@ export async function operationsReport({ dataDir = 'data', now = new Date(), com
           'referenceCloseDifferences', 'definitionUnresolved', 'noTradeConfirmed', 'unconfirmed', 'issuerIdentities', 'retainedHistory', 'listingHistoryReview', 'admissionWindow'].map(key => [key, evidence[key]]));
       } catch (error) { sourceReviewError = error.message; }
     }
+    const session = latestClosedSession(mic, now);
+    let dailyArchive = null;
+    if (catalog && forwardArchiveEnabled(mic, session)) {
+      dailyArchive = { session, status: 'MISSING', archiveValidated: false };
+      try {
+        const record = await json(join(dataDir, '../research/admission/daily', session, mic + '.json'));
+        if (record) {
+          const catalogSha256 = createHash('sha256').update(await fs.readFile(join(dataDir, contract.file))).digest('hex');
+          const review = publicCandidateReview({ ...record.review, catalogSha256: record.catalogSha256 },
+            catalog, session, catalogSha256);
+          if (record.market !== mic || record.session !== session) throw Error('CANDIDATE_REVIEW_CONTEXT_MISMATCH');
+          if (review.status === 'REVIEWED') checkedForwardArchive(record.forwardArchive, mic, session, catalogSha256);
+          dailyArchive = { session, status: review.status, archiveValidated: review.status === 'REVIEWED',
+            counts: review.counts ?? null, unresolved: review.unresolved ?? [], reason: review.reason ?? null };
+        }
+      } catch (error) {
+        dailyArchive = { session, status: 'INVALID', archiveValidated: false, reason: error.message };
+      }
+    }
     previews.push({ mic, companies: catalog?.shares?.length ?? null, expectedCompanies: contract.expectedCount,
-      operational: blockers.length === 0, admissionBlockers: counts, sourceReview, sourceReviewError });
+      operational: blockers.length === 0, admissionBlockers: counts, sourceReview, sourceReviewError, dailyArchive });
   }
   for (const row of ledger ?? []) if (row.recordHash) verifyOpportunity(row);
   return { schemaVersion: 1, generatedAt: now.toISOString(), commit, buildCheck, markets, previews, forecastSourceRefresh,
