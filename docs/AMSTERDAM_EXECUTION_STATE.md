@@ -59,10 +59,23 @@ bevroren voorspellingen, de twee bestaande kandidaatcollecties en de
 centrale scheduler/publicatieketen zijn niet gewijzigd. Artois/Senus zijn
 niet opnieuw bevraagd en er is geen externe e-mail verstuurd.
 
-**Validatie/publicatie:** gerichte register- en bronproeven geslaagd;
-volledige regressie en exacte testlivegang worden na werkelijke uitvoering
-hier vastgelegd. De eerder geverifieerde live software-SHA is voorlopig
-`ed31922026694225b8e17d01f88c9474516ff255`.
+**Validatie/publicatie werkelijk afgerond:** volledige lokale `npm test`
+en `npm run history:test` geslaagd. [GitHub-regressie 47564819691](https://github.com/maartendubois1975/Koersplein/actions/runs/47564819691)
+geslaagd voor softwarecommit `a86700a3237a36b58fbc5458a52e3a3ee5cce4ce`;
+`TEST_PUBLICATION_EVIDENCE READY` geldt voor exact die SHA. Testdeploy
+`dep-dca75c2vcj2c73dlric0` werd op **5 december 2026 om 21:25:34 CET**
+live. De onafhankelijke livecontrole om **21:25:52 CET** bevestigde dezelfde
+SHA, `HISTORY_TEST_PASSED`, volledig publicatiebewijs en alle vijf
+hash-exacte dagbestanden van 4 december (899 bedrijven). Het Duitse
+kandidaatregister, beide actuele referentierapporten, identiteits- en
+selectievervolg, registercontracten en statusweergave zijn byte-exact
+vergeleken. De live status meldt 342 kandidaten, drie open noterings- en
+valutacontroles, acht open tickers en 342 open bedrijfs-/hoofdnoteringscontroles;
+automatische Duitse verzameling en publieke rechten staan uit.
+Herleidbaar CI-, deploy- en livebewijs met bestandschecksums staat in
+`research/admission/frankfurt/test-publication-verification-2026-12-05.json`.
+Dit laatste bewijs/checkpoint wordt apart vastgelegd; de werkelijk live
+software-SHA blijft de hierboven genoemde commit.
 
 **Eerste onafhankelijke vervolg:** actuele uitgeversbedrijfsprofielen en
 expliciete hoofdnoteringen voor Duitsland; primaire bronnen voor PEH,
