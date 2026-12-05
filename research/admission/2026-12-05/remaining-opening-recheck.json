@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "scope": "REMAINING_APPROVED_OPENING_REVIEW",
+  "reviewedAt": "2026-12-05T12:23:18.617Z",
+  "results": [
+    {
+      "market": "XPAR",
+      "mic": "XPAR",
+      "isin": "FR0000076952",
+      "symbol": "ARTO",
+      "date": "2026-11-23",
+      "observedAt": "2026-12-05T12:23:18.314Z",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000076952-XPAR",
+      "sourceSha256": "f3a2aceb944988c2f3e79458fffe9cc85b69176ec24a3509436aea9b3d24c018",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-23",
+        "endDate": "2026-11-23"
+      },
+      "officialRow": {
+        "date": "2026-11-23",
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": 8550,
+        "adjustedClose": null,
+        "volume": 90
+      },
+      "status": "OPENING_STILL_ABSENT"
+    },
+    {
+      "market": "XDUB",
+      "mic": "XACD",
+      "isin": "IE000O0F49R3",
+      "symbol": "SENUS",
+      "date": "2026-12-01",
+      "observedAt": "2026-12-05T12:23:18.617Z",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
+      "sourceSha256": "4b099e96b418f09f68f99351419ae92171134538bf88893279734d79940eea0d",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-12-01",
+        "endDate": "2026-12-01"
+      },
+      "officialRow": {
+        "date": "2026-12-01",
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": 6.15,
+        "adjustedClose": null,
+        "volume": 72332
+      },
+      "status": "OPENING_STILL_ABSENT"
+    }
+  ]
+}

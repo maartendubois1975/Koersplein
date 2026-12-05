@@ -104,14 +104,34 @@ De bestaande matrix verzamelt alleen Milaan en Oslo automatisch.
 De volledige lokale `npm test` en de gerichte nieuwe regressies slagen.
 De officiële bronadapter bewaart nu ook het werkelijke requestvenster en
 `adjusted`-argument; de referentiecontrole weigert een gecorrigeerd of
-ongeldig request. De volledige GitHub-regressie en exacte livecontrole
-worden bij afronding aangevuld.
+ongeldig request. De [volledige GitHub-regressie](https://github.com/maartendubois1975/Koersplein/actions/runs/47519312642)
+slaagde met `TEST_PUBLICATION_EVIDENCE READY` voor
+`c7e15b106befac2a802e72a56351c2cd526da4d3`. Render-deploy
+`dep-dca05fnlk1mc738l25c0` staat sinds **5 december, 13.27 uur
+Nederlandse tijd** live met exact die commit. De livecontrole bevestigt
+de software-SHA, `HISTORY_TEST_PASSED`, het publicatiebewijs, de vijf
+vrijdagbestanden en de openingsreferentiefile. Ook de vier nieuwe
+dagarchieven en het 54-bedrijvenregister van Wenen zijn byte-voor-byte
+tegen de gepubliceerde bestanden vergeleken. Het live statusbestand
+bevestigt 70/70 recente dagarchieven en **12.568/12.570** toepasbare
+koers-/referentieparen. De twee resterende gaten zijn uitsluitend de
+hiervoor genoemde openingskoersen. Vier catalogusvoorbeelden zijn
+zichtbaar: Milaan 360, Oslo 244, Athene 89 en Wenen 54.
+Productie en Cloudflare zijn onaangetast.
 
-Eerste onafhankelijke vervolgstap: voor Artois/Senus uitsluitend een bron
-met een controleerbare eerste uitvoering onderzoeken; voor Wenen de
-54 kandidaten toetsen op issuer/hoofdnotering en een toegestane kosteloze
-dagbron. Dezelfde bronvraag voor Milaan/Oslo blijft in de verstuurde
-Euronext-aanvraag staan. De extra e-mailtoestemming is niet ontvangen.
+Eerste onafhankelijke vervolgstap: de 54 Wenen-kandidaten toetsen op
+issuer/hoofdnotering/operationele activiteit en de officiële gereguleerde
+Madrid-bedrijfsselectie voorbereiden. Bronrechten blijven een afzonderlijk
+werkspoor, zonder de bedrijfsselectie stil te leggen. Artois/Senus zijn
+in dit blok nogmaals exact gedateerd gecontroleerd: de officiële bron
+publiceert nog steeds geen opening. De
+[hercontrole](../research/admission/2026-12-05/remaining-opening-recheck.json)
+legt datum, positief volume, slot en bronhash vast. Herhaal deze twee
+zelfde controles niet in iedere uurtaak; hervat dit specifieke herstel
+alleen bij werkelijk nieuw transactiebewijs of een broncorrectie.
+De bronvraag voor Milaan/Oslo blijft in de verstuurde Euronext-aanvraag;
+er is bij de laatste inboxcontrole nog geen antwoord gevonden.
+De extra e-mailtoestemming is niet ontvangen.
 
 
 
