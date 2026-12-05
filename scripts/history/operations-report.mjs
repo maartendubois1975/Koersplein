@@ -17,6 +17,7 @@ import { historyCoverage } from './history-coverage.mjs';
 import { marketSources } from './market-definitions.mjs';
 import { publicCandidateReview } from './archive-candidate-session-reviews.mjs';
 import { checkedForwardArchive, forwardArchiveEnabled } from './candidate-forward-archive.mjs';
+import { recentSessionCoverage } from './recent-session-coverage.mjs';
 import { europeAdmissionReport, candidateCollectionMarkets } from './europe-admission.mjs';
 
 async function json(file) {
@@ -58,11 +59,11 @@ async function inspectHistory(file, identity, currency, cutoff) {
   } };
 }
 
-async function reportMarket(catalog, dataDir, now, availability, reviews) {
+async function reportMarket(catalog, dataDir, now, availability, reviews, openingReviews) {
   const { mic, shares } = catalog;
   const closed = latestClosedSession(mic, now);
   const sessions = openDates(mic, closed);
-  const archived = new Map();
+  const archived = new Map(), snapshots = new Map();
   const readErrors = [];
   const archiveDir = join(dataDir, 'daily-sessions', mic);
   const files = await fs.readdir(archiveDir).catch(error => {
@@ -76,6 +77,7 @@ async function reportMarket(catalog, dataDir, now, availability, reviews) {
       const snapshot = sessionSnapshotAt(validateSnapshot(await json(join(archiveDir, name)), catalog, mic), now);
       if (snapshot.session !== date || !sessionCalendar(mic, date).open) throw Error('INVALID_ARCHIVE_SESSION');
       archived.set(date, new Map(snapshot.results.map(row => [row.isin, row])));
+      snapshots.set(date, snapshot);
     } catch (error) { readErrors.push({ date, reason: error.message }); }
   }
   let latest = null;
@@ -132,6 +134,7 @@ async function reportMarket(catalog, dataDir, now, availability, reviews) {
     mic, name: catalog.exchange || mic, approvedCompanies: shares.length,
     latestClosed: closed, latestArchived: [...archived.keys()].at(-1) ?? null,
     latestPublished: latest?.session ?? null, counts: counts ?? null,
+    recentSessions: recentSessionCoverage({ catalog, sessions, snapshots, openingReviews }),
     history: { archive: companies.filter(row => row.archive).length, legacy: companies.filter(row => row.legacy).length,
       any: companies.filter(row => row.archive || row.legacy).length,
       archiveBars: companies.reduce((total, row) => total + (row.archive?.completeBars ?? 0), 0),
@@ -165,7 +168,8 @@ export async function operationsReport({ dataDir = 'data', now = new Date(), com
   const storedAvailability = await json(join(dataDir, 'history-availability.json'));
   const availability = storedAvailability?.reviewedOn <= now.toISOString().slice(0, 10) ? storedAvailability : null;
   const reviews = await json(join(dataDir, 'history-chart-resolutions.json'));
-  for (const catalog of catalogs) markets.push(await reportMarket(catalog, dataDir, now, availability, reviews));
+  const openingReviews = await json(join(dataDir, 'approved-opening-reference-reviews.json'));
+  for (const catalog of catalogs) markets.push(await reportMarket(catalog, dataDir, now, availability, reviews, openingReviews));
   const ledger = await json(join(dataDir, 'opportunity-ledger.json'));
   const storedRefresh = await json(join(dataDir, 'forecast-input-refresh-status.json'));
   const storedRecovery = await json(join(dataDir, 'history-recovery-status.json'));

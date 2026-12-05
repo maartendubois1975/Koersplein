@@ -27,6 +27,9 @@ for (let attempt = 0; attempt < 100 && !nodes.get('scores')?.children.length; at
 assert(!nodes.get('build').textContent.includes('geen leesbaar'));
 const rows = id => nodes.get(id).children[0].children.find(child => child.tagName === 'tbody').children;
 assert.equal(rows('markets').length, 5);
+assert.equal(rows('recent-sessions').length, 5);
+assert(nodes.get('recent-repairs').textContent.includes('ARTO'));
+assert(nodes.get('recent-repairs').textContent.includes('Dagarchief ontbreekt'));
 assert.equal(rows('europe-admission').length, report.europeAdmission.length);
 assert.equal(report.europeAdmission.length, 26);
 assert.equal(report.europeAdmission.find(row => row.mic === 'XATH').reviewedCompanies, 89);

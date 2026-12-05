@@ -8,7 +8,7 @@ import {providerRoute} from '../history/source-policy.mjs';
 import {officialDailyStatus} from '../history/official-daily-status.mjs';
 import {inspectDailyBarIntegrity,mapConcurrent} from './europe-run-policy.mjs';
 import {latestClosedSession,sessionCalendar} from '../history/trading-calendar.mjs';
-import {listingIdentity,validSessionDate,sessionSnapshotAt} from '../../daily-session-view.mjs';
+import {listingIdentity,validSessionDate,sessionSnapshotAt,reviewedSessionClose} from '../../daily-session-view.mjs';
 
 export async function collectApprovedSession({market,session,now=new Date(),catalog,registry=createDefaultProviderRegistry(),official=officialDailyStatus,concurrency=4,priorSnapshot,sourceRegistry=marketSources,retryIsins}={}){
  session??=latestClosedSession(market,now);
@@ -57,7 +57,7 @@ export async function collectApprovedSession({market,session,now=new Date(),cata
    const route=providerRoute(instrument,{mode:'update',sourceRegistry});
    const {provider,result}=await registry.fetchDaily(instrument,range,route.primary,{allowedProviderIds:route.allowedProviderIds,timeoutMs:20000,acceptResult:r=>r.providerMeta?.partialHistory!==true&&Boolean(exact(r))});
    results.push({...identity,status:'TRADED',bar:exact(result),provider:provider.id,sourceUrl:result.requestUrl,officialError});
-  }catch(error){results.push({...identity,status:'SESSION_UNVERIFIED',bar:null,reasonCode:officialEvidence?.reasonCode||(officialError?'OFFICIAL_SOURCE_ERROR':'PROVIDER_DATA_UNAVAILABLE'),evidence:officialEvidence,officialError,error:error.message});}
+  }catch(error){results.push({...identity,status:'SESSION_UNVERIFIED',bar:null,...(reviewedSessionClose({...identity,date:session,status:'SESSION_UNVERIFIED',sourceClose:officialEvidence?.sourceClose})?{sourceClose:officialEvidence.sourceClose}:{}),reasonCode:officialEvidence?.reasonCode||(officialError?'OFFICIAL_SOURCE_ERROR':'PROVIDER_DATA_UNAVAILABLE'),evidence:officialEvidence,officialError,error:error.message});}
  });
  if(results.length!==catalog.shares.length||new Set(results.map(x=>x.isin)).size!==catalog.shares.length)throw Error('Incomplete session universe '+market);
  results.sort((a,b)=>a.isin.localeCompare(b.isin));

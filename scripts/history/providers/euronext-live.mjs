@@ -76,8 +76,7 @@ export async function euronextHistoricalSnapshot(i,{startDate,endDate,adjusted='
  return {sourceUrl,rows:parseEuronextHistoryRows(decodeEuronextBody(raw)),sourceSha256:createHash('sha256').update(raw).digest('hex'),retrievedAt:new Date().toISOString()};
 }
 export async function euronextDailySnapshot(i,date,signal,adjusted='N'){
- const {sourceUrl,rows}=await euronextHistoricalSnapshot(i,{startDate:date,endDate:date,adjusted},signal);
- return {sourceUrl,rows};
+ return euronextHistoricalSnapshot(i,{startDate:date,endDate:date,adjusted},signal);
 }
 export class EuronextLiveProvider{
  id=PROVIDER_ID;name='Euronext Live historical prices';requiresApiKey=false;

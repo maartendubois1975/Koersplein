@@ -46,7 +46,11 @@
       "adapter": null,
       "collectEnabled": false,
       "catalogSource": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/Tradable-Instruments-Xetra/Downloads/xetra-downloads",
-      "daySource": "https://mfs.deutsche-boerse.com/DETR-posttrade"
+      "daySource": "https://mfs.deutsche-boerse.com/DETR-posttrade",
+      "referenceReview": {
+        "file": "research/europe/2026-12-05/xetra-identity-review.json",
+        "sha256": "c78f9c1c483aa2202c621cc16a8d3f3c7ac106de8fe28282ed4fa6f2e5771f9f"
+      }
     },
     {
       "mic": "XMAD",
@@ -116,7 +120,7 @@
     },
     {
       "mic": "XSWX",
-      "name": "Zürich",
+      "name": "Z\u00fcrich",
       "code": "zurich",
       "inventoryFile": "data/euronext-zurich.json",
       "catalogFile": null,

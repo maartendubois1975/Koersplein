@@ -2,6 +2,86 @@
 
 ## Actueel checkpoint — 5 december 2026
 
+
+### Parijse slotreferenties hersteld, dagelijkse tapecontrole en recente dekking
+
+De dagcollector verloor voorheen de officiële slotreferentie wanneer de
+opening of de handelsstatus onbevestigd bleef. `euronextDailySnapshot`
+geeft nu ook de hash en ophaaltijd van de bron door. De officiële
+statusroute bewaart een afzonderlijke, exact gedateerde `sourceClose`.
+De collector behoudt deze bij een ontbrekende handelscandle. De bestaande
+browservalidator toont de slotreferentie zonder er een uitvoering of
+openingskoers van te maken. Identiteitsfouten krijgen geen slotbewijs.
+
+Acht officiële slotreferenties zijn opnieuw aan de bewaarde Parijse
+regels van 3 en 4 december toegevoegd: MLSJA, MLHA2, MLIME en MLGL.
+Het [herstelbewijs](../research/admission/2026-12-05/paris-closing-recovery.json)
+bewaart de eerdere snapshot-hashes en de bronhash per aanvulling.
+Het [officiële vrijdagtransactiebestand](../research/admission/2026-12-05/paris-friday-tape-recovery.json)
+bevestigt activiteit op XMLI en geen meldingen voor deze vier ISIN's.
+De slotreferenties sluiten aan op de vorige beursdag. De bestaande
+strenge tapevalidator heeft daardoor alle vier vrijdagregels als
+`NO_TRADES` bevestigd: Parijs heeft op 4 december **521 TRADED en
+143 NO_TRADES**, nul onbevestigde regels. Openingsreferenties zijn
+expliciet referenties; er zijn geen vier handelscandles gemaakt.
+De eerdere onbevestigde regels blijven in het bewijs opgenomen.
+
+De bestaande dagelijkse archiefjob voert voortaan na gewone archivering
+ook een begrensde tapecontrole uit. Alleen actuele onbevestigde regels
+met een hashgebonden nulvolumereferentie én een opgeslagen vorige
+beursdag veroorzaken een download. Een verkeerde datum, ontbrekend
+bestand of bronfout blijft een afzonderlijke melding voor die markt.
+De oorspronkelijke dagarchivering en de bestaande scheduler/publicatie
+blijven leidend. Ontbrekende referentiekoersen worden niet ingevuld.
+De automatische controle is met tijdelijke data beproefd: geen verzoek
+zonder doelregels of vorige sessie; bronuitval bewaart de dagsessie;
+exacte sessie en bronhashes worden vastgelegd. De eerste nieuwe
+geplande uitvoering moet de integratie nog operationeel bevestigen.
+
+De statuspagina heeft een kalendergestuurd venster van de laatste
+**14 gesloten beursdagen**, inclusief dagarchieven, volledige koersparen,
+aandeel referenties en een concrete herstellijst per datum/ISIN/ticker.
+Dit is apart van historische OHLCV-volledigheid en gebruikt dezelfde
+prijs- en referentievalidators als de website. Op 5 december loopt het
+venster van 17 november tot en met 4 december. Amsterdam en Brussel
+zijn 14/14 volledig. Dublin en Lissabon missen elk de dagarchieven van
+17 en 18 november. Artois 23 november en Senus 1 december missen nog
+uitvoeringsbewijs voor de opening; de vier Parijse referentiedagen van
+3 december hebben alleen hun slotreferentie. Die gaten worden getoond.
+
+### Xetra: herhaalbare instrumentselectie zonder onjuiste hoofdnotering
+
+De nieuwe T7-referentieparser verwerkt het officiële puntkommaformaat,
+kolomnamen, aanhalingstekens, datum, beurs, instrument-ID en status.
+Het [identiteitsdossier](../research/europe/2026-12-05/xetra-identity-review.json)
+bevat 1.747 aandelenregels uit 5.585 instrumenten: 3 inactief,
+132 al in een operationeel register, 304 met een Frankfurt/Xetra
+IPO-beurscode en 1.308 met een andere IPO-beurscode. De 3.838 overige
+instrumenten (ETF/ETN/ETC) gaan niet naar de aandelenbeoordeling.
+De 304 vormen een onderzoeksgroep, geen toegelaten bedrijfsregister.
+Meerdere aandelenklassen, operationele activiteit, uitgevende instelling
+en huidige hoofdnotering vragen afzonderlijk bewijs.
+
+De officiële [Reference Data Guide, veld 65](https://www.cashmarket.deutsche-boerse.com/resource/blob/2760620/c30dc4599d3d756bbb6ed494bbe54862/data/Cash_Markets_Instrument_Reference_Data_Guide_v.1.0.pdf)
+definieert Primary Market MIC als de markt waar de eerste IPO plaatsvond.
+De eerdere eenvoudige uitleg als huidige primaire beurs is aangescherpt.
+Het bronbestand draagt 7 december 2026; het blijft toekomstig bewijs.
+Geen Xetra-bedrijf of koers is operationeel toegelaten. De Europese
+statuslaag controleert het dossier op hash en toont de bronversie en
+open hoofdnoteringsvragen. Een gewijzigde bewijsfile wordt afgewezen.
+
+Lokale volledige `npm test` en de aanvullende gerichte regressies zijn
+geslaagd. Publicatie volgt uitsluitend na de volledige GitHub-regressie
+en READY voor de exacte softwarecommit; livegang wordt daarna apart
+in dit checkpoint vastgelegd.
+
+Eerste onafhankelijke vervolgstap: de twee ontbrekende Dublin/Lissabon-
+dagarchieven uit reeds bewaarde betrouwbare bronrecords reconstrueren;
+daarnaast de 304 Xetra-IPO-kandidaten toetsen op de huidige hoofdnotering,
+aandelenklassen en operationele activiteit. Bronrechten blijven per
+nieuwe beurs afzonderlijk open; de extra e-mailtoestemming is niet ontvangen.
+
+
 ### Europese aansluitlaag en Athene
 
 De bestaande dagelijkse kandidaatverzameling leest haar markten nu uit

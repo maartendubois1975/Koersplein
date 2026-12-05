@@ -6,7 +6,11 @@ import { sessionCalendar, latestClosedSession } from './trading-calendar.mjs';
 
 const scheduled = candidateCollectionMarkets();
 assert.deepEqual(Object.keys(scheduled).sort(), ['XMIL', 'XOSL']);
-assert.equal((await europeAdmissionReport()).length, 26);
+const admission=await europeAdmissionReport();
+assert.equal(admission.length,26);
+assert.equal(admission.find(r=>r.mic==='XETR').referenceResearch.decisions.FRANKFURT_IPO_REVIEW,304);
+const altered=structuredClone(europeAdmissionPlan);altered.markets.find(r=>r.mic==='XETR').referenceReview.sha256='0'.repeat(64);
+await assert.rejects(()=>europeAdmissionReport({plan:altered}),/REFERENCE_REVIEW_CHANGED/);
 const preview = JSON.parse(await fs.readFile('research/admission/athens/candidate-companies.json'));
 const contract = JSON.parse(await fs.readFile('data/company-register-contracts.json')).catalogPreviews.XATH;
 validateCompanyCatalog(preview, contract);

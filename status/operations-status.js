@@ -154,6 +154,15 @@ async function start() {
   element('build').textContent = 'Gebouwd op ' + generatedAt +
     ' · Commit ' + (report.commit?.slice(0, 12) ?? 'onbekend') +
     ' · Historietests ' + (report.buildCheck === 'HISTORY_TEST_PASSED' ? 'geslaagd' : 'onbekend');
+  const recent = report.markets.filter(market => market.recentSessions);
+  table(element('recent-sessions'), ['Beurs', 'Periode', 'Dagarchieven', 'Volledige beursdagen', 'Open/slotparen', 'Daarvan referenties', 'Open regels'], recent.map(market => {
+    const r = market.recentSessions;
+    return [market.name, r.from + ' – ' + r.through, r.archivedSessions + '/' + r.targetSessions,
+      r.completeSessions + '/' + r.targetSessions, r.completePairs + '/' + r.applicablePairs, r.referencePairs, r.repairs.length];
+  }));
+  const repairLabels = { SESSION_ARCHIVE_MISSING: 'Dagarchief ontbreekt', OPENING_EVIDENCE_REQUIRED: 'Opening nog bewijzen', SESSION_PRICE_EVIDENCE_REQUIRED: 'Dagkoersen nog bewijzen' };
+  element('recent-repairs').replaceChildren(...recent.map(market => expandable(market.name + ' · ' + market.recentSessions.repairs.length + ' open regels',
+    market.recentSessions.repairs.map(row => row.date + ' · ' + row.name + ' · ' + row.symbol + ' · ' + (repairLabels[row.reason] || row.reason)))));
   const recovery = report.historyRecovery;
   if (recovery) element('history-recovery').replaceChildren(expandable('Uitgevoerd historieherstel · ' +
     show(recovery.confirmedRestoredBars) + ' echte koersdagen · ' + recovery.status,
@@ -183,11 +192,13 @@ async function start() {
     };
     table(element('europe-admission'), [
       'Beurs', 'Geïnventariseerde instrumenten', 'Beoordeelde bedrijven', 'Overlap met actieve registers',
-      'Kalenderjaren', 'Dagverwerking', 'Open aansluitwerk',
+      'Kalenderjaren', 'Dagverwerking', 'Nieuwe bronmeting', 'Open aansluitwerk',
     ], report.europeAdmission.map(row => [
       row.name, row.inventoriedInstruments, row.reviewedCompanies, row.overlapsWithApproved,
       row.calendarYears.length ? row.calendarYears[0] + '–' + row.calendarYears.at(-1) : 'Open',
       row.automaticCollection ? 'Dagelijks' : row.adapter ? 'Bestandsverwerking gereed' : 'In voorbereiding',
+      row.referenceResearch ? row.referenceResearch.shareSeries + ' aandelenreeksen · bron ' + row.referenceResearch.sourceDate +
+        (row.referenceResearch.status === 'FUTURE_DATED_REFERENCE_ONLY' ? ' · toekomstige bronversie' : '') + ' · hoofdnoteringen nog toetsen' : null,
       row.blockers.map(code => labels[code] || code).join(' · '),
     ]));
   }

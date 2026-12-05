@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { approvedCompanyUniverse, validateCompanyCatalog } from './company-register.mjs';
 import { tradingCalendars, marketSources, operationalMarketIssues } from './market-definitions.mjs';
@@ -44,6 +45,17 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
         .filter(issue => issue.startsWith('INVALID_ADMITTED_LISTING')).length;
       reviewedOverlap = catalog.shares.filter(share => admittedIsins.has(share.isin)).length;
     }
+    let referenceResearch = null;
+    if(row.referenceReview) {
+      const spec=row.referenceReview;
+      if(!paths.test(spec.file) || spec.file.includes('..'))throw Error('EUROPE_REFERENCE_REVIEW_PATH');
+      const raw=await fs.readFile(resolve(root,spec.file));
+      if(createHash('sha256').update(raw).digest('hex')!==spec.sha256)throw Error('EUROPE_REFERENCE_REVIEW_CHANGED');
+      const ref=JSON.parse(raw);
+      if(ref.market!==row.mic || ref.scope!=='REFERENCE_IDENTITY_RESEARCH_ONLY' || ref.publicationApproved!==false)throw Error('EUROPE_REFERENCE_REVIEW_SCOPE');
+      referenceResearch={sourceDate:ref.sourceDate,status:ref.status,instruments:ref.instruments,
+        shareSeries:ref.shares.length,decisions:ref.decisions,admissionBlockers:ref.admissionBlockers};
+    }
     const calendar = tradingCalendars.calendars[tradingCalendars.markets[row.mic]];
     const blockers = [];
     if (!reviewedCompanies || reviewedIdentityIssues || reviewedOverlap) blockers.push('COMPANY_REVIEW_REQUIRED');
@@ -58,7 +70,7 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
       overlapsWithApproved: inventory.filter(share => admittedIsins.has(share.isin)).length,
       duplicateInventoryIsins: inventory.length - new Set(inventory.map(share => share.isin)).size,
       calendarYears: Object.keys(calendar?.years ?? {}), adapter: row.adapter, automaticCollection: Boolean(active[row.mic]),
-      publicRights, blockers, catalogSource: row.catalogSource, daySource: row.daySource });
+      publicRights, blockers, referenceResearch, catalogSource: row.catalogSource, daySource: row.daySource });
   }
   return rows;
 }

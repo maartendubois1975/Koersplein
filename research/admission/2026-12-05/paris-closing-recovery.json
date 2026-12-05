@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "scope": "RETAINED_OFFICIAL_CLOSING_OBSERVATIONS",
+  "reviewedAt": "2026-12-05T06:02:39.750Z",
+  "results": [
+    {
+      "session": "2026-12-03",
+      "priorSnapshotSha256": "f73277722554b325b97e226d8cd47c4e4e1b929b2142f909f287d6dbe9f767d6",
+      "changes": [
+        {
+          "isin": "ES0105910006",
+          "mic": "XMLI",
+          "symbol": "MLSJA",
+          "sourceClose": {
+            "date": "2026-12-03",
+            "isin": "ES0105910006",
+            "mic": "XMLI",
+            "close": 10,
+            "volume": 0,
+            "kind": "OFFICIAL_REFERENCE",
+            "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105910006-XMLI",
+            "sourceSha256": "9a6d1b51d8001133f1b036e0668bd505eb1d21ae385f0c55f230e0587c67d259",
+            "retrievedAt": "2026-12-05T06:01:32.457Z"
+          }
+        },
+        {
+          "isin": "ES0106042007",
+          "mic": "XMLI",
+          "symbol": "MLHA2",
+          "sourceClose": {
+            "date": "2026-12-03",
+            "isin": "ES0106042007",
+            "mic": "XMLI",
+            "close": 38,
+            "volume": 0,
+            "kind": "OFFICIAL_REFERENCE",
+            "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0106042007-XMLI",
+            "sourceSha256": "4f179ee91ad79d255f90f30a85927f1608c8ff73fafc1cf1d342221714e09111",
+            "retrievedAt": "2026-12-05T06:01:33.047Z"
+          }
+        },
+        {
+          "isin": "FR001400QW73",
+          "mic": "XMLI",
+          "symbol": "MLIME",
+          "sourceClose": {
+            "date": "2026-12-03",
+            "isin": "FR001400QW73",
+            "mic": "XMLI",
+            "close": 5.45,
+            "volume": 0,
+            "kind": "OFFICIAL_REFERENCE",
+            "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001400QW73-XMLI",
+            "sourceSha256": "7823ce412229705c9a7df4ac38ddab71f9e89d58b107bbc241ba64a4c688991f",
+            "retrievedAt": "2026-12-05T06:01:33.423Z"
+          }
+        },
+        {
+          "isin": "IT0005613739",
+          "mic": "XMLI",
+          "symbol": "MLGL",
+          "sourceClose": {
+            "date": "2026-12-03",
+            "isin": "IT0005613739",
+            "mic": "XMLI",
+            "close": 4.5,
+            "volume": 0,
+            "kind": "OFFICIAL_REFERENCE",
+            "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005613739-XMLI",
+            "sourceSha256": "fc04853e99197486ef0bd46b71e04493b1c2fd0b74b45b32fbf4d2a98844b597",
+            "retrievedAt": "2026-12-05T06:01:34.078Z"
+          }
+        }
+      ],
+      "archive": {
+        "markets": [
+          {
+            "market": "XPAR",
+            "session": "2026-12-03",
+            "counts": {
+              "TRADED": 505,
+              "NO_TRADES": 155,
+              "SESSION_UNVERIFIED": 4
+            },
+            "historyDocuments": 0
+          }
+        ],
+        "errors": [],
+        "conflicts": []
+      }
+    },
+    {
+      "session": "2026-12-04",
+      "priorSnapshotSha256": "518d610eb7ea38b1b276d44e403a289631e902f28ac0da0e961100ff1a34dedd",
+      "changes": [
+        {
+          "isin": "ES0105910006",
+          "mic": "XMLI",
+          "symbol": "MLSJA",
+          "sourceClose": {
+            "date": "2026-12-04",
+            "isin": "ES0105910006",
+            "mic": "XMLI",
+            "close": 10,
+            "volume": 0,
+            "kind": "OFFICIAL_REFERENCE",
+            "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0105910006-XMLI",
+            "sourceSha256": "9a6d1b51d8001133f1b036e0668bd505eb1d21ae385f0c55f230e0587c67d259",
+            "retrievedAt": "2026-12-05T06:01:32.457Z"
+          }
+        },
+        {
+          "isin": "ES0106042007",
+          "mic": "XMLI",
+          "symbol": "MLHA2",
+          "sourceClose": {
+            "date": "2026-12-04",
+            "isin": "ES0106042007",
+            "mic": "XMLI",
+            "close": 38,
+            "volume": 0,
+            "kind": "OFFICIAL_REFERENCE",
+            "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0106042007-XMLI",
+            "sourceSha256": "4f179ee91ad79d255f90f30a85927f1608c8ff73fafc1cf1d342221714e09111",
+            "retrievedAt": "2026-12-05T06:01:33.047Z"
+          }
+        },
+        {
+          "isin": "FR001400QW73",
+          "mic": "XMLI",
+          "symbol": "MLIME",
+          "sourceClose": {
+            "date": "2026-12-04",
+            "isin": "FR001400QW73",
+            "mic": "XMLI",
+            "close": 5.45,
+            "volume": 0,
+            "kind": "OFFICIAL_REFERENCE",
+            "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR001400QW73-XMLI",
+            "sourceSha256": "7823ce412229705c9a7df4ac38ddab71f9e89d58b107bbc241ba64a4c688991f",
+            "retrievedAt": "2026-12-05T06:01:33.423Z"
+          }
+        },
+        {
+          "isin": "IT0005613739",
+          "mic": "XMLI",
+          "symbol": "MLGL",
+          "sourceClose": {
+            "date": "2026-12-04",
+            "isin": "IT0005613739",
+            "mic": "XMLI",
+            "close": 4.5,
+            "volume": 0,
+            "kind": "OFFICIAL_REFERENCE",
+            "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005613739-XMLI",
+            "sourceSha256": "fc04853e99197486ef0bd46b71e04493b1c2fd0b74b45b32fbf4d2a98844b597",
+            "retrievedAt": "2026-12-05T06:01:34.078Z"
+          }
+        }
+      ],
+      "archive": {
+        "markets": [
+          {
+            "market": "XPAR",
+            "session": "2026-12-04",
+            "counts": {
+              "TRADED": 521,
+              "NO_TRADES": 139,
+              "SESSION_UNVERIFIED": 4
+            },
+            "historyDocuments": 0
+          }
+        ],
+        "errors": [],
+        "conflicts": []
+      }
+    }
+  ]
+}

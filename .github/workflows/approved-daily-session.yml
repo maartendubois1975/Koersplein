@@ -125,7 +125,13 @@ jobs:
           for attempt in 1 2 3; do
             base="$(git rev-parse HEAD)"
             node scripts/cloudflare/archive-approved-session.mjs
+            # Optional same-run reference recovery; a tape outage cannot block
+            # preservation of independently confirmed market observations.
+            node scripts/history/review-approved-session-tapes.mjs
             git add data/daily-session-*.json data/daily-sessions
+            if [ -f data/session-tape-review-status.json ]; then
+              git add data/session-tape-review-status.json
+            fi
             git add -f data/history
             if git diff --cached --quiet; then
               exit 0

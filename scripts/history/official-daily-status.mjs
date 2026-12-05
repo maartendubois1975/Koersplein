@@ -123,7 +123,8 @@ export async function officialDailyStatus(instrument,date){
   const snapshot=await cached(`euronext:${mic}:${isin}:${date}`,()=>euronextDailySnapshot({...instrument,mic,isin},date,AbortSignal.timeout(20000)));
   const row=snapshot.rows.find(x=>x.date===date);
   if(!row)return null;
-  const common={date,mic,isin,provider:'euronext-live',sourceUrl:snapshot.sourceUrl,retrievedAt:new Date().toISOString(),lastTradeDate:null};
+  const common={date,mic,isin,provider:'euronext-live',sourceUrl:snapshot.sourceUrl,retrievedAt:snapshot.retrievedAt,lastTradeDate:null};
+  const sourceClose=euronextSessionClose(snapshot,{mic,isin},date);
   // A zero-volume reference close with no opening price is not independent
   // evidence of zero executed trades. Fail closed until a dated official
   // transaction count or complete-session record establishes NO_TRADES.
@@ -132,11 +133,26 @@ export async function officialDailyStatus(instrument,date){
   if(row.volume===0&&row.open===null&&row.close>0&&supportsEuronextQuoteIdentity(mic)){
    const quote=await quoteForListing();
    if(corroboratedEuronextNoTrade(quote,row,date,quote.retrievedAt))return {...common,status:'NO_TRADES',lastTradeDate:quote.lastTradeDate,volume:0,referenceClose:row.close,verification:'OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION',quoteSourceUrl:quote.sourceUrl,quoteSha256:quote.sourceSha256,stateObservedAt:quote.retrievedAt,currentTradingState:quote.tradingState,currentHaltReason:quote.haltReason};
-   return {...common,status:'SESSION_UNVERIFIED',reasonCode:quote.identityUnknown?'SOURCE_IDENTITY_UNKNOWN':quote.lastTradeDate>=date?'ZERO_VOLUME_REFERENCE_LAST_TRADE_AFTER_TARGET':'NO_EXECUTED_TRADE_EVIDENCE',lastTradeDate:quote.lastTradeDate,quoteSourceUrl:quote.sourceUrl,currentTradingState:quote.tradingState,currentHaltReason:quote.haltReason,stateObservedAt:quote.retrievedAt};
+   return {...common, ...(quote.identityMatch && sourceClose ? {sourceClose} : {}),status:'SESSION_UNVERIFIED',reasonCode:quote.identityUnknown?'SOURCE_IDENTITY_UNKNOWN':quote.lastTradeDate>=date?'ZERO_VOLUME_REFERENCE_LAST_TRADE_AFTER_TARGET':'NO_EXECUTED_TRADE_EVIDENCE',lastTradeDate:quote.lastTradeDate,quoteSourceUrl:quote.sourceUrl,currentTradingState:quote.tradingState,currentHaltReason:quote.haltReason,stateObservedAt:quote.retrievedAt};
   }
   // Euronext can publish a reference price without an executed trade.
   // Require positive reported volume before asserting TRADED.
   if(row.open>0&&row.close>0&&Number(row.volume)>0)return {...common,status:'TRADED',lastTradeDate:date,bar:row};
+  return {...common,...(sourceClose?{sourceClose}:{}),status:'SESSION_UNVERIFIED',reasonCode:'INCOMPLETE_OFFICIAL_DAILY_ROW'};
  }
  return null;
+}
+
+// Preserve a dated official closing observation even when an executed opening
+// or an independent no-trade confirmation is absent. Never creates a candle.
+export function euronextSessionClose(snapshot, {mic,isin}, date) {
+ const rows=snapshot?.rows?.filter(row=>row.date===date)??[];
+ if(rows.length!==1 || !/^[a-f0-9]{64}$/.test(snapshot.sourceSha256??'') ||
+    snapshot.sourceUrl!=='https://live.euronext.com/en/ajax/getHistoricalPricePopup/'+isin+'-'+mic) return null;
+ const row=rows[0];
+ if(!Number.isFinite(row.close)||row.close<=0||!Number.isFinite(row.volume)||row.volume<0) return null;
+ const reference=row.volume===0&&row.open===null&&row.high===null&&row.low===null;
+ if(!reference&&row.volume===0)return null;
+ return {date,isin,mic,close:row.close,volume:row.volume,kind:reference?'OFFICIAL_REFERENCE':'OFFICIAL_CLOSING_VALUE',
+   sourceUrl:snapshot.sourceUrl,sourceSha256:snapshot.sourceSha256,retrievedAt:snapshot.retrievedAt};
 }
