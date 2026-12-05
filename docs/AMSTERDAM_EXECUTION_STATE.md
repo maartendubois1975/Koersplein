@@ -42,8 +42,17 @@ Een grote toekomstige automatische Work-run is dus nog niet bewezen.
 Dit moet aan de eerstvolgende werkelijk uitgevoerde run worden vastgesteld,
 niet uit de taaknaam of opdrachttekst worden afgeleid.
 
-**Validatie en publicatie:** gerichte bron- en toelatingsproeven geslaagd;
-volledige regressie en exacte testpublicatie volgen hieronder zodra bewezen.
+**Validatie en publicatie:** volledige lokale `npm test` en GitHub-regressie
+[47521740573](https://github.com/maartendubois1975/Koersplein/actions/runs/47521740573)
+geslaagd. `TEST_PUBLICATION_EVIDENCE READY` geldt voor exacte softwarecommit
+`558330064a66753f294166b99c68516564bc53ed`. Render-deploy
+`dep-dca0ia7lk1mc738m80s0` werd live om **13:55:14 Nederlandse tijd**.
+De livecontrole om **13:55:47** bevestigde dezelfde SHA,
+`HISTORY_TEST_PASSED`, het publicatiebewijs en alle vijf byte-exacte
+dagbestanden. Beide nieuwe kandidaatregisters komen byte-exact overeen
+met GitHub; het live overzicht bevestigt Madrid 109 en Wenen 54 met nul
+ontbrekende uitgeveridentiteiten en afzonderlijke open bedrijfscontroles.
+De bestaande vijf markten, archieven en voorspellingen zijn niet gewijzigd.
 **Eerste onafhankelijke vervolg:** bewijs hoofdnotering en operationele
 activiteit voor Wenen/Madrid met officiële beurs-/uitgeverdocumenten; werk
 vervolgens het volgende vrije Europese register uit. Herhaal Artois/Senus
