@@ -8,10 +8,9 @@ import { mapConcurrent } from '../cloudflare/europe-run-policy.mjs';
 import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
 import { decodeEuronextBody, euronextQuoteSnapshot, parseEuronextHistoryRows } from './providers/euronext-live.mjs';
 
-export const candidateSessionMarkets = {
-  XOSL: { segment: 'OSL', catalogFile: 'research/oslo/2026-11-28/candidate-companies.json' },
-  XMIL: { segment: 'MIL', catalogFile: 'research/milan/2026-11-26/approved-companies.json' },
-};
+import { candidateCollectionMarkets } from './europe-admission.mjs';
+
+export const candidateSessionMarkets = candidateCollectionMarkets();
 
 export async function fetchCandidateSessionEvidence(catalog, session, { retainQuote = false } = {}) {
   const market = catalog.mic;

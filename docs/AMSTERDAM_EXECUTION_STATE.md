@@ -2,6 +2,70 @@
 
 ## Actueel checkpoint — 5 december 2026
 
+### Europese aansluitlaag en Athene
+
+De bestaande dagelijkse kandidaatverzameling leest haar markten nu uit
+[data/europe-admission-plan.json](../data/europe-admission-plan.json).
+De actieve invoer blijft via de bestaande GitHub-dagworkflow lopen.
+Het gedeelde register bevat alle **26 overige Europese beursinventarissen**,
+met samen **6.006 instrumentposities** uit de bewaarde catalogi.
+De controle signaleert **139 posities** die al in een van de vijf
+operationele registers voorkomen. Dit zijn inventarisaantallen op basis
+van de bewaarde bronnen. Bedrijfsselectie, hoofdnotering en actuele
+bronrechten blijven per nieuwe beurs te bewijzen.
+
+De statuspagina toont per beurs de beoordeelde selectie, overlap,
+kalenderjaren, aanwezige bestandsadapter, automatische verzameling en
+open aansluitwerk. De oudere SOURCE_PREFLIGHT/APPROVED-labels in het
+bronregister vormen daarbij geen bewijs van operationele toelating.
+De bestaande register- en issuercontroles bepalen de open
+identiteitsvragen.
+
+**Athene** gebruikt voortaan de beoordeelde selectie van **89 kandidaten**,
+82 op XATH en 7 op ENAX, in de bestaande browsercatalogus en
+bedrijfsdetailpagina's. De selectie is vergeleken met de vijf
+operationele registers en bevat geen overlappende ISIN.
+Het registercontract bewaart de identiteitshash.
+[Selectie](../research/admission/athens/candidate-companies.json).
+
+De bestaande kalenderroute ondersteunt nu XATH en ENAX in 2026/2027
+op basis van het Athene-dossier en de officiële
+[kalenderpagina](https://athens.euronext.com/en/trade/trading-model/calendar).
+Het cashmarktschema eindigt regulier om 17.20 uur lokale tijd.
+Voor de voorbereide bestandsverwerking is 18.00 uur in Europe/Athens
+als conservatieve verwerkingsgrens gekozen. Bij een officiële
+publicatieroute moeten publicatiemomenten en uitzonderingen opnieuw
+tegen die route worden getoetst.
+
+De nieuwe Athene-bestandsadapter verwerkt de gereguleerde en
+Growth-bestanden gezamenlijk, controleert datum en identiteit en
+bewaart de output met de bestaande archiefversleuteling.
+De Growth-prijzen worden uit tienduizendsten omgezet. Geen uitvoering
+met een officiële referentie krijgt `NO_TRADES`, een ontbrekende
+notering of onvolledige regel krijgt `SESSION_UNVERIFIED`.
+De CLI verwerkt lokaal aangeleverde bestanden en schrijft een nieuw
+versleuteld resultaat buiten de checkout.
+
+```sh
+node scripts/history/collect-athens-session.mjs --session YYYY-MM-DD --regulated MAIN.txt --growth GROWTH.txt --output /outside/checkout/ATHENS.json
+```
+
+De end-to-end proef gebruikt gegenereerde prijsregels voor alle
+89 echte onderzoeksidentiteiten. Versleutelen en ontsleutelen,
+identiteitsfouten, ontbrekende regels, referentiedagen en kalendergrenzen
+zijn beproefd. De drie catalogusvoorbeelden (Milaan, Oslo en Athene)
+zijn via de normale browseringangen getest. De lokale `npm test`
+is geslaagd. Werkelijke automatische Athene-invoer blijft afhankelijk
+van de toegestane bronroute. De centrale marktmatrix voert voorlopig
+Milaan en Oslo automatisch uit.
+
+Xetra, Madrid, Wenen, Stockholm, Kopenhagen en Helsinki hebben
+bronsporen in het centrale aansluitregister. De overige inventarissen
+hebben per beurs concrete ontbrekende onderdelen. Voor de volgende
+bronproef zijn de officiële Xetra-instrumentenbestanden, BME EOD,
+Wiener Börse Market Data Sales en Nasdaq Nordic Reference/EOD als
+afzonderlijke productroutes vastgelegd.
+
 ### Zes openings- en slotparen hersteld bij afwijkend volume
 
 De zes vrijdagregels BPE, ENI, YAR, SALM, GJF en KID hebben bevestigde

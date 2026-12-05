@@ -1,0 +1,64 @@
+import fs from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { approvedCompanyUniverse, validateCompanyCatalog } from './company-register.mjs';
+import { tradingCalendars, marketSources, operationalMarketIssues } from './market-definitions.mjs';
+
+export const europeAdmissionPlan = JSON.parse(await fs.readFile(new URL('../../data/europe-admission-plan.json', import.meta.url)));
+const contracts = JSON.parse(await fs.readFile(new URL('../../data/company-register-contracts.json', import.meta.url)));
+const adapters = new Set(['euronext-tape', 'athens-day-file']);
+const paths = /^(data|research)\/[a-zA-Z0-9_./-]+\.json$/;
+
+export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
+  if (plan.schemaVersion !== 1 || !Array.isArray(plan.markets) ||
+      new Set(plan.markets.map(row => row.mic)).size !== plan.markets.length) throw Error('EUROPE_ADMISSION_PLAN_INVALID');
+  const scheduled = {};
+  for (const row of plan.markets) {
+    if (!/^[A-Z0-9]{4}$/.test(row.mic) || !row.name || typeof row.collectEnabled !== 'boolean' ||
+        !paths.test(row.inventoryFile) || row.inventoryFile.includes('..') ||
+        row.catalogFile && (!paths.test(row.catalogFile) || row.catalogFile.includes('..')) ||
+        row.adapter !== null && !adapters.has(row.adapter)) throw Error('EUROPE_ADMISSION_MARKET_INVALID');
+    if (!row.collectEnabled) continue;
+    if (row.adapter !== 'euronext-tape' || !row.catalogFile || !/^[A-Z]{3}$/.test(row.segment) ||
+        !contracts.catalogPreviews[row.mic]) throw Error('EUROPE_COLLECTION_ROUTE_NOT_READY');
+    scheduled[row.mic] = { segment: row.segment, catalogFile: row.catalogFile };
+  }
+  return scheduled;
+}
+candidateCollectionMarkets();
+
+export async function europeAdmissionReport({ root = '.', plan = europeAdmissionPlan } = {}) {
+  const active = candidateCollectionMarkets(plan);
+  const approved = await approvedCompanyUniverse();
+  const admittedIsins = new Set(approved.flatMap(market => market.shares.map(share => share.isin)));
+  const rows = [];
+  for (const row of plan.markets) {
+    const input = JSON.parse(await fs.readFile(resolve(root, row.inventoryFile)));
+    const inventory = input.shares ?? [];
+    const contract = contracts.catalogPreviews[row.mic];
+    let reviewedCompanies = null, reviewedIdentityIssues = 0, reviewedOverlap = 0;
+    if (row.catalogFile) {
+      const bytes = await fs.readFile(resolve(root, row.catalogFile));
+      const catalog = validateCompanyCatalog(JSON.parse(bytes), contract);
+      reviewedCompanies = catalog.shares.length;
+      reviewedIdentityIssues = operationalMarketIssues(catalog, contract)
+        .filter(issue => issue.startsWith('INVALID_ADMITTED_LISTING')).length;
+      reviewedOverlap = catalog.shares.filter(share => admittedIsins.has(share.isin)).length;
+    }
+    const calendar = tradingCalendars.calendars[tradingCalendars.markets[row.mic]];
+    const blockers = [];
+    if (!reviewedCompanies || reviewedIdentityIssues || reviewedOverlap) blockers.push('COMPANY_REVIEW_REQUIRED');
+    if (!calendar) blockers.push('SESSION_CALENDAR_REQUIRED');
+    if (!row.adapter) blockers.push('DAY_SOURCE_ADAPTER_REQUIRED');
+    if (!active[row.mic]) blockers.push('AUTOMATIC_COLLECTION_PENDING');
+    // Legacy source preflights do not establish public display or archive rights.
+    const permissions = Object.values(marketSources.markets[row.mic]?.publication ?? {});
+    const publicRights = permissions.some(p => p.free === true && p.publicArchive === true && p.publicDisplay === true && /^https:\/\//.test(p.evidenceUrl ?? ''));
+    if (!publicRights) blockers.push('PUBLICATION_RIGHTS_UNVERIFIED');
+    rows.push({ mic: row.mic, name: row.name, reviewedCompanies, reviewedIdentityIssues, reviewedOverlap, inventoriedInstruments: inventory.length,
+      overlapsWithApproved: inventory.filter(share => admittedIsins.has(share.isin)).length,
+      duplicateInventoryIsins: inventory.length - new Set(inventory.map(share => share.isin)).size,
+      calendarYears: Object.keys(calendar?.years ?? {}), adapter: row.adapter, automaticCollection: Boolean(active[row.mic]),
+      publicRights, blockers, catalogSource: row.catalogSource, daySource: row.daySource });
+  }
+  return rows;
+}

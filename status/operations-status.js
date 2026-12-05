@@ -173,6 +173,24 @@ async function start() {
     ['Beoordeeld op · ' + sessions.performedAt, 'Eerder onbevestigd bewijs behouden; geen koersen toegevoegd',
       'Achteraf bevestigd met later bronbewijs; geen vooraf bekende informatie voor historische voorspellingen',
       ...Object.entries(sessions.byMarket ?? {}).map(([mic, count]) => mic + ' · ' + count)]));
+  if (report.europeAdmission?.length) {
+    const labels = {
+      COMPANY_REVIEW_REQUIRED: 'Bedrijfsselectie beoordelen',
+      SESSION_CALENDAR_REQUIRED: 'Handelskalender aansluiten',
+      DAY_SOURCE_ADAPTER_REQUIRED: 'Dagbron aansluiten',
+      AUTOMATIC_COLLECTION_PENDING: 'Automatische verzameling voorbereiden',
+      PUBLICATION_RIGHTS_UNVERIFIED: 'Publicatierechten vaststellen',
+    };
+    table(element('europe-admission'), [
+      'Beurs', 'Geïnventariseerde instrumenten', 'Beoordeelde bedrijven', 'Overlap met actieve registers',
+      'Kalenderjaren', 'Dagverwerking', 'Open aansluitwerk',
+    ], report.europeAdmission.map(row => [
+      row.name, row.inventoriedInstruments, row.reviewedCompanies, row.overlapsWithApproved,
+      row.calendarYears.length ? row.calendarYears[0] + '–' + row.calendarYears.at(-1) : 'Open',
+      row.automaticCollection ? 'Dagelijks' : row.adapter ? 'Bestandsverwerking gereed' : 'In voorbereiding',
+      row.blockers.map(code => labels[code] || code).join(' · '),
+    ]));
+  }
   if (report.previews.length) {
     const previews = element('previews');
     previews.hidden = false;

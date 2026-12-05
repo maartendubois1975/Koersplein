@@ -17,6 +17,7 @@ import { historyCoverage } from './history-coverage.mjs';
 import { marketSources } from './market-definitions.mjs';
 import { publicCandidateReview } from './archive-candidate-session-reviews.mjs';
 import { checkedForwardArchive, forwardArchiveEnabled } from './candidate-forward-archive.mjs';
+import { europeAdmissionReport, candidateCollectionMarkets } from './europe-admission.mjs';
 
 async function json(file) {
   try { return JSON.parse(await fs.readFile(file, 'utf8')); }
@@ -204,7 +205,7 @@ export async function operationsReport({ dataDir = 'data', now = new Date(), com
     }
     const session = latestClosedSession(mic, now);
     let dailyArchive = null;
-    if (catalog && forwardArchiveEnabled(mic, session)) {
+    if (catalog && candidateCollectionMarkets()[mic] && forwardArchiveEnabled(mic, session)) {
       dailyArchive = { session, status: 'MISSING', archiveValidated: false };
       try {
         const record = await json(join(dataDir, '../research/admission/daily', session, mic + '.json'));
@@ -240,7 +241,8 @@ export async function operationsReport({ dataDir = 'data', now = new Date(), com
       operational: blockers.length === 0, admissionBlockers: counts, sourceReview, sourceReviewError, dailyArchive });
   }
   for (const row of ledger ?? []) if (row.recordHash) verifyOpportunity(row);
-  return { schemaVersion: 1, generatedAt: now.toISOString(), commit, buildCheck, markets, previews, forecastSourceRefresh,
+  const europeAdmission = await europeAdmissionReport();
+  return { schemaVersion: 1, generatedAt: now.toISOString(), commit, buildCheck, markets, previews, europeAdmission, forecastSourceRefresh,
     historyRecovery, archiveWriter, retainedHistoryReview, sessionEvidenceReview,
     predictions: ledger && opportunityScoreboard(ledger, Object.keys(companyContracts)),
     predictionRecords: (ledger ?? []).filter(row => row.recordHash && !row.legacyUnverified).map(row => ({

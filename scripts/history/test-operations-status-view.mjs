@@ -27,12 +27,22 @@ for (let attempt = 0; attempt < 100 && !nodes.get('scores')?.children.length; at
 assert(!nodes.get('build').textContent.includes('geen leesbaar'));
 const rows = id => nodes.get(id).children[0].children.find(child => child.tagName === 'tbody').children;
 assert.equal(rows('markets').length, 5);
+assert.equal(rows('europe-admission').length, report.europeAdmission.length);
+assert.equal(report.europeAdmission.length, 26);
+assert.equal(report.europeAdmission.find(row => row.mic === 'XATH').reviewedCompanies, 89);
+assert.equal(report.europeAdmission.filter(row => row.automaticCollection).length, 2);
+
 assert.equal(rows('companies').length, 80);
 assert(nodes.get('market-info').textContent.includes('Unieke complete OHLCV-dagen'));
 assert(nodes.get('market-info').textContent.includes('herpublicatierechten nog niet vastgelegd'));
 assert(nodes.get('previews').textContent.includes(report.previews[0].sourceReview.lastTradeMatches + ' laatste prijzen bevestigd'));
 assert(nodes.get('previews').textContent.includes('Herpublicatierechten niet bewezen'));
 for (const preview of report.previews) {
+  if (preview.mic === 'XATH') {
+    assert.equal(preview.companies, 89);
+    assert.equal(preview.dailyArchive, null);
+    continue;
+  }
   assert.equal(preview.dailyArchive.status, 'REVIEWED');
   assert.equal(preview.dailyArchive.archiveValidated, true);
   assert(nodes.get('previews').textContent.includes('Dagarchief ' + preview.dailyArchive.session));

@@ -55,7 +55,7 @@ export function parseAthensDay(bytes, { mic, date } = {}) {
       : volume > 0 && trades > 0 && low > 0 && high >= open && open >= low && close > 0
         ? 'EXECUTION_REPORTED'
         : 'INCOMPLETE_OR_CONFLICT';
-    byIsin.set(isin, { ticker, isin, mic, date, close: close || null,
+    byIsin.set(isin, { ticker, isin, mic, date, high: high || null, low: low || null, volume, trades, close: close || null,
       open: status === 'EXECUTION_REPORTED' ? open : null, status });
   }
   return { sha256: createHash('sha256').update(bytes).digest('hex'), byIsin };
