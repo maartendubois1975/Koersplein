@@ -29,7 +29,8 @@ const rows = id => nodes.get(id).children[0].children.find(child => child.tagNam
 assert.equal(rows('markets').length, 5);
 assert.equal(rows('recent-sessions').length, 5);
 assert(nodes.get('recent-repairs').textContent.includes('ARTO'));
-assert(nodes.get('recent-repairs').textContent.includes('Dagarchief ontbreekt'));
+assert(!nodes.get('recent-repairs').textContent.includes('Dagarchief ontbreekt'));
+assert(nodes.get('recent-repairs').textContent.includes('Opening nog bewijzen'));
 assert.equal(rows('europe-admission').length, report.europeAdmission.length);
 assert.equal(report.europeAdmission.length, 26);
 assert.equal(report.europeAdmission.find(row => row.mic === 'XATH').reviewedCompanies, 89);
@@ -41,8 +42,8 @@ assert(nodes.get('market-info').textContent.includes('herpublicatierechten nog n
 assert(nodes.get('previews').textContent.includes(report.previews[0].sourceReview.lastTradeMatches + ' laatste prijzen bevestigd'));
 assert(nodes.get('previews').textContent.includes('Herpublicatierechten niet bewezen'));
 for (const preview of report.previews) {
-  if (preview.mic === 'XATH') {
-    assert.equal(preview.companies, 89);
+  if (['XATH','XWBO'].includes(preview.mic)) {
+    assert.equal(preview.companies, preview.mic === 'XATH' ? 89 : 54);
     assert.equal(preview.dailyArchive, null);
     continue;
   }

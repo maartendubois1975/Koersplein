@@ -131,9 +131,20 @@ export function reviewedOpeningReference(reviews, state, market) {
    Math.abs(row.previousUnadjustedClose * row.oldSharesPerNewShare - row.openingReference) <= 1e-10 &&
    row.actionSourceUrl === 'https://www.toosla-bourse.com/informations-financieres/informations-reglementees?ID=ACTUS-0-100453' &&
    row.corroborationUrl === 'https://www.abcbourse.com/cotation/altoop?ocid=a2hs';
- if (!fd && !dated && !auditedProvider && !zone && !exchangeOnly && !split) return null;
+ const adjacent = row.basis === 'OFFICIAL_ADJACENT_SESSION_DISPLAY_REFERENCE' &&
+   ['XAMS','XBRU','XPAR','XDUB','XLIS'].includes(market) && row.priceBasis === 'UNADJUSTED' && row.adjusted === 'N' &&
+   row.sourceRequest?.adjusted === 'N' && row.sourceRequest.startDate <= row.previousSession && row.sourceRequest.endDate >= row.date &&
+   row.quoteIdentityVerified === true && (row.quoteCurrency === row.currency || market === 'XPAR' &&
+     row.quoteCurrency === null && row.currencyBasis === 'EXISTING_APPROVED_PARIS_EUR_DISPLAY') &&
+   row.sourceUrl === state.sourceClose.sourceUrl && row.corroborationUrl === row.sourceUrl &&
+   row.previousReference?.date === row.previousSession && row.previousReference.close === row.openingReference &&
+   row.sessionReference?.date === row.date && row.sessionReference.close === official.close && row.sessionReference.volume === 0 &&
+   [row.sessionReference.open,row.sessionReference.high,row.sessionReference.low].every(value => value === null) &&
+   (validDailyBar(row.previousReference) || row.previousReference.volume === 0 &&
+     [row.previousReference.open,row.previousReference.high,row.previousReference.low].every(value => value === null));
+ if (!fd && !dated && !auditedProvider && !zone && !exchangeOnly && !split && !adjacent) return null;
  return { open: row.openingReference, label: split ? 'Openingsreferentie na aandelensamenvoeging' :
-          exchangeOnly ? 'Vorige officiële slotreferentie als opening' : 'Overgenomen openingsreferentie',
+          exchangeOnly || adjacent ? 'Vorige officiële slotreferentie als opening' : 'Overgenomen openingsreferentie',
           sourceUrl: row.corroborationUrl };
 }
 

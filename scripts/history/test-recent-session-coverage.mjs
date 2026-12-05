@@ -9,7 +9,7 @@ for(const m of report.markets){const r=m.recentSessions;
  assert.equal(new Set(r.repairs.map(row=>row.date+'|'+row.storageKey)).size,r.repairs.length);
 }
 for(const mic of ['XAMS','XBRU'])assert.equal(report.markets.find(m=>m.mic===mic).recentSessions.completeSessions,14);
-for(const mic of ['XLIS','XDUB'])assert.equal(report.markets.find(m=>m.mic===mic).recentSessions.archivedSessions,12);
+for(const mic of ['XLIS','XDUB'])assert.equal(report.markets.find(m=>m.mic===mic).recentSessions.archivedSessions,14);
 const m=report.markets.find(m=>m.mic==='XPAR');
 assert(m.recentSessions.repairs.some(r=>r.symbol==='ARTO'&&r.date==='2026-11-23'&&r.reason==='OPENING_EVIDENCE_REQUIRED'));
 const share={isin:'NL0010273215',symbol:'ASML',name:'ASML',primaryMic:'XAMS'},catalog={mic:'XAMS',shares:[share]};

@@ -54,9 +54,9 @@ for (const market of ['XAMS','XBRU','XPAR','XDUB','XLIS']) {
     if(!gaps)complete[market]++;
   }
 }
-assert.deepEqual(reviewed,{XAMS:3,XBRU:21,XPAR:90,XDUB:0,XLIS:0});
+assert.deepEqual(reviewed,{XAMS:3,XBRU:21,XPAR:90,XDUB:0,XLIS:4});
 assert.deepEqual(missing,{XAMS:0,XBRU:0,XPAR:1,XDUB:1,XLIS:0});
-assert.deepEqual(complete,{XAMS:14,XBRU:14,XPAR:13,XDUB:9,XLIS:10});
+assert.deepEqual(complete,{XAMS:14,XBRU:14,XPAR:13,XDUB:11,XLIS:12});
 
 for(const [id,mic,isin,ticker] of [['amsterdam','XAMS','NL00150000S7','CABKA'],['brussel','XBRU','BE0003519270','COBH'],['paris','XPAR','ES0105910006','MLSJA']]){
  const market=(await read('data/markets.json')).venues.flatMap(v=>v.markets??[]).find(m=>m.mic===mic);
@@ -71,4 +71,4 @@ for(const [id,mic,isin,ticker] of [['amsterdam','XAMS','NL00150000S7','CABKA'],[
  assert.match(row,/overgenomen openingsreferentie/);
  assert.doesNotMatch(row,/<td>—<\/td><td>€[^<]+<\/td><td>—<\/td><td>Koers niet bevestigd/);
 }
-console.log('114 dated display references across three markets; 2 unfilled openings; no traded candles or closing values replaced PASS');
+console.log('118 dated display references in the original window across three markets; 2 unfilled openings; no traded candles or closing values replaced PASS');

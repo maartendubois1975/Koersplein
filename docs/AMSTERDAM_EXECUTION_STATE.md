@@ -3,6 +3,118 @@
 ## Actueel checkpoint — 5 december 2026
 
 
+### Vier dagarchieven herbouwd, 104 open prijsregels opgelost en Wenen gevuld
+
+De vier ontbrekende dagarchieven voor Dublin en Lissabon op **17 en
+18 november 2026** zijn opgebouwd uit reeds bewaarde gegevens. De
+[prijsbasiscontrole](../research/admission/2026-12-05/dublin-lisbon-price-basis-confirmation.json)
+bevestigt alle **83 bestaande handelsregels** tegen de officiële
+ongecorrigeerde Euronext-reeks (`adjusted=N`), met identiteit, valuta,
+bronhash en exact overeenkomende open/hoog/laag/slot/volume. Dit is
+bevestiging van bestaande waarnemingen; er is geen nieuwe prijsreeks
+of nieuwe historische provider toegelaten.
+
+De nieuwe herbruikbare [reconstructieroute](../scripts/history/reconstruct-retained-sessions.mjs)
+controleert elke oorspronkelijke bestandhash en elke koersregel,
+verwerpt onjuiste identiteit/valuta/prijsbasis en tegenstrijdige bronprijzen,
+en gebruikt de bestaande archiefschrijver. De bestaande historie bleef
+byte-identiek: **nul gewijzigde geschiedenisdocumenten**, geen verschoven
+vrijdagwijzers en geen archiefconflicten. Een herhaling bewaart bestaande
+sessies; een veranderde koersregel wordt afgewezen.
+[Uitkomst](../research/admission/2026-12-05/dublin-lisbon-session-reconstruction.json).
+
+De bestaande begrensde intervalcontrole heeft daarna **13 dagen zonder
+handel** bevestigd uit al gearchiveerd officieel bewijs van november.
+De oorspronkelijke waarnemingstijd ligt binnen zeven dagen van de
+doelsessie; de laatste uitgevoerde transactie ligt ervoor en er staat
+geen tegensprekende transactie in de bewaarde reeksen. Oorspronkelijk
+onbevestigde regels blijven als bewijs bewaard. Dit is achteraf verkregen
+zekerheid en mag niet als vooraf bekende modelinformatie worden gebruikt.
+[Uitkomst](../research/admission/2026-12-05/dublin-lisbon-no-trade-reconstruction.json).
+
+**Acht afzonderlijke weergavereferenties** vullen de resterende vier
+Lissabon-regels (MLFMV en MLRZE op 17/18 november) en de vier Parijse
+regels van 3 december (MLGL, MLHA2, MLIME, MLSJA). De nieuwe
+[controlefunctie](../scripts/history/consecutive-display-reference.mjs)
+verlangt de exact voorafgaande open beursdag, een officiële nulvolume-
+slotreferentie zonder OHLC, hetzelfde officiële vorige slot, dezelfde
+ISIN/MIC en gecontroleerde bronidentiteit. Een vorige uitgevoerde
+candle of een vorige nulvolumereferentie is toegestaan. Koersverschillen,
+positief volume op de doeldag en identiteits-/valutafouten worden afgewezen.
+
+Deze acht rijen blijven `SESSION_UNVERIFIED` met `bar:null`; uitsluitend
+de weergave toont **vorige officiële slotreferentie als opening**. De
+openingsreferentie wordt geen uitgevoerde opening, geen handelscandle
+en geen invoer voor nieuwe voorspellingen. Bij de vier nooit verhandelde
+Parijs-noteringen ontbreekt valuta in de quoteheader; dit is expliciet
+vastgelegd als bestaande EUR-weergave van het goedgekeurde Parijs-register,
+niet als nieuw door die header bewezen valuta. Een opgegeven afwijkende
+valuta wordt geweigerd. De browser gebruikt dezelfde validator.
+[Gedateerd bewijs](../research/admission/2026-12-05/consecutive-display-references.json).
+
+Resultaat voor de **laatste 14 gesloten beursdagen (17 november–4 december)**:
+
+| Markt | Dagarchieven | Volledige open/slot- of referentieparen per dag | Open regels |
+| --- | --- | --- | --- |
+| Amsterdam | 14/14 | 14/14 | 0 |
+| Brussel | 14/14 | 14/14 | 0 |
+| Lissabon | 14/14 | 14/14 | 0 |
+| Parijs | 14/14 | 13/14 | 1 |
+| Dublin | 14/14 | 13/14 | 1 |
+
+Er zijn **104 van 106** open prijsregels opgelost. Alleen **Artois op
+23 november** en **Senus op 1 december** missen een uitgevoerde opening
+bij positief volume. Hun officiële slotwaarden blijven beschikbaar.
+Een vorig slot of VWAP wordt daarvoor niet tot een opening omgedoopt.
+De kalender- en koersdekking is geen verklaring van volledige historie
+sinds beursgang, gecontroleerde aanpassingen of voorspellinggeschiktheid.
+
+### Nieuwe bedrijfsselectie Wenen en drie extra beurskalenders
+
+De actuele officiële Wiener Börse-bedrijventabel bevat **781 noteringen**,
+waarvan **60 gereguleerde regels**. De selectie houdt **54 gewone-aandelen-
+kandidaten** over. Fondsen, depository interests, preferente aandelen en
+de twee extra AUSTRIACARD-regels zijn uitgesloten; voor AUSTRIACARD is
+alleen de prime-marketregel behouden als kandidaat. MTF/global/direct-
+markten zijn afzonderlijk uitgesloten van dit gereguleerde marktregister.
+Alle 54 ISIN/tickerparen zijn tegen de officiële instrumentheader getoetst.
+De selectie bevat geen overlap met de vijf actieve registers.
+
+De herhaalbare [parser en selectieregels](../scripts/history/vienna-company-review.mjs)
+zijn beproefd op de bewaarde ruwe bedrijventabel. De
+[54 kandidaten](../research/admission/vienna/candidate-companies.json)
+hebben een eigen cataloguscontract en staan klaar voor de bestaande
+browsercatalogus en bedrijfsdetailroute. Het
+[selectiebewijs](../research/admission/vienna/company-review-2026-12-05.json)
+bewaart de uitgesloten regels en bronhashes. Een issuer-ID is niet
+gefabriceerd: huidige hoofdnotering, uitgevende instelling, operationele
+activiteit en bronrechten moeten nog per kandidaat worden afgerond.
+**Wenen is een catalogusvoorbeeld, geen operationele koersfeed.**
+
+De gedeelde kalenderroute ondersteunt nu ook **Xetra, Wenen en Madrid
+voor 2026 en 2027**. Officiële beurskalenders en jaarafsluitingsberichten
+zijn per jaar aan het register gekoppeld. De verschillen tussen gesloten
+feestdagen en handelsdagen, Madridse halve kerstdagen en de verkorte
+slotdag op 30 december 2026 in Xetra/Wenen zijn getest. De
+verwerkingsgrenzen zijn conservatieve onderzoeksgrenzen: Xetra wacht
+tot na de verlengde retailhandel; definitieve bronpublicatietijden blijven
+bij bronintegratie te toetsen. Geen extra dagelijkse verzameling aangezet.
+De bestaande matrix verzamelt alleen Milaan en Oslo automatisch.
+
+De volledige lokale `npm test` en de gerichte nieuwe regressies slagen.
+De officiële bronadapter bewaart nu ook het werkelijke requestvenster en
+`adjusted`-argument; de referentiecontrole weigert een gecorrigeerd of
+ongeldig request. De volledige GitHub-regressie en exacte livecontrole
+worden bij afronding aangevuld.
+
+Eerste onafhankelijke vervolgstap: voor Artois/Senus uitsluitend een bron
+met een controleerbare eerste uitvoering onderzoeken; voor Wenen de
+54 kandidaten toetsen op issuer/hoofdnotering en een toegestane kosteloze
+dagbron. Dezelfde bronvraag voor Milaan/Oslo blijft in de verstuurde
+Euronext-aanvraag staan. De extra e-mailtoestemming is niet ontvangen.
+
+
+
 ### Parijse slotreferenties hersteld, dagelijkse tapecontrole en recente dekking
 
 De dagcollector verloor voorheen de officiële slotreferentie wanneer de

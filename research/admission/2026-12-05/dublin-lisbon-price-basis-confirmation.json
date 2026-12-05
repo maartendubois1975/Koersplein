@@ -1,0 +1,3052 @@
+{
+  "schemaVersion": 1,
+  "scope": "EXACT_RETAINED_PRICE_BASIS_CONFIRMATION",
+  "reviewedAt": "2026-12-05T06:29:36.714Z",
+  "publicationScope": "EXISTING_RETAINED_OBSERVATIONS_ONLY",
+  "results": [
+    {
+      "market": "XLIS",
+      "isin": "PTSCB0AM0001",
+      "mic": "ENXL",
+      "symbol": "SCB",
+      "name": "Sporting Clube de Braga SAD",
+      "storageKey": "ENXL:PTSCB0AM0001",
+      "currency": "EUR",
+      "file": "data/history/ENXL:PTSCB0AM0001.json",
+      "retainedFileSha256": "a83826126b67f28aaaa2d653d4fe649674ab5e39477da26b911f1ca23802edec",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSCB0AM0001-ENXL",
+      "sourceSha256": "fc5c0235c3c52b28ce960bcaa769720cfdf7b174e5b7a7b6574fd9c563ac6eb0",
+      "retrievedAt": "2026-12-05T06:29:29.598Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSCB0AM0001-ENXL",
+        "sourceSha256": "b41b6879b041e1dc138605e66e447317114000438e6980497af6f1aa454d9a63",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:29.082Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "c04be3e56c0c08799f857d1df92f00eec154280862dddbb2928d2b62f8404585",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 18,
+            "high": 18,
+            "low": 18,
+            "close": 18,
+            "adjustedClose": null,
+            "volume": 10
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 18,
+            "high": 18,
+            "low": 18,
+            "close": 18,
+            "adjustedClose": null,
+            "volume": 10
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00B1WV4493",
+      "mic": "XESM",
+      "symbol": "OIZ",
+      "name": "Origin Enterprises",
+      "storageKey": "XESM:IE00B1WV4493",
+      "currency": "EUR",
+      "file": "data/history/XESM:IE00B1WV4493.json",
+      "retainedFileSha256": "aa97223fa8e4918ac9824b2fe4413d50c53baa91c85e4badcba4820afed45986",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00B1WV4493-XESM",
+      "sourceSha256": "2ab6d97b82ce53a597e6cb13e01607eed66aba0cd7cc5ef5ef312070963d18df",
+      "retrievedAt": "2026-12-05T06:29:28.144Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00B1WV4493-XESM",
+        "sourceSha256": "ce5f4e2cc9c46099111587436250c319a1d3f12960c7775aca5599e56c2145e9",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:27.570Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "a818f1ba53720c769f2e60432c749fa5a1eab377752be3eac0b0344ae4b2b924",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 4.2,
+            "high": 4.39,
+            "low": 4.105,
+            "close": 4.24,
+            "adjustedClose": null,
+            "volume": 243361
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 4.2,
+            "high": 4.39,
+            "low": 4.105,
+            "close": 4.24,
+            "adjustedClose": null,
+            "volume": 243361
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "47b51e88e72fad796e1948a1fab71a81adb895ed04052ced2a7f86e0f0e64b4d",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 4.39,
+            "high": 4.39,
+            "low": 4.16,
+            "close": 4.28,
+            "adjustedClose": null,
+            "volume": 245178
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 4.39,
+            "high": 4.39,
+            "low": 4.16,
+            "close": 4.28,
+            "adjustedClose": null,
+            "volume": 245178
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BD64C665",
+      "mic": "XESM",
+      "symbol": "MIO",
+      "name": "Mincon Group",
+      "storageKey": "XESM:IE00BD64C665",
+      "currency": "EUR",
+      "file": "data/history/XESM:IE00BD64C665.json",
+      "retainedFileSha256": "f9dabda123f54b9120f7a39c6bddf6ddc32e89b3186abfab28016553a49218f1",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
+      "sourceSha256": "cbf88951000ddb431c51bdd4b84f1328718feafbfb9a459e21bb2b53b468d3b0",
+      "retrievedAt": "2026-12-05T06:29:28.050Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BD64C665-XESM",
+        "sourceSha256": "b7ff6265a924e381224ebf4ca75e4739ef48cf7dfb168e73f873ce3d44a82257",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:27.533Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "154f4ed24f075551941911eed55feae4935fdf168314fcd772f099b6aba786d5",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 0.85,
+            "high": 0.865,
+            "low": 0.85,
+            "close": 0.865,
+            "adjustedClose": null,
+            "volume": 40303
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 0.85,
+            "high": 0.865,
+            "low": 0.85,
+            "close": 0.865,
+            "adjustedClose": null,
+            "volume": 40303
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "b437697c820605237ab17c01b291e451876cb551db636fa078b61dd3a1d6263f",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 0.81,
+            "high": 0.9,
+            "low": 0.75,
+            "close": 0.9,
+            "adjustedClose": null,
+            "volume": 196528
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 0.81,
+            "high": 0.9,
+            "low": 0.75,
+            "close": 0.9,
+            "adjustedClose": null,
+            "volume": 196528
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BJ5FQX74",
+      "mic": "XESM",
+      "symbol": "UPR",
+      "name": "Uniphar",
+      "storageKey": "XESM:IE00BJ5FQX74",
+      "currency": "EUR",
+      "file": "data/history/XESM:IE00BJ5FQX74.json",
+      "retainedFileSha256": "795d258f4b18682278249b94e79190546e68acb547c9dfdc1581d955dcb73883",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BJ5FQX74-XESM",
+      "sourceSha256": "69aff34a3ac9a307297377ba90a9b8a5872728051abe5b888d1c734b5dfa4b4d",
+      "retrievedAt": "2026-12-05T06:29:28.579Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BJ5FQX74-XESM",
+        "sourceSha256": "8ef78dfada40d3b101e05574888f3c6306e0918c4ce81d2fe18b2660fb2ac68e",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:28.053Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "be44a3372277ff2616be1e0e27ada00cbaad3dfd84fdb68d3bbbdf7b378281a0",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 4.285,
+            "high": 4.345,
+            "low": 4.26,
+            "close": 4.28,
+            "adjustedClose": null,
+            "volume": 149430
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 4.285,
+            "high": 4.345,
+            "low": 4.26,
+            "close": 4.28,
+            "adjustedClose": null,
+            "volume": 149430
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "e0426e5656ca346c2bc8b6150244df8990e39ce73efaca1343f679c4d9585ee4",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 4.27,
+            "high": 4.305,
+            "low": 4.265,
+            "close": 4.285,
+            "adjustedClose": null,
+            "volume": 78089
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 4.27,
+            "high": 4.305,
+            "low": 4.265,
+            "close": 4.285,
+            "adjustedClose": null,
+            "volume": 78089
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "ES0127797019",
+      "mic": "XLIS",
+      "symbol": "EDPR",
+      "name": "EDP Renováveis",
+      "storageKey": "XLIS:ES0127797019",
+      "currency": "EUR",
+      "file": "data/history/XLIS:ES0127797019.json",
+      "retainedFileSha256": "9b47f2bf0ea75fd68fd792a74f39a51a99ac840caf13d231133e15842d8a6626",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0127797019-XLIS",
+      "sourceSha256": "9cdddc8f3f06045a03eb3da773b3a6616d7c962abf769e70ed3ff0e3ccf7ae15",
+      "retrievedAt": "2026-12-05T06:29:30.989Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/ES0127797019-XLIS",
+        "sourceSha256": "140ad420c2ddaa4a0a70113a1fc268fc80194447a9e529ea502c96fdcb81babe",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:30.574Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "b1dab7fafbd15540f925263bd08de84ae480b167eda8533318cc6464fd2ab8ff",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 13.74,
+            "high": 13.74,
+            "low": 13.47,
+            "close": 13.53,
+            "adjustedClose": null,
+            "volume": 1146024
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 13.74,
+            "high": 13.74,
+            "low": 13.47,
+            "close": 13.53,
+            "adjustedClose": null,
+            "volume": 1146024
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "1c5eedee0c726803fa1d2a26e5320eeeb0056b97a2d8a51cb258b05b7242f8a5",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 13.54,
+            "high": 13.57,
+            "low": 13.23,
+            "close": 13.33,
+            "adjustedClose": null,
+            "volume": 1060194
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 13.54,
+            "high": 13.57,
+            "low": 13.23,
+            "close": 13.33,
+            "adjustedClose": null,
+            "volume": 1060194
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTALT0AE0002",
+      "mic": "XLIS",
+      "symbol": "ALTR",
+      "name": "Altri",
+      "storageKey": "XLIS:PTALT0AE0002",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTALT0AE0002.json",
+      "retainedFileSha256": "ae29747dd67200fbbee9ecbc55de4a0357d85778eb68594df11cbc27a3d1f4bc",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTALT0AE0002-XLIS",
+      "sourceSha256": "666e2676aeb88024f59abc809116a4a62ebba3b9d0b2479739120f8d99f44d6b",
+      "retrievedAt": "2026-12-05T06:29:29.237Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTALT0AE0002-XLIS",
+        "sourceSha256": "b084ba83b0d4f8e8daefbc2a397a3ae20f398bff6a5151b33eb1813503084340",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:28.945Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "782fa4eaf4fce364d89b6a88be8ef8d83f228b4b0e865d77561d17e683c739bb",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 4.255,
+            "high": 4.275,
+            "low": 4.245,
+            "close": 4.245,
+            "adjustedClose": null,
+            "volume": 193017
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 4.255,
+            "high": 4.275,
+            "low": 4.245,
+            "close": 4.245,
+            "adjustedClose": null,
+            "volume": 193017
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "1167a208534c3758350a022d2b2de49537c5199ea1d47019abfdbcfdbad2eb05",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 4.23,
+            "high": 4.26,
+            "low": 4.2,
+            "close": 4.2,
+            "adjustedClose": null,
+            "volume": 236749
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 4.23,
+            "high": 4.26,
+            "low": 4.2,
+            "close": 4.2,
+            "adjustedClose": null,
+            "volume": 236749
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTBCP0AM0015",
+      "mic": "XLIS",
+      "symbol": "BCP",
+      "name": "Banco Comercial Português",
+      "storageKey": "XLIS:PTBCP0AM0015",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTBCP0AM0015.json",
+      "retainedFileSha256": "20e62fb7d053c363f3dce1aa39781863cf370b1b625e9989ae6c857905c06485",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTBCP0AM0015-XLIS",
+      "sourceSha256": "9cbcb74ecb9df5265e7f23e32e4a49228d8fa887e3223e3044ff5bb878f3d86c",
+      "retrievedAt": "2026-12-05T06:29:29.606Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTBCP0AM0015-XLIS",
+        "sourceSha256": "72b4426f8feafde5b166672189efacbd18c8d86c3c9bc1f3d86e750f0ca8e542",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:28.920Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "61df144033387a94d326731514efdb1e0916b8f381263908a56795c0d69d5508",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 1.133,
+            "high": 1.1465,
+            "low": 1.1235,
+            "close": 1.1285,
+            "adjustedClose": null,
+            "volume": 28044233
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 1.133,
+            "high": 1.1465,
+            "low": 1.1235,
+            "close": 1.1285,
+            "adjustedClose": null,
+            "volume": 28044233
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "4e9a9cf9685d4b5e5ee97c4240c40cd59da0596b946cb55416b7c5c633e4b2d7",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 1.1325,
+            "high": 1.1325,
+            "low": 1.099,
+            "close": 1.0995,
+            "adjustedClose": null,
+            "volume": 33590265
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 1.1325,
+            "high": 1.1325,
+            "low": 1.099,
+            "close": 1.0995,
+            "adjustedClose": null,
+            "volume": 33590265
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTCOR0AE0006",
+      "mic": "XLIS",
+      "symbol": "COR",
+      "name": "Corticeira Amorim",
+      "storageKey": "XLIS:PTCOR0AE0006",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTCOR0AE0006.json",
+      "retainedFileSha256": "e900d53f1fe607a368ce03cebdbbc28a7fcba2ee15ba1af88a93ae3eb93c8114",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTCOR0AE0006-XLIS",
+      "sourceSha256": "551bcf535c62aada36412a7a902e5cd94fa279256b854fe02fa6b3fee469bf33",
+      "retrievedAt": "2026-12-05T06:29:30.013Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTCOR0AE0006-XLIS",
+        "sourceSha256": "f6c2e0f10c674492eaefed7d1e572a723c478bcc188f506c03889fccc69de81c",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:29.707Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "18d7be25ff0722ab6006103370345358f6676e13b3403337f2a063aae3b36371",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 6.66,
+            "high": 6.7,
+            "low": 6.61,
+            "close": 6.66,
+            "adjustedClose": null,
+            "volume": 87592
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 6.66,
+            "high": 6.7,
+            "low": 6.61,
+            "close": 6.66,
+            "adjustedClose": null,
+            "volume": 87592
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "f7d04a0d4ef455cf794e7ed508205989b8eb6a2a5d597231d27651409075c6bc",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 6.62,
+            "high": 6.7,
+            "low": 6.61,
+            "close": 6.64,
+            "adjustedClose": null,
+            "volume": 81952
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 6.62,
+            "high": 6.7,
+            "low": 6.61,
+            "close": 6.64,
+            "adjustedClose": null,
+            "volume": 81952
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTCTT0AM0001",
+      "mic": "XLIS",
+      "symbol": "CTT",
+      "name": "CTT Correios de Portugal",
+      "storageKey": "XLIS:PTCTT0AM0001",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTCTT0AM0001.json",
+      "retainedFileSha256": "ebf53863544331d5a1339ad7bcdc6c8b468a62df9dde2c01bfae7020850a33ad",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTCTT0AM0001-XLIS",
+      "sourceSha256": "de58a17661b44122238c362d5f0ee29725efc81b7e2644058a3e1ca52be424c5",
+      "retrievedAt": "2026-12-05T06:29:30.325Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTCTT0AM0001-XLIS",
+        "sourceSha256": "c682c71902d1ab0445aff85806cf40cc29484b2ea72a1b85292c323ebf2769b4",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:30.058Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "1e2a9c9d8364356f2918e6a960946d805279a23626cdf033b6136885fc4274ef",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 4.808,
+            "high": 4.932,
+            "low": 4.792,
+            "close": 4.802,
+            "adjustedClose": null,
+            "volume": 1264040
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 4.808,
+            "high": 4.932,
+            "low": 4.792,
+            "close": 4.802,
+            "adjustedClose": null,
+            "volume": 1264040
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "f6144e417edd4083fff9eb1d6465a6b6ec287f04307d296e285b7bb06e13cadf",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 4.85,
+            "high": 4.85,
+            "low": 4.69,
+            "close": 4.698,
+            "adjustedClose": null,
+            "volume": 608322
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 4.85,
+            "high": 4.85,
+            "low": 4.69,
+            "close": 4.698,
+            "adjustedClose": null,
+            "volume": 608322
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTEDP0AM0009",
+      "mic": "XLIS",
+      "symbol": "EDP",
+      "name": "EDP",
+      "storageKey": "XLIS:PTEDP0AM0009",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTEDP0AM0009.json",
+      "retainedFileSha256": "b6746dcde79ddd807f3729fbb107ec3f0ada35f0e74a3b2462e1843cb9cbeca8",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTEDP0AM0009-XLIS",
+      "sourceSha256": "49949ab62e30693d940e789d1b5fa568cbc4b5bf16d6e76825d827cad512221b",
+      "retrievedAt": "2026-12-05T06:29:30.465Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTEDP0AM0009-XLIS",
+        "sourceSha256": "0c326f947339a073e22bcb7120b2c958220ce375adf8975d4f0869c7b18a5dcf",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:30.197Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "f069234fefcbd97947b763648083aaea6a5b204db9499417e41364b24f2688cd",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 5.056,
+            "high": 5.062,
+            "low": 4.928,
+            "close": 4.957,
+            "adjustedClose": null,
+            "volume": 9398242
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 5.056,
+            "high": 5.062,
+            "low": 4.928,
+            "close": 4.957,
+            "adjustedClose": null,
+            "volume": 9398242
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "19288c7f88070b6499dea6477481e3c4b82a5d3c631dd46b84db380997959716",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 4.941,
+            "high": 4.964,
+            "low": 4.897,
+            "close": 4.923,
+            "adjustedClose": null,
+            "volume": 5941012
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 4.941,
+            "high": 4.964,
+            "low": 4.897,
+            "close": 4.923,
+            "adjustedClose": null,
+            "volume": 5941012
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTFCP0AM0008",
+      "mic": "XLIS",
+      "symbol": "FCP",
+      "name": "Futebol Clube do Porto SAD",
+      "storageKey": "XLIS:PTFCP0AM0008",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTFCP0AM0008.json",
+      "retainedFileSha256": "115fe9d0d343e6a21a77b406138e597b815bc56d25e8b5060912a60c83133fcc",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTFCP0AM0008-XLIS",
+      "sourceSha256": "7f3a665581cc1921441ac3b30b5023fe0aab235fb31df58ca6c2d026aa23e1a0",
+      "retrievedAt": "2026-12-05T06:29:31.644Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTFCP0AM0008-XLIS",
+        "sourceSha256": "12da28c85f32e7b289e78352c59b10058756cf31ac17b180fbfa68c4b61dc6e4",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:31.033Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "d7be529ebe067f020e3ae70ea3b5dbb6ae8745520144fd1e20ba2faf42c0375b",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 2.6,
+            "high": 2.6,
+            "low": 2.58,
+            "close": 2.58,
+            "adjustedClose": null,
+            "volume": 2240
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 2.6,
+            "high": 2.6,
+            "low": 2.58,
+            "close": 2.58,
+            "adjustedClose": null,
+            "volume": 2240
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "69378d51dfe40ac2f3f033448eb64f20c11105971c38d69c0e2c4501a7c1a494",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 2.6,
+            "high": 2.6,
+            "low": 2.6,
+            "close": 2.6,
+            "adjustedClose": null,
+            "volume": 240
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 2.6,
+            "high": 2.6,
+            "low": 2.6,
+            "close": 2.6,
+            "adjustedClose": null,
+            "volume": 240
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTFRV0AE0004",
+      "mic": "XLIS",
+      "symbol": "RAM",
+      "name": "Ramada Investimentos",
+      "storageKey": "XLIS:PTFRV0AE0004",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTFRV0AE0004.json",
+      "retainedFileSha256": "ba3145486905102f125056e1e452e64c6cccc19fbe45bd45100a5c4e96e39147",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTFRV0AE0004-XLIS",
+      "sourceSha256": "924ec05a799de74ead454ae2d5a8c0044085fb9206c7cfe4b76466eba63fdea6",
+      "retrievedAt": "2026-12-05T06:29:34.545Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTFRV0AE0004-XLIS",
+        "sourceSha256": "682e029ac82959b255ae67e7a3851782d1646760413df6c9aa0c604a56899fb7",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:34.245Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "d5fdc825b5b672833ce5f0ffc7de3a8cf8342472e4db7867055cb987c6820216",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 6.72,
+            "high": 6.72,
+            "low": 6.64,
+            "close": 6.64,
+            "adjustedClose": null,
+            "volume": 399
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 6.72,
+            "high": 6.72,
+            "low": 6.64,
+            "close": 6.64,
+            "adjustedClose": null,
+            "volume": 399
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "d45cfb08717d7673ae152343c165dad3a9814878321892c42bdab4c6e8a71230",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 6.6,
+            "high": 6.6,
+            "low": 6.56,
+            "close": 6.56,
+            "adjustedClose": null,
+            "volume": 1545
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 6.6,
+            "high": 6.6,
+            "low": 6.56,
+            "close": 6.56,
+            "adjustedClose": null,
+            "volume": 1545
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTGAL0AM0009",
+      "mic": "XLIS",
+      "symbol": "GALP",
+      "name": "Galp Energia",
+      "storageKey": "XLIS:PTGAL0AM0009",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTGAL0AM0009.json",
+      "retainedFileSha256": "b1129c08218a1dba9b71a8d29b263db7a6fbf4e4073316dd5aa8342a0fb88868",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTGAL0AM0009-XLIS",
+      "sourceSha256": "2447d9ed2e17d3fc98ae51d1da80f74912cb40a1cefb9d5284555c9a33986884",
+      "retrievedAt": "2026-12-05T06:29:32.107Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTGAL0AM0009-XLIS",
+        "sourceSha256": "8c1e629747ed3b98783eae34abe19868471ecea5d28928a91026acd9a2e47813",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:31.401Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "09bb495ab7ea16516d3f9288ea418f67e125bffabf6cdfed6d9788fe8a10df85",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 19.245,
+            "high": 19.44,
+            "low": 19.14,
+            "close": 19.235,
+            "adjustedClose": null,
+            "volume": 1289926
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 19.245,
+            "high": 19.44,
+            "low": 19.14,
+            "close": 19.235,
+            "adjustedClose": null,
+            "volume": 1289926
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "1ac8bfc437d2978cdeaf492d35d6fde1e9a33a674bf118ea2e00823fdc5915ae",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 19.385,
+            "high": 19.385,
+            "low": 18.825,
+            "close": 18.84,
+            "adjustedClose": null,
+            "volume": 1771582
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 19.385,
+            "high": 19.385,
+            "low": 18.825,
+            "close": 18.84,
+            "adjustedClose": null,
+            "volume": 1771582
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTIBS0AM0008",
+      "mic": "XLIS",
+      "symbol": "IBS",
+      "name": "Ibersol",
+      "storageKey": "XLIS:PTIBS0AM0008",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTIBS0AM0008.json",
+      "retainedFileSha256": "613933653b966b23132a67e0aaf3a9d89046636eef700f4217d1db1bbd41c19a",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTIBS0AM0008-XLIS",
+      "sourceSha256": "edcb6e4effe728078864129d57b36f1bb77330e8a4c043c9646b75beeb31a2a5",
+      "retrievedAt": "2026-12-05T06:29:32.444Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTIBS0AM0008-XLIS",
+        "sourceSha256": "7a61b6ea76771bde1afd15886b2c700dc3c4c8f20b26ded0427bbbf83178bfb7",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:32.065Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "32af3629930eaff6a06c8ec8f6d54641c456ead096cd1ebd76b196b45fb47ad5",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 10.26,
+            "high": 10.66,
+            "low": 10.26,
+            "close": 10.48,
+            "adjustedClose": null,
+            "volume": 2538
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 10.26,
+            "high": 10.66,
+            "low": 10.26,
+            "close": 10.48,
+            "adjustedClose": null,
+            "volume": 2538
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "21566a6ef6b98ff0bdea596a4ccdb369fd77277a4f103daec70bac24d94814a4",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 10.68,
+            "high": 10.7,
+            "low": 10.28,
+            "close": 10.28,
+            "adjustedClose": null,
+            "volume": 4919
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 10.68,
+            "high": 10.7,
+            "low": 10.28,
+            "close": 10.28,
+            "adjustedClose": null,
+            "volume": 4919
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTIPR0AM0000",
+      "mic": "XLIS",
+      "symbol": "IPR",
+      "name": "Impresa",
+      "storageKey": "XLIS:PTIPR0AM0000",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTIPR0AM0000.json",
+      "retainedFileSha256": "0c33650f863de2f772c3aee6ffef599133fb023f10eb1ad9a94ceb4dd3605104",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTIPR0AM0000-XLIS",
+      "sourceSha256": "2128e2d6ddd859cdc7572ecdab9eb1a9901f45ad1a84d9b657f7a810a21c8a12",
+      "retrievedAt": "2026-12-05T06:29:33.062Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTIPR0AM0000-XLIS",
+        "sourceSha256": "41f314aa90a2c4093b7af120a13ef44f6301304293caf852027f4c104bf91e31",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:32.564Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "1f178533efdd6cbfe2b8329f498f6ffdb48caca5483a845f8e38fdbfbf6bf396",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 0.1904,
+            "high": 0.192,
+            "low": 0.1904,
+            "close": 0.1912,
+            "adjustedClose": null,
+            "volume": 41009
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 0.1904,
+            "high": 0.192,
+            "low": 0.1904,
+            "close": 0.1912,
+            "adjustedClose": null,
+            "volume": 41009
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "3e494b18e2340bb6e0c9bb273a0fe06d16f04fa3b8716d8da027b326fa41cf01",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 0.1904,
+            "high": 0.1928,
+            "low": 0.1884,
+            "close": 0.1928,
+            "adjustedClose": null,
+            "volume": 45480
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 0.1904,
+            "high": 0.1928,
+            "low": 0.1884,
+            "close": 0.1928,
+            "adjustedClose": null,
+            "volume": 45480
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTJMT0AE0001",
+      "mic": "XLIS",
+      "symbol": "JMT",
+      "name": "Jerónimo Martins",
+      "storageKey": "XLIS:PTJMT0AE0001",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTJMT0AE0001.json",
+      "retainedFileSha256": "bac454b0d559214341a57ffd0cb1e58a22dc4e5c78bbeffe25e7368c989c94bb",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTJMT0AE0001-XLIS",
+      "sourceSha256": "8b82ff8ef1efb543b743ae7e659dee3aca4b5a217dfd95e45a67270df170c0f9",
+      "retrievedAt": "2026-12-05T06:29:32.963Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTJMT0AE0001-XLIS",
+        "sourceSha256": "ca514bcf1e110ab01e0411cc8a2468183aa103c163b5f00bb170fb1775ee5728",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:32.696Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "cadc111e0151ad319bda3da776f67114ddfa08a8cc02fee16e8e710d36444ede",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 19.88,
+            "high": 20.1,
+            "low": 19.4,
+            "close": 19.4,
+            "adjustedClose": null,
+            "volume": 1118427
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 19.88,
+            "high": 20.1,
+            "low": 19.4,
+            "close": 19.4,
+            "adjustedClose": null,
+            "volume": 1118427
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "1c4d09ff159baa8656a2de80b4b41e340792f1ed2db5f5986adba4829c2d5586",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 19.48,
+            "high": 19.53,
+            "low": 19.37,
+            "close": 19.37,
+            "adjustedClose": null,
+            "volume": 420821
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 19.48,
+            "high": 19.53,
+            "low": 19.37,
+            "close": 19.37,
+            "adjustedClose": null,
+            "volume": 420821
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTMEN0AE0005",
+      "mic": "XLIS",
+      "symbol": "EGL",
+      "name": "Mota-Engil",
+      "storageKey": "XLIS:PTMEN0AE0005",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTMEN0AE0005.json",
+      "retainedFileSha256": "62621ad12aa78390e87d88be2d77d13e8a0c943e303f436799ec99f151206fb2",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTMEN0AE0005-XLIS",
+      "sourceSha256": "a39cc98b4b454db2c0c812247fc266beeee01d6686827af07661659e20c8be87",
+      "retrievedAt": "2026-12-05T06:29:31.266Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTMEN0AE0005-XLIS",
+        "sourceSha256": "9b7fe8aeee7e5705b4f9d0f99812d619003eea27d912083bbb31512b0cbc639e",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:30.772Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "a6f42ee20f8401dd0593505a2b6b9b50603486809ac153a9b0dc9fc0c3db5e3c",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 4.97,
+            "high": 5.07,
+            "low": 4.872,
+            "close": 4.922,
+            "adjustedClose": null,
+            "volume": 2040810
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 4.97,
+            "high": 5.07,
+            "low": 4.872,
+            "close": 4.922,
+            "adjustedClose": null,
+            "volume": 2040810
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "90ae5ab400c322c31996616f10d4a5938e212df6feeb91dcd7c265e1758e8489",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 4.95,
+            "high": 5.075,
+            "low": 4.772,
+            "close": 4.804,
+            "adjustedClose": null,
+            "volume": 2745563
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 4.95,
+            "high": 5.075,
+            "low": 4.772,
+            "close": 4.804,
+            "adjustedClose": null,
+            "volume": 2745563
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTMFR0AM0003",
+      "mic": "XLIS",
+      "symbol": "MAR",
+      "name": "Martifer",
+      "storageKey": "XLIS:PTMFR0AM0003",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTMFR0AM0003.json",
+      "retainedFileSha256": "d2777c33bc72ab9a6436fdae18b5b45fa6fd157dc5e4f881daafa3cb7883bf2c",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTMFR0AM0003-XLIS",
+      "sourceSha256": "5cd9ad42945d371ba4dc44e07ed018c3e1db99e2bd856feb2e584617d381e7cc",
+      "retrievedAt": "2026-12-05T06:29:33.231Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTMFR0AM0003-XLIS",
+        "sourceSha256": "b07c82c3f3de88bcb0ae9ad75ffb3d60ab3a6daba70b95b6279c2b83c87dceaf",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:32.950Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "734160f6dd6015f9aca4de76a4ba6a238540ac48b773e8caf7c090d9c9d247d3",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 2.28,
+            "high": 2.28,
+            "low": 2.25,
+            "close": 2.25,
+            "adjustedClose": null,
+            "volume": 76
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 2.28,
+            "high": 2.28,
+            "low": 2.25,
+            "close": 2.25,
+            "adjustedClose": null,
+            "volume": 76
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "54c2d6417c935332842c068aed040d74e2c9dbd730922faf1506935d9aa1f29c",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 2.28,
+            "high": 2.29,
+            "low": 2.26,
+            "close": 2.26,
+            "adjustedClose": null,
+            "volume": 2089
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 2.28,
+            "high": 2.29,
+            "low": 2.26,
+            "close": 2.26,
+            "adjustedClose": null,
+            "volume": 2089
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTNBA0AM0006",
+      "mic": "XLIS",
+      "symbol": "NBA",
+      "name": "Novabase",
+      "storageKey": "XLIS:PTNBA0AM0006",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTNBA0AM0006.json",
+      "retainedFileSha256": "b37fda02f39f1fc5b1062f03e37db596e63c7da02739435a49e5498eaac5a049",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTNBA0AM0006-XLIS",
+      "sourceSha256": "b9b492390e614bbaea4d456371683b34829558e686028138bd6ea97f4e8e5d95",
+      "retrievedAt": "2026-12-05T06:29:33.906Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTNBA0AM0006-XLIS",
+        "sourceSha256": "16fa4fd35c56ff5a67974297287c2e8bf6cc4e250af980c409a13d38e6c17109",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:33.401Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "c0af7d769e4bc12497a335ada7318b6ba2a84cc048d783543c5b9cd563ecf116",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 7.16,
+            "high": 7.22,
+            "low": 7.16,
+            "close": 7.18,
+            "adjustedClose": null,
+            "volume": 1289
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 7.16,
+            "high": 7.22,
+            "low": 7.16,
+            "close": 7.18,
+            "adjustedClose": null,
+            "volume": 1289
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "1584678e7a6c55fdd0513a75466c62b76e5f758ecda9d91e9899dff9e3b5beaf",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 7.2,
+            "high": 7.2,
+            "low": 7.12,
+            "close": 7.12,
+            "adjustedClose": null,
+            "volume": 526
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 7.2,
+            "high": 7.2,
+            "low": 7.12,
+            "close": 7.12,
+            "adjustedClose": null,
+            "volume": 526
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTPAD0AM0007",
+      "mic": "XLIS",
+      "symbol": "GLINT",
+      "name": "Glintt Global",
+      "storageKey": "XLIS:PTPAD0AM0007",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTPAD0AM0007.json",
+      "retainedFileSha256": "4be977c0a940a93d25b1ed89e593a6a18553c13d40e348a93ce3bf12a954205f",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTPAD0AM0007-XLIS",
+      "sourceSha256": "4d679758ee4537c966cf336be1aba675f866120aa39ef4fb82c8173c0e4c676a",
+      "retrievedAt": "2026-12-05T06:29:32.211Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTPAD0AM0007-XLIS",
+        "sourceSha256": "f7893a97ea5eb04c8b935b0cf6b1c7a9c8bc3f18b1d5bb4d7d938d80bb7ed75c",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:31.753Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "130e790f47d81503c53550e37d062cd94030315ba0084913432e193212391dd9",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 1.195,
+            "high": 1.195,
+            "low": 1.185,
+            "close": 1.185,
+            "adjustedClose": null,
+            "volume": 17788
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 1.195,
+            "high": 1.195,
+            "low": 1.185,
+            "close": 1.185,
+            "adjustedClose": null,
+            "volume": 17788
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "82f128773d3904ee32afc2eff4bef97544e6af134945ba59941613314b5caaf6",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 1.185,
+            "high": 1.185,
+            "low": 1.185,
+            "close": 1.185,
+            "adjustedClose": null,
+            "volume": 39
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 1.185,
+            "high": 1.185,
+            "low": 1.185,
+            "close": 1.185,
+            "adjustedClose": null,
+            "volume": 39
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTPTI0AM0006",
+      "mic": "XLIS",
+      "symbol": "NVG",
+      "name": "The Navigator Company",
+      "storageKey": "XLIS:PTPTI0AM0006",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTPTI0AM0006.json",
+      "retainedFileSha256": "dd11c6d52a0b5f8d99eb6e4fcb32d891d0d03f99ba4b8c77939929aac305b3a5",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTPTI0AM0006-XLIS",
+      "sourceSha256": "b7b8a28012012b2fad158c7fe5b98778bfbc71374a1766ebbe308875cff30376",
+      "retrievedAt": "2026-12-05T06:29:34.072Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTPTI0AM0006-XLIS",
+        "sourceSha256": "4669827a1eefba2da9a08dcf7fcfa76c2cf0aa8b456e92d5ced0c691a0a10562",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:33.742Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "b7944a3ca1b35868e92f7734bc2609df474f1ae003a36bcd437d4867127f65e6",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 3.05,
+            "high": 3.056,
+            "low": 3.032,
+            "close": 3.036,
+            "adjustedClose": null,
+            "volume": 498328
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 3.05,
+            "high": 3.056,
+            "low": 3.032,
+            "close": 3.036,
+            "adjustedClose": null,
+            "volume": 498328
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "4377717c4ec31ed22a29eaee0fef2459e29ea54025716bc1f9095de1d7f374ba",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 3.03,
+            "high": 3.034,
+            "low": 3,
+            "close": 3,
+            "adjustedClose": null,
+            "volume": 569225
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 3.03,
+            "high": 3.034,
+            "low": 3,
+            "close": 3,
+            "adjustedClose": null,
+            "volume": 569225
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTREL0AM0008",
+      "mic": "XLIS",
+      "symbol": "RENE",
+      "name": "REN",
+      "storageKey": "XLIS:PTREL0AM0008",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTREL0AM0008.json",
+      "retainedFileSha256": "0794a5f943d130fcff7a4717b2818f9978b8627ff1b156d23a9d5e6bb5a995a2",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTREL0AM0008-XLIS",
+      "sourceSha256": "5bd674704b3a0a750bd88d28fbace1c2f5cf95c4fe9ed0425734bf9e64f2e453",
+      "retrievedAt": "2026-12-05T06:29:34.692Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTREL0AM0008-XLIS",
+        "sourceSha256": "fc6f70d2853c60489d8c7a86b1f4125bb90fa844948d33f7baff6501ac4fa352",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:34.374Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "83e898f99216bcf699b00edd0f1723f186deab669cf3431ad79e39cad62a1f26",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 3.765,
+            "high": 3.81,
+            "low": 3.75,
+            "close": 3.81,
+            "adjustedClose": null,
+            "volume": 1127935
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 3.765,
+            "high": 3.81,
+            "low": 3.75,
+            "close": 3.81,
+            "adjustedClose": null,
+            "volume": 1127935
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "23ec2f2d2ea43014914c2e97f312306cb1163c016868aabbcc1d6953f4e7d594",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 3.81,
+            "high": 3.93,
+            "low": 3.8,
+            "close": 3.93,
+            "adjustedClose": null,
+            "volume": 1707943
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 3.81,
+            "high": 3.93,
+            "low": 3.8,
+            "close": 3.93,
+            "adjustedClose": null,
+            "volume": 1707943
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTSCP0AM0001",
+      "mic": "XLIS",
+      "symbol": "SCP",
+      "name": "Sporting Clube de Portugal SAD",
+      "storageKey": "XLIS:PTSCP0AM0001",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTSCP0AM0001.json",
+      "retainedFileSha256": "add807ba71ad89e868b26326605887a9bc95982dd6b96e5fb18e1c7515cea5e2",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSCP0AM0001-XLIS",
+      "sourceSha256": "2d65f4843f30c7614676900b419e3566363740036cdb1bb89cfbb637c7e03537",
+      "retrievedAt": "2026-12-05T06:29:34.884Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSCP0AM0001-XLIS",
+        "sourceSha256": "79ee84b648013ee803876870d1fbc3ba7887d13e5a0b54f929fb7fbad45e6bd8",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:34.638Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "613c3bcd64872204c5b67adb123832694790d86bbbcb9c613afc625584c0b2e1",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 0.98,
+            "high": 0.98,
+            "low": 0.98,
+            "close": 0.98,
+            "adjustedClose": null,
+            "volume": 49
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 0.98,
+            "high": 0.98,
+            "low": 0.98,
+            "close": 0.98,
+            "adjustedClose": null,
+            "volume": 49
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "297b44c43d8fb64a30a1d97c11254a7be8a44b9d708432a83c29943396fd29cf",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 0.92,
+            "high": 0.92,
+            "low": 0.92,
+            "close": 0.92,
+            "adjustedClose": null,
+            "volume": 312
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 0.92,
+            "high": 0.92,
+            "low": 0.92,
+            "close": 0.92,
+            "adjustedClose": null,
+            "volume": 312
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTSCT0AP0018",
+      "mic": "XLIS",
+      "symbol": "SCT",
+      "name": "Toyota Caetano Portugal",
+      "storageKey": "XLIS:PTSCT0AP0018",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTSCT0AP0018.json",
+      "retainedFileSha256": "4e74172a3bbbb82de5e5f819f0ddcd56d4fd0b577f44a3554d3aed9cb0e8bfa1",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSCT0AP0018-XLIS",
+      "sourceSha256": "c45d6187f352ff89d7bc393720a9e4563b8a515db5575c23881b38f9bae5666f",
+      "retrievedAt": "2026-12-05T06:29:35.801Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSCT0AP0018-XLIS",
+        "sourceSha256": "5538a51cb800629a8a6168dde3e242a521e86139014481066d8cad64d25970b1",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:35.117Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "db8f2999ba5af662d81a9bfecce5f72694275c114b375fe1929affc840837b4b",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 7.3,
+            "high": 7.3,
+            "low": 7.3,
+            "close": 7.3,
+            "adjustedClose": null,
+            "volume": 2
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 7.3,
+            "high": 7.3,
+            "low": 7.3,
+            "close": 7.3,
+            "adjustedClose": null,
+            "volume": 2
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "4038e7971123036915f4451fe118c971adc578401dfe2ff44d55bc1d46067707",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 6.7,
+            "high": 6.7,
+            "low": 6.7,
+            "close": 6.7,
+            "adjustedClose": null,
+            "volume": 380
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 6.7,
+            "high": 6.7,
+            "low": 6.7,
+            "close": 6.7,
+            "adjustedClose": null,
+            "volume": 380
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTSEM0AM0004",
+      "mic": "XLIS",
+      "symbol": "SEM",
+      "name": "Semapa",
+      "storageKey": "XLIS:PTSEM0AM0004",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTSEM0AM0004.json",
+      "retainedFileSha256": "782fbe8729a55b617acf90467fa19f2c5b8cd2b25c22935905daa54b69b8669e",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSEM0AM0004-XLIS",
+      "sourceSha256": "2d3518f0f0c89339add7fa03bfa8d4934493230b979492e890647b8f7cdfa440",
+      "retrievedAt": "2026-12-05T06:29:35.758Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSEM0AM0004-XLIS",
+        "sourceSha256": "d5e5664d63714bc52d169aefd1c2193c697f1ab238c56f7647778d3a863d512d",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:35.253Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "644b7f06b778712c3c75575228bad549f416ef6daca9c3196177d2ee0195fa2f",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 19.76,
+            "high": 19.88,
+            "low": 19.66,
+            "close": 19.88,
+            "adjustedClose": null,
+            "volume": 22037
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 19.76,
+            "high": 19.88,
+            "low": 19.66,
+            "close": 19.88,
+            "adjustedClose": null,
+            "volume": 22037
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "61bb1d1796e5ec994d9ca9aad52b946b34bbbc7b231aba9960353295647dc032",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 19.88,
+            "high": 20,
+            "low": 19.54,
+            "close": 19.58,
+            "adjustedClose": null,
+            "volume": 15937
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 19.88,
+            "high": 20,
+            "low": 19.54,
+            "close": 19.58,
+            "adjustedClose": null,
+            "volume": 15937
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTSLB0AM0010",
+      "mic": "XLIS",
+      "symbol": "SLBEN",
+      "name": "Sport Lisboa e Benfica SAD",
+      "storageKey": "XLIS:PTSLB0AM0010",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTSLB0AM0010.json",
+      "retainedFileSha256": "295e7bee9e0c73e103832988439cee73a1425d4fd85042b9d7071cac3e139921",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSLB0AM0010-XLIS",
+      "sourceSha256": "b9f4b069ebcee35115c2cfe8f9686c4b51f2ade7f473e20d52f7fb7dbe7542bd",
+      "retrievedAt": "2026-12-05T06:29:35.759Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSLB0AM0010-XLIS",
+        "sourceSha256": "4239b7befa7a908bb8efca1ed27c350c8f8bffaac975e865c19ba5725af25a70",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:35.329Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "755eead5a9db22007adc2e7c47b76c6a1dba5d6c0a998234273e2dc93cc654c9",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 6.2,
+            "high": 6.38,
+            "low": 6.1,
+            "close": 6.38,
+            "adjustedClose": null,
+            "volume": 2471
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 6.2,
+            "high": 6.38,
+            "low": 6.1,
+            "close": 6.38,
+            "adjustedClose": null,
+            "volume": 2471
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "032753e5e26fc9f0eb123ae19862c600de5a6329c65aff4c46134ea627a95fcc",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 6.34,
+            "high": 6.34,
+            "low": 6.06,
+            "close": 6.16,
+            "adjustedClose": null,
+            "volume": 5906
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 6.34,
+            "high": 6.34,
+            "low": 6.06,
+            "close": 6.16,
+            "adjustedClose": null,
+            "volume": 5906
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTSNC0AM0006",
+      "mic": "XLIS",
+      "symbol": "SNC",
+      "name": "Sonaecom",
+      "storageKey": "XLIS:PTSNC0AM0006",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTSNC0AM0006.json",
+      "retainedFileSha256": "0084c2b931395458534a01d0266aeb1e0c2867a8dcd494ccba7d1e1667bc12cc",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSNC0AM0006-XLIS",
+      "sourceSha256": "9ad8cd1cf4cdefa566bde4b5af9d2b2c42deb2de3b3f0e41646a0a766fb148c5",
+      "retrievedAt": "2026-12-05T06:29:36.693Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSNC0AM0006-XLIS",
+        "sourceSha256": "430309fae1743f795178d99da7bac94cc3e1a69672075193be477710dfac846f",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:36.323Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "96b19400d5d9bfb1f8f2f9d8c6bd6aaf627290804b49415ebaa9d924c97492b3",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 2.9,
+            "high": 2.9,
+            "low": 2.9,
+            "close": 2.9,
+            "adjustedClose": null,
+            "volume": 560
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 2.9,
+            "high": 2.9,
+            "low": 2.9,
+            "close": 2.9,
+            "adjustedClose": null,
+            "volume": 560
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "40bbb47f87084ac090f746601c8e77dbc1a3763a4f0d90900b3e3db47f77295e",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 2.9,
+            "high": 2.9,
+            "low": 2.9,
+            "close": 2.9,
+            "adjustedClose": null,
+            "volume": 1639
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 2.9,
+            "high": 2.9,
+            "low": 2.9,
+            "close": 2.9,
+            "adjustedClose": null,
+            "volume": 1639
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTSON0AM0001",
+      "mic": "XLIS",
+      "symbol": "SON",
+      "name": "Sonae",
+      "storageKey": "XLIS:PTSON0AM0001",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTSON0AM0001.json",
+      "retainedFileSha256": "59b5e971cb4fb2737017284b9cac09cb82ff04446d0b196dc603049a64996f4f",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSON0AM0001-XLIS",
+      "sourceSha256": "e2601ac00f73f31961c3487b5d509dfb1d3e7b4a6713b1361a8a4b5a6a0aacad",
+      "retrievedAt": "2026-12-05T06:29:36.713Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSON0AM0001-XLIS",
+        "sourceSha256": "1e8c53509a94ca4548344e9b81325e1997d77d491b88bd6463aefe83292cf569",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:36.229Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "f0e7647058bcf4ced02e3e129c95be3f45adb93f40f1d41de166a9bc49a07ecc",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 2.32,
+            "high": 2.35,
+            "low": 2.31,
+            "close": 2.32,
+            "adjustedClose": null,
+            "volume": 1245822
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 2.32,
+            "high": 2.35,
+            "low": 2.31,
+            "close": 2.32,
+            "adjustedClose": null,
+            "volume": 1245822
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "c6baf7bd2fddf1d08120cef78ff78e83366639f602cbbf4e38f35594a9b89023",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 2.315,
+            "high": 2.33,
+            "low": 2.295,
+            "close": 2.3,
+            "adjustedClose": null,
+            "volume": 857190
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 2.315,
+            "high": 2.33,
+            "low": 2.295,
+            "close": 2.3,
+            "adjustedClose": null,
+            "volume": 857190
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTTD10AM0000",
+      "mic": "XLIS",
+      "symbol": "TDSA",
+      "name": "Teixeira Duarte",
+      "storageKey": "XLIS:PTTD10AM0000",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTTD10AM0000.json",
+      "retainedFileSha256": "be0e4281185056a09cb172e1d963fabd7710ecf068c4d09f18ff45c20adddaf9",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTTD10AM0000-XLIS",
+      "sourceSha256": "f2b41aaff673df250a5413640f2fcba4c419217b0b87e388caf1a62e093f09be",
+      "retrievedAt": "2026-12-05T06:29:36.584Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTTD10AM0000-XLIS",
+        "sourceSha256": "100e00178e65155606877e81c6fd0970330375aa056ead1a5d6f4281e2b6f648",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:36.303Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "28388c2bdcb0d4cc15354b10d87315d2195d0e4c54a9022e695e9a7abbeefb2c",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 0.4275,
+            "high": 0.429,
+            "low": 0.4205,
+            "close": 0.422,
+            "adjustedClose": null,
+            "volume": 2189652
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 0.4275,
+            "high": 0.429,
+            "low": 0.4205,
+            "close": 0.422,
+            "adjustedClose": null,
+            "volume": 2189652
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "2ae0bc614158aa44b66a1e762bf72648dd8a4235a7e2b725a6952fc2355e2c17",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 0.422,
+            "high": 0.426,
+            "low": 0.414,
+            "close": 0.414,
+            "adjustedClose": null,
+            "volume": 1421326
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 0.422,
+            "high": 0.426,
+            "low": 0.414,
+            "close": 0.414,
+            "adjustedClose": null,
+            "volume": 1421326
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XLIS",
+      "isin": "PTZON0AM0006",
+      "mic": "XLIS",
+      "symbol": "NOS",
+      "name": "NOS",
+      "storageKey": "XLIS:PTZON0AM0006",
+      "currency": "EUR",
+      "file": "data/history/XLIS:PTZON0AM0006.json",
+      "retainedFileSha256": "1121850424cac9b55e83493d3160e427e928785a1298f8a0a556443352f6ba29",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTZON0AM0006-XLIS",
+      "sourceSha256": "a40d15d4fb9799b39920f4c1b33f19661ec3188abbc11bcdbb89fff0873feaaf",
+      "retrievedAt": "2026-12-05T06:29:33.801Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTZON0AM0006-XLIS",
+        "sourceSha256": "5b485d8498c84c6d25df565daa83ae6f6be0bb2a3f0408765c4ab6690405c707",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:33.505Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "553a6102a3781bc92f869c60f4f229d0db8194aeff3c5f471ca2c2c24e72f8b9",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 5.745,
+            "high": 5.79,
+            "low": 5.67,
+            "close": 5.705,
+            "adjustedClose": null,
+            "volume": 262892
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 5.745,
+            "high": 5.79,
+            "low": 5.67,
+            "close": 5.705,
+            "adjustedClose": null,
+            "volume": 262892
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "8217b9510cb010e8ba34d94ae46665cfec72bc67ec87b6b79efed4a7038e1e86",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 5.745,
+            "high": 5.76,
+            "low": 5.7,
+            "close": 5.705,
+            "adjustedClose": null,
+            "volume": 325153
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 5.745,
+            "high": 5.76,
+            "low": 5.7,
+            "close": 5.705,
+            "adjustedClose": null,
+            "volume": 325153
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE0000669501",
+      "mic": "XMSM",
+      "symbol": "GL9",
+      "name": "Glanbia",
+      "storageKey": "XMSM:IE0000669501",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE0000669501.json",
+      "retainedFileSha256": "d9a73390a674912f95a06ce71638444ed801b68e45ae4137c0b2f1c4aaf4bc0e",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0000669501-XMSM",
+      "sourceSha256": "b58b325b30476461b38f7b10ea92f408e48b073c32a54204a1eafcf8cde3582a",
+      "retrievedAt": "2026-12-05T06:29:25.279Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE0000669501-XMSM",
+        "sourceSha256": "ab1df0473540debf27e972f8060c5be5d314620ece0561b3856db269698719b2",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:24.854Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "eefcd25f745bff2ec0c38b6072846970fc87b5dc8b98d8f82f1ddf26aa300fde",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 19.84,
+            "high": 20.3,
+            "low": 19.84,
+            "close": 20.04,
+            "adjustedClose": null,
+            "volume": 314367
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 19.84,
+            "high": 20.3,
+            "low": 19.84,
+            "close": 20.04,
+            "adjustedClose": null,
+            "volume": 314367
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "9766fe2650b9051a90012391956c99d22eff97c9e212a4da24d53e41bdca6cc3",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 20.04,
+            "high": 20.26,
+            "low": 19.8,
+            "close": 19.97,
+            "adjustedClose": null,
+            "volume": 366425
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 20.04,
+            "high": 20.26,
+            "low": 19.8,
+            "close": 19.97,
+            "adjustedClose": null,
+            "volume": 366425
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE0003290289",
+      "mic": "XMSM",
+      "symbol": "EG7",
+      "name": "FBD Holdings",
+      "storageKey": "XMSM:IE0003290289",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE0003290289.json",
+      "retainedFileSha256": "7c2a62e30a317ed60136a8d0d6fd2fd3e91886797b9c20ae707da63e582a9e0d",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0003290289-XMSM",
+      "sourceSha256": "95844eff18d95d974a447f11bf35b740745dae483a32770f74c0bfd8467b7255",
+      "retrievedAt": "2026-12-05T06:29:25.018Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE0003290289-XMSM",
+        "sourceSha256": "a4a20a5d885b8bbf1a56f93427f98067551f1bffbda57a1e71bb323b062658bf",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:24.678Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "cdc7a0519828fb9f728c57cb1a8e0f2a7a6ac6512668b212b957ce5f6c35fcc3",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 19.5,
+            "high": 19.5,
+            "low": 19.05,
+            "close": 19.3,
+            "adjustedClose": null,
+            "volume": 3648
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 19.5,
+            "high": 19.5,
+            "low": 19.05,
+            "close": 19.3,
+            "adjustedClose": null,
+            "volume": 3648
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "b25880321ddc25fdd5fb9992d5aa32ec9a0d42a3180d12cb461c3620389a10a8",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 19.2,
+            "high": 19.35,
+            "low": 19.1,
+            "close": 19.35,
+            "adjustedClose": null,
+            "volume": 3735
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 19.2,
+            "high": 19.35,
+            "low": 19.1,
+            "close": 19.35,
+            "adjustedClose": null,
+            "volume": 3735
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE0004906560",
+      "mic": "XMSM",
+      "symbol": "KRZ",
+      "name": "Kerry Group",
+      "storageKey": "XMSM:IE0004906560",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE0004906560.json",
+      "retainedFileSha256": "21b399995b8fe05148d306d416c00d392267be1ddd018c81cf897249e897211f",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0004906560-XMSM",
+      "sourceSha256": "a5fafd0a5b0801e0b214d88568ea9e5014e4a4ca09e84d4a128baa7d8d552920",
+      "retrievedAt": "2026-12-05T06:29:26.623Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE0004906560-XMSM",
+        "sourceSha256": "3f4c3479b45a84aac5489a29ef81e5f6ee84305cb516153727c7121a04d3bf8d",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:26.043Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "8a2b80aa6c8f62d0f34d8217100ef69801c6d77568883d76159be2587043b010",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 101.4,
+            "high": 102.1,
+            "low": 99.65,
+            "close": 99.75,
+            "adjustedClose": null,
+            "volume": 532917
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 101.4,
+            "high": 102.1,
+            "low": 99.65,
+            "close": 99.75,
+            "adjustedClose": null,
+            "volume": 532917
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "2b8e1714723d09fd2b544dccfad74c039ca0b1727ed199eb2807cd69c2cd5850",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 99.5,
+            "high": 102.3,
+            "low": 99.4,
+            "close": 102.3,
+            "adjustedClose": null,
+            "volume": 489962
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 99.5,
+            "high": 102.3,
+            "low": 99.4,
+            "close": 102.3,
+            "adjustedClose": null,
+            "volume": 489962
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE0004927939",
+      "mic": "XMSM",
+      "symbol": "KRX",
+      "name": "Kingspan Group",
+      "storageKey": "XMSM:IE0004927939",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE0004927939.json",
+      "retainedFileSha256": "81dc959c8007167dff8f2393cea160e05f561080eabc29badc133083dc71d96f",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0004927939-XMSM",
+      "sourceSha256": "e448f43e5fcf1339e2b9778e98f797fcd780d2018b81cc07897d6efbfffee5e2",
+      "retrievedAt": "2026-12-05T06:29:26.779Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE0004927939-XMSM",
+        "sourceSha256": "75f9351ffbfa7ddfdcdbb004116f35cff74ad31c5b8b2161ca2253bc5e1185b5",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:26.274Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "7a9874a282f07e2de8bf7548db00d51d5e63e56714cc419a5309518e5558dbef",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 96.35,
+            "high": 96.6,
+            "low": 94.75,
+            "close": 95.45,
+            "adjustedClose": null,
+            "volume": 514701
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 96.35,
+            "high": 96.6,
+            "low": 94.75,
+            "close": 95.45,
+            "adjustedClose": null,
+            "volume": 514701
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "b0ff9799db8cc815c47492148ae96d594dd4b2dcf3f649ef43d6033d62ed4987",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 96.35,
+            "high": 97.5,
+            "low": 95.4,
+            "close": 97.5,
+            "adjustedClose": null,
+            "volume": 549880
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 96.35,
+            "high": 97.5,
+            "low": 95.4,
+            "close": 97.5,
+            "adjustedClose": null,
+            "volume": 549880
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BD1RP616",
+      "mic": "XMSM",
+      "symbol": "BIRG",
+      "name": "Bank of Ireland Group",
+      "storageKey": "XMSM:IE00BD1RP616",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE00BD1RP616.json",
+      "retainedFileSha256": "6786a913506fdc58509c1b553258d46038064e196c71ab1c7975c33072a6255f",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD1RP616-XMSM",
+      "sourceSha256": "5bc2488390c00f3e0fdca00e5d56cd0afcc647c19effa75290154184ec5209f4",
+      "retrievedAt": "2026-12-05T06:29:24.397Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BD1RP616-XMSM",
+        "sourceSha256": "1467f4f1875bb84fc61818737f870cbc3b4935630204e49a2b4956515e0c8fb0",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:23.702Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "4e07abb5b0f51e4188d448e0454dda40769722253e0bc2af47afaec040f46b69",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 19.385,
+            "high": 19.5,
+            "low": 19.175,
+            "close": 19.25,
+            "adjustedClose": null,
+            "volume": 1605687
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 19.385,
+            "high": 19.5,
+            "low": 19.175,
+            "close": 19.25,
+            "adjustedClose": null,
+            "volume": 1605687
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "b9c36d1ab06d215be68820c556ce8a2d80af58c00395fa1d7cb74db632ba95f6",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 19.25,
+            "high": 19.25,
+            "low": 18.825,
+            "close": 18.9,
+            "adjustedClose": null,
+            "volume": 2075186
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 19.25,
+            "high": 19.25,
+            "low": 18.825,
+            "close": 18.9,
+            "adjustedClose": null,
+            "volume": 2075186
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BD6JX574",
+      "mic": "XMSM",
+      "symbol": "GVR",
+      "name": "Glenveagh Properties",
+      "storageKey": "XMSM:IE00BD6JX574",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE00BD6JX574.json",
+      "retainedFileSha256": "598c92fa1cc6c3d5451e661da3b0e048f329edc5f2335d9467e7a19af1b8afc9",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD6JX574-XMSM",
+      "sourceSha256": "18663ca9136fc9e80cabed1bb6340e24acf4fc06ef174a8bf8172467061fdff3",
+      "retrievedAt": "2026-12-05T06:29:25.504Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BD6JX574-XMSM",
+        "sourceSha256": "39edd749665a33f28ac4744e17cd47163296fc8838bd61d6222587bba14211fe",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:25.020Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "b4123ae66d8a7caf1cf32b57db29ff2f27676a1b48bcdb701e50b90a7ef7eebc",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 2.29,
+            "high": 2.355,
+            "low": 2.265,
+            "close": 2.31,
+            "adjustedClose": null,
+            "volume": 691318
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 2.29,
+            "high": 2.355,
+            "low": 2.265,
+            "close": 2.31,
+            "adjustedClose": null,
+            "volume": 691318
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "638f8a34a8577a66bd5f1c330eed8f5b4055fea6397cf1f09ac4716a87e25ef5",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 2.255,
+            "high": 2.33,
+            "low": 2.255,
+            "close": 2.33,
+            "adjustedClose": null,
+            "volume": 630438
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 2.255,
+            "high": 2.33,
+            "low": 2.255,
+            "close": 2.33,
+            "adjustedClose": null,
+            "volume": 630438
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BF0L3536",
+      "mic": "XMSM",
+      "symbol": "A5G",
+      "name": "AIB Group",
+      "storageKey": "XMSM:IE00BF0L3536",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE00BF0L3536.json",
+      "retainedFileSha256": "39418fdbddc346489650dd98cdd91538417e6f29bbe1bfb76ba8507dec2707cf",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BF0L3536-XMSM",
+      "sourceSha256": "a6c4b576f3119fd48f15ecd354679053c0edc145bcb7c7cf010c88200d93f64f",
+      "retrievedAt": "2026-12-05T06:29:24.409Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BF0L3536-XMSM",
+        "sourceSha256": "e08e752a87af3ddff8a7735b34124fdb835a3482e8e4ac079a06646004b63f90",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:23.689Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "12383104636e5f830cc592f43aef2aaf5e0480b831e3dd04f451df7beb587428",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 11.7,
+            "high": 11.74,
+            "low": 11.5,
+            "close": 11.5,
+            "adjustedClose": null,
+            "volume": 3488452
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 11.7,
+            "high": 11.74,
+            "low": 11.5,
+            "close": 11.5,
+            "adjustedClose": null,
+            "volume": 3488452
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "058cbe7292134965825b759b00bba72769c11670ba58bbe7364066e9f2835927",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 11.51,
+            "high": 11.515,
+            "low": 11.21,
+            "close": 11.22,
+            "adjustedClose": null,
+            "volume": 4874017
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 11.51,
+            "high": 11.515,
+            "low": 11.21,
+            "close": 11.22,
+            "adjustedClose": null,
+            "volume": 4874017
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BJ34P519",
+      "mic": "XMSM",
+      "symbol": "IRES",
+      "name": "Irish Residential Properties REIT",
+      "storageKey": "XMSM:IE00BJ34P519",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE00BJ34P519.json",
+      "retainedFileSha256": "29f3607e5e5fa750192f719b1c55632e3271760cb907bd6fb6abf500d28c395f",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BJ34P519-XMSM",
+      "sourceSha256": "2a9edeabb846514bc28685acc3a361bd1dcde55c52817f78c6fced25c5a14134",
+      "retrievedAt": "2026-12-05T06:29:26.407Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BJ34P519-XMSM",
+        "sourceSha256": "c5ce32b73f7fe61669b36d794c836aa9057d0364e729b17bda9a98b2327cd9ae",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:25.775Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "e3e25cf8414c8e1bf8e4a319509c3940e64dffa6e893d077a28b369a858678f2",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 1.364,
+            "high": 1.364,
+            "low": 1.362,
+            "close": 1.364,
+            "adjustedClose": null,
+            "volume": 14032477
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 1.364,
+            "high": 1.364,
+            "low": 1.362,
+            "close": 1.364,
+            "adjustedClose": null,
+            "volume": 14032477
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "702534f6c947cda9b85d920c1526dd186a643dc1760c657717c95e9c23334da7",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 1.362,
+            "high": 1.362,
+            "low": 1.362,
+            "close": 1.362,
+            "adjustedClose": null,
+            "volume": 5714923
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 1.362,
+            "high": 1.362,
+            "low": 1.362,
+            "close": 1.362,
+            "adjustedClose": null,
+            "volume": 5714923
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BLP58571",
+      "mic": "XMSM",
+      "symbol": "IR5B",
+      "name": "Irish Continental Group",
+      "storageKey": "XMSM:IE00BLP58571",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE00BLP58571.json",
+      "retainedFileSha256": "ba5c33db93a88e4db7362ff06fca8b22084d25e15e3bb55ea8660b728d40cb62",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BLP58571-XMSM",
+      "sourceSha256": "8c6a38fa7a45093ad030b95134d776204867a8cf35912f76ddf76ca0cb281345",
+      "retrievedAt": "2026-12-05T06:29:25.738Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BLP58571-XMSM",
+        "sourceSha256": "83d1de56589cd69e16b38fd0b248b3c40026a165b0b7e58b33f5378c6a486695",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:25.470Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "cfedbd6a57a0556472f7ef17d772013076e90a2deb8890b4bcac9854abcc8926",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 7.96,
+            "high": 7.98,
+            "low": 7.96,
+            "close": 7.98,
+            "adjustedClose": null,
+            "volume": 8472
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 7.96,
+            "high": 7.98,
+            "low": 7.96,
+            "close": 7.98,
+            "adjustedClose": null,
+            "volume": 8472
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "fd4b5836c6a795d9227372ecf685f09e51ab6f67d299840a5516ae9330332ab2",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 7.98,
+            "high": 7.98,
+            "low": 7.96,
+            "close": 7.96,
+            "adjustedClose": null,
+            "volume": 25622
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 7.98,
+            "high": 7.98,
+            "low": 7.96,
+            "close": 7.96,
+            "adjustedClose": null,
+            "volume": 25622
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BWB8X525",
+      "mic": "XMSM",
+      "symbol": "PTSB",
+      "name": "Permanent TSB Group Holdings",
+      "storageKey": "XMSM:IE00BWB8X525",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE00BWB8X525.json",
+      "retainedFileSha256": "a50e376027a0e81a31e4d9831e8ec14a253cbbd46ff4a5dc6daa2697ffada482",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BWB8X525-XMSM",
+      "sourceSha256": "6c2968e133e0cd5f180441ac4b1d3cc9a17b9281606a9f7e925e807cb82bc7c6",
+      "retrievedAt": "2026-12-05T06:29:27.092Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BWB8X525-XMSM",
+        "sourceSha256": "33a26d9057db027dc8193e0b02542d953f877fc809bd6653dbfabca8a214e00c",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:26.821Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "84d50b6a60e4eeee3b9b34c123dd856b24430a77ad9d64b6304fbdbdeaa3a9e2",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 2.94,
+            "high": 2.97,
+            "low": 2.94,
+            "close": 2.95,
+            "adjustedClose": null,
+            "volume": 67742
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 2.94,
+            "high": 2.97,
+            "low": 2.94,
+            "close": 2.95,
+            "adjustedClose": null,
+            "volume": 67742
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "5c76713d14a6fd9fb4f65e8b7edde9b30ad665d3840723c8505944e3a94954e8",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 2.97,
+            "high": 2.97,
+            "low": 2.95,
+            "close": 2.95,
+            "adjustedClose": null,
+            "volume": 24058
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 2.97,
+            "high": 2.97,
+            "low": 2.95,
+            "close": 2.95,
+            "adjustedClose": null,
+            "volume": 24058
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BWY4ZF18",
+      "mic": "XMSM",
+      "symbol": "C5H",
+      "name": "Cairn Homes",
+      "storageKey": "XMSM:IE00BWY4ZF18",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE00BWY4ZF18.json",
+      "retainedFileSha256": "099d5c42b636f837cc25eaa46530b835fa7f9c06e7bf9d10691733748bdd2d20",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BWY4ZF18-XMSM",
+      "sourceSha256": "d39978d4c0f495ea29ab59df6006215683a302652bc8284309a3f8775a765d80",
+      "retrievedAt": "2026-12-05T06:29:24.209Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BWY4ZF18-XMSM",
+        "sourceSha256": "157b499db39007dbf271aa27bde0d9d8fd161f36cc7bd228e7039e9de3ed202f",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:23.667Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "1076909374f33c27efbd5cfd4f6da73e083096443a4b17b24325d693242a141d",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 2.805,
+            "high": 2.805,
+            "low": 2.655,
+            "close": 2.675,
+            "adjustedClose": null,
+            "volume": 400331
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 2.805,
+            "high": 2.805,
+            "low": 2.655,
+            "close": 2.675,
+            "adjustedClose": null,
+            "volume": 400331
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "a71987e8e63949cae9232b44c581066393aa22b5b60d99b8d8be5864a9dba178",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 2.74,
+            "high": 2.74,
+            "low": 2.665,
+            "close": 2.735,
+            "adjustedClose": null,
+            "volume": 1010168
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 2.74,
+            "high": 2.74,
+            "low": 2.665,
+            "close": 2.735,
+            "adjustedClose": null,
+            "volume": 1010168
+          }
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "market": "XDUB",
+      "isin": "IE00BYTBXV33",
+      "mic": "XMSM",
+      "symbol": "RYA",
+      "name": "Ryanair Holdings",
+      "storageKey": "XMSM:IE00BYTBXV33",
+      "currency": "EUR",
+      "file": "data/history/XMSM:IE00BYTBXV33.json",
+      "retainedFileSha256": "5d568e7354159d1665088d819388c045698bf54643c085eb88b790350420ca14",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BYTBXV33-XMSM",
+      "sourceSha256": "d6002020f402c42f9f46215700bcebfbe0fc8b4b79ea9f1f7558fa446bb538d9",
+      "retrievedAt": "2026-12-05T06:29:27.485Z",
+      "request": {
+        "adjusted": "N",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-18"
+      },
+      "quote": {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BYTBXV33-XMSM",
+        "sourceSha256": "146ed3412024f514df6819bed0a7a70e53a3859237bc8adab9930d0a566364ea",
+        "identityMatch": true,
+        "currency": "EUR",
+        "retrievedAt": "2026-12-05T06:29:27.204Z"
+      },
+      "matches": [
+        {
+          "date": "2026-11-17",
+          "barSha256": "c04e1cc42df931ac2a9e98e93bdf2f9fcad6363bb3bcb78ae6a7ed31df3ee41c",
+          "retainedBar": {
+            "date": "2026-11-17",
+            "open": 25.6,
+            "high": 25.77,
+            "low": 25.09,
+            "close": 25.24,
+            "adjustedClose": null,
+            "volume": 1391834
+          },
+          "officialBar": {
+            "date": "2026-11-17",
+            "open": 25.6,
+            "high": 25.77,
+            "low": 25.09,
+            "close": 25.24,
+            "adjustedClose": null,
+            "volume": 1391834
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "barSha256": "08fb2acdee166e1b4aff6da3cc2d5be03fc6eadbb2d1a97ea2fe338cae88c8b2",
+          "retainedBar": {
+            "date": "2026-11-18",
+            "open": 25.17,
+            "high": 25.5,
+            "low": 25,
+            "close": 25.17,
+            "adjustedClose": null,
+            "volume": 1211939
+          },
+          "officialBar": {
+            "date": "2026-11-18",
+            "open": 25.17,
+            "high": 25.5,
+            "low": 25,
+            "close": 25.17,
+            "adjustedClose": null,
+            "volume": 1211939
+          }
+        }
+      ],
+      "conflicts": []
+    }
+  ]
+}

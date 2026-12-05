@@ -73,7 +73,7 @@ export async function euronextHistoricalSnapshot(i,{startDate,endDate,adjusted='
  const r=await fetch(sourceUrl,{method:'POST',signal,headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest'},body:new URLSearchParams({adjusted,startdate:startDate,enddate:endDate,nbSession:'100000'})});
  if(!r.ok)throw Error('Euronext HTTP '+r.status);
  const raw=await r.text();
- return {sourceUrl,rows:parseEuronextHistoryRows(decodeEuronextBody(raw)),sourceSha256:createHash('sha256').update(raw).digest('hex'),retrievedAt:new Date().toISOString()};
+ return {sourceUrl,request:{adjusted,startDate,endDate},rows:parseEuronextHistoryRows(decodeEuronextBody(raw)),sourceSha256:createHash('sha256').update(raw).digest('hex'),retrievedAt:new Date().toISOString()};
 }
 export async function euronextDailySnapshot(i,date,signal,adjusted='N'){
  return euronextHistoricalSnapshot(i,{startDate:date,endDate:date,adjusted},signal);

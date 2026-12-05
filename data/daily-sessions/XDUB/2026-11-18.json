@@ -1,0 +1,575 @@
+{
+  "market": "XDUB",
+  "session": "2026-11-18",
+  "calendar": {
+    "date": "2026-11-18",
+    "market": "XDUB",
+    "timezone": "Europe/Dublin",
+    "finalizedAfter": "18:15",
+    "open": true,
+    "halfDay": false,
+    "sourceUrl": "https://www.euronext.com/en/trading/trading-hours-holidays"
+  },
+  "counts": {
+    "TRADED": 15,
+    "NO_TRADES": 1
+  },
+  "readOnly": true,
+  "generatedAt": "2026-12-05T06:31:34.003Z",
+  "reconstruction": {
+    "scope": "EXISTING_RETAINED_OBSERVATIONS_ONLY",
+    "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9",
+    "networkRequests": 0
+  },
+  "results": [
+    {
+      "isin": "IE0000669501",
+      "mic": "XMSM",
+      "symbol": "GL9",
+      "name": "Glanbia",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 20.04,
+        "high": 20.26,
+        "low": 19.8,
+        "close": 19.97,
+        "adjustedClose": null,
+        "volume": 366425
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0000669501-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE0000669501.json",
+        "retainedFileSha256": "d9a73390a674912f95a06ce71638444ed801b68e45ae4137c0b2f1c4aaf4bc0e",
+        "barSha256": "9766fe2650b9051a90012391956c99d22eff97c9e212a4da24d53e41bdca6cc3",
+        "sourceSha256": "b58b325b30476461b38f7b10ea92f408e48b073c32a54204a1eafcf8cde3582a",
+        "quoteSha256": "ab1df0473540debf27e972f8060c5be5d314620ece0561b3856db269698719b2",
+        "retrievedAt": "2026-12-05T06:29:25.279Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE0003290289",
+      "mic": "XMSM",
+      "symbol": "EG7",
+      "name": "FBD Holdings",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 19.2,
+        "high": 19.35,
+        "low": 19.1,
+        "close": 19.35,
+        "adjustedClose": null,
+        "volume": 3735
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0003290289-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE0003290289.json",
+        "retainedFileSha256": "7c2a62e30a317ed60136a8d0d6fd2fd3e91886797b9c20ae707da63e582a9e0d",
+        "barSha256": "b25880321ddc25fdd5fb9992d5aa32ec9a0d42a3180d12cb461c3620389a10a8",
+        "sourceSha256": "95844eff18d95d974a447f11bf35b740745dae483a32770f74c0bfd8467b7255",
+        "quoteSha256": "a4a20a5d885b8bbf1a56f93427f98067551f1bffbda57a1e71bb323b062658bf",
+        "retrievedAt": "2026-12-05T06:29:25.018Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE0004906560",
+      "mic": "XMSM",
+      "symbol": "KRZ",
+      "name": "Kerry Group",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 99.5,
+        "high": 102.3,
+        "low": 99.4,
+        "close": 102.3,
+        "adjustedClose": null,
+        "volume": 489962
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0004906560-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE0004906560.json",
+        "retainedFileSha256": "21b399995b8fe05148d306d416c00d392267be1ddd018c81cf897249e897211f",
+        "barSha256": "2b8e1714723d09fd2b544dccfad74c039ca0b1727ed199eb2807cd69c2cd5850",
+        "sourceSha256": "a5fafd0a5b0801e0b214d88568ea9e5014e4a4ca09e84d4a128baa7d8d552920",
+        "quoteSha256": "3f4c3479b45a84aac5489a29ef81e5f6ee84305cb516153727c7121a04d3bf8d",
+        "retrievedAt": "2026-12-05T06:29:26.623Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE0004927939",
+      "mic": "XMSM",
+      "symbol": "KRX",
+      "name": "Kingspan Group",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 96.35,
+        "high": 97.5,
+        "low": 95.4,
+        "close": 97.5,
+        "adjustedClose": null,
+        "volume": 549880
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0004927939-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE0004927939.json",
+        "retainedFileSha256": "81dc959c8007167dff8f2393cea160e05f561080eabc29badc133083dc71d96f",
+        "barSha256": "b0ff9799db8cc815c47492148ae96d594dd4b2dcf3f649ef43d6033d62ed4987",
+        "sourceSha256": "e448f43e5fcf1339e2b9778e98f797fcd780d2018b81cc07897d6efbfffee5e2",
+        "quoteSha256": "75f9351ffbfa7ddfdcdbb004116f35cff74ad31c5b8b2161ca2253bc5e1185b5",
+        "retrievedAt": "2026-12-05T06:29:26.779Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE000O0F49R3",
+      "mic": "XACD",
+      "symbol": "SENUS",
+      "name": "Senus",
+      "status": "NO_TRADES",
+      "bar": null,
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
+      "evidence": {
+        "date": "2026-11-18",
+        "isin": "IE000O0F49R3",
+        "mic": "XACD",
+        "provider": "euronext-live",
+        "status": "NO_TRADES",
+        "lastTradeDate": "2026-05-18",
+        "volume": 0,
+        "verification": "RETAINED_OFFICIAL_NO_TRADE_INTERVAL",
+        "observedAt": "2026-11-20T06:24:12.060Z",
+        "reviewedAt": "2026-12-05T06:31:34.003Z",
+        "knownAt": "2026-12-05T06:31:34.003Z",
+        "scope": "RETROSPECTIVE_SESSION_STATUS_ONLY",
+        "sourceSession": "2026-11-19",
+        "sourceRowHash": "120b5eea37ee7ff715f8fc19d05301e3dd678a9ef205b7f2aad7c218cfa95094",
+        "sourceRow": {
+          "isin": "IE000O0F49R3",
+          "mic": "XACD",
+          "symbol": "SENUS",
+          "name": "Senus",
+          "status": "NO_TRADES",
+          "bar": null,
+          "provider": "euronext-live",
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
+          "evidence": {
+            "date": "2026-11-19",
+            "mic": "XACD",
+            "isin": "IE000O0F49R3",
+            "provider": "euronext-live",
+            "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
+            "retrievedAt": "2026-11-20T06:24:11.543Z",
+            "lastTradeDate": "2026-05-18",
+            "status": "NO_TRADES",
+            "volume": 0,
+            "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
+            "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE000O0F49R3-XACD",
+            "quoteSha256": "0d2bcdd86c2aeed6f70c2b2056f76263517d0e535e3022624d6ca825597613f7",
+            "stateObservedAt": "2026-11-20T06:24:12.060Z",
+            "currentTradingState": "CLO",
+            "currentHaltReason": null,
+            "referenceClose": 6.15,
+            "referenceRecovery": {
+              "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
+              "sourceSha256": "7d36acaa54d540cb84d0b585de6c2ff169c9b30383b011567ab89e465b227f28",
+              "retrievedAt": "2026-12-03T05:23:12.881Z"
+            }
+          },
+          "lastConfirmedBar": {
+            "date": "2026-05-18",
+            "open": 6.15,
+            "high": 6.15,
+            "low": 6.15,
+            "close": 6.15,
+            "adjustedClose": null,
+            "volume": 1380
+          }
+        },
+        "reviewId": "b2d36bb989d4a5c6c3955f32ee9ef3f0da885945c47d721da11600662d83a9bd"
+      },
+      "priorUnverifiedEvidence": {
+        "isin": "IE000O0F49R3",
+        "mic": "XACD",
+        "symbol": "SENUS",
+        "name": "Senus",
+        "status": "SESSION_UNVERIFIED",
+        "bar": null,
+        "reasonCode": "RETAINED_SESSION_EVIDENCE_MISSING",
+        "lastConfirmedBar": {
+          "date": "2026-05-18",
+          "open": 6.15,
+          "high": 6.15,
+          "low": 6.15,
+          "close": 6.15,
+          "adjustedClose": null,
+          "volume": 1380
+        }
+      },
+      "lastConfirmedBar": {
+        "date": "2026-05-18",
+        "open": 6.15,
+        "high": 6.15,
+        "low": 6.15,
+        "close": 6.15,
+        "adjustedClose": null,
+        "volume": 1380
+      }
+    },
+    {
+      "isin": "IE00B1WV4493",
+      "mic": "XESM",
+      "symbol": "OIZ",
+      "name": "Origin Enterprises",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 4.39,
+        "high": 4.39,
+        "low": 4.16,
+        "close": 4.28,
+        "adjustedClose": null,
+        "volume": 245178
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00B1WV4493-XESM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XESM:IE00B1WV4493.json",
+        "retainedFileSha256": "aa97223fa8e4918ac9824b2fe4413d50c53baa91c85e4badcba4820afed45986",
+        "barSha256": "47b51e88e72fad796e1948a1fab71a81adb895ed04052ced2a7f86e0f0e64b4d",
+        "sourceSha256": "2ab6d97b82ce53a597e6cb13e01607eed66aba0cd7cc5ef5ef312070963d18df",
+        "quoteSha256": "ce5f4e2cc9c46099111587436250c319a1d3f12960c7775aca5599e56c2145e9",
+        "retrievedAt": "2026-12-05T06:29:28.144Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BD1RP616",
+      "mic": "XMSM",
+      "symbol": "BIRG",
+      "name": "Bank of Ireland Group",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 19.25,
+        "high": 19.25,
+        "low": 18.825,
+        "close": 18.9,
+        "adjustedClose": null,
+        "volume": 2075186
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD1RP616-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE00BD1RP616.json",
+        "retainedFileSha256": "6786a913506fdc58509c1b553258d46038064e196c71ab1c7975c33072a6255f",
+        "barSha256": "b9c36d1ab06d215be68820c556ce8a2d80af58c00395fa1d7cb74db632ba95f6",
+        "sourceSha256": "5bc2488390c00f3e0fdca00e5d56cd0afcc647c19effa75290154184ec5209f4",
+        "quoteSha256": "1467f4f1875bb84fc61818737f870cbc3b4935630204e49a2b4956515e0c8fb0",
+        "retrievedAt": "2026-12-05T06:29:24.397Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BD64C665",
+      "mic": "XESM",
+      "symbol": "MIO",
+      "name": "Mincon Group",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 0.81,
+        "high": 0.9,
+        "low": 0.75,
+        "close": 0.9,
+        "adjustedClose": null,
+        "volume": 196528
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XESM:IE00BD64C665.json",
+        "retainedFileSha256": "f9dabda123f54b9120f7a39c6bddf6ddc32e89b3186abfab28016553a49218f1",
+        "barSha256": "b437697c820605237ab17c01b291e451876cb551db636fa078b61dd3a1d6263f",
+        "sourceSha256": "cbf88951000ddb431c51bdd4b84f1328718feafbfb9a459e21bb2b53b468d3b0",
+        "quoteSha256": "b7ff6265a924e381224ebf4ca75e4739ef48cf7dfb168e73f873ce3d44a82257",
+        "retrievedAt": "2026-12-05T06:29:28.050Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BD6JX574",
+      "mic": "XMSM",
+      "symbol": "GVR",
+      "name": "Glenveagh Properties",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 2.255,
+        "high": 2.33,
+        "low": 2.255,
+        "close": 2.33,
+        "adjustedClose": null,
+        "volume": 630438
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD6JX574-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE00BD6JX574.json",
+        "retainedFileSha256": "598c92fa1cc6c3d5451e661da3b0e048f329edc5f2335d9467e7a19af1b8afc9",
+        "barSha256": "638f8a34a8577a66bd5f1c330eed8f5b4055fea6397cf1f09ac4716a87e25ef5",
+        "sourceSha256": "18663ca9136fc9e80cabed1bb6340e24acf4fc06ef174a8bf8172467061fdff3",
+        "quoteSha256": "39edd749665a33f28ac4744e17cd47163296fc8838bd61d6222587bba14211fe",
+        "retrievedAt": "2026-12-05T06:29:25.504Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BF0L3536",
+      "mic": "XMSM",
+      "symbol": "A5G",
+      "name": "AIB Group",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 11.51,
+        "high": 11.515,
+        "low": 11.21,
+        "close": 11.22,
+        "adjustedClose": null,
+        "volume": 4874017
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BF0L3536-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE00BF0L3536.json",
+        "retainedFileSha256": "39418fdbddc346489650dd98cdd91538417e6f29bbe1bfb76ba8507dec2707cf",
+        "barSha256": "058cbe7292134965825b759b00bba72769c11670ba58bbe7364066e9f2835927",
+        "sourceSha256": "a6c4b576f3119fd48f15ecd354679053c0edc145bcb7c7cf010c88200d93f64f",
+        "quoteSha256": "e08e752a87af3ddff8a7735b34124fdb835a3482e8e4ac079a06646004b63f90",
+        "retrievedAt": "2026-12-05T06:29:24.409Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BJ34P519",
+      "mic": "XMSM",
+      "symbol": "IRES",
+      "name": "Irish Residential Properties REIT",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 1.362,
+        "high": 1.362,
+        "low": 1.362,
+        "close": 1.362,
+        "adjustedClose": null,
+        "volume": 5714923
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BJ34P519-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE00BJ34P519.json",
+        "retainedFileSha256": "29f3607e5e5fa750192f719b1c55632e3271760cb907bd6fb6abf500d28c395f",
+        "barSha256": "702534f6c947cda9b85d920c1526dd186a643dc1760c657717c95e9c23334da7",
+        "sourceSha256": "2a9edeabb846514bc28685acc3a361bd1dcde55c52817f78c6fced25c5a14134",
+        "quoteSha256": "c5ce32b73f7fe61669b36d794c836aa9057d0364e729b17bda9a98b2327cd9ae",
+        "retrievedAt": "2026-12-05T06:29:26.407Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BJ5FQX74",
+      "mic": "XESM",
+      "symbol": "UPR",
+      "name": "Uniphar",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 4.27,
+        "high": 4.305,
+        "low": 4.265,
+        "close": 4.285,
+        "adjustedClose": null,
+        "volume": 78089
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BJ5FQX74-XESM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XESM:IE00BJ5FQX74.json",
+        "retainedFileSha256": "795d258f4b18682278249b94e79190546e68acb547c9dfdc1581d955dcb73883",
+        "barSha256": "e0426e5656ca346c2bc8b6150244df8990e39ce73efaca1343f679c4d9585ee4",
+        "sourceSha256": "69aff34a3ac9a307297377ba90a9b8a5872728051abe5b888d1c734b5dfa4b4d",
+        "quoteSha256": "8ef78dfada40d3b101e05574888f3c6306e0918c4ce81d2fe18b2660fb2ac68e",
+        "retrievedAt": "2026-12-05T06:29:28.579Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BLP58571",
+      "mic": "XMSM",
+      "symbol": "IR5B",
+      "name": "Irish Continental Group",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 7.98,
+        "high": 7.98,
+        "low": 7.96,
+        "close": 7.96,
+        "adjustedClose": null,
+        "volume": 25622
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BLP58571-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE00BLP58571.json",
+        "retainedFileSha256": "ba5c33db93a88e4db7362ff06fca8b22084d25e15e3bb55ea8660b728d40cb62",
+        "barSha256": "fd4b5836c6a795d9227372ecf685f09e51ab6f67d299840a5516ae9330332ab2",
+        "sourceSha256": "8c6a38fa7a45093ad030b95134d776204867a8cf35912f76ddf76ca0cb281345",
+        "quoteSha256": "83d1de56589cd69e16b38fd0b248b3c40026a165b0b7e58b33f5378c6a486695",
+        "retrievedAt": "2026-12-05T06:29:25.738Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BWB8X525",
+      "mic": "XMSM",
+      "symbol": "PTSB",
+      "name": "Permanent TSB Group Holdings",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 2.97,
+        "high": 2.97,
+        "low": 2.95,
+        "close": 2.95,
+        "adjustedClose": null,
+        "volume": 24058
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BWB8X525-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE00BWB8X525.json",
+        "retainedFileSha256": "a50e376027a0e81a31e4d9831e8ec14a253cbbd46ff4a5dc6daa2697ffada482",
+        "barSha256": "5c76713d14a6fd9fb4f65e8b7edde9b30ad665d3840723c8505944e3a94954e8",
+        "sourceSha256": "6c2968e133e0cd5f180441ac4b1d3cc9a17b9281606a9f7e925e807cb82bc7c6",
+        "quoteSha256": "33a26d9057db027dc8193e0b02542d953f877fc809bd6653dbfabca8a214e00c",
+        "retrievedAt": "2026-12-05T06:29:27.092Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BWY4ZF18",
+      "mic": "XMSM",
+      "symbol": "C5H",
+      "name": "Cairn Homes",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 2.74,
+        "high": 2.74,
+        "low": 2.665,
+        "close": 2.735,
+        "adjustedClose": null,
+        "volume": 1010168
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BWY4ZF18-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE00BWY4ZF18.json",
+        "retainedFileSha256": "099d5c42b636f837cc25eaa46530b835fa7f9c06e7bf9d10691733748bdd2d20",
+        "barSha256": "a71987e8e63949cae9232b44c581066393aa22b5b60d99b8d8be5864a9dba178",
+        "sourceSha256": "d39978d4c0f495ea29ab59df6006215683a302652bc8284309a3f8775a765d80",
+        "quoteSha256": "157b499db39007dbf271aa27bde0d9d8fd161f36cc7bd228e7039e9de3ed202f",
+        "retrievedAt": "2026-12-05T06:29:24.209Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    },
+    {
+      "isin": "IE00BYTBXV33",
+      "mic": "XMSM",
+      "symbol": "RYA",
+      "name": "Ryanair Holdings",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-11-18",
+        "open": 25.17,
+        "high": 25.5,
+        "low": 25,
+        "close": 25.17,
+        "adjustedClose": null,
+        "volume": 1211939
+      },
+      "provider": "retained-approved-history",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BYTBXV33-XMSM",
+      "evidence": {
+        "scope": "RETAINED_OBSERVATION_CONFIRMED_UNADJUSTED",
+        "knownAt": "2026-12-05T06:29:36.714Z",
+        "priceBasis": "UNADJUSTED",
+        "retainedFile": "history/XMSM:IE00BYTBXV33.json",
+        "retainedFileSha256": "5d568e7354159d1665088d819388c045698bf54643c085eb88b790350420ca14",
+        "barSha256": "08fb2acdee166e1b4aff6da3cc2d5be03fc6eadbb2d1a97ea2fe338cae88c8b2",
+        "sourceSha256": "d6002020f402c42f9f46215700bcebfbe0fc8b4b79ea9f1f7558fa446bb538d9",
+        "quoteSha256": "146ed3412024f514df6819bed0a7a70e53a3859237bc8adab9930d0a566364ea",
+        "retrievedAt": "2026-12-05T06:29:27.485Z",
+        "verificationReviewSha256": "044999c08e2dfed9df1804b11c4eda8f901be4c4536dd0e57139fee7b05878e9"
+      }
+    }
+  ],
+  "archiveConflicts": [],
+  "previousSnapshotGeneratedAt": "2026-12-05T06:29:36.714Z",
+  "sessionEvidenceReviewedAt": "2026-12-05T06:31:34.003Z"
+}
