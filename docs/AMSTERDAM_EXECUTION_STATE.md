@@ -28,9 +28,21 @@ Een fout in een aanvulling geeft een afzonderlijke melding bij het
 oorspronkelijke archief.
 
 De gerichte regressies bevestigen prijsbehoud bij uitsluitend
-volumeverschil, afwijzing van prijsconflict, gewijzigde bronwaarden,
-en de statusweergave. Volledige GitHub-regressie en livegang volgen
-voor deze softwarewijziging.
+volumeverschil, afwijzing van prijsconflict, gewijzigde bronwaarden
+en de statusweergave. Een aanvullende tijdelijke proef wijzigde de
+tapehash van beide aanvullingen. Beide werden afgewezen en de
+oorspronkelijke archiefstatus bleef geldig. De
+[volledige GitHub-regressie](https://github.com/maartendubois1975/Koersplein/actions/runs/47483052384)
+slaagde voor `bba331a91e3fe1327c9d9f51804fe6e11e28ea28` met READY.
+Render `dep-dc9ptrflk1mc7383u8o0` ging op 5 december om **06.21 uur
+Nederlandse tijd** live met deze commit. De bestaande verifier bevestigt
+LIVE_VERIFIED voor de exacte SHA, HISTORY_TEST_PASSED, het
+publicatiebewijs en de vijf dagbestandhashes. De live status meldt
+aanvullend BPE en ENI in Milaan, YAR, SALM, GJF en KID in Oslo.
+De koersparen staan in de versleutelde aanvullingen. Hun volume blijft
+onbevestigd. De volgende reguliere dagcollector bewaart deze
+prijsverificatie automatisch bij een uitsluitend afwijkend volume.
+
 
 ### Bronrechten per product beoordeeld
 
@@ -46,6 +58,17 @@ officiële slotreferenties leveren. De resterende publicatievraag gaat
 over dat exacte product en blijvende openbare dagreeksen. Een
 herbeoordeling van een specifieke bron heeft geen effect op de vijf
 bestaande operationele broncontracten.
+
+Met expliciete toestemming van Maarten is op **5 december 2026** een
+aanvraag naar `databyeuronext@euronext.com` verzonden vanuit zijn
+Gmail-account. De verzendbevestiging vermeldt SENT. De aanvraag benoemt
+de gratis publieke testwebsite, automatische verzameling, officiële
+opening en slotreferentie, blijvende gratis historische weergave,
+de transactiebestanden en de twee Euronext Live-endpoints. Er is
+gevraagd welke kosteloze bron en voorwaarden dit dekken en of een
+registratie of ontheffingsprocedure nodig is. Het antwoord is nog open.
+Hervat de rechtenvraag bij het antwoord op deze concrete aanvraag.
+
 
 ### Vrijdagverwerking en dagelijkse archiefstatus
 
