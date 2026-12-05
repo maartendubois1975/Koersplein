@@ -62,9 +62,20 @@ Artois/Senus zijn niet opnieuw bevraagd. Main, productie, Cloudflare,
 bevroren voorspellingen, de bestaande vijf dagarchieven en de centrale
 scheduler/publicatieketen blijven onaangetast.
 
-**Validatie/publicatie:** gerichte bron-, register-, browser- en
-bewijscontroles geslaagd; volledige regressie en liveverificatie worden
-pas na werkelijk slagen hieronder vastgelegd.
+**Validatie/publicatie:** volledige lokale `npm test` en GitHub-regressie
+[47552741859](https://github.com/maartendubois1975/Koersplein/actions/runs/47552741859)
+geslaagd. `TEST_PUBLICATION_EVIDENCE READY` geldt voor softwarecommit
+`eb666ebb2af6d8d132ca4dac1f926a757ffbc702`. Render-deploy
+`dep-dca5bg17lnhs73adab1g` werd live om **19:22:04 Nederlandse tijd**.
+De livecontrole om **19:23:14** bevestigde dezelfde SHA,
+`HISTORY_TEST_PASSED`, het publicatiebewijs en alle vijf byte-exacte
+operationele dagbestanden. Het Duitse kandidaatregister, de Duitse
+referentiereview en GLEIF-beslissingen, het Weense aanvullende bewijs,
+het Weense register en de statusrenderer komen byte-exact met GitHub overeen.
+Het live overzicht toont Duitsland 341 kandidaten op bronbasis 1 november,
+341 open actuele-noterings-, valuta-, bedrijfs- en hoofdnoteringscontroles,
+en Wenen 44 bevestigde bedrijfsactiviteiten en 1 bevestigde hoofdnotering.
+Er is geen nieuwe openbare koersfeed of automatische collectie geactiveerd.
 **Eerste onafhankelijke vervolg:** actuele notering/valuta en operationele
 bedrijfsselectie voor Duitsland; BayWa/AGROB-klassen, ELB-tickerconflict en
 NAKIKI-mapping afzonderlijk oplossen. Rond de resterende tien bedrijfsgevallen
