@@ -2,6 +2,89 @@
 
 ## Actueel checkpoint — 5 december 2026
 
+### Duitse beëindigingsberichten krijgen voorrang; zeven bedrijfsactiviteiten bewezen
+
+**Correctie op het vorige blok:** aanwezigheid in de officiële
+instrumentenlijst bewijst niet zelfstandig dat een aandeel nog actief
+verhandelbaar is. Vijf daar nog vermelde regels hadden een leeg tickerveld;
+nieuwe officiële Xetra-berichten tonen een verstreken laatste handelsdag.
+De eerdere bevestiging als `VERIFIED_ACTIVE` was voor die vijf te ruim.
+Zij zijn nu uit de kandidaatselectie verwijderd, met behoud van het
+originele lijst- en detailbewijs. Er is nooit een Duitse koersfeed op
+basis van die classificatie vrijgegeven.
+
+De nieuwe parser `xetra-listing-notices.mjs` bindt Xetra-venue, URL-datum,
+letterlijke titel, laatste-handelsdagzin en de exacte ISIN-regels aan elkaar.
+Het onderzoek bevat acht afzonderlijke beslissingen op zeven officiële
+beëindigingsberichten. Zeven bedrijven zijn verwijderd uit het Duitse
+kandidaatregister: **All for One** (laatste handelsdag 1 december 2026),
+**InTiCa** (4 december 2026), **Covestro** (11 november 2026),
+**Hamburger Hafen** (25 november 2026), **PSI Software** (17 november 2026),
+**DATAGROUP** (20 oktober 2026) en **Coreo** (30 december 2025).
+De achtste beslissing betreft **NAKIKI** (11 november 2026), dat al buiten
+het register stond vanwege de ontbrekende exacte ISIN/LEI-koppeling.
+Een eventuele heropname vereist nieuw officieel bewijs; een oude
+instrumentenpagina of de laatst bekende ticker kan dat niet vervangen.
+Dit is een venue-/instrumentbesluit, geen uitspraak dat de onderneming
+wereldwijd niet meer bestaat of nergens meer verhandelbaar is.
+
+Het Duitse kandidaatregister telt nu **335 unieke bedrijven**. Daarvan
+hebben 334 een bevestigde Xetra-lijstvermelding, valuta en ticker. Alleen
+**PEH Wertpapier** blijft met onbevestigde actuele notering, valuta en
+ticker in het afzonderlijke onderzoek staan. De negenentwintig eerder
+onderbouwde tickerwijzigingen blijven behouden. De oorspronkelijke 36
+pagina’s en 334 goede detailbevestigingen zijn niet opnieuw opgehaald.
+Een lijstvermelding krijgt nu alleen `VERIFIED_MEMBERSHIP_ONLY`, geen
+`VERIFIED_ACTIVE`. Alle 335 actuele handelsstatussen blijven geblokkeerd
+tot passend toelatings-/handelsstatusbewijs en beëindigingscontrole beschikbaar
+zijn. De referentieprojectie mag een vastgelegde beëindiging niet overschrijven;
+regressies bewaken de laatste handelsdag zelf, de volgende kalenderdag en
+heractivering via een oudere instrumentenlijst.
+
+Ook **zeven Duitse bedrijfsactiviteiten** zijn nu bevestigd met officiële
+uitgeversdocumenten: Deutsche Telekom (telecom/ICT), SAP (bedrijfssoftware),
+Siemens (industriële technologie/infrastructuur/mobiliteit), BASF (chemische
+productie en oplossingen), Infineon (halfgeleiders/sensoren/microcontrollers),
+DHL (logistiek) en RWE (elektriciteitsproductie en hernieuwbare energie).
+De herbruikbare `german-issuer-business.mjs` bindt iedere bedrijfsbron aan
+een individueel beoordeelde officiële effectenpagina met de exacte ISIN
+van de bestaande LEI-uitgever. Alleen hetzelfde uitgeversdomein en diens
+subdomeinen zijn toegestaan. Het verslag bewaart oorspronkelijke hashes,
+ophaaltijden, identificatiebasis en maximaal 25 woorden activiteitbewijs
+per bron; geen volledige koerspagina of koersvelden.
+
+Infineons gewone aandelenpagina leverde bij de echte HTTP-aanvraag geen
+ISIN in de tekst. Daarom is de actuele officiële publicatie van
+bestuurderstransacties gebruikt om de effectenidentiteit te koppelen;
+de bedrijfsactiviteit komt afzonderlijk van de bedrijfspagina. De
+Allianz-resultatenpagina gaf HTTP 403 en heeft geen toelatingsstatus
+veranderd. Noteringen op meerdere beurzen, indexlidmaatschap en een
+vermelding van Frankfurt/Xetra zijn niet tot een bewezen hoofdnotering
+verheven. Alle **335 hoofdnoteringen** en **328 bedrijfsactiviteiten**
+blijven dus nog open. De nieuwe bedrijfsbewijzen zijn geen nieuwe koersfeed.
+
+Bewijs staat in `research/admission/frankfurt/` onder
+`listing-notice-review-2026-12-05.json`,
+`issuer-selection-current-2026-12-05.json` en
+`issuer-business-review-2026-12-05.json`.
+De bestaande vijf registers, dag-/prijsarchieven, voorspellingen, de twee
+kandidaatcollecties en de centrale scheduler/publicatieketen blijven intact.
+Artois/Senus zijn niet bevraagd en er is geen externe e-mail verstuurd.
+
+**Validatie/publicatie:** gerichte bron-, register- en grensproeven geslaagd;
+volledige regressie en exacte testlivegang worden na werkelijke uitvoering
+hier vastgelegd. De eerder geverifieerde live software-SHA is voorlopig
+`a86700a3237a36b58fbc5458a52e3a3ee5cce4ce`.
+
+**Eerste onafhankelijke vervolg:** verdere Duitse bedrijfsprofielen en
+expliciete hoofdnoteringen, actuele PEH-notering en bredere controle op
+latere handelsbeëindigingen/heropnames. Alleen nieuwe officiële toelating
+kan een van de acht beëindigingsbesluiten heropenen. BayWa-hoofdklasse,
+AGROB-hoofdnotering en de zes bedrijfsgevallen Wenen/Madrid zijn daarnaast
+onafhankelijk uitvoerbaar. Herhaal de zeven nu bevestigde bedrijfsprofielen
+niet zonder nieuw bronbewijs.
+
+
 ### Duitsland: 339 actuele Xetra-vermeldingen en valuta bevestigd; 29 tickers gecorrigeerd
 
 Het gedateerde novemberregister is aangevuld met de **volledige actuele

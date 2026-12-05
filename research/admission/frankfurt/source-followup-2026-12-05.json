@@ -1,0 +1,20 @@
+{
+  "scope": "SOURCE_AVAILABILITY_RESEARCH_ONLY",
+  "reviewedAt": "2026-12-05T21:15:23.770Z",
+  "results": [
+    {
+      "url": "https://www.allianz.com/en/mediacenter/news/media-releases/financials/261112-3q-2026-earnings-release.html",
+      "status": 403,
+      "retrievedAt": "2026-12-05T21:07:10.857Z",
+      "sourceSha256": "284182ed063bd6187c107e84929f3263c91271fdf13df25b94078c8debe5407d",
+      "decision": "HTTP_403_NO_REVIEW_CHANGE"
+    },
+    {
+      "url": "https://www.infineon.com/de/about/investor/infineon-share",
+      "status": 200,
+      "retrievedAt": "2026-12-05T21:08:02.914Z",
+      "sourceSha256": "a15444a03d849a362e55781dea5841f1b707bcae128c05751a0476d0f715bba2",
+      "decision": "ISIN_NOT_PRESENT_IN_HTTP_BODY_USE_SEPARATE_ISSUER_SECURITY_DOCUMENT"
+    }
+  ]
+}
