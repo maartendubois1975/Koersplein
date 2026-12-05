@@ -20,7 +20,18 @@ bevestigt de oorspronkelijke tape-CSV-hashes. Bij BPE en ENI in Milaan
 en YAR, SALM, GJF en KID in Oslo komen alle prijsvelden overeen met
 de tape. Het officiële volume wijkt af. Er zijn geen
 transactiewijzigingen gerapporteerd. De regels blijven onbevestigd.
+Bij KID is het verschil gelijk aan het buiten-orderboekvolume.
+YAR, SALM en GJF hebben daarnaast op 4 december gepubliceerde
+meldingen voor uitvoeringen van 3 december in het bestand. Die horen
+niet bij de sessie van 4 december. Dit zijn gerichte vervolgvragen voor
+de volumegrondslag, geen bewijs om de afwijkende dagregels toe te laten.
 ESIGM betreft daarnaast de eerder bewezen beëindigde notering.
+
+Ook de vier onbevestigde Parijs-noteringen van 4 december zijn gericht
+herhaald: MLSJA, MLHA2, MLIME en MLGL. Alle vier officiële dagregels
+melden nul volume, geen uitgevoerde open/hoog/laag en een slotreferentie.
+De quotes hebben geen laatste uitgevoerde handelsdatum. De rijen blijven
+onbevestigd en krijgen geen geconstrueerde openingskoers.
 
 De statuspagina toont voortaan per kandidaatmarkt de laatst gesloten
 sessie, controle van de versleutelde archiefstructuur, aantallen en
@@ -30,10 +41,26 @@ sleutelmateriaal. De controle gebruikt de bestaande register- en
 archiefvalidatie. Structuurvalidatie bewijst geen ontsleuteling van de
 payload. Dezelfde bestaande Render-build genereert het statusrapport.
 
-De vrijdagregressie bevestigde publicatiecommit
-`4c2072581bfd61ce8cee6331627fcc48f92ab4eb` met READY. Render-build
-`dep-dc9p2nrm8hqs73986gdg` is in deze uitvoering gestart voor die SHA.
-Live verificatie en de regressie van de statusuitbreiding volgen.
+De [volledige regressie voor de statusuitbreiding](https://github.com/maartendubois1975/Koersplein/actions/runs/47478394942)
+slaagde voor `45e1c163b4da4f368e851c1e07ef69cf7008683c` met
+`TEST_PUBLICATION_EVIDENCE READY`. Ontbrekende dagarchieven en een
+beschadigde envelope zijn aanvullend in een tijdelijke directory
+beproefd. De onafhankelijke statusmelding en de vijf operationele
+markten bleven beschikbaar.
+
+Deze softwarecommit staat sinds **5 december, 05.28 uur Nederlandse
+tijd** live op de [testsite](https://koersplein-test.onrender.com/status/),
+Render `dep-dc9p4m97lnhs739b7lm0`. De exacte Render-SHA,
+`HISTORY_TEST_PASSED`, het publieke publicatiebewijs, de vijf
+dagbestandhashes en de twee kandidaatarchiefstatussen zijn live
+geverifieerd. De vijf markten tonen vrijdag 4 december.
+
+Hervat inhoudelijk met de zes volumeverschillen. Vraag gericht naar de
+volumedefinitie van de officiële dagregel, met name buiten-orderboekhandel
+bij KID en de op vrijdag gepubliceerde donderdagtransacties bij YAR,
+SALM en GJF. Bewaar de oorspronkelijke archieven. De nieuwste
+dagrun heeft de wachttijdverbetering in de echte geplande keten bewezen.
+De volgende reguliere sessie is maandag 7 december.
 
 ## Vorig checkpoint — 4 december 2026
 
