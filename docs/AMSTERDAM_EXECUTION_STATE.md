@@ -2,6 +2,76 @@
 
 ## Actueel checkpoint — 5 december 2026
 
+### Duitsland: 339 actuele Xetra-vermeldingen en valuta bevestigd; 29 tickers gecorrigeerd
+
+Het gedateerde novemberregister is aangevuld met de **volledige actuele
+Xetra-aandelenlijst: 1.773 aandelen, 36 pagina’s**. De nieuwe herbruikbare
+`xetra-tradable-reference.mjs` controleert de officiële route, pagina-aantallen,
+identiteit, valuta, volledige dekking en dubbele ISIN’s. Een afgebroken,
+gewijzigde, toekomstige of onvolledige verzameling kan geen registerstatus
+bevestigen. De metadata bevat originele antwoordhashes en ophaaltijden;
+koersvelden en volledige bronpagina’s worden niet gepubliceerd.
+
+**339 Duitse kandidaten** hebben nu bewezen actuele Xetra-vermelding en
+noteringsvaluta. Dit bewijst hun aanwezigheid in de actuele instrumentlijst,
+geen uitgevoerde transactie en geen hoofdnotering. PEH Wertpapier
+(DE0006201403), Coreo (DE000A40KYB8) en DATAGROUP (DE000A41YEV7) ontbreken
+in deze volledige lijst. Zij blijven herkenbaar als onbevestigde
+onderzoekskandidaten; afwezigheid alleen wordt niet als wereldwijde
+inactiviteit of definitief delistingbesluit opgevoerd.
+
+Ook de **339 bijbehorende officiële instrumentdetailpagina’s** zijn
+opgehaald. Bij 334 zijn exacte ISIN, Xetra-MIC, valuta en ticker bevestigd.
+**29 tickers uit het novemberwerkboek zijn gecorrigeerd** met behoud van
+`originalReferenceSymbol` en eigen bronhash. Vijf detailpagina’s leveren
+wel ISIN/valuta/MIC, maar een leeg ticker-veld: All for One, InTiCa,
+Covestro, Hamburger Hafen en PSI Software. Deze vijf en de drie ontbrekende
+noteringen houden een afzonderlijke tickerblokkade. Een nieuwe optionele
+`symbolStatus`-poort voorkomt dat hun onbevestigde werkboekticker later
+ongemerkt een koersroute opent; het beursoverzicht toont acht open tickers.
+De 29 wijzigingen zijn reproduceerbaar uit
+`current-xetra-identifiers-2026-12-05.json`; geen ticker is gegokt.
+
+**Het ELB-conflict is gescheiden.** De officiële beursmetadata bindt
+DE000A11Q059 aan elumeo/ELB en DE000A289B07 aan Arzneiwerk/TLIK.
+Elumeo staat ook in de actuele Xetra-lijst en is toegevoegd: het Duitse
+register telt nu **342 unieke ISIN/ticker/uitgever-kandidaten**.
+Arzneiwerk noemt in de actuele beursmetadata alleen XFRA en blijft buiten
+het Xetra-register. De SSR-parser leest uitsluitend instrumentidentiteit;
+`defaultMic` wordt nadrukkelijk niet als hoofdnoteringsbewijs gebruikt.
+
+**De aandelenklassen zijn verduidelijkt.** AGROB bevestigt
+DE000A41YFV4 als Stammaktien en DE000A41YFW2 als Vorzugsaktien.
+De preferente lijn is uitgesloten. De gewone lijn blijft apart omdat zij
+niet in de actuele Xetra-lijst staat en haar hoofdnotering niet is bewezen.
+BayWa bevestigt dat zowel DE0005194062 als DE0005194005 gewone aandelen
+zijn, met respectievelijk beperkte en vrije overdraagbaarheid. Beide
+staan op Xetra; het bronbewijs rechtvaardigt nog geen keuze voor één
+hoofdklasse. Beide blijven afzonderlijk onderzocht. NAKIKI behoudt de
+onopgeloste exacte ISIN/LEI-koppeling. Oorspronkelijke novemberselectie en
+GLEIF-antwoorden blijven intact; nieuwe besluiten staan in
+`identity-followup-2026-12-05.json` en `issuer-selection-followup-2026-12-05.json`.
+
+Er is geen Duitse koersfeed toegelaten. Alle 342 bedrijfsactiviteiten en
+hoofdnoteringen blijven apart te bewijzen; rechten en dagkoersadapter zijn
+nog open. De vijf operationele registers, historische prijsarchieven,
+bevroren voorspellingen, de twee bestaande kandidaatcollecties en de
+centrale scheduler/publicatieketen zijn niet gewijzigd. Artois/Senus zijn
+niet opnieuw bevraagd en er is geen externe e-mail verstuurd.
+
+**Validatie/publicatie:** gerichte register- en bronproeven geslaagd;
+volledige regressie en exacte testlivegang worden na werkelijke uitvoering
+hier vastgelegd. De eerder geverifieerde live software-SHA is voorlopig
+`ed31922026694225b8e17d01f88c9474516ff255`.
+
+**Eerste onafhankelijke vervolg:** actuele uitgeversbedrijfsprofielen en
+expliciete hoofdnoteringen voor Duitsland; primaire bronnen voor PEH,
+Coreo en DATAGROUP en de vijf ontbrekende tickers; BayWa-hoofdklasse en
+AGROB-hoofdnotering. De zes resterende bedrijfsgevallen Wenen/Madrid zijn
+ook onafhankelijk uitvoerbaar. Herhaal de nu voltooide 36 pagina’s en 334
+tickerbevestigingen alleen bij nieuwe bronversie of een gerichte afwijking.
+
+
 ### Vier open bedrijfsgevallen opgelost; negen uitgeverswebsites aan beursidentiteit gekoppeld
 
 Oberbank (OBS), BTV Vier Länder Bank (BTS), Frauenthal Holding (FKA) en

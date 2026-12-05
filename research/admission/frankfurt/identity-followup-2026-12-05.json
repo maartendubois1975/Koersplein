@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "scope": "REVIEWED_FRANKFURT_SELECTION_FOLLOWUP",
+  "reviewedAt": "2026-12-05T20:12:58.961Z",
+  "publicationApproved": false,
+  "headers": [
+    {
+      "schemaVersion": 1,
+      "scope": "EXCHANGE_INSTRUMENT_IDENTITY_ONLY",
+      "isin": "DE000A289B07",
+      "symbol": "TLIK",
+      "name": "ARZNEIWERK AG VIDA INH ON",
+      "mics": [
+        "XFRA"
+      ],
+      "segment": "PRIME",
+      "sourceUrl": "https://live.deutsche-boerse.com/aktie/arzneiwerk-ag-vida",
+      "sourceSha256": "2598e6402be81658187662528e150c587de728bce2032069b0b8e6980851dd64",
+      "retrievedAt": "2026-12-05T20:08:35.611Z",
+      "primaryListingVerified": false,
+      "metadataSha256": "26a3984534cbdd1195a32552cb6a6ca9ea2857e0d888de5a8ad823b553a1546c"
+    },
+    {
+      "schemaVersion": 1,
+      "scope": "EXCHANGE_INSTRUMENT_IDENTITY_ONLY",
+      "isin": "DE000A11Q059",
+      "symbol": "ELB",
+      "name": "ELUMEO SE",
+      "mics": [
+        "XETR",
+        "XFRA"
+      ],
+      "segment": "SCALE",
+      "sourceUrl": "https://live.deutsche-boerse.com/equity/elumeo-se",
+      "sourceSha256": "16bd81b4888459490c1d59797f58ae2a0cc8b1ac6376695734e25a00818247c7",
+      "retrievedAt": "2026-12-05T20:08:35.701Z",
+      "primaryListingVerified": false,
+      "metadataSha256": "37fd46a42bb2ddbb02ae5ad1cc8858e50d5623115452324a08cc2e8c7b362539"
+    }
+  ],
+  "shareClasses": [
+    {
+      "schemaVersion": 1,
+      "scope": "REVIEWED_SHARE_CLASS_IDENTITY_ONLY",
+      "issuerId": "LEI:529900SM0FDLLYATXU36",
+      "issuerName": "BayWa AG",
+      "classes": [
+        {
+          "isin": "DE0005194062",
+          "type": "ORDINARY",
+          "label": "Ordinary share (registered share with restricted transferability)"
+        },
+        {
+          "isin": "DE0005194005",
+          "type": "ORDINARY",
+          "label": "Ordinary share (registered share)"
+        }
+      ],
+      "excerpts": [
+        "DE0005194062 DE0005194005",
+        "Ordinary share (registered share with restricted transferability) Ordinary share (registered share)"
+      ],
+      "sourceUrl": "https://www.baywa.com/en/investor-relations/share/share",
+      "sourceSha256": "1c28344753f61f1a45e999ac5babf04827934de01d085ef623c2fa1e8231954b",
+      "retrievedAt": "2026-12-05T20:08:34.709Z",
+      "primaryListingVerified": false,
+      "metadataSha256": "ecd2af6411827bb0867222b2e422a1671c9b35ffecf0f6c3b6a9b176d21552aa"
+    },
+    {
+      "schemaVersion": 1,
+      "scope": "REVIEWED_SHARE_CLASS_IDENTITY_ONLY",
+      "issuerId": "LEI:529900PM60MSRCU5YY60",
+      "issuerName": "AGROB Immobilien AG",
+      "classes": [
+        {
+          "isin": "DE000A41YFV4",
+          "type": "ORDINARY",
+          "label": "(Stammaktien)"
+        },
+        {
+          "isin": "DE000A41YFW2",
+          "type": "PREFERRED",
+          "label": "(Vorzugsaktien)"
+        }
+      ],
+      "excerpts": [
+        "DE000A41YFV4 (Stammaktien) DE000A41YFW2 (Vorzugsaktien)"
+      ],
+      "sourceUrl": "https://www.agrob-ag.de/investor-relations/aktie",
+      "sourceSha256": "8ecb7961190e460484c4790325601b9795cacea0c8f44a465db5c1c4eb0a98aa",
+      "retrievedAt": "2026-12-05T20:08:35.661Z",
+      "primaryListingVerified": false,
+      "metadataSha256": "5b49faa8ce1f32d91f7d3f28858f62689d25ed82965cb2f8c95d836b4aab2743"
+    }
+  ]
+}

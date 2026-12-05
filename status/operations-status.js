@@ -199,7 +199,7 @@ async function start() {
       row.automaticCollection ? 'Dagelijks' : row.adapter ? 'Bestandsverwerking gereed' : 'In voorbereiding',
       row.referenceResearch ? row.referenceResearch.shareSeries + ' aandelenreeksen · bron ' + row.referenceResearch.sourceDate +
         (row.referenceResearch.status === 'FUTURE_DATED_REFERENCE_ONLY' ? ' · toekomstige bronversie' : '') + ' · hoofdnoteringen nog toetsen' : null,
-      row.reviewedCompanies == null ? null : 'Uitgever ' + row.reviewedIdentityIssues + ' · hoofdnotering ' + row.reviewedPrimaryIssues + ' · activiteit ' + row.reviewedBusinessIssues + ' · actuele notering ' + row.reviewedListingIssues + ' · valuta ' + row.reviewedCurrencyIssues,
+      row.reviewedCompanies == null ? null : 'Uitgever ' + row.reviewedIdentityIssues + ' · hoofdnotering ' + row.reviewedPrimaryIssues + ' · activiteit ' + row.reviewedBusinessIssues + ' · actuele notering ' + row.reviewedListingIssues + ' · valuta ' + row.reviewedCurrencyIssues + ' · ticker ' + (row.reviewedSymbolIssues ?? 0),
       row.blockers.map(code => labels[code] || code).join(' · '),
     ]));
   }
@@ -209,6 +209,7 @@ async function start() {
     const labels = {
       UNVERIFIED_CURRENT_LISTING: 'Actuele notering nog bewijzen',
       UNVERIFIED_LISTING_CURRENCY: 'Noteringsvaluta nog bewijzen',
+      UNVERIFIED_LISTING_SYMBOL: 'Beursticker nog bewijzen',
       UNVERIFIED_PRIMARY_LISTING: 'Hoofdnotering nog bewijzen',
       UNVERIFIED_OPERATING_COMPANY: 'Operationele activiteit nog bewijzen',
       INCOMPLETE_MARKET_DEFINITION: 'Operationele beursconfiguratie ontbreekt',
