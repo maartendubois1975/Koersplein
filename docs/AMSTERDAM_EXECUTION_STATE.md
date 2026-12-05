@@ -58,6 +58,10 @@ bevat 1.747 aandelenregels uit 5.585 instrumenten: 3 inactief,
 132 al in een operationeel register, 304 met een Frankfurt/Xetra
 IPO-beurscode en 1.308 met een andere IPO-beurscode. De 3.838 overige
 instrumenten (ETF/ETN/ETC) gaan niet naar de aandelenbeoordeling.
+Het oorspronkelijke [T7-bestand](../research/europe/2026-12-05/t7-xetr-reference.csv.gz)
+is ook gecomprimeerd bewaard; de ongecomprimeerde SHA-256 sluit exact
+aan op het parserdossier. Het is referentiemateriaal voor 7 december,
+geen bewijs van de actuele selectie of een dagelijkse koersbron.
 De 304 vormen een onderzoeksgroep, geen toegelaten bedrijfsregister.
 Meerdere aandelenklassen, operationele activiteit, uitgevende instelling
 en huidige hoofdnotering vragen afzonderlijk bewijs.
@@ -71,12 +75,28 @@ statuslaag controleert het dossier op hash en toont de bronversie en
 open hoofdnoteringsvragen. Een gewijzigde bewijsfile wordt afgewezen.
 
 Lokale volledige `npm test` en de aanvullende gerichte regressies zijn
-geslaagd. Publicatie volgt uitsluitend na de volledige GitHub-regressie
-en READY voor de exacte softwarecommit; livegang wordt daarna apart
-in dit checkpoint vastgelegd.
+geslaagd. De [volledige GitHub-regressie](https://github.com/maartendubois1975/Koersplein/actions/runs/47487382771)
+is geslaagd met `TEST_PUBLICATION_EVIDENCE READY` voor
+`5fa99a315d54d51a4f4b90d3a9182d77d2d12bfd`. Render-deploy
+`dep-dc9qlugjo6nc739af5b0` staat sinds **5 december, 07.13 uur
+Nederlandse tijd** live met exact deze commit. De livecontrole bevestigt
+de SHA, `HISTORY_TEST_PASSED`, het publicatiebewijs en de hashes van
+alle vijf dagbestanden. Alle vijf markten hebben op vrijdag nul
+`SESSION_UNVERIFIED`-regels. Het nieuwe 14-dagenoverzicht en het
+Xetra-dossier met 304 te onderzoeken Frankfurt-IPO-noteringen zijn
+ook uit het publieke statusbestand geverifieerd.
 
-Eerste onafhankelijke vervolgstap: de twee ontbrekende Dublin/Lissabon-
-dagarchieven uit reeds bewaarde betrouwbare bronrecords reconstrueren;
+De [Dublin/Lissabon-broncontrole](../research/admission/2026-12-05/dublin-lisbon-retained-session-review.json)
+identificeert 83 bewaarde handelsregels op de vier ontbrekende beursdagen:
+15 + 15 in Dublin en 27 + 26 in Lissabon. Hun bestaande bronbestanden
+hebben geen expliciet bewezen ongecorrigeerde prijsbasis. Daarom zijn
+geen dagarchieven gecreëerd en geen oude koersen tot officiële dagkoers
+opgewaardeerd. Identiteit, valuta, bronbestandhash en regelhash zijn per
+waarneming vastgelegd, zonder nieuwe netwerkverzoeken.
+
+Eerste onafhankelijke vervolgstap: de prijsbasis van deze 83 bewaarde
+waarnemingen tegen exact bronbewijs verifiëren en de overige 17 regels
+beoordelen voordat vier nieuwe dagsessies worden opgebouwd;
 daarnaast de 304 Xetra-IPO-kandidaten toetsen op de huidige hoofdnotering,
 aandelenklassen en operationele activiteit. Bronrechten blijven per
 nieuwe beurs afzonderlijk open; de extra e-mailtoestemming is niet ontvangen.
