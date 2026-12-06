@@ -2,6 +2,89 @@
 
 ## Actueel checkpoint — 6 december 2026
 
+### Acht bedrijfsbewijzen, herstel PDF-tekst en gedateerde beursgebeurtenissen
+
+**Inhoudelijk resultaat:** acht aanvullende operationele activiteiten zijn
+onderbouwd met exact-ISIN uitgeversbewijs: **Bilfinger, E.ON, Uniper, Westwing,
+TIN INN, MAX Automation, Smartbroker en CECONOMY**. Het Duitse register staat
+nu op **313/336 activiteiten; 23 open**. Er zijn nog drie bewezen
+Xetra-hoofdnoteringen en 336 onbevestigde actuele handelsstatussen. De nieuwe
+bedrijfsbewijzen zijn geen nieuwe koersfeedtoelating. Wenen blijft 51
+activiteiten / twee hoofdnoteringen; Madrid 108 activiteiten. De vijf
+operationele beurzen en hun ruwe koersarchieven zijn niet aangepast.
+
+**Concrete parserfout hersteld:** uitgevers-PDF-tekst ging door een HTML-filter.
+Letterlijke decoratieve `<<<` / `>>>` en vergelijkingstekens konden daarbij
+bladzijden, effectenidentiteit en bedrijfsbeschrijving laten verdwijnen. Het
+TIN INN-document bevat zo'n geval. `normalizeIssuerPdfText` normaliseert nu
+uitsluitend witruimte; tekst en vergelijkingstekens blijven behouden.
+Oorspronkelijke PDF-bytes en afzonderlijk vastgepinde geëxtraheerde tekst
+blijven beide verplicht. De regressie bewaakt dat identiteit tussen de
+tekens behouden blijft en gewijzigde transcripties worden geweigerd.
+
+**Nieuwe bronroute daadwerkelijk verwerkt:** negen originele PDF-documenten,
+waarvan zeven nieuwe effectenidentiteiten en zeven bedrijfsbronnen, zijn
+gecontroleerd. CECONOMY's bedrijfsbron is de officiële actuele website; zijn
+scantekst is alleen nodig voor de juridische effectenreferentie en het
+voornemen. Uniper's identiteit is gekoppeld aan de exacte issuer/ISIN-pagina
+in de EQS-uitgeversrapportage, zijn bedrijfsbron aan het exact vastgepinde
+Q3-2026-PDF. E.ON, Bilfinger en Smartbroker zijn gekoppeld aan hun door de
+uitgever gepubliceerde EQS-rapporten. De onbereikbare primaire websitepaden
+zijn niet omzeild en niet als bewijs gebruikt. Hun blokkade stopt deze
+onafhankelijke, publiek uitgegeven documentroute niet.
+
+TIN INN gebruikt de oorspronkelijke PDF-tekstextractie; de fout zat in de
+HTML-opschoning, niet in een ontbrekende ISIN. Alleen CECONOMY's gescande
+bericht is met Tesseract (Engels, 180 dpi, fysieke pagina's 1–3) gelezen.
+De exacte ISIN en LEI staan correct in het uitgeversimpressum. De foutief
+herkende ISIN in de lopende OCR-tekst is niet gecorrigeerd of als identiteit
+gebruikt. Extractiemethode, oorspronkelijke documenthash en teksthash zijn
+vastgelegd in `issuer-wave6-document-provenance-2026-12-06.json`.
+Er zijn **37 bronrecords** bewaard, waaronder negen beoordeelde PDF's,
+afhankelijke HTTP-fouten, zes lege zichtbare paginabody's en acht openbare
+applicatiebestanden die expliciet geen toelatingsbewijs vormen. Volledige
+PDF's, teksten, afbeeldingen en prijsgegevens zijn niet opnieuw gepubliceerd.
+
+**MAX-segment daadwerkelijk gecorrigeerd:** een originele bekendmaking van de
+Frankfurter Wertpapierbörse noemt exact DE000A2DA588, gewone aandelen op
+naam en de overgang **Prime Standard → General Standard per 19 maart 2026**.
+De laatste kalenderdag in het oude segment is 18 maart. Het kandidaatregister
+verwerkt deze gedateerde broncorrectie; de oude werkboekregel blijft als
+basisbewijs behouden. De bestaande segmentadapter ondersteunt nu ook deze
+bron met oorspronkelijke PDF-/teksthash. Geen nieuwe hoofdnotering,
+handelsstatus, uitsluiting of historische reeksverbinding afgeleid.
+Bewijs: `max-segment-review-2026-12-06.json`.
+
+**CECONOMY-voornemen afzonderlijk vastgelegd:** het officiële bericht van
+**30 november 2026** gaat over een voorgenomen delistingbod en een voornemen
+om intrekking aan te vragen. Het bevat geen bewezen effectieve beursverwijdering.
+`issuer-delisting-intent.mjs` bewaart daarom uitsluitend een gedateerd
+controle-event. Een ingevulde effectieve delistingdatum, inactiefverklaring,
+prijsreeksverbinding of handel-/hoofdnoteringspromotie wordt geweigerd.
+DE0007257537 wordt niet met de geselecteerde DE0007257503 samengevoegd.
+Bewijs: `ceconomy-delisting-intent-2026-12-06.json`.
+
+**Validatie/publicatie:** de gerichte acht-bedrijven-, parser-, gebeurtenis-
+en volledige registerreconstructietests slagen. Ook `npm test` en
+`npm run history:test` zijn volledig geslaagd (exit 0). Een oude testverwachting
+voor inmiddels opgeloste brongevallen is bijgewerkt. Laatst geverifieerde
+live software-SHA is voorlopig
+`6e96cded22971087772f99f350b8021c142e80ba` (12:28:50 CET); dit nieuwe blok
+wordt pas gepubliceerd na volledige GitHub-regressie en READY voor de exacte
+nieuwe commit. Werkelijke livegang en onafhankelijk bewijs volgen hieronder.
+
+**Eerstvolgende onafhankelijke bouwstap:** ga verder met de 23 resterende
+Duitse activiteiten, waaronder DWS (DE000DWS1007), PEH (DE0006201403) en
+Deutsche Wohnen (DE000A0HN5C6). Onderscheid echte dienstverlening en
+gecontroleerde operationele dochterbedrijven van een passieve
+minderheidsportefeuille. Onderzoek gedateerde hoofdnoteringsverklaringen
+voor Duitsland, Wenen en Madrid afzonderlijk; beurslidmaatschap is geen
+bewezen actuele handel. Neem de herstelde PDF-route mee, zonder deze acht
+gevallen opnieuw te onderzoeken. Geen herhaling van Cboe-/rechtenchecks
+zonder nieuw bronbewijs; geen nieuwe e-mail. Milaan/Oslo blijven kandidaten
+zonder bewezen publieke feedrechten. Artois en Senus en hun twee bestaande
+berekende openingen blijven ongewijzigd.
+
 ### Acht Duitse bedrijfsbewijzen, gecontroleerde PDF-bronnen en twee identiteitsgevallen
 
 **Inhoudelijk resultaat:** acht aanvullende operationele bedrijfsactiviteiten
