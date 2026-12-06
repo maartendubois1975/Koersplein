@@ -9,7 +9,7 @@ for(const [mic,place,operating,pending] of [['XWBO','vienna',51,0],['XMAD','madr
  const dir='research/admission/'+place+'/',catalog=await read(dir+'candidate-companies.json'),report=await read(dir+'business-review-2026-12-05.json');
  const historic=await restoreHistoricBusinessCatalog(catalog,dir);const reviewed=applyCompanyProfileReview(historic,report);assert.deepEqual(await finishBusinessSupplements(reviewed,dir),catalog);assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,operating);assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='REVIEW_PENDING').length,pending);
  assert(report.results.every(r=>r.profile.profileExcerpt.split(/\s+/).filter(Boolean).length<=25));assert(!/"(?:lastClosePrice|marketCap|lastPrice|volume|openingPrice)"\s*:/.test(JSON.stringify(report)));
- assert.equal(catalog.publicationApproved,false);assert(catalog.shares.every(s=>s.primaryListingStatus==='RESEARCH_CANDIDATE'||mic==='XWBO'&&s.symbol==='FLU'&&s.primaryListingStatus==='VERIFIED_PRIMARY'));
+ assert.equal(catalog.publicationApproved,false);assert(catalog.shares.every(s=>s.primaryListingStatus==='RESEARCH_CANDIDATE'||mic==='XWBO'&&['AT00000VIE62','AT0000652011'].includes(s.isin)&&s.primaryListingStatus==='VERIFIED_PRIMARY'));
  assert.throws(()=>applyCompanyProfileReview(historic,{...report,results:report.results.slice(1)}),/COMPLETENESS/);
  assert.throws(()=>applyCompanyProfileReview(historic,report,{asOf:'2026-12-04'}),/SCOPE_OR_COMPLETENESS/);
  let bad=structuredClone(report);bad.results[0].profile.profileExcerpt='Changed activity evidence';assert.throws(()=>applyCompanyProfileReview(historic,bad),/PROOF_CHANGED/);

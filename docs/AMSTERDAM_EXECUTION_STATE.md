@@ -2,6 +2,104 @@
 
 ## Actueel checkpoint — 6 december 2026
 
+### Dertien Duitse bedrijfsgevallen afgerond; Erste-hoofdmarkt en PDF-effectenbewijs aangesloten
+
+**Inhoudelijk resultaat:** Duitsland telt nog steeds **336 kandidaten**, nu
+**289 bewezen bedrijfsactiviteiten** (was 276) en **47 open bedrijfsgevallen**.
+De drie bewezen Xetra-hoofdmarkten, 333 open hoofdnoteringen, 336 onbewezen
+actuele handelsstatussen en de afzonderlijke PEH-identificatiehiaten blijven
+ongewijzigd. Wenen blijft op **51 operationele kandidaten** en heeft nu
+**twee bewezen hoofdnoteringen**, met **49 hoofdnoteringen open**. Madrid
+blijft op 108 operationele kandidaten en 108 open hoofdnoteringen. Geen
+nieuwe koersfeed, bronrechten of automatische collectie zijn geactiveerd.
+
+De nieuwe Duitse beoordelingen betreffen **Sartorius, Deutsche Pfandbriefbank,
+SNP, DEMIRE, Mutares, flatexDEGIRO, Cantourage, innoscripta, mVISE, CHAPTERS
+Group, audius, STEICO en HAMBORNER**. Elke activiteit is verbonden aan
+exact ISIN-/uitgeversbewijs en de beoordeelde officiële uitgeversdomeinfamilie.
+Mutares, mVISE en CHAPTERS zijn als groepen met concrete operationele
+dochters beoordeeld, niet op alleen een deelnemingslabel. DEMIRE en
+HAMBORNER beschrijven actieve vastgoedexploitatie/huurinkomsten; een REIT-AG
+wordt niet met een beleggingsfonds gelijkgesteld. De oude financiële
+vergelijkingscijfers op DEMIRE's profiel zijn niet als resultaten over 2026
+gebruikt. Cantourage's eigen productieproces en flatexDEGIRO's
+brokeragediensten zijn bedrijfsbewijs, geen farmaceutische werkzaamheidsclaim
+of rechten voor het doorgeven van koersen.
+
+De bestaande uitgeversadapter verwerkt nu ook **twee individueel beoordeelde
+PDF-effectenreferenties**: STEICO's officiële bericht van 28 april 2026 en
+HAMBORNER's presentatie van december 2026. Originele PDF-bytes en de exacte
+`pdftotext -layout`-extractie hebben afzonderlijke vastgepinde SHA-256-hashes.
+De ISIN-pagina's zijn visueel gecontroleerd (STEICO pagina 1; HAMBORNER
+pagina 34). Losse transcripties, andere documenten, gewijzigde extracties
+of vervalste datums worden geweigerd. De gewone netwerkcollectie markeert
+PDF-identiteiten als `PDF_AUTHORITY_REQUIRES_REVIEWED_EXTRACTION`; zij
+behandelt een PDF nooit als HTML en keurt geen bron zelfstandig goed.
+De activiteiten zelf komen uit de afzonderlijke actuele HTML-bedrijfspagina's.
+De domeinbinding ondersteunt daarnaast het beoordeelde `ir.`-subdomein,
+zodat Mutares' effectenpagina en de groepspagina correct verbonden zijn;
+onverwante domeinen blijven geweigerd.
+
+**Erste Group Bank AG** benoemt Wenen expliciet als hoofdbeurs in het
+officiële online jaarverslag **over 2025**. De actuele uitgeverspagina
+koppelt de gewone aandelen aan **AT0000652011**; het actuele officiële
+beursprofiel bevestigt dezelfde ISIN en **EBS**. De nieuwe
+`european-primary-declaration.mjs` bewaart deze drie afzonderlijke bronhashes,
+de expliciete verklaring en verslagperiode **31 december 2025**. Dat het
+aandeel ook in Praag en Boekarest wordt verhandeld is geen tweede primaire
+toelating. Een lijst van handelsplaatsen, een introductiedatum, ADR of
+indexlidmaatschap volstaat nooit als hoofdmarktverklaring. De historische
+verklaring wordt niet omgezet in actueel handels- of publicatierechtenbewijs.
+
+**Sartorius** heeft twee afzonderlijke klassen: gewone **DE0007165607 / SRT**
+en preferente **DE0007165631 / SRT3**. De kandidaat blijft uitsluitend de
+gewone lijn. De tabel en beslissing zijn apart vastgelegd; geen toelating
+van de preferente lijn, geen hoofdnotering afgeleid uit de index en geen
+samenvoeging van koersreeksen.
+
+**Bronherstel en geïsoleerde blokkades:** 67 daadwerkelijke bronaanvragen
+zijn met URL, ophaalbewijs of concrete fout vastgelegd. De huidige SNP-,
+audius-, innoscripta-, CHAPTERS- en flatexDEGIRO-routes zijn gevonden. De
+oude mVISE-route leidt naar het eigen groepsportaal met exacte ISIN en
+benoemde operationele dochters. Een oude externe koerslink noemt nog
+DE0006204589; die is niet als identiteits- of handelsbewijs gebruikt. De eigen
+effectentabel noemt de kandidaat-ISIN DE000A0KE043. CHAPTERS noemt ook een
+extra financieringslijn DE000A4DFK32; die is niet toegevoegd of met de
+bestaande kandidaat DE0006618309 samengevoegd. Bij Westwing, MAX Automation en ZEAL is
+HTTP 200 met een lege zichtbare body expliciet géén effecten- of bedrijfsbewijs.
+Bilfinger gaf 503; E.ON, Uniper en TIN INN 403. Siemens Energy verwijst naar
+`omterra.com`, CECONOMY naar `ceconomy-mms.com` en DWS naar
+`group.deutsche-am.com`; deze domein-/naamwijzigingen vragen afzonderlijk
+uitgevers-/effectenbewijs en zijn niet stilzwijgend toegelaten. TRATON's
+opgehaalde IR-body bevat geen zichtbare exacte ISIN. Andere bedrijven gingen
+zonder deze afhankelijke onderdelen verder.
+
+Bronbewijs: `research/admission/frankfurt/issuer-business-wave3-2026-12-06.json`,
+`issuer-wave3-source-access-2026-12-06.json`,
+`sartorius-equity-class-review-2026-12-06.json` en
+`research/admission/vienna/erste-primary-review-2026-12-06.json`.
+Er zijn uitsluitend beslissingen en bronmetadata vastgelegd, geen ruwe
+bronpagina's, originele PDF's of overgenomen prijsgegevens. De volledige
+historische profiel- en selectieproeven blijven behouden en spelen de
+nieuwe besluiten daarna opnieuw af.
+
+**Validatie/publicatie van dit bouwblok:** de volledige lokale `npm test` en
+`npm run history:test` zijn geslaagd, inclusief PDF-vervalsing/extractiedrift,
+domeinbinding, aandelenklassen, Erste-hoofdmarkt en historische selectie.
+GitHub-regressie en exacte testpublicatie worden na uitvoering vastgelegd.
+Laatst geverifieerde live software-SHA blijft voorlopig
+`f2d2415bd01c5a31104276dc7627ac8c86444633` uit het vorige bouwblok.
+
+**Eerste onafhankelijke vervolg:** actuele uitgeversbewijzen voor de **47**
+resterende Duitse bedrijfsgevallen, specifieke primaire MIC-bewijzen voor
+Wenen **49**, Madrid **108** en Duitsland **333**. Behandel de nieuw gevonden
+domein-/naamwijzigingen afzonderlijk; herhaal geen afgeronde activiteit om een
+lege of geblokkeerde bron te omzeilen. PEH, BayWa-selectie en AGROB-hoofdmarkt
+blijven onafhankelijke gevallen. Milaan/Oslo-rechten blijven afzonderlijk.
+De vijf operationele registers, dagarchieven en bevroren voorspellingen zijn
+inhoudelijk onaangetast. Artois/Senus zijn niet opnieuw onderzocht. Geen
+nieuwe scheduler, publicatieketen, betaalde bron of externe mail.
+
 ### Wenen en Madrid: bedrijfsselectie onderbouwd; 18 Duitse activiteiten, hoofdmarkt en segmenthistorie
 
 **Inhoudelijk resultaat:** Wenen telt nu **51 kandidaten met 51 bewezen

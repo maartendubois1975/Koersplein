@@ -1,0 +1,735 @@
+{
+  "schemaVersion": 1,
+  "scope": "RESEARCH_SOURCE_ACCESS_ONLY",
+  "publicationApproved": false,
+  "reviewedAt": "2026-12-06T03:15:10.827Z",
+  "results": [
+    {
+      "id": "audius-business",
+      "url": "https://www.audius.de/de/investor-relations/equity-story",
+      "requestedUrl": "https://www.audius.de/de/investor-relations/equity-story",
+      "sha256": "f593122257dc1d8fdcce59d4014d0f8451e8a3f26e057d1388d2fd343673cddf",
+      "retrievedAt": "2026-12-06T03:11:28.250748Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 15871,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "audius-stock",
+      "url": "https://www.audius.de/de/investor-relations/aktie",
+      "requestedUrl": "https://www.audius.de/de/investor-relations/aktie",
+      "sha256": "c8ce457c16c35834908c2d57a20c603547186d12de68d49b0e8cfae0fa3d6687",
+      "retrievedAt": "2026-12-06T03:11:28.194037Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 10353,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "audius",
+      "url": "https://www.audius.de/de/investor-relations",
+      "requestedUrl": "https://www.audius.de/de/investor-relations",
+      "sha256": "a7235cc4cc421550dd2b1cdc40fc99c073e6fc1e9328d77cd7e88ea85ed43011",
+      "retrievedAt": "2026-12-06T03:10:07.413572Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 21071,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "bilfinger-business",
+      "requestedUrl": "https://www.bilfinger.com/en/",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "bilfinger-de",
+      "requestedUrl": "https://www.bilfinger.com/de/investoren/aktie-bond-und-rating/",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "bilfinger",
+      "requestedUrl": "https://www.bilfinger.com/en/investors/service-contact/faq/",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "cantourage-business",
+      "url": "https://www.cantourage.com/en",
+      "requestedUrl": "https://www.cantourage.com/en",
+      "sha256": "c21a10b8d386bc72a35af480619fc5b69981ee28e373646fd1d38af363266e73",
+      "retrievedAt": "2026-12-06T03:10:03.251498Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6868,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "cantourage-company",
+      "url": "https://www.cantourage.com/en/company",
+      "requestedUrl": "https://www.cantourage.com/en/company",
+      "sha256": "91a04c6658c56b86b0102d671fb9ac61d489c1a7a08a05805f9662f7f1fd1be2",
+      "retrievedAt": "2026-12-06T03:11:45.347648Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 14286,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "cantourage-stock",
+      "url": "https://www.cantourage.com/en/investors",
+      "requestedUrl": "https://www.cantourage.com/en/investors",
+      "sha256": "c3072930907305dfe5f95ff84b6653facb49ed58e3d4bf70baa0d929f59bf4cb",
+      "retrievedAt": "2026-12-06T03:10:03.252449Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 18653,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "ceconomy-stock",
+      "url": "https://www.ceconomy-mms.com/en/article/aktie-und-analysten",
+      "requestedUrl": "https://www.ceconomy-mms.com/en/article/aktie-und-analysten",
+      "sha256": "4ed7b43b07eb3e4e99ff4a9ed2239c1e5b2faaa4151387c6b6404dbd397e4547",
+      "retrievedAt": "2026-12-06T03:10:19.078700Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 2716,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "ceconomy",
+      "url": "https://www.ceconomy-mms.com:443/en/investor-relations",
+      "requestedUrl": "https://www.ceconomy.de/en/investor-relations/",
+      "sha256": "ac87512b0694d8a9329d6931dece67d6cb3ca814a6b711c3a489dcd73df7c6d2",
+      "retrievedAt": "2026-12-06T03:08:03.555317Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 4312,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "chapters-business",
+      "url": "https://www.chaptersgroup.com/",
+      "requestedUrl": "https://www.chaptersgroup.com/",
+      "sha256": "cae0be40e3206e9d8bd6d6a91cc59684bae3470f3a2dfb1fd9e1551649b96fe8",
+      "retrievedAt": "2026-12-06T03:11:19.114918Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 2881,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "chapters-stock",
+      "url": "https://www.chaptersgroup.com/investors-relations/",
+      "requestedUrl": "https://www.chaptersgroup.com/investors-relations/",
+      "sha256": "0555ff87b95a3f7c08ac1e350fc7c9d0b7e0e3809fdc87722baa3f9f34d3747a",
+      "retrievedAt": "2026-12-06T03:11:19.349686Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6230,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "chapters",
+      "requestedUrl": "https://www.chaptersgroup.com/investor-relations",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "demire-business",
+      "requestedUrl": "https://www.demire.ag/en/business-model/",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "demire-focus",
+      "url": "https://www.demire.ag/en/focus/",
+      "requestedUrl": "https://www.demire.ag/en/focus/",
+      "sha256": "c099d93f592bd4580eee119ac361fbb6f19efcf421ee653310a20541587f4cce",
+      "retrievedAt": "2026-12-06T03:11:42.080591Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6933,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "demire",
+      "url": "https://www.demire.ag/en/share/",
+      "requestedUrl": "https://www.demire.ag/en/investor-relations/share/",
+      "sha256": "d239d190f62516379a37d5c852324ca6d669c794ae7f1b0350ba05f86377b6a0",
+      "retrievedAt": "2026-12-06T03:08:25.259503Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 65486,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "dws",
+      "url": "https://group.deutsche-am.com/ir/share/",
+      "requestedUrl": "https://group.dws.com/ir/share/",
+      "sha256": "dc6dda0d82c9ae6bea374dd4185db2a691817d18ab820e48d4fc828620b31a9e",
+      "retrievedAt": "2026-12-06T03:08:52.053570Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 253,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "energy",
+      "url": "https://www.omterra.com/global/en/home/investor-relations/share.html?sitc=wwsei10002",
+      "requestedUrl": "https://www.siemens-energy.com/global/en/home/investor-relations/share.html",
+      "sha256": "331eb7f92cc0d4c965d5d59368b031293d063097dcb7b9ee9b40b40378501bb5",
+      "retrievedAt": "2026-12-06T03:08:18.902974Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 5666,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "eon",
+      "requestedUrl": "https://www.eon.com/en/investor-relations.html",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "erste-exchange",
+      "url": "https://www.wienerborse.at/en/stock-prime-market/erste-group-bank-ag-AT0000652011/company-profile/",
+      "requestedUrl": "https://www.wienerborse.at/en/stock-prime-market/erste-group-bank-ag-AT0000652011/company-profile/",
+      "sha256": "1f5b94ad9d356911f8fc883a0d3978b76efd6835d28a0e5f2decdb6dfafb4da5",
+      "retrievedAt": "2026-12-06T03:08:33.395402Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 9391,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "erste-primary",
+      "url": "https://www.erstegroup.com/en/investors/annualreport2025/capitalmarket",
+      "requestedUrl": "https://www.erstegroup.com/en/investors/annualreport2025/capitalmarket",
+      "sha256": "acecf93580b8fc49e11f557dbdbbf975c3bbcc91be20a08a6dc4ba8c665e017b",
+      "retrievedAt": "2026-12-06T03:08:28.469640Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 14116,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "erste-share",
+      "url": "https://www.erstegroup.com/en/investors/share",
+      "requestedUrl": "https://www.erstegroup.com/en/investors/share",
+      "sha256": "1398b1d388080db75bd60bc6fb2de128ee21e9ea0f1309109eff681ab959d0da",
+      "retrievedAt": "2026-12-06T03:08:28.227589Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 659,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "flatex-business",
+      "url": "https://flatexdegiro.com/English/company/about-us/default.aspx",
+      "requestedUrl": "https://flatexdegiro.com/English/company/about-us/default.aspx",
+      "sha256": "5e77536db48d67466d302b45b5ab8864c52c1e3f80052ec31f792bb3dbaec952",
+      "retrievedAt": "2026-12-06T03:10:03.005613Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 2050,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "flatex-stock",
+      "url": "https://flatexdegiro.com/English/investor-relations/share/default.aspx",
+      "requestedUrl": "https://flatexdegiro.com/English/investor-relations/share/default.aspx",
+      "sha256": "e271da9bd896698234beb57c0087f501f64bed3df7eca1d484dd6ca42725923e",
+      "retrievedAt": "2026-12-06T03:10:03.086426Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6331,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "flatex",
+      "requestedUrl": "https://flatexdegiro.com/en/investor-relations/share",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "hamborner-company",
+      "url": "https://www.hamborner.de/en/company/",
+      "requestedUrl": "https://www.hamborner.de/en/company/",
+      "sha256": "31b725b2d37faf0b1170df4567566a4643513cff7ad062ca87c4051038fc616a",
+      "retrievedAt": "2026-12-06T03:11:37.267581Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 3293,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "hamborner-pdf",
+      "url": "https://www.hamborner.de/wp-content/uploads/2026/12/HAMBORNER-REIT-AG_Company-Presentation_December-2026.pdf",
+      "requestedUrl": "https://www.hamborner.de/wp-content/uploads/2026/12/HAMBORNER-REIT-AG_Company-Presentation_December-2026.pdf",
+      "sha256": "a822c90147410681ca80a452451571ecaaae81efb94a55545e411db3f0269aa3",
+      "retrievedAt": "2026-12-06T03:12:49.229512Z",
+      "sourceFormat": "PDF",
+      "textSha256": "a76cdb5ca0635de10eef1d9c96a2d659b4844d7db785a052e23c21209a332dfd",
+      "status": "EXACT_PDF_AND_TEXT_REVIEWED"
+    },
+    {
+      "id": "hamborner-root",
+      "url": "https://www.hamborner.de/en/",
+      "requestedUrl": "https://www.hamborner.de/en/",
+      "sha256": "cf04ad6579d7f7c86f5d112f3d848230447ff9b37a2c9000d040b35d8637c615",
+      "retrievedAt": "2026-12-06T03:10:27.065701Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 3077,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "hamborner-stock",
+      "url": "https://www.hamborner.de/en/the-share/",
+      "requestedUrl": "https://www.hamborner.de/en/the-share/",
+      "sha256": "07b00c78678419dbc175f1004cdafb5858d3773a0cadc095adcba27cdf7f7cc1",
+      "retrievedAt": "2026-12-06T03:11:37.257400Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 2706,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "hamborner",
+      "requestedUrl": "https://www.hamborner.de/en/investor-relations/the-share.html",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "hwa-root",
+      "url": "https://www.hwaag.com/de",
+      "requestedUrl": "https://www.hwaag.com/",
+      "sha256": "2fc1fe6fec023b131e29a4ae0a86c4d8c758bd98ab3ca8f47c6e18953f4b5d8e",
+      "retrievedAt": "2026-12-06T03:11:53.651626Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 8391,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "hwa",
+      "requestedUrl": "https://www.hwaag.com/de/investor-relations/aktie.html",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "innoscripta-ir",
+      "url": "https://www.innoscripta.com/en-de/investors/investment-case/overview",
+      "requestedUrl": "https://www.innoscripta.com/en/investor-relations",
+      "sha256": "ec8857e39e1ecabf0c399e16989c66ec869b97ba5cd6559d9d2753bd2dfc7ad3",
+      "retrievedAt": "2026-12-06T03:10:36.731060Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 8116,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "innoscripta-root",
+      "url": "https://www.innoscripta.com/de-de",
+      "requestedUrl": "https://www.innoscripta.com/",
+      "sha256": "b11af8d824c04ed228395281da628ff312572e099e07004b507274dcbe037e6d",
+      "retrievedAt": "2026-12-06T03:10:26.148993Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 12189,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "innoscripta-stock",
+      "url": "https://www.innoscripta.com/en-de/investors/share-and-analysts/basic-information",
+      "requestedUrl": "https://www.innoscripta.com/en-de/investors/share-and-analysts/basic-information",
+      "sha256": "8b2d29db138675f58c3322154e6c25890463dce02cba3d3859e8c4b5b28212c1",
+      "retrievedAt": "2026-12-06T03:11:55.818631Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 7643,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "innoscripta",
+      "requestedUrl": "https://www.innoscripta.com/en/investors",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "max-de",
+      "url": "https://www.maxautomation.com/investor-relations/aktie",
+      "requestedUrl": "https://www.maxautomation.com/investor-relations/aktie",
+      "sha256": "9a5f69b638fa4a3b0a8f65efcb03597a2b3136c2b809c0b131d273b1b131f7de",
+      "retrievedAt": "2026-12-06T03:10:17.431427Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 0,
+      "status": "EMPTY_VISIBLE_BODY_NOT_EVIDENCE"
+    },
+    {
+      "id": "max",
+      "url": "https://www.maxautomation.com/en/investor-relations/share",
+      "requestedUrl": "https://www.maxautomation.com/en/investor-relations/share/",
+      "sha256": "9a5f69b638fa4a3b0a8f65efcb03597a2b3136c2b809c0b131d273b1b131f7de",
+      "retrievedAt": "2026-12-06T03:08:33.032646Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 0,
+      "status": "EMPTY_VISIBLE_BODY_NOT_EVIDENCE"
+    },
+    {
+      "id": "mutares-business",
+      "url": "https://mutares.com/en/company/",
+      "requestedUrl": "https://mutares.com/en/company/",
+      "sha256": "2fc19bb18c5f33b4805a1c3a1e41ae10ba6a8f95a3d73c86efcb3d9d7eec0893",
+      "retrievedAt": "2026-12-06T03:09:49.425399Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 8207,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "mutares",
+      "url": "https://ir.mutares.com/en/share/",
+      "requestedUrl": "https://ir.mutares.com/en/share/",
+      "sha256": "7a84a922113f9bf1e9ef37bd495afc7030324617d42704950906c37ba53c9497",
+      "retrievedAt": "2026-12-06T03:08:37.134004Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 15857,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "mvise",
+      "url": "https://mvise-group.de/",
+      "requestedUrl": "https://www.mvise.de/investor-relations/",
+      "sha256": "82aeb30d086608e9ac838d4452553fa4cf000d7fd17a6c6f65b3d80f59295910",
+      "retrievedAt": "2026-12-06T03:10:23.090863Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 18255,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "pbb-business",
+      "requestedUrl": "https://www.pfandbriefbank.com/en/about-pbb/",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "pbb-company",
+      "url": "https://www.pfandbriefbank.com/unternehmen/",
+      "requestedUrl": "https://www.pfandbriefbank.com/unternehmen/",
+      "sha256": "3a8d7873212db663f66f629af622f82b9250c19a770875cbd122201763dcd5fe",
+      "retrievedAt": "2026-12-06T03:10:15.242349Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6553,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "pbb",
+      "url": "https://www.pfandbriefbank.com/investoren/aktieninvestoren/aktie/",
+      "requestedUrl": "https://www.pfandbriefbank.com/investoren/aktieninvestoren/aktie/",
+      "sha256": "969e6e09713a83151578fe39bd6ed17fc361d241b39b9a7da6cdec09aaf79c6d",
+      "retrievedAt": "2026-12-06T03:07:47.635428Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6044,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "sartorius-about",
+      "url": "https://www.sartorius.com/en/company/about-sartorius-ag",
+      "requestedUrl": "https://www.sartorius.com/en/company/about-sartorius-ag",
+      "sha256": "32d038b3bd897256f1a4cc9a58db8ce0c4fbefc5dd5842cdecdeaddaefaea63b",
+      "retrievedAt": "2026-12-06T03:10:36.649908Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6335,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "sartorius-business",
+      "url": "https://www.sartorius.com/en/company",
+      "requestedUrl": "https://www.sartorius.com/en/company",
+      "sha256": "d5348a89f3cec05b7f507613feab0abd2216f4bdbbcc0b00d762ce1d09ad03ce",
+      "retrievedAt": "2026-12-06T03:08:33.018199Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 5874,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "sartorius",
+      "url": "https://www.sartorius.com/en/company/sartorius-ag-investor-relations/shares",
+      "requestedUrl": "https://www.sartorius.com/en/company/sartorius-ag-investor-relations/shares",
+      "sha256": "740b81846812f89783e11329369a80a6a59d73892723727aed75117c5616b746",
+      "retrievedAt": "2026-12-06T03:07:42.486148Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 11056,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "snp-business",
+      "url": "https://www.snpgroup.com/en/",
+      "requestedUrl": "https://www.snpgroup.com/en/",
+      "sha256": "c0f81f8d785655843bba7744e678757040b6bf5d1026c7f6606f1b18e122f51c",
+      "retrievedAt": "2026-12-06T03:09:41.352405Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 23584,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "snp-stock",
+      "url": "https://investor-relations.snpgroup.com/en/stock-information/",
+      "requestedUrl": "https://investor-relations.snpgroup.com/en/stock-information/",
+      "sha256": "c4cad077ffe3922ff4cff970e9cb0594d7fb64942d200a1ad6e7946d3108c958",
+      "retrievedAt": "2026-12-06T03:09:45.789965Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6419,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "snp",
+      "url": "https://investor-relations.snpgroup.com:443/en/",
+      "requestedUrl": "https://www.snpgroup.com/en/investor-relations",
+      "sha256": "81c157d60383d7072d915b5372e03ca871888ee0d46c5cb18c85c7b72d7f9b68",
+      "retrievedAt": "2026-12-06T03:08:09.809650Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6769,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "steico-aktie",
+      "url": "https://www.steico.com/de/aktie",
+      "requestedUrl": "https://www.steico.com/de/aktie",
+      "sha256": "febb454c197b8fc6c87b120b848c0a1ad1c7c9225d6d32d616d20acb6785385c",
+      "retrievedAt": "2026-12-06T03:11:46.078630Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 3308,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "steico-business",
+      "url": "https://www.steico.com/uk/",
+      "requestedUrl": "https://www.steico.com/en/",
+      "sha256": "e958860d825c7122dc0493c2f84fbfbee4dabfa462410c787a4f3283f6270dad",
+      "retrievedAt": "2026-12-06T03:08:44.341410Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6202,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "steico-pdf",
+      "url": "https://www.steico.com/fileadmin/user_upload/Investor_Relations/2026_Releases/2026_Stock_market_releases/STEICO_corporate-news_annual-report-2025_DEU_en_20260428.pdf",
+      "requestedUrl": "https://www.steico.com/fileadmin/user_upload/Investor_Relations/2026_Releases/2026_Stock_market_releases/STEICO_corporate-news_annual-report-2025_DEU_en_20260428.pdf",
+      "sha256": "3287636aaa2c2b7fd04c9931b08e8d82eaf2a2410075424e2726fbc3e5a53f66",
+      "retrievedAt": "2026-12-06T03:12:39.388897Z",
+      "sourceFormat": "PDF",
+      "textSha256": "a14a7eb1757d918629ffb557bc1fb0a773cb2a0cd9476980b4379e129886aaf2",
+      "status": "EXACT_PDF_AND_TEXT_REVIEWED"
+    },
+    {
+      "id": "steico-stock-de",
+      "url": "https://www.steico.com/de/investor-relations/die-steico-aktie",
+      "requestedUrl": "https://www.steico.com/de/investor-relations/die-steico-aktie",
+      "sha256": "9c1e000435930348e8d221da4757733ce173b08c8fa73c4e3b92248523279950",
+      "retrievedAt": "2026-12-06T03:10:32.676741Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 4648,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "steico-stock",
+      "url": "https://www.steico.com/uk/investor-relations/investors-information",
+      "requestedUrl": "https://www.steico.com/uk/investor-relations/investors-information",
+      "sha256": "a24ef82bcc5256ef0c56fb3c7265f97612d141ac5f9562d524045db6b6f2edd7",
+      "retrievedAt": "2026-12-06T03:09:45.288959Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 12556,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "steico",
+      "url": "https://www.steico.com/uk/",
+      "requestedUrl": "https://www.steico.com/en/investors",
+      "sha256": "e958860d825c7122dc0493c2f84fbfbee4dabfa462410c787a4f3283f6270dad",
+      "retrievedAt": "2026-12-06T03:08:17.395664Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 6202,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "tin",
+      "requestedUrl": "https://www.tininn.com/",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "traton-business",
+      "url": "https://traton.com/en.html",
+      "requestedUrl": "https://traton.com/en.html",
+      "sha256": "af7f78548c019b98e9dc6e1d93f710504c1c18685243db888fab754756aff034",
+      "retrievedAt": "2026-12-06T03:08:45.549547Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 3847,
+      "status": "FETCHED_REQUIRES_INDIVIDUAL_REVIEW"
+    },
+    {
+      "id": "traton",
+      "url": "https://ir.traton.com/en/share?url_redirect=true",
+      "requestedUrl": "https://ir.traton.com/en/share?url_redirect=true",
+      "sha256": "21c86ce975ec075a91f3ef19d1615fb49b10a6fbded379e40abdbdb4b8aee426",
+      "retrievedAt": "2026-12-06T03:07:51.181265Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 0,
+      "status": "EMPTY_VISIBLE_BODY_NOT_EVIDENCE"
+    },
+    {
+      "id": "uniper",
+      "requestedUrl": "https://www.uniper.energy/investors/share/share-price",
+      "status": "SOURCE_ERROR",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "westwing-business",
+      "url": "https://ir.westwing.com/",
+      "requestedUrl": "https://ir.westwing.com/",
+      "sha256": "f3367b21e8c2eb1145e69a8e8db40ad75c3af14d6b876fda185fb0aaefc018e9",
+      "retrievedAt": "2026-12-06T03:09:56.523295Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 0,
+      "status": "EMPTY_VISIBLE_BODY_NOT_EVIDENCE"
+    },
+    {
+      "id": "westwing-stock",
+      "url": "https://ir.westwing.com/share/basic-information",
+      "requestedUrl": "https://ir.westwing.com/share/basic-information",
+      "sha256": "f3367b21e8c2eb1145e69a8e8db40ad75c3af14d6b876fda185fb0aaefc018e9",
+      "retrievedAt": "2026-12-06T03:09:52.967788Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 0,
+      "status": "EMPTY_VISIBLE_BODY_NOT_EVIDENCE"
+    },
+    {
+      "id": "westwing",
+      "url": "https://ir.westwing.com/stock-information",
+      "requestedUrl": "https://ir.westwing.com/stock-information/",
+      "sha256": "f3367b21e8c2eb1145e69a8e8db40ad75c3af14d6b876fda185fb0aaefc018e9",
+      "retrievedAt": "2026-12-06T03:08:35.908339Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 0,
+      "status": "EMPTY_VISIBLE_BODY_NOT_EVIDENCE"
+    },
+    {
+      "id": "zeal-business",
+      "url": "https://www.zealnetwork.de/de",
+      "requestedUrl": "https://www.zealnetwork.de/de/",
+      "sha256": "9fc9c7f3253df3254e01a1995bb7b80887c89144c14702b8650124065ecbc7cb",
+      "retrievedAt": "2026-12-06T03:10:14.305830Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 0,
+      "status": "EMPTY_VISIBLE_BODY_NOT_EVIDENCE"
+    },
+    {
+      "id": "zeal-stock",
+      "url": "https://www.zealnetwork.de/de/investoren/aktie/basisinformationen",
+      "requestedUrl": "https://www.zealnetwork.de/de/investoren/aktie/basisinformationen",
+      "sha256": "9fc9c7f3253df3254e01a1995bb7b80887c89144c14702b8650124065ecbc7cb",
+      "retrievedAt": "2026-12-06T03:10:11.541090Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 0,
+      "status": "EMPTY_VISIBLE_BODY_NOT_EVIDENCE"
+    },
+    {
+      "id": "zeal",
+      "url": "https://www.zealnetwork.de/investors/share",
+      "requestedUrl": "https://www.zealnetwork.de/investors/share/",
+      "sha256": "9fc9c7f3253df3254e01a1995bb7b80887c89144c14702b8650124065ecbc7cb",
+      "retrievedAt": "2026-12-06T03:08:52.039251Z",
+      "httpStatus": 200,
+      "sourceFormat": "HTML",
+      "visibleTextLength": 0,
+      "status": "EMPTY_VISIBLE_BODY_NOT_EVIDENCE"
+    }
+  ],
+  "decisions": [
+    {
+      "issuer": "Siemens Energy",
+      "decision": "CROSS_DOMAIN_REBRAND_REQUIRES_SEPARATE_IDENTITY_REVIEW",
+      "requestedDomain": "siemens-energy.com",
+      "observedDomain": "omterra.com",
+      "operatingAdmissionChanged": false
+    },
+    {
+      "issuer": "CECONOMY",
+      "decision": "NEW_DOMAIN_AND_MISSING_EXACT_VISIBLE_SECURITY_IDENTITY",
+      "requestedDomain": "ceconomy.de",
+      "observedDomain": "ceconomy-mms.com",
+      "operatingAdmissionChanged": false
+    },
+    {
+      "issuer": "DWS",
+      "decision": "NEW_DOMAIN_AND_MISSING_EXACT_VISIBLE_SECURITY_IDENTITY",
+      "requestedDomain": "group.dws.com",
+      "observedDomain": "group.deutsche-am.com",
+      "operatingAdmissionChanged": false
+    },
+    {
+      "issuer": "TRATON",
+      "decision": "FETCHED_IR_BODY_HAS_NO_VISIBLE_EXACT_ISIN",
+      "operatingAdmissionChanged": false
+    },
+    {
+      "issuer": "Westwing, MAX Automation, ZEAL",
+      "decision": "HTTP_200_EMPTY_VISIBLE_BODY_IS_NOT_BUSINESS_OR_SECURITY_EVIDENCE",
+      "operatingAdmissionChanged": false
+    },
+    {
+      "issuer": "Bilfinger, E.ON, Uniper, TIN INN",
+      "decision": "HTTP_503_OR_403_ISOLATED_SOURCE_BARRIER",
+      "operatingAdmissionChanged": false
+    },
+    {
+      "issuer": "mVISE",
+      "decision": "OFFICIAL_IR_REDIRECT_TO_MVISE_GROUP_WITH_EXACT_ISIN_AND_NAMED_OPERATING_SUBSIDIARIES",
+      "operatingAdmissionChanged": true,
+      "legacyExternalQuoteLinkIsin": "DE0006204589",
+      "legacyQuoteLinkUsedAsIdentity": false,
+      "identityBasis": "Exact DE000A0KE043 in the issuer security table, not the old external quote link"
+    },
+    {
+      "issuer": "STEICO and HAMBORNER",
+      "decision": "OFFICIAL_PDF_SECURITY_IDENTITY_BOUND_TO_ORIGINAL_BYTES_AND_REVIEWED_TEXT",
+      "operatingAdmissionChanged": true
+    },
+    {
+      "issuer": "CHAPTERS Group",
+      "additionalVisibleIsin": "DE000A4DFK32",
+      "decision": "ADDITIONAL_FINANCING_LINE_NOT_ADMITTED_OR_JOINED_TO_EXISTING_CANDIDATE",
+      "candidateIsin": "DE0006618309"
+    }
+  ]
+}

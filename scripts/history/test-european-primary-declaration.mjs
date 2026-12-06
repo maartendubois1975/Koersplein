@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {projectEuropeanPrimaryDeclaration, applyEuropeanPrimaryDeclarations} from './european-primary-declaration.mjs';
+const read = async p => JSON.parse(await fs.readFile(p));
+const hash = v => createHash('sha256').update(typeof v === 'string' ? v : JSON.stringify(v)).digest('hex');
+const catalog = await read('research/admission/vienna/candidate-companies.json');
+const report = await read('research/admission/vienna/erste-primary-review-2026-12-06.json');
+assert.deepEqual(applyEuropeanPrimaryDeclarations(catalog, report), catalog);
+const proof = report.results[0], share = catalog.shares.find(s => s.isin === proof.isin);
+assert.equal(share.primaryListingDeclarationPeriodEnd, '2025-12-31');
+assert.equal(catalog.shares.filter(s => s.primaryListingStatus === 'VERIFIED_PRIMARY').length, 2);
+assert.equal(proof.currentTradingVerified, false);
+assert.equal(proof.publicationRightsVerified, false);
+const make = (url, raw) => ({url, raw, sha256: hash(raw), retrievedAt: proof.retrievedAt});
+const source = make(proof.sourceUrl, 'Capital market 2025 Erste Group Bank AG ' + proof.excerpt);
+const identity = make(proof.identityUrl, 'Erste Group Bank AG ordinary shares ' + proof.isin);
+const exchange = make(proof.exchangeUrl, '<meta property="og:url" content="' + proof.exchangeUrl + '"><span class="header-summary"><span>ISIN: ' + proof.isin + ' · Symbol: EBS</span></div>');
+assert.equal(projectEuropeanPrimaryDeclaration(source, identity, exchange, share).mic, 'XWBO');
+assert.throws(() => projectEuropeanPrimaryDeclaration(make(proof.sourceUrl, 'Capital market 2025 Erste Group Bank AG listed in Vienna, Prague and Bucharest'), identity, exchange, share), /FACTS/);
+assert.throws(() => projectEuropeanPrimaryDeclaration(source, make(proof.identityUrl, 'Erste Group Bank AG ADR US0000000000'), exchange, share), /FACTS/);
+assert.throws(() => projectEuropeanPrimaryDeclaration({...source, raw: source.raw + ' changed'}, identity, exchange, share), /SOURCE/);
+assert.throws(() => projectEuropeanPrimaryDeclaration({...source, url: 'https://unrelated.example/report'}, identity, exchange, share), /SOURCE/);
+for (const changes of [{mic:'XMAD'}, {currentTradingVerified:true}, {publicationRightsVerified:true}, {reportPeriodEnd:'2026-12-04'}, {excerpt:'Listed on Vienna Stock Exchange'}, {identityUrl:'https://www.erstegroup.com/en/other'}]) {
+  const bad = structuredClone(report); Object.assign(bad.results[0], changes);
+  const {metadataSha256, ...fields} = bad.results[0]; bad.results[0].metadataSha256 = hash(fields);
+  assert.throws(() => applyEuropeanPrimaryDeclarations(catalog, bad), /CHANGED/);
+}
+assert.throws(() => applyEuropeanPrimaryDeclarations(catalog, {...report, publicationApproved:true}), /REPORT/);
+console.log('Erste: explicit Vienna principal market for 2025 bound to ordinary-share ISIN and exchange symbol; multiple listings, ADR substitution, forged period/trading/rights rejected PASS');

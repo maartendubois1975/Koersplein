@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {applyEuropeanPrimaryDeclarations} from './european-primary-declaration.mjs';
 import {applyIssuerDocumentReviews} from './issuer-document-review.mjs';
 import {applyViennaNonOperatingReview} from './vienna-non-operating-review.mjs';
 import {applyFinancialHoldingReviews} from './issuer-financial-holding-review.mjs';
@@ -12,6 +13,7 @@ export async function restoreHistoricBusinessCatalog(catalog,dir){
 export async function finishBusinessSupplements(catalog,dir){
  if(catalog.mic==='XWBO'){
   for(const file of ['issuer-document-review-2026-12-05.json','issuer-business-followup-2026-12-06.json','emerald-business-review-2026-12-06.json'])catalog=applyIssuerDocumentReviews(catalog,await read(dir+file));
+  catalog=applyEuropeanPrimaryDeclarations(catalog,await read(dir+'erste-primary-review-2026-12-06.json'));
   catalog=applyViennaNonOperatingReview(catalog,await read(dir+'non-operating-review-2026-12-06.json')).catalog;
  }
  return applyFinancialHoldingReviews(catalog,await read(dir+'financial-holding-review-2026-12-06.json')).catalog;
