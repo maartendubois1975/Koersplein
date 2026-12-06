@@ -60,8 +60,13 @@ voorwaarden, PDF's en HTML worden niet publiek overgenomen; alleen korte
 uittreksels en metadata. De probe is herhaalbaar zonder netwerkaanvragen.
 
 **Validatie en livegang:** gerichte bron-/CSV-regressie geslaagd; de volledige
-lokale `npm test` is geslaagd. GitHub-validatie voor deze vastlegging volgt;
-er is geen nieuwe testsitepublicatie uitgevoerd.
+lokale `npm test` is geslaagd. De volledige [GitHub-regressie #117](https://github.com/maartendubois1975/Koersplein/actions/runs/47619552970)
+is eveneens geslaagd voor exact commit `88ff3ef383f999974b6002bde1c4127160cef377`,
+inclusief de nieuwe bronproef, historiecontrole en `TEST_PUBLICATION_EVIDENCE READY`.
+Deze READY-uitkomst betreft de vijf bestaande beurzen en verleent geen nieuwe
+bronrechten voor Milaan/Oslo. Bewijs staat in
+`research/admission/2026-12-06/source-resolution/regression-evidence.json`.
+Er is geen nieuwe testsitepublicatie uitgevoerd.
 De laatst daadwerkelijk geverifieerde live software-SHA blijft
 `4ded827371ca702c75539c9e2c25d57e045c7982`, met livebewijs `cff2a8c` en
 verificatie op 6 december om 07:28:52 CET. De vijf operationele registers,
