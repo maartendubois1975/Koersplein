@@ -1,0 +1,72 @@
+{
+  "scope": "RESEARCH_SELECTION_EXCLUSIONS_ONLY",
+  "publicationApproved": false,
+  "excluded": [
+    {
+      "share": {
+        "name": "PESCANOVA, S.A.",
+        "company": "PESCANOVA, S.A.",
+        "isin": "ES0169350016",
+        "symbol": "PVA",
+        "ticker": "PVA",
+        "primaryMic": "XMAD",
+        "mic": "XMAD",
+        "currency": "EUR",
+        "issuerId": "BME:69350",
+        "issuerEvidence": "https://apiweb.bolsasymercados.es/Market/v1/EQ/CompanyData/BasicData?companyKey=69350",
+        "listingSourceUrl": "https://apiweb.bolsasymercados.es/Market/v1/EQ/ShareDetailsInfo?isin=ES0169350016",
+        "listingSourceSha256": "a18e429a1893702fafbf8eba55d595f7deffc57e92148784380feda705720d15",
+        "segment": "BME Main Market SIBE",
+        "primaryListingStatus": "RESEARCH_CANDIDATE",
+        "operatingCompanyStatus": "REVIEW_PENDING",
+        "sourceListed": true,
+        "sourceCompanyKey": "69350",
+        "sourceMainShareISIN": "ES0169350016",
+        "operatingCompanyReviewDecision": "SOURCE_PROFILE_MISSING"
+      },
+      "reason": "NON_OPERATING_RESIDUAL_HOLDING",
+      "proof": {
+        "scope": "EXPLICIT_REVIEWED_NON_OPERATING_ISSUER",
+        "isin": "ES0169350016",
+        "symbol": "PVA",
+        "mic": "XMAD",
+        "issuerId": "BME:69350",
+        "title": "PESCANOVA, S.A.",
+        "reportPeriodEnd": "2026-08-31",
+        "publishedOn": "2026-10-24",
+        "documentPages": [
+          1,
+          7,
+          8
+        ],
+        "decision": "NON_OPERATING_RESIDUAL_HOLDING",
+        "minorityHolding": {
+          "name": "Nueva Pescanova, S.L.",
+          "percentage": 0.08
+        },
+        "excerpts": [
+          "correspondientes principalmente a parte del apoyo anual que la sociedad debe recibir de Nueva Pescanova, S.L."
+        ],
+        "rationale": "Dedicated issuer Q3 filing reports no sales, annual support under the segregation agreements and a residual 0.08% interest. Do not attribute Nueva Pescanova fish production to the separately listed legacy issuer.",
+        "sourceUrl": "https://www.cnmv.es/webservices/verdocumento/ver?t=%7B7a8d8b99-4540-48e2-98d4-89e32cd061b9%7D",
+        "sourceSha256": "a09f398bda442f4b8028661bb75298b7e98230295d76a5aa89c891be9602a5ce",
+        "textSha256": "562cfa43ddbf1bb705b080ff8f37b23ed6513be3e7c4635ebe97275c845df65f",
+        "reportedSalesZero": true,
+        "retrievedAt": "2026-12-06T02:12:42.849Z",
+        "identityReference": {
+          "scope": "BME_MAIN_ISIN_AND_EXACT_ISSUER_TITLE",
+          "companyKey": "69350",
+          "mainShareISIN": "ES0169350016",
+          "name": "PESCANOVA, S.A.",
+          "sourceUrl": "https://apiweb.bolsasymercados.es/Market/v1/EQ/CompanyData/BasicData?companyKey=69350",
+          "sourceSha256": "524b02b95f9bf60d20a83a9e686d8c99d289df443eb11e63212d1c9494288ebf",
+          "retrievedAt": "2026-12-06T02:20:45.043Z"
+        },
+        "extraction": "pdftotext -layout; selected pages visually reviewed",
+        "listingInactive": false,
+        "publicPriceFeedApproved": false,
+        "metadataSha256": "2e8ac1c6a0ec75c24d34e827e8766cad4fcd9daee52e36eb3b94dc2c45526d60"
+      }
+    }
+  ]
+}

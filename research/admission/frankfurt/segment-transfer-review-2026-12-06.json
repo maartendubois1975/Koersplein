@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "scope": "REVIEWED_ISSUER_SEGMENT_TRANSFERS",
+  "publicationApproved": false,
+  "reviewedAt": "2026-12-06T02:24:52.367Z",
+  "results": [
+    {
+      "scope": "DATED_ISSUER_SEGMENT_TRANSFER_ONLY",
+      "mic": "XETR",
+      "isin": "DE0005167902",
+      "issuerId": "LEI:529900VVQ4470YJ67K26",
+      "symbol": "UUU",
+      "sourceUrl": "https://www.3u.net/en/newsroom/latest-news/corporate-news/move-to-the-scale-segment-takes-effect-on-2-december-2026/",
+      "sourceSha256": "74b4b3ba8ffab52ca33bbc1e8d3a148a3fc29567c4fe372b2c9f29930591240c",
+      "retrievedAt": "2026-12-06T02:15:43.642Z",
+      "announcedOn": "2026-11-26",
+      "effectiveDate": "2026-12-02",
+      "lastOldSegmentDay": "2026-12-01",
+      "previousSegment": "Prime Standard",
+      "segment": "Scale",
+      "excerpts": [
+        "from 2 December 2026",
+        "Scale segment",
+        "Trading via Xetra and on the Frankfurt Stock Exchange will continue without interruption."
+      ],
+      "currentTradingVerified": false,
+      "primaryListingVerified": false,
+      "inactiveDecision": false,
+      "metadataSha256": "ca65723210950bb46dcd37f6b8f4b2a84f3aaac1c59f3d546e344743ca71d881"
+    },
+    {
+      "scope": "DATED_ISSUER_SEGMENT_TRANSFER_ONLY",
+      "mic": "XETR",
+      "isin": "DE0005156236",
+      "issuerId": "LEI:529900X0OMB39EW0OC11",
+      "symbol": "SCE",
+      "sourceUrl": "https://schweizer.ag/unternehmen/news-veranstaltungen/detail/schweizer-electronic-ag-wechselt-in-das-boersensegment-scale-der-frankfurter-wertpapierboerse/",
+      "sourceSha256": "978c954dd04764dd256270ccda7601fd46b32c6957ba766bb6018fc2424b052b",
+      "retrievedAt": "2026-12-06T02:24:11.529Z",
+      "announcedOn": "2026-09-29",
+      "effectiveDate": "2026-09-30",
+      "lastOldSegmentDay": "2026-09-29",
+      "previousSegment": "General Standard",
+      "segment": "Scale",
+      "excerpts": [
+        "ab dem 30. September 2026",
+        "Segment Scale",
+        "Die Handelbarkeit der SCHWEIZER-Aktie bleibt durch den Segmentwechsel durchgehend gewährleistet."
+      ],
+      "currentTradingVerified": false,
+      "primaryListingVerified": false,
+      "inactiveDecision": false,
+      "metadataSha256": "177817e611ee223efbc650c86388a86cb23bfccef28a1501b634a10c57360748"
+    }
+  ],
+  "sourceAccessNotes": [
+    {
+      "url": "https://schweizer.ag/unternehmen/news-veranstaltungen/",
+      "sha256": "9b6003888884cb2fc5710cbcc618592803a90ec8010bf49ab304f310a6289d28",
+      "retrievedAt": "2026-12-06T02:15:49.161Z",
+      "requestedUrl": "https://schweizer.ag/newsdetail/schweizer-electronic-ag-wechselt-in-das-boersensegment-scale-der-frankfurter-wertpapierboerse",
+      "decision": "OLD_ROUTE_REDIRECTS_TO_NEWS_INDEX_NOT_DOCUMENT_EVIDENCE"
+    }
+  ]
+}

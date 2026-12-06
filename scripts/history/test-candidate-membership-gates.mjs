@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';import fs from 'node:fs/promises';
 import {operationalMarketIssues,establishedMarkets} from './market-definitions.mjs';import {europeAdmissionReport} from './europe-admission.mjs';
 const read=async p=>JSON.parse(await fs.readFile(p));const contracts=(await read('data/company-register-contracts.json')).catalogPreviews;
 const report=await europeAdmissionReport();
-for(const [mic,place,count] of [['XWBO','vienna',52],['XMAD','madrid',109]]){
+for(const [mic,place,count] of [['XWBO','vienna',51],['XMAD','madrid',108]]){
  const catalog=await read('research/admission/'+place+'/candidate-companies.json');const issues=operationalMarketIssues(catalog,contracts[mic]);
  assert.equal(issues.filter(i=>i.startsWith('INVALID_ADMITTED_LISTING')).length,0);
  const primaryPending=catalog.shares.filter(s=>s.primaryListingStatus!=='VERIFIED_PRIMARY').length;assert.equal(issues.filter(i=>i.startsWith('UNVERIFIED_PRIMARY_LISTING')).length,primaryPending);const pending=catalog.shares.filter(s=>s.operatingCompanyStatus!=='VERIFIED_OPERATING').length;assert.equal(issues.filter(i=>i.startsWith('UNVERIFIED_OPERATING_COMPANY')).length,pending);

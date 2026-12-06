@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {cleanProfile} from './company-profile-review.mjs';
 const hash=v=>createHash('sha256').update(typeof v==='string'?v:JSON.stringify(v)).digest('hex');
 const specs={
+ DE0005190003:{url:'https://www.bmwgroup.com/en/investor-relations/aktie.html',issuer:'BMW AG',effectiveDate:'2026-06-30',shareClass:'ORDINARY',previousIsin:null,excerpts:['conversion of preferred shares into ordinary shares','30 June 2026 represents the final trading day for the preferred shares.']},
  DE000PFSE253:{url:'https://www.pfisterer.com/en/shareprice',issuer:'PFISTERER Holding SE',effectiveDate:'2026-10-08',shareClass:'REGISTERED_NO_PAR_VALUE',previousIsin:'DE000PFSE212',excerpts:['ISIN old: DE000PFSE212; new: DE000PFSE253','as registered shares','since October 8, 2026']},
  DE000FRE5EN2:{url:'https://www.fresenius.com/Fresenius-transitions-to-registered-shares',issuer:'Fresenius SE & Co. KGaA',effectiveDate:'2026-08-13',shareClass:'REGISTERED_ORDINARY',previousIsin:null,excerpts:['From August 13, 2026, Fresenius shares will be traded as registered shares.','The new ISIN DE000FRE5EN2']},
 };

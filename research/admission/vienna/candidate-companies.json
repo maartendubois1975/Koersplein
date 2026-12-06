@@ -248,27 +248,6 @@
       "operatingCompanyDocumentSha256": "11c79cb3d848368b19c9713aec9773496864112e87768c0b8a8cc3133ce61b43"
     },
     {
-      "name": "Burgenland Holding AG",
-      "company": "Burgenland Holding AG",
-      "isin": "AT0000640552",
-      "symbol": "BHD",
-      "ticker": "BHD",
-      "primaryMic": "XWBO",
-      "mic": "XWBO",
-      "currency": "EUR",
-      "segment": "standard market auction",
-      "instrumentType": "Equity Share",
-      "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000640552&page%5Bsize%5D=100",
-      "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/burgenland-holding-ag-AT0000640552/",
-      "listingSourceSha256": "c355b6c51a8a1d8b9b10389b86cf2e63aaa9bd072dc65cd0808e107b26cf0b2f",
-      "operatingCompanyStatus": "REVIEW_PENDING",
-      "issuerId": "LEI:529900A6YC3XCIFPE972",
-      "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
-      "issuerLegalName": "Burgenland Holding Aktiengesellschaft",
-      "operatingCompanyReviewDecision": "HOLDING_CONTROL_UNPROVEN"
-    },
-    {
       "name": "CA Immobilien Anlagen AG",
       "company": "CA Immobilien Anlagen AG",
       "isin": "AT0000641352",
@@ -1075,11 +1054,14 @@
       "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000A3UZE1&page%5Bsize%5D=100",
       "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/emerald-horizon-ag-AT0000A3UZE1/",
       "listingSourceSha256": "4d4f90e1958cf7e149a0419e7e34aeeacb338ca8be2b4af8993110152081b012",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "issuerId": "LEI:8945008L6AXTVW4PDF22",
       "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
       "issuerLegalName": "Emerald Horizon AG",
-      "operatingCompanyReviewDecision": "EARLY_STAGE_ACTIVITY_REVIEW"
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyEvidence": "https://www.emerald-horizon.com/en/",
+      "operatingActivity": "Research and development of modular energy storage and accelerator-driven energy systems; prototype/commercial maturity not independently established",
+      "operatingCompanyDocumentSha256": "a78f92afdd6d9ac5432bc3a868068504585670322c53c341a12b6a5002dea9c9"
     },
     {
       "name": "Österreichische Post AG",

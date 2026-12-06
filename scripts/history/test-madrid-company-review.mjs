@@ -1,3 +1,4 @@
+import {applyFinancialHoldingReviews} from './issuer-financial-holding-review.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -9,7 +10,7 @@ const dir='research/admission/madrid/';
 const directory=await read(dir+'directory-metadata-2026-12-05.json'),review=await read(dir+'company-review-2026-12-05.json');
 const options={approvedIsins:(await approvedCompanyUniverse()).flatMap(m=>m.shares.map(s=>s.isin))};
 const result=reviewMadridCompanies(directory,review,options),catalog=await read(dir+'candidate-companies.json');
-assert.deepEqual(applyCompanyProfileReview(result.catalog,await read(dir+'business-review-2026-12-05.json')),catalog);assert.equal(catalog.shares.length,109);assert.equal(result.excluded.length,13);
+assert.deepEqual(applyFinancialHoldingReviews(applyCompanyProfileReview(result.catalog,await read(dir+'business-review-2026-12-05.json')),await read(dir+'financial-holding-review-2026-12-06.json')).catalog,catalog);assert.equal(catalog.shares.length,108);assert.equal(result.excluded.length,13);
 assert.deepEqual(result.excluded.reduce((n,r)=>(n[r.reason]=(n[r.reason]??0)+1,n),{}),{ALREADY_APPROVED_OTHER_MARKET:4,FOREIGN_PRIMARY_LISTING_REVIEW_REQUIRED:5,SOURCE_ACTIVITY_FLAG_REVIEW_REQUIRED:4});
 validateCompanyCatalog(catalog,(await read('data/company-register-contracts.json')).catalogPreviews.XMAD);
 assert(catalog.shares.every(s=>s.sourceMainShareISIN===s.isin&&s.issuerId==='BME:'+s.sourceCompanyKey&&s.primaryListingStatus==='RESEARCH_CANDIDATE'&&['REVIEW_PENDING','VERIFIED_OPERATING'].includes(s.operatingCompanyStatus)));
@@ -21,4 +22,4 @@ bad=structuredClone(directory);bad.metadata.data[0].name='Changed';assert.throws
 let changed=structuredClone(review);const index=changed.results.findIndex(r=>catalog.shares.some(s=>s.isin===r.listing.isin));changed.results[index].share.data.ticker='WRONG';assert.throws(()=>reviewMadridCompanies(directory,changed,options),/PROOF_MISMATCH/);
 changed=structuredClone(review);changed.results[index].basic.data.mainShareISIN='ES0000000000';changed.results[index].basic.metadataSha256=rehash(changed.results[index].basic.data);assert(reviewMadridCompanies(directory,changed,options).excluded.some(r=>r.reason==='ADDITIONAL_ISSUER_SHARE_LINE'));
 changed=structuredClone(review);changed.results[index].basic.data.listed=false;changed.results[index].basic.metadataSha256=rehash(changed.results[index].basic.data);assert(reviewMadridCompanies(directory,changed,options).excluded.some(r=>r.reason==='NOT_CURRENTLY_LISTED'));
-console.log('Madrid: 122 official reference rows, 109 unique candidates, 13 exclusions, exact issuer proofs, metadata integrity and quote-free publication PASS');
+console.log('Madrid: 122 official reference rows, 108 retained candidates after the 13 original exclusions and the documented residual-holding exclusion, exact issuer proofs, metadata integrity and quote-free publication PASS');

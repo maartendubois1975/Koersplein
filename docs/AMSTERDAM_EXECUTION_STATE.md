@@ -2,6 +2,113 @@
 
 ## Actueel checkpoint — 6 december 2026
 
+### Wenen en Madrid: bedrijfsselectie onderbouwd; 18 Duitse activiteiten, hoofdmarkt en segmenthistorie
+
+**Inhoudelijk resultaat:** Wenen telt nu **51 kandidaten met 51 bewezen
+bedrijfsactiviteiten**; Madrid **108 kandidaten met 108 bewezen activiteiten**.
+Er zijn binnen deze selecties geen open bedrijfsgevallen meer. Dit is geen
+volledige beurs- of koersfeedtoelating: Wenen heeft nog 50 open hoofdnoteringen,
+Madrid 108, en beide hebben onbewezen publicatierechten en geen koersadapter.
+Duitsland blijft op **336 kandidaten**, nu met **276 bewezen activiteiten**
+(was 258), **60 open bedrijfsgevallen**, **drie expliciete Xetra-hoofdmarkten**
+(was twee), 333 open hoofdnoteringen en 336 onbewezen actuele handelsstatussen.
+Geen nieuwe koersfeed, automatische collectie of prijsrechten zijn geactiveerd.
+
+**Burgenland Holding** is uitgesloten van de operationele selectie. Het
+halfjaarverslag per 31 maart 2026 onderscheidt de holding met 49% in Burgenland
+Energie van de afzonderlijke operationele energieonderneming. De holding
+rapporteert geen eigen medewerkers en inkomsten uit deelnemingen en rente.
+De bedragen van de energieonderneming worden niet als omzet van de holding
+gebruikt. **Pescanova, S.A.** is eveneens uitgesloten: het eigen Q3-verslag
+(juni–augustus 2026, gepubliceerd 24 oktober) rapporteert geen verkopen,
+steun onder de oude splitsingsovereenkomsten en nog **0,08%** in Nueva
+Pescanova. De oudere 0,34%- en 0,21%-percentages in dezelfde presentatie zijn
+historische stappen, niet de actuele verhouding. De visactiviteiten van Nueva
+Pescanova worden niet toegeschreven aan de beursgenoteerde oude entiteit.
+Dit is bedrijfsselectie, geen delisting of oordeel over financiële gezondheid.
+
+`issuer-financial-holding-review.mjs` bindt beide afzonderlijke beslissingen
+naar exacte originele PDF- en extractiehashes, uitgever, verslagperiode en
+beslissingsspecifieke feiten. Relevante pagina's zijn visueel gecontroleerd.
+Bij Pescanova koppelt het officiële BME-bedrijfsrecord de exacte juridische
+naam, hoofd-ISIN en issuer-code aan de identieke uitgeverstitel van de
+CNMV-indiening. De CNMV-overzichtspagina gaf HTTP 500; de oorspronkelijke
+regulator-PDF en het BME-identiteitsrecord zijn wel daadwerkelijk opgehaald.
+Geen omzet of een minderheidsbelang alleen is nooit een automatische
+uitsluitingsregel. De oorspronkelijke kandidaatrecords en beslissingen blijven
+bewaard in afzonderlijke uitsluitingsdossiers.
+
+**Emerald Horizon** is als ontwikkelbedrijf bevestigd: actuele uitgeversinformatie
+beschrijft onderzoek in Graz en prototypeontwikkeling van opslag- en
+acceleratorgedreven energiesystemen. De exacte Weense ISIN/ticker en de
+uitgeverswebsite zijn via de bestaande beursmodule verbonden. De officiële
+FFG-database bevestigt aanvullende CALstore-onderzoeksactiviteit. De daar
+vermelde projectperiode eindigt op **30 september 2026** en blijft daarom
+historisch onderzoeksbewijs; de nog getoonde status 'laufend' bewijst geen
+lopende subsidie in december. Commerciële beschikbaarheid, technische
+prestaties, financiële verwachtingen en de hoofdnotering zijn niet bevestigd.
+
+De achttien nieuwe Duitse uitgeversdossiers betreffen **B+S Banksysteme,
+Adtran Networks, Schweizer Electronic, 3U, artec, HMS Bergbau, NanoRepro,
+Deutsche EuroShop, Daldrup, Nynomic, Delignit, Deutsche Rohstoff, HELLA,
+Ernst Russ, Pyrum, KAP, Dierig en Blue Cap**. De bestaande onderzoeksadapter
+bindt iedere activiteit aan exact ISIN-/uitgeversbewijs en bewaart alleen
+relevante metadata, bronhashes en maximaal 25 woorden bewijs per bron.
+Blue Cap's dochtertabel verbindt meerderheidseigendom expliciet met productie;
+EuroShop's actuele huurinkomsten onderbouwen vastgoedexploitatie. Ernst Russ
+wordt als huidige scheepseigenaar/charteronderneming onderscheiden van zijn
+oude fondsenbedrijf. De 258 reeds bevestigde activiteiten zijn niet opnieuw
+onderzocht. Geblokkeerde onderdelen bleven geïsoleerd: SAF-HOLLAND HTTP 503;
+JDC geen zichtbare exacte ISIN in de opgehaalde effectenpagina.
+Adtran en HELLA hadden oude 404/410-bedrijfspaden; de actuele rechtstreeks
+gekoppelde bedrijfsroutes zijn gevonden en het brononderzoek is afgerond.
+
+**TAKKT** benoemt Xetra expliciet als belangrijkste handelsmarkt in zijn
+jaarverslag over 2025. De PDF is opgehaald, gehasht, tekstueel én visueel
+gecontroleerd en aan de actuele officiële DE0007446007-effectenpagina gekoppeld.
+De hoofdmarktadapter ondersteunt nu ook deze exact beoordeelde PDF/extractie-
+combinatie. Een losse transcriptie of afwijkend document kan niet worden
+gebruikt. De verslagperiode blijft 31 december 2025, nooit huidig handelsbewijs.
+
+**BMW** heeft de conversie van preferente naar gewone aandelen en de laatste
+handelsdag van de preferente aandelen op **30 juni 2026** vastgelegd.
+DE0005190003 blijft de gewone kandidaatklasse; uit deze bron wordt geen
+voorganger-ISIN verzonnen. De aandelenklasseadapter verwerkt dit zonder
+koersreeksen samen te voegen. **3U** is op **2 december 2026** van Prime
+Standard naar Scale gegaan; het verouderde kandidaatlabel is gecorrigeerd.
+**Schweizer** ging op **30 september 2026** van General Standard naar Scale;
+het al juiste Scale-label krijgt nu gedateerd bronbewijs. De laatste dag in
+het oude segment is nadrukkelijk geen delisting van de uitgever of bewijs
+van actuele handel. De oude Schweizer-nieuwsroute verwees naar een
+nieuwsoverzicht; de echte nieuwe artikelroute is gevonden en geverifieerd.
+
+Nieuw bronbewijs staat in de betreffende mappen onder `research/admission/`:
+Duitsland: `issuer-business-wave2-2026-12-06.json`, `issuer-wave2-source-access-2026-12-06.json`,
+`takkt-primary-review-2026-12-06.json`, `bmw-share-class-review-2026-12-06.json`,
+`segment-transfer-review-2026-12-06.json`; Wenen: `emerald-business-review-2026-12-06.json`;
+Wenen en Madrid ieder: `financial-holding-review-2026-12-06.json` en
+`excluded-financial-holding-2026-12-06.json`. Historische volledige profielreviews
+worden voortaan met een gedeelde testfixture inclusief alle oorspronkelijke
+gevallen herhaald, waarna de latere besluiten worden toegepast. Geen stille
+verwijdering van oude brongevallen om regressies passend te maken.
+
+**Validatie/publicatie:** de volledige lokale `npm test` en `npm run history:test`
+zijn geslaagd, inclusief bron-, selectie-, aandelenklasse-, segment- en
+historische herhaalproeven. GitHub-regressie en exacte testpublicatie worden
+na uitvoering vastgelegd. Laatst geverifieerde live software-SHA:
+`b078c3b113ba862fb22685070eb62a0c63e94a41` (vorig bouwblok).
+
+**Eerste onafhankelijke vervolg:** actuele uitgeversbewijzen voor de 60
+resterende Duitse bedrijfsgevallen en specifieke primaire MIC-bewijzen voor
+Wenen (50), Madrid (108) en Duitsland (333). PEH-toelating, BayWa-selectie
+uit twee gewone klassen en AGROB-hoofdnotering blijven zelfstandig open.
+Milaan/Oslo-rechten blijven een afzonderlijke toelatingsvoorwaarde; de vijf
+operationele registers, dagarchieven en bevroren voorspellingen zijn niet
+gewijzigd. Geen tweede scheduler, publicatieketen, betaalde bron of externe
+mail. Artois/Senus zijn niet opnieuw onderzocht. Herhaal de nu afgeronde
+bedrijfsselectie en gedateerde wijzigingen alleen bij nieuw bronbewijs of
+concrete broncorrecties.
+
 ### Actuele uitgevers bewijzen 21 activiteiten; Heid uitgesloten, aandelenomzettingen vastgelegd
 
 **Inhoudelijk resultaat:** Duitsland blijft op **336 kandidaten**, met nu

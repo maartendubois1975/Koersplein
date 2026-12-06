@@ -31,7 +31,7 @@
       "sector": "Software",
       "subsector": "Software",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1117292!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1117292!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -39,7 +39,11 @@
       "currencyReferenceSha256": "24b9797d4391316cb60b0bfee81b52653146675fcd99a3de6ce0989439ff58cb",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1117292!tradable",
       "symbolReferenceSha256": "0dc7a2637c43a3d2f4eacd9c2e64ea023951f9888a1e1e3d1a50f0743482f4fb",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://bs-ag.com/",
+      "operatingActivity": "Banking software for payments, risk management and treasury",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "88164d31335d7e63ef41cd99312d00729a92e6fcf080d47822590dda0b145a94"
     },
     {
       "name": "UTD.INTERNET AG NA",
@@ -179,7 +183,7 @@
       "sector": "Technology",
       "subsector": "Communications Technology",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1123220!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1123220!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -187,7 +191,11 @@
       "currencyReferenceSha256": "89debeac248119c75781ea289dcb16eb5e9b7d775f9613f008468547d1bfcc12",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1123220!tradable",
       "symbolReferenceSha256": "977ef4a65aad209a973641c80d086d3197e0bede25d55697946309cdff11136f",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.adtran-networks.com/en/about-us",
+      "operatingActivity": "Data transport and software-automated optical network systems",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "84ce4a5e0cb8439833cfe447c1d16bcbddd5daa3e9d93c15030febcc05906a58"
     },
     {
       "name": "ATOSS SOFTWARE SE",
@@ -369,7 +377,7 @@
       "sector": "Technology",
       "subsector": "Semiconductors",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1131792!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1131792!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -377,7 +385,16 @@
       "currencyReferenceSha256": "8e551dfba0ee6febb2499a0535b1268b9f9129b0e95372da744328622753c09b",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1131792!tradable",
       "symbolReferenceSha256": "a4766ac031d46392eb808942a081eafa87b21a569d42bf332f0154d48733e043",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://schweizer.ag/",
+      "operatingActivity": "Printed circuit boards and embedding solutions",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "d5ac68b786146144783b27c65b5874dacbf5556ed64d41483a297c4e788ff675",
+      "segmentBeforeTransfer": "General Standard",
+      "segmentEffectiveDate": "2026-09-30",
+      "segmentLastPreviousDay": "2026-09-29",
+      "segmentEvidence": "https://schweizer.ag/unternehmen/news-veranstaltungen/detail/schweizer-electronic-ag-wechselt-in-das-boersensegment-scale-der-frankfurter-wertpapierboerse/",
+      "segmentDocumentSha256": "177817e611ee223efbc650c86388a86cb23bfccef28a1501b634a10c57360748"
     },
     {
       "name": "HOENLE AG",
@@ -467,7 +484,7 @@
       "currencyStatus": "VERIFIED_CURRENCY",
       "currentListingStatus": "VERIFIED_MEMBERSHIP_ONLY",
       "referenceDate": "2026-11-01",
-      "segment": "Prime Standard",
+      "segment": "Scale",
       "issuerId": "LEI:529900VVQ4470YJ67K26",
       "issuerLegalName": "3U Holding AG",
       "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=DE0005167902&page%5Bsize%5D=100",
@@ -479,7 +496,7 @@
       "sector": "Industrial",
       "subsector": "Industrial Products & Services",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1131834!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1131834!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -487,7 +504,16 @@
       "currencyReferenceSha256": "89debeac248119c75781ea289dcb16eb5e9b7d775f9613f008468547d1bfcc12",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1131834!tradable",
       "symbolReferenceSha256": "a20ec6721cdd1886a54dbd1a797fa3175206bf6cee6de9aab0eab0c8f2efad7d",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.3u.net/en/",
+      "operatingActivity": "Operating group in telecommunications, renewable energy and HVAC e-commerce; distinguish operating divisions from Bitcoin treasury",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "acf8372f8c1ee6f1d31b8d0957fa1cf76da4c71b46c558751e1faa9a944d340d",
+      "segmentBeforeTransfer": "Prime Standard",
+      "segmentEffectiveDate": "2026-12-02",
+      "segmentLastPreviousDay": "2026-12-01",
+      "segmentEvidence": "https://www.3u.net/en/newsroom/latest-news/corporate-news/move-to-the-scale-segment-takes-effect-on-2-december-2026/",
+      "segmentDocumentSha256": "ca65723210950bb46dcd37f6b8f4b2a84f3aaac1c59f3d546e344743ca71d881"
     },
     {
       "name": "SURTECO GROUP SE INH O.N.",
@@ -601,7 +627,13 @@
       "operatingCompanyEvidence": "https://www.bmwgroup.com/en/company.html",
       "operatingActivity": "Productie van personenauto’s en motorfietsen en financiële/mobiliteitsdiensten.",
       "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
-      "operatingCompanyDocumentSha256": "4850f3adf56c4605c5c01adf0e15bdcf346598b6fabb52b3e572f76ede593a1a"
+      "operatingCompanyDocumentSha256": "4850f3adf56c4605c5c01adf0e15bdcf346598b6fabb52b3e572f76ede593a1a",
+      "shareClassStatus": "VERIFIED_SHARE_CLASS",
+      "shareClass": "ORDINARY",
+      "shareClassEffectiveDate": "2026-06-30",
+      "shareClassPreviousIsin": null,
+      "shareClassEvidence": "https://www.bmwgroup.com/en/investor-relations/aktie.html",
+      "shareClassDocumentSha256": "54111f6a402175709b0fd03eb4ca4c9c1c97677ac5cfa40903019cac17aab873"
     },
     {
       "name": "BEIERSDORF AG O.N.",
@@ -779,7 +811,7 @@
       "sector": "Software",
       "subsector": "Software",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1132818!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1132818!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -787,7 +819,11 @@
       "currencyReferenceSha256": "24b9797d4391316cb60b0bfee81b52653146675fcd99a3de6ce0989439ff58cb",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1132818!tradable",
       "symbolReferenceSha256": "1890b3b8b0201a31a407bfee1f5c3259ccb8a01a2b53e3f344c52819d2c09aab",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://artec.de/de/2026/08/12/artec-technologies-ag-notenbankfaehig-investment-grade-rating-bundesbank-bestaetigt-starke-bonitaet.html",
+      "operatingActivity": "Video, audio and metadata recording and analysis software; no rating conclusion drawn",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "f6aac7d46258f56931cff5d7607889bfdc1e9d48a0735e01a814912db6101d27"
     },
     {
       "name": "MOBOTIX AG O.N.",
@@ -1797,7 +1833,7 @@
       "sector": "Consumer",
       "subsector": "Clothing & Footwear",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1140070!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1140070!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -1805,7 +1841,11 @@
       "currencyReferenceSha256": "6d29282bd96c76b4ec41ee0bbc729b09dcf9d823335c690e53b569481385fe29",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1140070!tradable",
       "symbolReferenceSha256": "a7001c4a967704da192e9cbb089d2633434e59b633561f2005cb1d9802891092",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.dierig.de/",
+      "operatingActivity": "Textile production and trading plus operation and development of group property",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "b89db2245cb41d42e04f73a3856e9f87f423997864562b1d7942e792bcad6cca"
     },
     {
       "name": "EDEL SE+CO.KGAA INH O.N.",
@@ -2701,7 +2741,7 @@
       "sector": "Industrial",
       "subsector": "Industrial Products & Services",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1141980!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1141980!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -2709,7 +2749,11 @@
       "currencyReferenceSha256": "14dd05b245a4fb8ca75a5dc30021c8ca650372569f8a909b7e3707d79b3cf775",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1141980!tradable",
       "symbolReferenceSha256": "02c378ba4f2f989bceae110f6caf2344d170b789f0fd0e1ad75e1d46f50a8716",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://hms-ag.com/",
+      "operatingActivity": "Commodity purchase, sale and logistics services",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "96e9caab9d492ce06fc26016a94cfad1b4d363c5e028d60c1aa585c7bd4bfb49"
     },
     {
       "name": "HOCHTIEF AG",
@@ -2953,7 +2997,7 @@
       "sector": "Industrial",
       "subsector": "Industrial, Diversified",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1507928!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1507928!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -2961,7 +3005,11 @@
       "currencyReferenceSha256": "0fd38f01007a86043a3c362b757734e0151b20e1b61f1122500ab9fcc60c275d",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1507928!tradable",
       "symbolReferenceSha256": "5debe86f6fb1c0f602974f37c6f77afdd9fe895f8f86f34bad6ad0ba98b08f3c",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.kap.de/en/investor-relations/disclosures/kap-press-releases/kap-ag-holds-restructuring-course-steady-in-the-third-quarter-of-2026",
+      "operatingActivity": "Operating industrial group in films, engineered products and surface technologies",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "84fe8aec0cb9bd23543c43f77561e64aa0063f124dd1aaf24e59bdaf20330064"
     },
     {
       "name": "MUELLER-DIE LILA LOGISTIK SE",
@@ -3481,7 +3529,7 @@
       "sector": "Pharma & Healthcare",
       "subsector": "Biotechnology",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1062986!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1062986!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -3489,7 +3537,11 @@
       "currencyReferenceSha256": "d60bab1c09de6cbce3165d68770ffaaf491d09ac83d6a789cc9eb10511c09cf8",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1062986!tradable",
       "symbolReferenceSha256": "706324c515026d87f6e2706d8432746bbe707204dd27da754047033216c77e5d",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.nanorepro.com/investoren/aktie",
+      "operatingActivity": "Rapid diagnostic tests and controlled consumer-health operations",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "4eec7d7c99b9f17aa06583d102d3c5ecdc7ee5a16a8921594a5450180274ef54"
     },
     {
       "name": "KHD HUMBOLDT WEDAG O.N.",
@@ -4715,7 +4767,7 @@
       "sourceTradingVenue": "XETRA + FRANKFURT",
       "sector": "Industrial",
       "subsector": "Industrial Products & Services",
-      "primaryListingStatus": "RESEARCH_CANDIDATE",
+      "primaryListingStatus": "VERIFIED_PRIMARY",
       "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1059650!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1059650!tradable",
@@ -4728,7 +4780,12 @@
       "operatingCompanyEvidence": "https://www.boerse-duesseldorf.de/aktien/DE0007446007/takkt-ag-inhaber-aktien-o-n/",
       "operatingActivity": "Handel en distributie van consumenten- of zakelijke producten.",
       "operatingCompanyProfileSha256": "588ef2a1c807e51f76e0d134c6ffeb97282838343782189f3d375ce53594e880",
-      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_EXCHANGE_PROFILE"
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_EXCHANGE_PROFILE",
+      "primaryListingDeclarationEvidence": "https://www.takkt.de/fileadmin/user_upload/takkt/GB_2025/TAKKT_Geschaeftsbericht_2025_English.pdf",
+      "primaryListingDeclarationSha256": "1182d979eca7c793d4563b47a5c31ddd79903e2f5a3672161970f8b614b9feb7",
+      "primaryListingDeclarationPeriodEnd": "2025-12-31",
+      "principalMarket": "XETR",
+      "primaryListingEvidence": "https://www.takkt.de/fileadmin/user_upload/takkt/GB_2025/TAKKT_Geschaeftsbericht_2025_English.pdf"
     },
     {
       "name": "IVU TRAFFIC TECHN.AG O.N.",
@@ -4830,7 +4887,7 @@
       "sector": "Financial Services",
       "subsector": "Real Estate",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1059638!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1059638!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -4838,7 +4895,11 @@
       "currencyReferenceSha256": "6d29282bd96c76b4ec41ee0bbc729b09dcf9d823335c690e53b569481385fe29",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1059638!tradable",
       "symbolReferenceSha256": "f9b79e15063df085304d4ebd1ac2c4b8d6028464a28afe1aba7512b964d3cb1a",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.deutsche-euroshop.de/en/newsroom/ad-hoc-messages/deutsche-euroshop-refines-its-revenue-forecast-and-raises-its-earnings-forecast-for-the-2026-financial-year",
+      "operatingActivity": "Shopping-centre property letting; issuer reports rent-based operating income",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "6a1accbbf1265a97254b357167c9f646f7dad4f852b5a7ba0276e77267663257"
     },
     {
       "name": "STROEER SE + CO. KGAA",
@@ -5130,7 +5191,7 @@
       "sector": "Industrial",
       "subsector": "Renewable Energies",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1061120!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1061120!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -5138,7 +5199,11 @@
       "currencyReferenceSha256": "b4fc458ba5eeb05485e8a269abd821dbd4c5279d73e49de3d4e3e62b7a0de9e2",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1061120!tradable",
       "symbolReferenceSha256": "7c7045edf8bf6acd8720fd062703b66f05903fc0042a00abba36b8bbf0d6c412",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://daldrup.eu/en/ir/",
+      "operatingActivity": "Geothermal drilling and related drilling services",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "4c70252b6345bcd61459dd557ffade935ede7397aeff2ab2764e0cdc61b8b5da"
     },
     {
       "name": "VISCOM SE",
@@ -6060,7 +6125,7 @@
       "sector": "Industrial",
       "subsector": "Industrial, Diversified",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1122142!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1122142!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -6068,7 +6133,11 @@
       "currencyReferenceSha256": "2106e20afc9a489f0bff67c323017f923c73da5cbb2d598bc5fe0b81d27ae392",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1122142!tradable",
       "symbolReferenceSha256": "ce76791970c0859ad26ac7c0f54f937477a389a60b1e31aee37ef0138c7c70e3",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.blue-cap.de/en/portfolio/investments/",
+      "operatingActivity": "Controlled industrial operating businesses; portfolio table explicitly binds majority ownership to manufactured products",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "860bc9b1b1c9c7b1ff3be77c812b13a1e33991d9086294417c0d1088a182b71f"
     },
     {
       "name": "MVISE AG O.N.",
@@ -6454,7 +6523,7 @@
       "sector": "Industrial",
       "subsector": "Advanced Industrial Equipment",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1130866!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1130866!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -6462,7 +6531,11 @@
       "currencyReferenceSha256": "8c94bb2ed9f25a668cb3723a5f7931ddd65bc5e9227340d79115a7552ff18848",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1130866!tradable",
       "symbolReferenceSha256": "391b50e0859658d7b8d98c785b70c5b945366211c392432969638267981dd45a",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.nynomic.com/",
+      "operatingActivity": "Photonics and optical measurement equipment; no reliance on stale subsidiary counts",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "7f79bd4078a496f69224c3dc15d8f2cd418050739a20904f35b7fdcd2c798cba"
     },
     {
       "name": "ENVITEC BIOGAS O.N.",
@@ -6526,7 +6599,7 @@
       "sector": "Industrial",
       "subsector": "Renewable Energies",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1130832!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1130832!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -6534,7 +6607,11 @@
       "currencyReferenceSha256": "6d29282bd96c76b4ec41ee0bbc729b09dcf9d823335c690e53b569481385fe29",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1130832!tradable",
       "symbolReferenceSha256": "19e74b4dbc0be7195a4c53921177dbb1a6d0dbea6523ceb6ff0471704b6c3592",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.delignit-ag.de/en/about-us/business-activities-philosophy.html",
+      "operatingActivity": "Renewable-material components and systems for automotive and rail customers",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "54110e502d886ed8da4d70431c02d626a20b1560b79f287dae51b16aa5bb18a6"
     },
     {
       "name": "CGRE AG",
@@ -6780,7 +6857,7 @@
       "sector": "Basic Resources",
       "subsector": "Mining",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1141808!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1141808!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -6788,7 +6865,11 @@
       "currencyReferenceSha256": "a1715f2fa2fadc6d1b19f892f4acce0a2651589174d1b1d7ffc05b8aac070f6b",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1141808!tradable",
       "symbolReferenceSha256": "6a041ac733fc55a50dbdfd20a46811d76434f527a63b7f50144e6184f46f187b",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://rohstoff.de/en/",
+      "operatingActivity": "Group oil and gas production with resource-development activities",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "f850cb89392d1b37c7bba06488be663bde8d8aeb3ad9175f63e5bfce244af03a"
     },
     {
       "name": "TECHNOTRANS SE NA O.N.",
@@ -7263,7 +7344,7 @@
       "sector": "Automobile",
       "subsector": "Auto Parts & Equipment",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1105984!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1105984!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -7271,7 +7352,11 @@
       "currencyReferenceSha256": "14dd05b245a4fb8ca75a5dc30021c8ca650372569f8a909b7e3707d79b3cf775",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1105984!tradable",
       "symbolReferenceSha256": "10399d313e40b5a0d7d966e459ae57478a9b91b02be0f799554c3107e31a5daf",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.hella.com/de/Unternehmen-226/",
+      "operatingActivity": "Automotive components and aftermarket products; current issuer operations",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "729777c8c7bf71a68c0afa2ecbb3cafe3e422772c1b5482171de52b9e5db6e43"
     },
     {
       "name": "DT. Konsum Real Estae AG",
@@ -7331,7 +7416,7 @@
       "sector": "Financial Services",
       "subsector": "Diversified Financial",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1110464!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1110464!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -7340,7 +7425,11 @@
       "originalReferenceSymbol": "HXCK",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/1110464!tradable",
       "symbolReferenceSha256": "422a68fa4f57b17a64846a52cd1312dbd8560503074797dd2ddc899373e73e0d",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.ernst-russ.de/en/company.html",
+      "operatingActivity": "Ship ownership and charter operations; distinguish current shipping group from former fund-issuing business",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "4a25d1f1f0ee65123fd73e833f7e1b0078f9f54edd9b278e8086adb797779e39"
     },
     {
       "name": "HELLOFRESH SE  INH O.N.",
@@ -8963,7 +9052,7 @@
       "sector": "Industrial",
       "subsector": "Industrial Products & Services",
       "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "currencyEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/3278294!tradable",
       "currentListingEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/3278294!tradable",
       "currentListingObservedAt": "2026-12-05T20:11:07.384Z",
@@ -8971,7 +9060,11 @@
       "currencyReferenceSha256": "a54742bbfeb9896265fb6d2fe658d6765cb9ff0c69677d7a273b7f4c77fc6aa1",
       "symbolEvidence": "https://www.cashmarket.deutsche-boerse.com/cash-de/Handel/aktien/liste-der-handelbaren-aktien/xetra/3278294!tradable",
       "symbolReferenceSha256": "b15e346889827aa790c470b624a26633ec094b94e661b3636c1aa462cbc5e67f",
-      "symbolStatus": "VERIFIED_SYMBOL"
+      "symbolStatus": "VERIFIED_SYMBOL",
+      "operatingCompanyEvidence": "https://www.pyrum.net/en/",
+      "operatingActivity": "Development and operation of tire-recycling technology and industrial facilities",
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyDocumentSha256": "ca967311e0a7c7bf66e74481467856c9f14c7bbb45aacd1df8186bbcde8871f6"
     },
     {
       "name": "DERMAPHARM HOLDING INH O.N.",

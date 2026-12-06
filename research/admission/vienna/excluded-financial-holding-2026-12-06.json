@@ -1,0 +1,64 @@
+{
+  "scope": "RESEARCH_SELECTION_EXCLUSIONS_ONLY",
+  "publicationApproved": false,
+  "excluded": [
+    {
+      "share": {
+        "name": "Burgenland Holding AG",
+        "company": "Burgenland Holding AG",
+        "isin": "AT0000640552",
+        "symbol": "BHD",
+        "ticker": "BHD",
+        "primaryMic": "XWBO",
+        "mic": "XWBO",
+        "currency": "EUR",
+        "segment": "standard market auction",
+        "instrumentType": "Equity Share",
+        "primaryListingStatus": "RESEARCH_CANDIDATE",
+        "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000640552&page%5Bsize%5D=100",
+        "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/burgenland-holding-ag-AT0000640552/",
+        "listingSourceSha256": "c355b6c51a8a1d8b9b10389b86cf2e63aaa9bd072dc65cd0808e107b26cf0b2f",
+        "operatingCompanyStatus": "REVIEW_PENDING",
+        "issuerId": "LEI:529900A6YC3XCIFPE972",
+        "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
+        "issuerLegalName": "Burgenland Holding Aktiengesellschaft",
+        "operatingCompanyReviewDecision": "HOLDING_CONTROL_UNPROVEN"
+      },
+      "reason": "NON_OPERATING_MINORITY_HOLDING",
+      "proof": {
+        "scope": "EXPLICIT_REVIEWED_NON_OPERATING_ISSUER",
+        "isin": "AT0000640552",
+        "symbol": "BHD",
+        "mic": "XWBO",
+        "issuerId": "LEI:529900A6YC3XCIFPE972",
+        "title": "Burgenland Holding",
+        "reportPeriodEnd": "2026-03-31",
+        "publishedOn": "2026-05-28",
+        "documentPages": [
+          2,
+          6,
+          8
+        ],
+        "decision": "NON_OPERATING_MINORITY_HOLDING",
+        "minorityHolding": {
+          "name": "Burgenland Energie AG",
+          "percentage": 49
+        },
+        "excerpts": [
+          "Die Gesellschaft beschäftigt keine eigenen Mitarbeitenden.",
+          "Die Beteiligungserträge der Burgenland Holding Aktiengesellschaft umfassten in der Berichtsperiode die Dividendenausschüttung"
+        ],
+        "rationale": "No owned operating workforce; 49% energy-company interest and dividend/interest-based holding activity. The operating energy company is a separate entity.",
+        "sourceUrl": "https://www.burgenlandholding.at/getmedia/6fac5af0-9f03-47a9-94ab-350ceeb79f2e/BuHo_Halbjahresfinanzbericht_2025-26.pdf",
+        "sourceSha256": "e2b0dae5b4b7ab8b27a29160ee5984b4fd4e571d9fedaf8c1fb0ba525bf0c414",
+        "textSha256": "405d11e69e1d02095d427b0ba800a0ab8b2337559b4c5734e5b0d531d8a9ff0e",
+        "retrievedAt": "2026-12-06T02:13:15.760Z",
+        "identityReference": null,
+        "extraction": "pdftotext -layout; selected pages visually reviewed",
+        "listingInactive": false,
+        "publicPriceFeedApproved": false,
+        "metadataSha256": "a91f7f67ac861064e387e9a7249e86d6fbba8ca1504fc021a7652d734b3783e4"
+      }
+    }
+  ]
+}
