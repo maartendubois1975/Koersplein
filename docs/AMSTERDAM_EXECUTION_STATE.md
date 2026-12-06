@@ -64,14 +64,30 @@ prijsreeksverbinding of handel-/hoofdnoteringspromotie wordt geweigerd.
 DE0007257537 wordt niet met de geselecteerde DE0007257503 samengevoegd.
 Bewijs: `ceconomy-delisting-intent-2026-12-06.json`.
 
-**Validatie/publicatie:** de gerichte acht-bedrijven-, parser-, gebeurtenis-
-en volledige registerreconstructietests slagen. Ook `npm test` en
-`npm run history:test` zijn volledig geslaagd (exit 0). Een oude testverwachting
-voor inmiddels opgeloste brongevallen is bijgewerkt. Laatst geverifieerde
-live software-SHA is voorlopig
-`6e96cded22971087772f99f350b8021c142e80ba` (12:28:50 CET); dit nieuwe blok
-wordt pas gepubliceerd na volledige GitHub-regressie en READY voor de exacte
-nieuwe commit. Werkelijke livegang en onafhankelijk bewijs volgen hieronder.
+**Validatie/publicatie werkelijk afgerond:** softwarecommit
+`8fe55ff26ead03f51f1f92f202719e577faae025`. `npm test` en `npm run history:test`
+slagen lokaal (exit 0). De volledige GitHub-regressie **121**, run
+`47649378954`, job `146081680746`, is geslaagd, inclusief herhaling van het
+bewaarde grafiekarchief, Parijs-selectiecontrole en **TEST_PUBLICATION_EVIDENCE
+READY voor exact deze SHA**. Vervolgens is uitsluitend de bestaande
+Render-testservice gepind en eenmalig gepubliceerd: deploy
+`dep-dcalb4p7lnhs73bv17cg`, werkelijk live op **6 december om 13:33:47 CET**.
+Onafhankelijke HTTP-verificatie op **13:34:31 CET** bevestigt de
+exacte live SHA, `HISTORY_TEST_PASSED`, READY-inputhashes, alle **22** gewijzigde
+bestanden ten opzichte van de vorige live SHA `6e96cde` en de vijf dagarchieven
+van 4 december. Daarmee staat ook de bewijs-/overdrachtscommit van het vorige
+blok daadwerkelijk op TEST; deze wordt niet als nieuw bouwresultaat geteld.
+
+De vijf toegelaten beurzen behouden **899 bedrijven**, veertien volledige
+weergavesessies van 17 november t/m 4 december en exact twee expliciet
+berekende openingen (Parijs en Dublin); oorspronkelijke bewijsstatussen en
+ruwe dagkoersen blijven behouden. Live Duitsland: **313 activiteiten / 23
+open**, drie bewezen hoofdnoteringen en 336 onbevestigde actuele handelsstatussen.
+Milaan blijft 5030/5032 prijsparen en Oslo 3401/3402, beide niet operationeel
+openbaar. Bewijs: `research/admission/2026-12-06/issuer-wave6-test-verification.json`. Main, productie, Cloudflare, bevroren
+voorspellingen en de vijf bestaande registers zijn ongewijzigd. De aansluitende
+bewijs-/overdrachtscommit is geen nieuwe softwarepublicatie en wordt niet
+opnieuw gedeployed.
 
 **Eerstvolgende onafhankelijke bouwstap:** ga verder met de 23 resterende
 Duitse activiteiten, waaronder DWS (DE000DWS1007), PEH (DE0006201403) en
