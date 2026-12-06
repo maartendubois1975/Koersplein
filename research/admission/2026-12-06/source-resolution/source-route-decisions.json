@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "scope": "REVIEWED_COST_FREE_SOURCE_RESOLUTION_RESEARCH_ONLY",
+  "reviewedAt": "2026-12-06T06:41:46.311Z",
+  "targetMarkets": [
+    "XMIL",
+    "XOSL"
+  ],
+  "requiredUse": [
+    "AUTOMATIC_DAILY_COLLECTION",
+    "EXACT_PRIMARY_MARKET_OPEN_AND_CLOSE",
+    "AT_LEAST_14_TRADING_SESSIONS",
+    "FREE_PUBLIC_DISPLAY",
+    "PERMANENT_PUBLIC_HISTORY"
+  ],
+  "publicationApproved": false,
+  "permissionsChanged": false,
+  "agreementsAccepted": false,
+  "paidSubscriptionsOrdered": false,
+  "sourceRequests": 13,
+  "documents": [
+    {
+      "id": "euronext-waiver",
+      "excerpt": "Market Data Clients with a signed Euronext Market Data Agreement",
+      "decision": "UNSIGNED_APPLICATION_NOT_A_GRANT",
+      "findings": [
+        "Milan AFF and Oslo Børs Cash named; website/application delivery supported",
+        "Approval is discretionary; value-added services can be fee-liable",
+        "Historical AJAX, all selected segments, archive retention and total zero-cost scope require confirmation"
+      ],
+      "source": {
+        "id": "euronext-waiver",
+        "url": "https://connect2.euronext.com/sites/default/files/documentation/data/Delayed%20Fee%20Waiver%20Application%20Form%20%28effective%201%20October%202026%29%20-%20protected.docx",
+        "requestedUrl": "https://connect2.euronext.com/sites/default/files/documentation/data/Delayed%20Fee%20Waiver%20Application%20Form%20%28effective%201%20October%202026%29%20-%20protected.docx",
+        "retrievedAt": "2026-12-06T06:38:30.107Z",
+        "format": "DOCX",
+        "bytes": 73033,
+        "sha256": "f51f439e87a96e4e175aac45125a6763ee019f98de82dddbd77a8c2136b43883"
+      }
+    },
+    {
+      "id": "euronext-emda",
+      "excerpt": "Any assessment by Euronext will not suspend the Fee payment obligations",
+      "decision": "DO_NOT_SIGN_WITHOUT_ZERO_COST_SCOPE_CONFIRMATION",
+      "findings": [
+        "Redistribution policy clause 1.6 requires a waiver assessment; fee obligations are not suspended during assessment"
+      ],
+      "source": {
+        "id": "euronext-emda",
+        "url": "https://connect2.euronext.com/sites/default/files/documentation/data/EMDA%20General%20Terms%20and%20Conditions%20and%20Policies%20%28effective%201%20October%202026%29_3.pdf",
+        "requestedUrl": "https://connect2.euronext.com/sites/default/files/documentation/data/EMDA%20General%20Terms%20and%20Conditions%20and%20Policies%20%28effective%201%20October%202026%29_3.pdf",
+        "retrievedAt": "2026-12-06T06:38:30.132Z",
+        "format": "PDF",
+        "bytes": 616826,
+        "sha256": "22fd59990e342106620070f59a4938e39fc1c96665e70fef415302714bc58e60"
+      }
+    },
+    {
+      "id": "euronext-delayed-terms",
+      "excerpt": "Where the User distributes the Data",
+      "decision": "CONDITIONAL_PUBLIC_TAPE_DISTRIBUTION_NOT_HISTORICAL_AJAX_APPROVAL",
+      "findings": [
+        "Delayed pre/post-trade file terms contain attribution and disclaimer requirements",
+        "Commercial benefit can require EMDA; text does not establish historical AJAX permission"
+      ],
+      "source": {
+        "id": "euronext-delayed-terms",
+        "url": "https://www.euronext.com/sites/default/files/stld/terms_and_conditions_for_delayed_data.pdf",
+        "requestedUrl": "https://www.euronext.com/sites/default/files/stld/terms_and_conditions_for_delayed_data.pdf",
+        "retrievedAt": "2026-12-06T06:38:34.007Z",
+        "format": "PDF",
+        "bytes": 231518,
+        "sha256": "feac1efaed4c90da3e4a7d72eeb48592581c06c98a36ae4bb3d0405de19c45a3"
+      }
+    },
+    {
+      "id": "cboe-policy",
+      "excerpt": "Distribution is not subject to Fees or a Data Agreement.",
+      "decision": "EOD_COST_EXCEPTION_FOUND_SCOPE_AND_PRIMARY_PRICES_UNPROVED",
+      "findings": [
+        "Official current European policy page links this August 2026 document",
+        "Page 11 distinguishes EOD distribution from delayed/historical redistribution",
+        "An EOD cost exception is not evidence that Cboe prices equal Milan/Oslo official opening and closing values",
+        "No raw transparency data or alternate-venue prices substituted for primary-market prices"
+      ],
+      "source": {
+        "id": "cboe-policy",
+        "url": "https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_Data_Policy_August_2026.pdf",
+        "requestedUrl": "https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_Data_Policy_August_2026.pdf",
+        "retrievedAt": "2026-12-06T06:38:47.727Z",
+        "format": "PDF",
+        "bytes": 838636,
+        "sha256": "f7b94db1c37c79cb9deb63dca855907ff0f30db08ce40bc20f6c093b1a59929a"
+      }
+    },
+    {
+      "id": "eodhd-commercial",
+      "excerpt": "Any use that is not personal.",
+      "decision": "COMMERCIAL_LICENCE_REQUIRED_FOR_WEBSITE",
+      "findings": [
+        "Websites and public display count as commercial; no confirmed free public archive route"
+      ],
+      "source": {
+        "id": "eodhd-commercial",
+        "url": "https://eodhd.com/help/commercial",
+        "requestedUrl": "https://eodhd.com/help/commercial",
+        "retrievedAt": "2026-12-06T06:38:33.883Z",
+        "format": "HTML",
+        "bytes": 54999,
+        "sha256": "f4e050af7daba4f36dd204d978f17b173528af45be0191d2e2a6f80c0b41da8a"
+      }
+    },
+    {
+      "id": "marketstack-pricing",
+      "excerpt": "Non-Commercial Use",
+      "decision": "FREE_PLAN_NOT_ESTABLISHED_FOR_PUBLIC_SERVICE",
+      "findings": [
+        "Free plan advertises 100 requests per month and one year history",
+        "Exchange information coverage is not proof of price-feed coverage",
+        "No public-display and retention grant established; no account or paid plan opened"
+      ],
+      "source": {
+        "id": "marketstack-pricing",
+        "url": "https://marketstack.com/pricing",
+        "requestedUrl": "https://marketstack.com/pricing",
+        "retrievedAt": "2026-12-06T06:38:37.223Z",
+        "format": "HTML",
+        "bytes": 186318,
+        "sha256": "3e4c82895cbc502e92bb583d56141b5495830f10825a7b8f118fc5aee006f309"
+      }
+    },
+    {
+      "id": "twelvedata-eod",
+      "excerpt": "this list does not include EOD data",
+      "decision": "BOTH_TARGET_MARKETS_ON_EOD_UNSUPPORTED_OR_LICENSE_REQUIRED_LIST",
+      "findings": [
+        "Italy MTAA and Norway XOSL explicitly listed as requiring a licence or unsupported",
+        "External distribution separately requires rights add-on or agreement; no cost-free route established"
+      ],
+      "source": {
+        "id": "twelvedata-eod",
+        "url": "https://support.twelvedata.com/en/articles/12682324-end-of-day-eod-pricing-market-data",
+        "requestedUrl": "https://support.twelvedata.com/en/articles/12682324-end-of-day-eod-pricing-market-data",
+        "retrievedAt": "2026-12-06T06:38:37.271Z",
+        "format": "HTML",
+        "bytes": 96933,
+        "sha256": "3c21515e48d132961ec2d375dcdc0d9ba3972ea2d2817026c3580e8a16dc54da"
+      }
+    },
+    {
+      "id": "yahoo-terms",
+      "excerpt": "without our express, prior permission.",
+      "decision": "AUTOMATED_COLLECTION_REQUIRES_PERMISSION",
+      "findings": [
+        "Automated collection restriction found in current Ireland English Yahoo terms",
+        "No broad automated public-feed crawl performed; no redistribution permission inferred from public history pages"
+      ],
+      "source": {
+        "id": "yahoo-terms",
+        "url": "https://legal.yahoo.com/ie/en/yahoo/terms/otos/index.html",
+        "requestedUrl": "https://legal.yahoo.com/ie/en/yahoo/terms/otos/index.html",
+        "retrievedAt": "2026-12-06T06:38:40.994Z",
+        "format": "HTML",
+        "bytes": 157503,
+        "sha256": "653e97923c23995c72e7230602a48be6ccbb61e3817c2d4eee6b850109980c09"
+      }
+    },
+    {
+      "id": "stooq-terms",
+      "excerpt": null,
+      "decision": "HTTP_403_NO_TERMS_OR_COVERAGE_PROOF",
+      "findings": [
+        "No challenge bypass; no permission inferred"
+      ],
+      "source": {
+        "id": "stooq-terms",
+        "requestedUrl": "https://stooq.com/t/",
+        "retrievedAt": "2026-12-06T06:38:41.631Z",
+        "error": "HTTP_403"
+      }
+    },
+    {
+      "id": "borsa-terms",
+      "excerpt": null,
+      "decision": "REGISTERED_WEBSITE_SERVICE_NOT_PUBLIC_PRICE_FEED_GRANT",
+      "findings": [
+        "Service terms retrieved; no free website redistribution and permanent archive approval established"
+      ],
+      "source": {
+        "id": "borsa-terms",
+        "url": "https://www.borsaitaliana.it/varie/privacy/condizioni.htm",
+        "requestedUrl": "https://www.borsaitaliana.it/varie/privacy/condizioni.htm",
+        "retrievedAt": "2026-12-06T06:38:44.394Z",
+        "format": "HTML",
+        "bytes": 45314,
+        "sha256": "62857bfd338a48e82bff2215e42c7b8f046551708762794894bf9b7632251202"
+      }
+    }
+  ],
+  "cboeProbe": "cboe-reference-probe.json",
+  "conclusion": "NO_COMPLETE_COST_FREE_PRIMARY_PRICE_AND_PUBLIC_HISTORY_ROUTE_VERIFIED"
+}

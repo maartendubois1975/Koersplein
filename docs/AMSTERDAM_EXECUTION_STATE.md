@@ -2,6 +2,82 @@
 
 ## Actueel checkpoint — 6 december 2026
 
+### Milaan/Oslo: alternatieve bronnen en kosteloze vrijstellingsroute uitgewerkt
+
+**Werkelijke uitkomst:** er is een concreet kosteloos EOD-spoor gevonden bij
+Cboe en de Euronext-aanvraag is daadwerkelijk gericht aangevuld. **Milaan en
+Oslo zijn hiermee nog niet publiek als koersfeed toegelaten.** Geen ontvangen
+schriftelijke goedkeuring, ondertekende EMDA of volledige kosteloze alternatieve
+bron voor officiële hoofdmarktprijzen én blijvend publiek historisch archief is
+vastgesteld. De gebruiker wil hier zelfstandig verder werken; de onderbroken
+bronrechtenopdracht is hervat in deze chat.
+
+**Daadwerkelijk bronwerk:** dertien gerichte bronaanvragen, tien afzonderlijke
+voorwaarden-/productbeoordelingen en vier herhaalbare catalogusprojecties
+tegen twee daadwerkelijk ontvangen Cboe-referentieantwoorden. De twee CSV's
+zijn HTTP 200 maar bevatten alleen datumregel en kolomkoppen. Daardoor zijn
+360 Milanese en 244 Oslose bedrijven in deze alternatieve proef **niet
+beoordeelbaar**. Dit is geen bewijs dat ze ontbreken en geen dekking van nul
+of honderd procent. Referentieprijzen of een gelijk ISIN/MIC worden niet als
+officiële openings-/slotkoersen behandeld.
+
+Cboe's op de actuele Europese documentatiepagina gelinkte policy van
+1 augustus 2026 vermeldt op pagina 11 een afzonderlijke EOD-distributie-
+uitzondering zonder vergoeding of Data Agreement. De historische en vertraagde
+routes hebben andere voorwaarden. Dit is een bruikbaar gratis spoor, maar nog
+geen geleverde veertiendaagse reeks met officiële Milaan-/Oslo-hoofdmarktprijzen.
+De Cboe-informatie is niet gebruikt om Euronext-prijzen of historische
+herpublicatie automatisch toe te laten. Het nieuwe `cboe-reference-review.mjs`
+controleert bronbytes, datum, schema, valuta en unieke identiteit, bewaart
+onbekende dekking als onbekend en maakt nooit koerskaarsen uit referentievelden.
+
+Twelve Data noemt zowel Italië/MTAA als Noorwegen/XOSL expliciet bij EOD-markten
+die een licentie vereisen of niet ondersteund zijn; dat is geen bevestigde
+kant-en-klare vervanging. EODHD vereist een commerciële licentie voor
+websiteweergave. Marketstacks gratis pakket vermeldt niet-commercieel gebruik
+en 100 aanvragen per maand. Yahoo's actuele IE/EN-voorwaarden verlangen
+voorafgaande toestemming voor geautomatiseerde verzameling. Stooq gaf HTTP 403;
+er is niets omzeild. De Borsa Italiana-servicevoorwaarden leverden geen aparte
+publieke feed-/archiefgoedkeuring op. De huidige Euronext-vertraagde-bestands-
+voorwaarden zijn niet gelijkgesteld aan toestemming voor historische AJAX.
+
+**Werkelijk verzonden:** een aanvullende informatievraag aan Euronext in de
+reeds door de gebruiker geautoriseerde mailthread, over alle geselecteerde
+Milanese en Oslose deelmarkten, dagelijkse officiële opening/slot, minimaal
+veertien beursdagen, blijvende publieke historie, eventueel publicatie na
+middernacht, afgeleide prijsreferenties en analyses, alle kosten nul en
+rapportage-/contractverplichtingen. Verzendstatus `SENT` is bevestigd.
+Er is **geen** vrijstellingsformulier ondertekend of ingediend, geen overeenkomst
+aangegaan en geen betaald product besteld. Een uitgaande aanvraag telt nooit
+als verleend recht. De gerichte inkomende Euronext-mailzoekactie op dit
+controlemoment leverde geen antwoord op.
+
+**Bewijs:** `research/admission/2026-12-06/source-resolution/README.md`,
+`source-route-decisions.json`, `cboe-reference-probe.json`, de twee ongewijzigde
+kopregel-CSV's en `euronext-information-request.json` bevatten beslissingen,
+bronnen, tijden, bronhashes en bevestigde aanvraagstatus. De originele volledige
+voorwaarden, PDF's en HTML worden niet publiek overgenomen; alleen korte
+uittreksels en metadata. De probe is herhaalbaar zonder netwerkaanvragen.
+
+**Validatie en livegang:** gerichte bron-/CSV-regressie geslaagd; de volledige
+lokale `npm test` is geslaagd. GitHub-validatie voor deze vastlegging volgt;
+er is geen nieuwe testsitepublicatie uitgevoerd.
+De laatst daadwerkelijk geverifieerde live software-SHA blijft
+`4ded827371ca702c75539c9e2c25d57e045c7982`, met livebewijs `cff2a8c` en
+verificatie op 6 december om 07:28:52 CET. De vijf operationele registers,
+hun veertiendaagse weergave en twee berekende openingen, alle bestaande
+kandidaatarchieven, voorspellingen en scheduler zijn ongewijzigd.
+
+**Eerstvolgende onafhankelijke stap:** beoordeel een daadwerkelijk nieuw
+Euronext-antwoord op precieze markt-, bron-, archief- en kostenscope; geen
+EMDA tekenen om alleen een antwoord te verkrijgen. Vervolg de Cboe-route pas
+bij een bruikbare officiële referentie/EOD-bestandsroute met nieuwe inhoud;
+herhaal deze twee lege snapshots en dezelfde dertien voorwaardenaanvragen niet
+als nieuw inhoudelijk werk. Toets primaire koersvenue en historische reeksen
+voordat een bron als vervanging wordt gebruikt. Zolang deze bronkeuze extern
+afhankelijk blijft, kunnen de 39 onbewezen Duitse bedrijfsactiviteiten en
+Europese hoofdnoteringsbewijzen onafhankelijk verder worden uitgewerkt.
+
 ### Nieuw bouwblok: twee berekende openingen, acht Duitse bedrijfsbewijzen
 
 **Uitkomst van de expliciete gebruikersopdracht van 6 december:** de twee

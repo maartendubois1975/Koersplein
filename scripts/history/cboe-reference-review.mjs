@@ -1,0 +1,14 @@
+import {createHash} from 'node:crypto';
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+// A symbol reference is a research input, never a primary-market price bar.
+function csvLine(line){const values=[];let value='',quoted=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++;}else quoted=!quoted;}else if(c===','&&!quoted){values.push(value);value='';}else value+=c;}if(quoted)throw Error('CBOE_REFERENCE_CSV');values.push(value);return values;}
+export function reviewCboeReferenceSource(source,catalog,{asOf=new Date().toISOString().slice(0,10)}={}){
+ const url=new URL(source.url);if(url.origin!=='https://accounteu.cboe.com'||!/^\/(cxe|dxe)\/market_data\/symbol_listing\/csv\/$/.test(url.pathname)||source.sha256!==hash(source.raw)||!Number.isFinite(Date.parse(source.retrievedAt))||Date.parse(source.retrievedAt)>Date.parse(asOf+'T23:59:59Z')||!['XMIL','XOSL'].includes(catalog.mic))throw Error('CBOE_REFERENCE_SOURCE');
+ const lines=source.raw.trim().split(/\r?\n/),stamp=lines.shift(),sourceDate=stamp.match(/(?:^|,)created=(\d{4}-\d{2}-\d{2})(?:,|$)/)?.[1];
+ if(!sourceDate||sourceDate>asOf||!stamp.startsWith('environment=PROD,'))throw Error('CBOE_REFERENCE_DATE');
+ const header=csvLine(lines.shift()??'');if(new Set(header).size!==header.length||!['company_name','bats_name','isin','currency','mic','live','reference_price','bats_prev_close'].every(k=>header.includes(k)))throw Error('CBOE_REFERENCE_SCHEMA');
+ const rows=lines.filter(Boolean).map(line=>{const cells=csvLine(line);if(cells.length!==header.length)throw Error('CBOE_REFERENCE_CSV');return Object.fromEntries(header.map((k,i)=>[k,cells[i]]));});
+ const keys=rows.map(r=>r.isin+'|'+r.currency+'|'+r.mic);if(new Set(keys).size!==keys.length)throw Error('CBOE_REFERENCE_DUPLICATE');
+ const selected=[];for(const s of catalog.shares){const found=rows.filter(r=>r.isin===s.isin&&r.currency===s.currency);if(found.length>1)throw Error('CBOE_REFERENCE_AMBIGUOUS');if(found.length){const r=found[0];selected.push({isin:s.isin,symbol:s.symbol,primaryMic:s.primaryMic,referenceMic:r.mic,referenceSymbol:r.bats_name,currency:r.currency,sourceLiveFlag:r.live,scope:'REFERENCE_IDENTITY_ONLY',officialOpeningVerified:false,officialClosingVerified:false});}}
+ return {schemaVersion:1,scope:'CANDIDATE_ALTERNATIVE_REFERENCE_RESEARCH_ONLY',market:catalog.mic,sourceUrl:source.url,sourceSha256:source.sha256,retrievedAt:source.retrievedAt,sourceDate,sourceRows:rows.length,catalogCompanies:catalog.shares.length,matchedReferences:selected.length,notMatched:rows.length?catalog.shares.length-selected.length:null,unassessable:rows.length?0:catalog.shares.length,status:rows.length?'REFERENCE_ONLY_NOT_A_PRIMARY_PRICE_FEED':'EMPTY_RESPONSE_NOT_COVERAGE_EVIDENCE',primaryPricePairsVerified:0,publicationApproved:false,results:selected};
+}
