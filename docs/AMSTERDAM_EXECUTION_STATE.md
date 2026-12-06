@@ -1,6 +1,107 @@
 # Koersplein ontwikkeloverdracht
 
-## Actueel checkpoint — 5 december 2026
+## Actueel checkpoint — 6 december 2026
+
+### Duitsland: 239 bedrijfsactiviteiten, nieuwe BKG-kandidaat en eerste expliciete Xetra-hoofdmarkt
+
+Het onderbroken bouwblok is inhoudelijk voltooid en de reeds verzamelde
+bronprojecties zijn behouden. Het Duitse onderzoek telt nu **336 unieke
+ISIN/ticker/uitgever-kandidaten**, tegenover 335 in het vorige checkpoint.
+**239 bedrijfsactiviteiten** zijn onderbouwd: twaalf via afzonderlijke
+uitgevers-/beursbewijzen en 227 aanvullende beoordelingen van beursprofielen.
+Er is geen nieuwe Duitse koersfeed toegelaten.
+
+**BKG Property Group SE** (BKC, DE000A42MUH5) is als nieuwe kandidaat
+gevoegd. De officiële eerste-noteringspagina noemt 30 november 2026,
+Scale, Noteringsopname en gewone aandelen op naam. De bestaande
+novemberlijst kon deze latere notering niet bevatten. GLEIFs exacte
+ISIN-filter koppelt deze aandelen aan **9845008812CF9567EU11**;
+actieve juridische entiteit, volledige antwoorddekking, fonds-/branche-
+uitsluiting en een dubbele uitgever/ISIN/ticker worden gecontroleerd.
+De officiële beursintroductie beschrijft operationeel beheer en ontwikkeling
+van een eigen woningportefeuille. De al vastgelegde Xetra-instrumentenlijst
+bevestigt de metadata; alleen de nog niet gecontroleerde BKG-detailpagina
+is aanvullend opgehaald voor BKC/EUR. Dit blijft lijst-/identiteitsbewijs,
+geen actuele handelsstatus of publicatierecht.
+
+De nieuwe parser `frankfurt-new-company.mjs` bewaart uitsluitend relevante
+identificatie-, aandelenklasse- en datumvelden. Eerste koersen en andere
+prijsvelden uit de introductiepagina worden niet geprojecteerd. De
+registerweergave toont nu naast 1 november de aanvulling van 30 november;
+de oorspronkelijke bron- en tijdslagen blijven afzonderlijk.
+
+**SAP** heeft een expliciete hoofdmarktverklaring in zijn officiële
+Form 20-F over 2025: de belangrijkste handelsmarkt voor de gewone aandelen
+is Xetra. De originele SEC-indiening is opgehaald en gehasht; de tekst is
+gekoppeld aan de officiële effectenpagina met DE0007164600. SAP heeft nu
+`VERIFIED_PRIMARY`. De verklaring betreft verslagperiode 31 december 2025
+en wordt niet als bewijs van uitgevoerde handel op 4 december 2026 gebruikt.
+**Deutsche Bank** benoemt in zijn officiële indiening Frankfurt Stock Exchange
+als belangrijkste markt. Dat onderbouwt de beurs, maar is niet automatisch
+een bewijs van de precieze Xetra-MIC: `PRIMARY_EXCHANGE_ONLY_MIC_REVIEW_REQUIRED`.
+Er blijft dus één exact bevestigde Duitse Xetra-hoofdmarkt; 335 blijven open.
+Verwerking via `german-primary-declaration.mjs`; geen afleiding uit omzet,
+indexlidmaatschap of de standaard-MIC van een website.
+
+Vier extra uitgeversdossiers bevestigen bedrijfsactiviteiten voor
+**Deutsche Bank, BMW, Mercedes-Benz en Munich Re**. Samen met BKG en de
+zeven eerder afgeronde dossiers maakt dit twaalf. De oude zeven
+bedrijfsprofielen zijn niet opnieuw opgehaald. Voor het nieuwe SAP-
+hoofdmarktonderzoek is uitsluitend de actuele effectenreferentie aanvullend
+gelezen. Voor **PEH** is de officiële gedateerde noteringspagina vastgelegd:
+het veld bij eerste notering noemt Quotation Board, terwijl de afzonderlijke
+toelichting de overstap naar Scale op 29 juni 2026 beschrijft. Beide velden
+zijn behouden; hieruit volgt geen huidige Xetra-notering.
+
+De herbruikbare `german-exchange-profile.mjs` heeft vervolgens de **324 nog
+open bedrijven** via de openbare ISIN-route van Börse Düsseldorf opgehaald.
+De canonical redirect wordt vóór volgen op host, route en exacte ISIN
+gecontroleerd; het instrumentheader en de zichtbare ISIN moeten overeenkomen.
+295 pagina’s bevatten een Portrait, 29 niet. Er worden alleen bronhashes,
+ophaaltijd, identiteiten en maximaal 25 woorden profielbewijs bewaard;
+koersvelden, grafieken en volledige HTML-pagina’s worden niet gepubliceerd.
+De twaalf reeds bevestigde bedrijven zijn overgeslagen. Dit is een secundaire
+beursbron voor bedrijfsactiviteit, nooit voor de Duitse hoofdnotering,
+Xetra-handelsstatus of koersrechten.
+
+Alle 324 projecties zijn beoordeeld. **227** noemen voldoende concrete
+producten, ontwikkeling, levering of klant-/groepsdiensten en bevestigen
+de bedrijfsactiviteit. **97 blijven open**: 29 zonder profiel, 37 met
+verouderde naam/structuur/cijfers of historische activiteit, 17 holdings
+zonder voldoende bewezen operationele zeggenschap en 14 onvoldoende
+concrete fragmenten. De beoordeling gaat over bedrijfsactiviteit, niet over
+financiële gezondheid of huidige groepscijfers. Bestaand uitgeversbewijs
+kan niet door een nieuw beursprofiel worden overschreven.
+
+Bronbewijs en herhaalbare besluiten staan in `research/admission/frankfurt/`:
+`new-company-review-2026-12-05.json`,
+`primary-declarations-2026-12-05.json`,
+`peh-first-quotation-review-2026-12-05.json`,
+`issuer-business-review-2026-12-05.json`,
+`exchange-profile-collection-2026-12-05.json` en
+`exchange-business-review-2026-12-06.json`.
+Alle acht beëindigingsbesluiten en uitsluitingen blijven geldig. De 335
+lijstvermeldingen/valuta/tickers blijven metadata; alle 336 actuele
+handelsstatussen blijven open. PEH houdt één open valuta-/tickercontrole.
+De vijf operationele registers, dag-/prijsarchieven, bevroren voorspellingen,
+de twee bestaande kandidaatcollecties en de centrale scheduler/publicatieketen
+zijn niet gewijzigd. Geen betaalde bron of externe e-mail; Artois/Senus zijn
+niet opnieuw bevraagd.
+
+**Validatie/publicatie:** gerichte bron-, register-, hoofdmarkt- en
+profielproeven geslaagd. Volledige regressie en exacte testlivegang worden
+na werkelijke uitvoering hier vastgelegd. De eerder geverifieerde live
+software-SHA blijft voorlopig `79ef1be946252cb028e406ef328463376ca6a49a`.
+
+**Eerste onafhankelijke vervolg:** actuele uitgeversbronnen voor de 97
+open bedrijfsgevallen, expliciete hoofdmarkt-/handelsstatusbewijzen voor
+Duitsland en de precieze Deutsche Bank-MIC. PEH vraagt actuele Xetra-
+toelating; een oude segmentoverstap volstaat niet. BayWa-hoofdklasse,
+AGROB-hoofdnotering en de zes bedrijfsgevallen Wenen/Madrid blijven
+onafhankelijk uitvoerbaar. Herhaal de 324 nu vastgelegde profielaanvragen
+en 227 afgeronde classificaties alleen bij nieuw bronbewijs of gerichte
+correcties; heropen beëindigde aandelen alleen met nieuwe officiële toelating.
+
 
 ### Duitse beëindigingsberichten krijgen voorrang; zeven bedrijfsactiviteiten bewezen
 

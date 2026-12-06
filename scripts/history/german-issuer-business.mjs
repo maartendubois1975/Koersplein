@@ -4,6 +4,10 @@ const hash=v=>createHash('sha256').update(typeof v==='string'?v:JSON.stringify(v
 // Individually reviewed issuer security-reference pages. This is a research allowlist,
 // not a price-provider approval or an inference of a primary listing.
 export const germanIssuerAuthorities={
+ DE0005140008:'https://investor-relations.db.com/share/share-information/share-information',
+ DE0005190003:'https://www.bmwgroup.com/en/investor-relations/aktie.html',
+ DE0007100000:'https://group.mercedes-benz.com/investors/share/',
+ DE0008430026:'https://www.munichre.com/en/company/investors/shares.item-10214c02cd4b6f0efbde93202648b8f7.html',
  DE0005557508:'https://www.telekom.com/en/about-us/company-profile',
  DE0007164600:'https://www.sap.com/investors/en/stock/basic-data.html',
  DE0007236101:'https://www.siemens.com/en-us/company/investor-relations/share-bonds-rating/basic-data-key-share-figures/',
@@ -13,11 +17,11 @@ export const germanIssuerAuthorities={
  DE0007037129:'https://www.rwe.com/en/investor-relations/rwe-share/share-at-a-glance/',
 };
 const text=raw=>cleanProfile(raw.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<!--[\s\S]*?-->/g,' '));
-function bound(authorityUrl,sourceUrl){const a=new URL(authorityUrl),s=new URL(sourceUrl),domain=a.hostname.replace(/^(www|group)\./,'');return a.protocol==='https:'&&s.protocol==='https:'&&(s.hostname===domain||s.hostname.endsWith('.'+domain));}
+function bound(authorityUrl,sourceUrl){const a=new URL(authorityUrl),s=new URL(sourceUrl),domain=a.hostname.replace(/^(www|group|investor-relations)\./,'');return a.protocol==='https:'&&s.protocol==='https:'&&(s.hostname===domain||s.hostname.endsWith('.'+domain));}
 export function projectGermanIssuerBusiness(source,authority,share,{excerpt,activity,issuerNameExcerpt}={}){
  if(authority.url!==germanIssuerAuthorities[share.isin]||hash(authority.raw)!==authority.sha256||hash(source.raw)!==source.sha256||!bound(authority.url,source.url))throw Error('GERMAN_BUSINESS_SOURCE');
  const stock=text(authority.raw).replace(/\b([A-Z]{2})\s+([A-Z0-9]{9}\d)\b/g,'$1$2'),body=text(source.raw);
- if(!stock.includes(share.isin)||!issuerNameExcerpt||!stock.includes(issuerNameExcerpt)||!activity||!excerpt||!body.includes(excerpt)||excerpt.split(/\s+/).length>25||excerpt.split(/\s+/).length<5||!Number.isFinite(Date.parse(source.retrievedAt))||!Number.isFinite(Date.parse(authority.retrievedAt)))throw Error('GERMAN_BUSINESS_FACTS');
+ if(!new RegExp('\\b'+share.isin.split('').join('\\s*')+'\\b').test(stock)||!issuerNameExcerpt||!stock.includes(issuerNameExcerpt)||!activity||!excerpt||!body.includes(excerpt)||excerpt.split(/\s+/).length>25||excerpt.split(/\s+/).length<5||!Number.isFinite(Date.parse(source.retrievedAt))||!Number.isFinite(Date.parse(authority.retrievedAt)))throw Error('GERMAN_BUSINESS_FACTS');
  const proof={schemaVersion:1,scope:'REVIEWED_GERMAN_ISSUER_BUSINESS_ONLY',mic:'XETR',isin:share.isin,issuerId:share.issuerId,symbol:share.symbol,authorityUrl:authority.url,authoritySha256:authority.sha256,authorityRetrievedAt:authority.retrievedAt,sourceUrl:source.url,sourceSha256:source.sha256,retrievedAt:source.retrievedAt,issuerNameExcerpt,identityBinding:'REVIEWED_ISSUER_SECURITY_PAGE_EXACT_ISIN',excerpt,activity,primaryListingVerified:false};return {...proof,metadataSha256:hash(proof)};
 }
 export function applyGermanIssuerBusinesses(catalog,report){

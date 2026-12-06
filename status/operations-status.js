@@ -194,7 +194,7 @@ async function start() {
       'Beurs', 'Geïnventariseerde instrumenten', 'Beoordeelde bedrijven', 'Overlap met actieve registers',
       'Registerbron per', 'Kalenderjaren', 'Dagverwerking', 'Nieuwe bronmeting', 'Open bedrijfscontroles', 'Open aansluitwerk',
     ], report.europeAdmission.map(row => [
-      row.name, row.inventoriedInstruments, row.reviewedCompanies, row.overlapsWithApproved, row.catalogReferenceDate,
+      row.name, row.inventoriedInstruments, row.reviewedCompanies, row.overlapsWithApproved, row.catalogReferenceDate ? row.catalogReferenceDate + (row.catalogSupplementDate ? ' · aangevuld ' + row.catalogSupplementDate : '') : null,
       row.calendarYears.length ? row.calendarYears[0] + '–' + row.calendarYears.at(-1) : 'Open',
       row.automaticCollection ? 'Dagelijks' : row.adapter ? 'Bestandsverwerking gereed' : 'In voorbereiding',
       row.referenceResearch ? row.referenceResearch.shareSeries + ' aandelenreeksen · bron ' + row.referenceResearch.sourceDate +

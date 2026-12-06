@@ -32,7 +32,7 @@ assert(nodes.get('recent-repairs').textContent.includes('ARTO'));
 assert(!nodes.get('recent-repairs').textContent.includes('Dagarchief ontbreekt'));
 assert(nodes.get('recent-repairs').textContent.includes('Opening nog bewijzen'));
 assert.equal(rows('europe-admission').length, report.europeAdmission.length);
-assert.equal(report.europeAdmission.length, 26);
+assert.equal(report.europeAdmission.length, 26);assert.equal(report.europeAdmission.find(row=>row.mic==='XETR').catalogSupplementDate,'2026-11-30');assert(nodes.get('europe-admission').textContent.includes('aangevuld 2026-11-30'));
 assert.equal(report.europeAdmission.find(row => row.mic === 'XATH').reviewedCompanies, 89);
 assert.equal(report.europeAdmission.filter(row => row.automaticCollection).length, 2);
 
@@ -43,7 +43,7 @@ assert(nodes.get('previews').textContent.includes(report.previews[0].sourceRevie
 assert(nodes.get('previews').textContent.includes('Herpublicatierechten niet bewezen'));
 for (const preview of report.previews) {
   if (['XATH','XWBO','XMAD','XETR'].includes(preview.mic)) {
-    assert.equal(preview.companies, {XATH:89,XWBO:53,XMAD:109,XETR:335}[preview.mic]);
+    assert.equal(preview.companies, {XATH:89,XWBO:53,XMAD:109,XETR:336}[preview.mic]);
     assert.equal(preview.dailyArchive, null);
     continue;
   }
