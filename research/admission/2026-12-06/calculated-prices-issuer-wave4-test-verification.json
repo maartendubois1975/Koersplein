@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "scope": "EXACT_COMMIT_TEST_PUBLICATION_CALCULATED_PRICES_AND_ISSUER_BUSINESS_VERIFICATION",
+  "branch": "consolidation-20261116",
+  "softwareCommit": "4ded827371ca702c75539c9e2c25d57e045c7982",
+  "productionTouched": false,
+  "publicationRightsAdded": false,
+  "publicPriceFeedsAdded": 0,
+  "newSchedulerAdded": false,
+  "frozenPredictionsModified": false,
+  "localValidation": {
+    "npmTest": "PASSED",
+    "historyTest": "PASSED",
+    "calculatedByteMutationTest": "PASSED"
+  },
+  "github": {
+    "runId": 47617506492,
+    "jobId": 145980888655,
+    "url": "https://github.com/maartendubois1975/Koersplein/actions/runs/47617506492",
+    "conclusion": "success",
+    "evidence": {
+      "schemaVersion": 1,
+      "status": "READY",
+      "scope": "TEST_PUBLICATION_ONLY",
+      "branch": "consolidation-20261116",
+      "commit": "4ded827371ca702c75539c9e2c25d57e045c7982",
+      "verifiedAt": "2026-12-06T06:23:53.345Z",
+      "contractsSha256": "002d1f5e1e2dec4d2ee58008245f14e002a0fa45cdd32e7e198d3cce179753ee",
+      "calendarsSha256": "dfef7b3601507633e413a809d22c853b66240d5b1a4a628e00c9331ac7285b6e",
+      "eventsSha256": "df415274243838edbcbd99b293e5db92ade0bb1688215ccc7d0e3863090689c7",
+      "openingReferencesSha256": "33b3e2d3b85037a34ee12c32415cdff559a490ba78d87025ab00d647b0a52087",
+      "calculatedDisplaySha256": "a6317f10d0acc13bccc2e03ad5a3f6251988c226caef520a873d25749e62f52e",
+      "markets": [
+        {
+          "mic": "XLIS",
+          "session": "2026-12-04",
+          "companies": 34,
+          "counts": {
+            "NO_TRADES": 7,
+            "TRADED": 27
+          },
+          "catalogSha256": "a95a778520a8f81574ecaec5c627e7493c56ddd6e12c9537ac1a967ba5c1b8ca",
+          "snapshotSha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5",
+          "archiveSha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5",
+          "tradedHistorySha256": "11a803ff1eafa5503354d78a77b4eacfda34f19b26120c95ccd86f782112977a"
+        },
+        {
+          "mic": "XDUB",
+          "session": "2026-12-04",
+          "companies": 16,
+          "counts": {
+            "TRADED": 14,
+            "NOT_LISTED": 1,
+            "NO_TRADES": 1
+          },
+          "catalogSha256": "1dec06a2ff679f33664b5483a64e779d95fa1fbcb6775c00aef58786a8357669",
+          "snapshotSha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623",
+          "archiveSha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623",
+          "tradedHistorySha256": "71cf0567a7e4a47dd7df5db595435b880caf99318f051f417fc3e0fc36c4abf0"
+        },
+        {
+          "mic": "XAMS",
+          "session": "2026-12-04",
+          "companies": 80,
+          "counts": {
+            "TRADED": 76,
+            "NO_TRADES": 3,
+            "NOT_LISTED": 1
+          },
+          "catalogSha256": "57f0ab26aad82ad7a40f7891208f892e46b5e227de1685c69736ffdafab457b7",
+          "snapshotSha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7",
+          "archiveSha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7",
+          "tradedHistorySha256": "ced0dd899927971807f51880a12615592ce1014d5e5d85550982e0229bbfb08f"
+        },
+        {
+          "mic": "XBRU",
+          "session": "2026-12-04",
+          "companies": 105,
+          "counts": {
+            "TRADED": 98,
+            "NO_TRADES": 7
+          },
+          "catalogSha256": "5671bbb427a8372895176f5d0bb3a6425b9e92a11b2c17d2b715230ed68e30e2",
+          "snapshotSha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510",
+          "archiveSha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510",
+          "tradedHistorySha256": "4e9990e9e65dc7988be78472f15f99ed07e1e9889e38d6b74876942e0c0152da"
+        },
+        {
+          "mic": "XPAR",
+          "session": "2026-12-04",
+          "companies": 664,
+          "counts": {
+            "TRADED": 521,
+            "NO_TRADES": 143
+          },
+          "catalogSha256": "6d7af3dc616f5ca32ec8df39810740a615a935d55a1a042006eebfdf95a39267",
+          "snapshotSha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980",
+          "archiveSha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980",
+          "tradedHistorySha256": "e9e048d4cbd3eb7349bc7be2fb12351a5829e5560ed93cdbd92b61181df4e6b2"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "live": {
+    "status": "LIVE_VERIFIED",
+    "commit": "4ded827371ca702c75539c9e2c25d57e045c7982",
+    "markets": 5,
+    "url": "https://koersplein-test.onrender.com",
+    "verifiedAt": "2026-12-06T06:28:52.710Z",
+    "buildCheck": "HISTORY_TEST_PASSED",
+    "companies": 899,
+    "changedFiles": [
+      {
+        "path": "calculated-price-view.mjs",
+        "gitBlobSha1": "334ad5a63ed1758fed33957fd2d2ac4ec2bbb054",
+        "sha256": "691e16ce4bc58b10de5346720f5a57e7bc66a2f652b9651e933d4551c7f0c930"
+      },
+      {
+        "path": "data/user-calculated-display-prices.json",
+        "gitBlobSha1": "808b21c10c44c8297727a79f5e491f9bbefd4f3e",
+        "sha256": "a6317f10d0acc13bccc2e03ad5a3f6251988c226caef520a873d25749e62f52e"
+      },
+      {
+        "path": "docs/AMSTERDAM_EXECUTION_STATE.md",
+        "gitBlobSha1": "a3c7cae80f20e35edfd67482ae5d9ca9c951bce1",
+        "sha256": "aafe111e64b81a71b1fcbc68e635bf1ac1f68bcf2be2bb3c28102495df31cfe2"
+      },
+      {
+        "path": "generic-market.js",
+        "gitBlobSha1": "f77706ad8a1959cf8d692fc0047d2826fa26007e",
+        "sha256": "27f005d8a5418219ba6dd17f20e7bb08d03b27a03fb9462555ec298ed47c93bd"
+      },
+      {
+        "path": "package.json",
+        "gitBlobSha1": "6816c5b4a751b52f89538a1de2408450288443c5",
+        "sha256": "9331a56dcd09d7d057382861f818883c79a8fd2d6a299d65fe06297ae4d4c60e"
+      },
+      {
+        "path": "research/admission/frankfurt/branicks-equity-lines-review-2026-12-06.json",
+        "gitBlobSha1": "b034842e4a15dd00a540acbfa0acef383ae152f0",
+        "sha256": "72e43fdbf544ac310a2656c91b5047178c7a58f8aab787cc9dfd5b387aba0557"
+      },
+      {
+        "path": "research/admission/frankfurt/candidate-companies.json",
+        "gitBlobSha1": "4a4bd3c724cea751f766269989177e8d3cadf3d8",
+        "sha256": "d8179ed5426b13b90b3cef592ee65acf1b1779b407653607d408e52ced346102"
+      },
+      {
+        "path": "research/admission/frankfurt/issuer-business-wave4-2026-12-06.json",
+        "gitBlobSha1": "1b04b559bb41731a37acbab18dd571a50bcfcf8c",
+        "sha256": "e1ecc5e52d91e9e813429691482a791dc5ec3496c89f613c4bd9f43319bb93cd"
+      },
+      {
+        "path": "research/admission/frankfurt/issuer-wave4-source-access-2026-12-06.json",
+        "gitBlobSha1": "c77af6d15d604c5b56ccc43d9e2c4910789244f8",
+        "sha256": "2a79eb7359912e4ca462627fa24b537d884172c86628b98a8b7bad3b857cce93"
+      },
+      {
+        "path": "research/admission/nordic/reference-source-review-2026-12-06.json",
+        "gitBlobSha1": "a43fde1721485170a499fdb93b97bb8478fbe053",
+        "sha256": "21b46c56f6132818da4ef378ce26b7da5bb9521e24a506f5481846264c66ef84"
+      },
+      {
+        "path": "scripts/history/german-issuer-business.mjs",
+        "gitBlobSha1": "386aefe90fa71b76efcbb879f55663f2ec2ef3de",
+        "sha256": "db72250d9329699b1163b5c5faa10aa5d701c97f10fed6237d283f809e1ae9ad"
+      },
+      {
+        "path": "scripts/history/operations-report.mjs",
+        "gitBlobSha1": "55eac76e734f85d97e1479668d0617fb9d459f70",
+        "sha256": "2b0dba45778ee5c5e5fc14d71b1ed132faabc07de8194982a1676195fe9cba19"
+      },
+      {
+        "path": "scripts/history/recent-session-coverage.mjs",
+        "gitBlobSha1": "4af2ec6b501db59b8fdfc551dc8755432320d910",
+        "sha256": "844f030f7572cf929ca51efb363d4ff53c3fbbeb420cfdfdd95100181fc8df82"
+      },
+      {
+        "path": "scripts/history/test-calculated-display-prices.mjs",
+        "gitBlobSha1": "f32d6c28d8d1fba7d93fd464fc0ef2295f316149",
+        "sha256": "79c17c610928bd453b1c86f6eacb157a7ac985b23501f914f221687329997753"
+      },
+      {
+        "path": "scripts/history/test-current-issuer-followup.mjs",
+        "gitBlobSha1": "1c7a9dd6332e9b068bdbe17fb29108c30c3f74d0",
+        "sha256": "a0660e6d8370dc2311f19db91556e1117001c770f0ac9e235b372430b569e5cf"
+      },
+      {
+        "path": "scripts/history/test-frankfurt-company-review.mjs",
+        "gitBlobSha1": "a7853a17a36a163926da0a65d795def15e8235a3",
+        "sha256": "e99310e75bb7e4f4bfabe3474a0cb1857f97dd653a7fab41cd60bdb0e607e506"
+      },
+      {
+        "path": "scripts/history/test-german-exchange-profile.mjs",
+        "gitBlobSha1": "0a55c93cce75dcecfeb489d26c73d29f0df53b4d",
+        "sha256": "1ad5e15818f8ed3faf38e50f51275d8f1bfe02a636698ce7001736afe10f8b63"
+      },
+      {
+        "path": "scripts/history/test-german-issuer-business.mjs",
+        "gitBlobSha1": "86d65863c0c3b24cb64e1c115876212b2d5ce416",
+        "sha256": "9e138772695cea78e374b3215eecd8affcf71c9fec0a6eed30daf6494547dc16"
+      },
+      {
+        "path": "scripts/history/test-issuer-wave2.mjs",
+        "gitBlobSha1": "e424c48364e46847f33366312473f483f8806477",
+        "sha256": "80a8efcd921fabfa6397d8a6eccfcd8547e76af7eff6820b3fbb3015f7f9e7d6"
+      },
+      {
+        "path": "scripts/history/test-issuer-wave3.mjs",
+        "gitBlobSha1": "eb434b3fa7a130760b017a79cfe57f9ae909c3e1",
+        "sha256": "de5582f82b9b95d8b38fad2954f80533ea2d67eaaf969f7522832ff10f30de05"
+      },
+      {
+        "path": "scripts/history/test-issuer-wave4.mjs",
+        "gitBlobSha1": "2ae6784b3b0363c25d39d8c51e57d78d659bb542",
+        "sha256": "8d5d06a82c1286624b51bc3a4bbc713397d0fb57ce1daac26d785a7ac904ad27"
+      },
+      {
+        "path": "scripts/history/test-operations-status-view.mjs",
+        "gitBlobSha1": "4a9f158d7ac4b694e19a3a2ab43a49478dc39fa6",
+        "sha256": "87a6ba42acbc7203c7e8a6bac318cd15debf26e08f998bcaecc539ae62f47e28"
+      },
+      {
+        "path": "scripts/history/test-publication.mjs",
+        "gitBlobSha1": "58c3d3ddfec1ac762aa8840cea6c295b072c3a21",
+        "sha256": "76ce54de3b3c3569f136335041da8c93be6bbfd109b997da2a1733d5143095bc"
+      },
+      {
+        "path": "scripts/history/test-recent-session-coverage.mjs",
+        "gitBlobSha1": "3c9552d32d192418e3ad2a115f58a90c20b052cf",
+        "sha256": "6c7e1e671ff38cfb34a092077ffae20dfab2067cdf8d21c78a2394336f506bf5"
+      },
+      {
+        "path": "scripts/history/test-test-publication.mjs",
+        "gitBlobSha1": "46c317c33fda49ab7b890489ccadad55f96c88b3",
+        "sha256": "49647047e437c9bb202fae6849ab30379522d0d6d7fcf75965104a5f50c7407b"
+      },
+      {
+        "path": "share.js",
+        "gitBlobSha1": "acb45c5387a48edbff0fbb4d595b16eb5cd5ffdb",
+        "sha256": "9fb8b29c98840770f5c4a354ab9abb69235625f727ace891003011c285e4b6d4"
+      },
+      {
+        "path": "status/operations-status.js",
+        "gitBlobSha1": "459aee13179bcd4b6602f6cd838e740a14cad3d7",
+        "sha256": "13a4a34d88fc7e85211b625aeffdd1e780272f889f879bc53a1fe06ae5ff3585"
+      }
+    ],
+    "archives": [
+      {
+        "mic": "XLIS",
+        "session": "2026-12-04",
+        "sha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5"
+      },
+      {
+        "mic": "XDUB",
+        "session": "2026-12-04",
+        "sha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623"
+      },
+      {
+        "mic": "XAMS",
+        "session": "2026-12-04",
+        "sha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7"
+      },
+      {
+        "mic": "XBRU",
+        "session": "2026-12-04",
+        "sha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510"
+      },
+      {
+        "mic": "XPAR",
+        "session": "2026-12-04",
+        "sha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980"
+      }
+    ],
+    "recentMarkets": [
+      {
+        "mic": "XLIS",
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "completeSessions": 14,
+        "completePairs": 476,
+        "applicablePairs": 476,
+        "calculatedPairs": 0,
+        "evidenceCompletePairs": 476,
+        "evidenceRepairs": []
+      },
+      {
+        "mic": "XDUB",
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "completeSessions": 14,
+        "completePairs": 214,
+        "applicablePairs": 214,
+        "calculatedPairs": 1,
+        "evidenceCompletePairs": 213,
+        "evidenceRepairs": [
+          {
+            "date": "2026-12-01",
+            "isin": "IE000O0F49R3",
+            "mic": "XACD",
+            "symbol": "SENUS",
+            "name": "Senus",
+            "storageKey": "XACD:IE000O0F49R3",
+            "method": "PREVIOUS_SESSION_DISPLAY_CLOSE",
+            "field": "open",
+            "anchorDate": "2026-11-30",
+            "label": "Berekende opening · slot vorige beursdag",
+            "reason": "OPENING_EVIDENCE_REQUIRED"
+          }
+        ]
+      },
+      {
+        "mic": "XAMS",
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "completeSessions": 14,
+        "completePairs": 1114,
+        "applicablePairs": 1114,
+        "calculatedPairs": 0,
+        "evidenceCompletePairs": 1114,
+        "evidenceRepairs": []
+      },
+      {
+        "mic": "XBRU",
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "completeSessions": 14,
+        "completePairs": 1470,
+        "applicablePairs": 1470,
+        "calculatedPairs": 0,
+        "evidenceCompletePairs": 1470,
+        "evidenceRepairs": []
+      },
+      {
+        "mic": "XPAR",
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "completeSessions": 14,
+        "completePairs": 9296,
+        "applicablePairs": 9296,
+        "calculatedPairs": 1,
+        "evidenceCompletePairs": 9295,
+        "evidenceRepairs": [
+          {
+            "date": "2026-11-23",
+            "isin": "FR0000076952",
+            "mic": "XPAR",
+            "symbol": "ARTO",
+            "name": "ARTOIS NOM.",
+            "storageKey": "XPAR:FR0000076952",
+            "method": "PREVIOUS_SESSION_DISPLAY_CLOSE",
+            "field": "open",
+            "anchorDate": "2026-11-20",
+            "label": "Berekende opening · slot vorige beursdag",
+            "reason": "OPENING_EVIDENCE_REQUIRED"
+          }
+        ]
+      }
+    ],
+    "german": {
+      "reviewedCompanies": 336,
+      "businesses": 297,
+      "businessIssues": 39,
+      "primaryIssues": 333,
+      "listingIssues": 336
+    },
+    "candidateMarkets": [
+      {
+        "mic": "XMIL",
+        "operational": false,
+        "completePairs": 5030,
+        "applicablePairs": 5032
+      },
+      {
+        "mic": "XOSL",
+        "operational": false,
+        "completePairs": 3401,
+        "applicablePairs": 3402
+      }
+    ],
+    "calculatedPrices": [
+      {
+        "market": "XPAR",
+        "isin": "FR0000076952",
+        "mic": "XPAR",
+        "date": "2026-11-23",
+        "open": 8550,
+        "close": 8550,
+        "label": "Berekende opening · slot vorige beursdag",
+        "anchorDate": "2026-11-20",
+        "anchorBasis": "OFFICIAL_REFERENCE",
+        "originalStatus": "SESSION_UNVERIFIED",
+        "originalTradeBar": null,
+        "forModelUse": false
+      },
+      {
+        "market": "XDUB",
+        "isin": "IE000O0F49R3",
+        "mic": "XACD",
+        "date": "2026-12-01",
+        "open": 6.15,
+        "close": 6.15,
+        "label": "Berekende opening · slot vorige beursdag",
+        "anchorDate": "2026-11-30",
+        "anchorBasis": "LAST_CONFIRMED_CLOSE_CARRIED_TO_PREVIOUS_SESSION",
+        "originalStatus": "SESSION_UNVERIFIED",
+        "originalTradeBar": null,
+        "forModelUse": false
+      }
+    ]
+  },
+  "render": {
+    "serviceId": "srv-dajuqaek1f9s739gu8kg",
+    "workspaceId": "tea-d9mp5th42hec73e77vr0",
+    "deploy": {
+      "commit": {
+        "createdAt": "2026-12-06T06:21:26Z",
+        "id": "4ded827371ca702c75539c9e2c25d57e045c7982",
+        "message": "Complete two authorized display openings and verify eight more German businesses"
+      },
+      "createdAt": "2026-12-06T06:24:46.887685Z",
+      "finishedAt": "2026-12-06T06:27:15.80358Z",
+      "id": "dep-dcafvbnlk1mc73a4paq0",
+      "startedAt": "2026-12-06T06:24:46.886142Z",
+      "status": "live",
+      "trigger": "api",
+      "updatedAt": "2026-12-06T06:27:15.803734Z"
+    }
+  },
+  "rightsCorrespondenceCheck": {
+    "checkedAt": "2026-12-06T06:28:52.710Z",
+    "requestSentAt": "2026-12-05T05:19:01.000Z",
+    "requestThreadMessages": 1,
+    "requestThreadContainsOnlyOutgoingRequest": true,
+    "incomingEuronextResultsSinceNovember1": 0,
+    "status": "NO_REPLY_FOUND_IN_AVAILABLE_MAILBOX",
+    "permissionsChanged": false,
+    "newMessageSent": false
+  }
+}

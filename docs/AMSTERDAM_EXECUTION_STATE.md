@@ -68,14 +68,34 @@ nieuwe bedrijfsbewijzen, exacte registerreplay, beide marktweergaven, beide
 berekeningsrichtingen, behoud van bron-/modelstatus en publicatiehashbewaking.
 De uitgebreide afzonderlijke publicatietest slaagt ook bij doelbewust gewijzigde
 berekeningsbytes: lokale en live verificatie weigeren die wijziging.
-`npm run history:test` is eveneens volledig geslaagd. GitHub- en livebewijs
-worden na afronding hier toegevoegd. De laatst werkelijk geverifieerde live software-SHA blijft
-voorlopig `61e2c834436f119b0e1bb76ba41ce89625c7dd91` (6 december 07:02:28 CET).
+`npm run history:test` is eveneens volledig geslaagd. De volledige
+[GitHub-regressie #115](https://github.com/maartendubois1975/Koersplein/actions/runs/47617506492)
+is geslaagd met `TEST_PUBLICATION_EVIDENCE READY` voor exact softwarecommit
+`4ded827371ca702c75539c9e2c25d57e045c7982`, inclusief SHA-256 van de
+berekende-prijzenregels. Render-testdeploy `dep-dcafvbnlk1mc73a4paq0`
+is daadwerkelijk live gegaan op **6 december 2026 om 07:27:15 CET**.
+Onafhankelijke liveverificatie afgerond om **07:28:52 CET**: live SHA,
+`HISTORY_TEST_PASSED`, READY-invoerhashes, alle vijf dagbestanden en
+vijf bijbehorende archiefbestanden voor **4 december** kloppen, samen
+**899 toegelaten bedrijven**. Alle **27 gewijzigde bestanden** zijn bytegetrouw
+met deze softwarecommit vergeleken. Ook de vier oorspronkelijke doel- en
+voorgaande dagarchieven voor Artois en Senus zijn live tegen hun vastgepinde
+hashes gecontroleerd; beide berekende openingen zijn daaruit herhaald.
+De live status bevestigt vijf volledige veertiendaagse weergavevensters,
+twee afzonderlijke bronbewijshiaten en Duitsland 297/336 bedrijfsactiviteiten.
+Volledig bewijs staat in
+`research/admission/2026-12-06/calculated-prices-issuer-wave4-test-verification.json`.
+De volgende checkpoint-/bewijscommit is documentatie; de live software-SHA
+blijft de hierboven genoemde. De Euronext-rechtenaanvraag is aantoonbaar op
+**5 december 2026 om 06:19 CET** verzonden. Een gerichte lezing van die thread
+en zoekactie naar inkomende Euronext-mail levert op dit controlemoment nog
+geen antwoord op. Er is geen nieuwe mail verstuurd en er zijn geen rechten
+verruimd op grond van de aanvraag.
 
 **Eerstvolgende onafhankelijke bouwstap:** ga verder met de 39 onbewezen Duitse
 bedrijfsactiviteiten en expliciete hoofdmarktverklaringen voor Duitsland,
 Wenen en Madrid; verzamel publieke gratis Scandinavische uitgeversidentiteit
-zonder de betaalde referentieroute als gratis adapter te behandelen. Laat de
+zonder de abonnementsroute als gratis adapter te behandelen. Laat de
 bestaande dagroute nieuwe Milaan/Oslo-dagen opslaan. Open kandidaatprijsgevallen
 alleen vervolgen met passend nieuw transactiebewijs of een broncorrectie.
 
