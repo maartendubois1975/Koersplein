@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {previousCandidateSession} from './candidate-price-reference-core.mjs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -95,6 +96,16 @@ export function publicCandidateReview(report, catalog, session, catalogSha256) {
       return { isin, mic, symbol, lastTradeDate, quoteSha256 };
     }).sort((a, b) => a.isin.localeCompare(b.isin));
   }
+  if(report.openingReferenceListings!==undefined){
+    const allowed=['isin','mic','symbol','previousSession','sourceSha256','quoteSha256'],seen=new Set();
+    if(!Array.isArray(report.openingReferenceListings))throw Error('CANDIDATE_OPENING_REFERENCE_LIST_INVALID');
+    result.openingReferenceListings=report.openingReferenceListings.map(row=>{
+      const old=result.noTradeListings?.find(p=>p.isin===row.isin&&p.mic===row.mic&&p.symbol===row.symbol);
+      if(!old||seen.has(row.isin)||row.previousSession!==previousCandidateSession(catalog.mic,session)||
+         row.quoteSha256!==old.quoteSha256||!/^[a-f0-9]{64}$/.test(row.sourceSha256??'')||Object.keys(row).some(k=>!allowed.includes(k)))throw Error('CANDIDATE_OPENING_REFERENCE_LIST_INVALID');
+      seen.add(row.isin);return Object.fromEntries(allowed.map(k=>[k,row[k]]));
+    });
+  }
   return result;
 }
 
@@ -149,7 +160,8 @@ export async function archiveCandidateReviews(inputDir, expected, sourceCommit, 
       }
       const keepReview = previousReview && (JSON.stringify(previousReview) === JSON.stringify(review) ||
           previousReview.status === 'REVIEWED' && review.status === 'BLOCKED' ||
-          previousReview.noTradeListings && !review.noTradeListings);
+          previousReview.noTradeListings && !review.noTradeListings ||
+          previousReview.openingReferenceListings && !review.openingReferenceListings);
       if (captured && previousArchive && captured.payloadSha256 !== previousArchive.payloadSha256) {
         result.errors.push({ market: mic, session, reason: 'CANDIDATE_FORWARD_ARCHIVE_REPLAY_CHANGED' });
         continue;

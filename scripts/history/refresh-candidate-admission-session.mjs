@@ -125,8 +125,9 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout, ca
   const { summary, snapshot, listings } = reviewed;
   const provenance = { tapeZipSha256: digest(tapeBytes), tapeCsvSha256: csvSha256, officialSha256: digest(officialBytes),
     entriesWithRawQuote: evidence.results.filter(row => typeof row.quote?.raw === 'string').length };
-  const forwardArchive = options['forward-archive'] && forwardArchiveEnabled(market, session)
-    ? sealForwardArchive(await forwardSession(catalog, snapshot, evidence, provenance), catalogSha256) : null;
+  const forwardPayload = options['forward-archive'] && forwardArchiveEnabled(market, session)
+    ? await forwardSession(catalog, snapshot, evidence, provenance) : null;
+  const forwardArchive = forwardPayload ? sealForwardArchive(forwardPayload, catalogSha256) : null;
   return { market, session, status: 'REVIEWED', counts: snapshot.counts, tapeRows: summary.sourceRows,
     identityChecks: summary.identitiesVerified,
     ...(exchangeReview ? { exchangeCorroborated: exchangeReview.listings.map(({ isin, mic, symbol }) => ({ isin, mic, symbol })) } : {}),
@@ -136,6 +137,8 @@ async function refreshMarket(market, config, options, evidenceRoot, checkout, ca
     cancelledTradeIds: tape.cancelledTradeIds,
     tradeConflicts: tape.listings.filter(row => row.conflictingTradeIds?.length)
       .map(({ isin, mic, symbol, conflictingTradeIds }) => ({ isin, mic, symbol, conflictingTradeIds })),
+    ...(forwardPayload ? {openingReferenceListings:forwardPayload.rows.filter(row=>row.openType==='PREVIOUS_OFFICIAL_CLOSE_REFERENCE')
+      .map(({isin,mic,symbol,previousSession,sourceSha256})=>({isin,mic,symbol,previousSession,sourceSha256,quoteSha256:evidence.results.find(r=>r.isin===isin).quote.sourceSha256}))} : {}),
     noTradeListings: snapshot.results.filter(row => row.status === 'NO_TRADES')
       .map(({ isin, mic, symbol, evidence }) => ({ isin, mic, symbol,
         lastTradeDate: evidence.lastTradeDate, quoteSha256: evidence.quoteSha256 })),

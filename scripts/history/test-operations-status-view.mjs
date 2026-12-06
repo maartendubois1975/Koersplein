@@ -58,6 +58,9 @@ for (const preview of report.previews) {
     assert(nodes.get('previews').textContent.includes('aanvullende openings- en slotparen bevestigd'));
   }
 
+  assert.equal(preview.recentSessionError,null);assert.equal(preview.recentSessions.archivedSessions,14);assert.equal(preview.recentSessions.completeSessions,13);
+  assert(nodes.get('previews').textContent.includes(preview.recentSessions.completePairs+'/'+preview.recentSessions.applicablePairs+' openings- en slotparen'));
+  assert(nodes.get('previews').textContent.includes('afzonderlijk van uitgevoerde openingen'));
   const window = preview.sourceReview.admissionWindow;
   assert.equal(window.publicationApproved, false);
   assert.deepEqual(window.sessions.map(row => row.session), ['2026-11-27', '2026-11-30']);

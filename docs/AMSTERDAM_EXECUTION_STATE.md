@@ -2,6 +2,107 @@
 
 ## Actueel checkpoint — 6 december 2026
 
+### Veertiendaagse koersdekking: 140 openingsreferenties hersteld; bestaande dagroute uitgebreid
+
+**Inhoudelijk resultaat:** voor Milaan en Oslo zijn **140 ontbrekende
+openingsreferenties** voor **3 en 4 december 2026** onderbouwd en met de
+bestaande archiefversleuteling opgeslagen. Het gaat om het vorige officiële
+slot als expliciete referentieopening op een bewezen dag zonder handel,
+naast het officiële dagslot; nooit om een verzonnen uitgevoerde opening.
+De oorspronkelijke dagreviews en versleutelde archieven zijn ongewijzigd.
+De vier aanvullingen zijn aan hun exacte oorspronkelijke reviewhash en
+registerhash verbonden. Geen openbare kandidaatprijzen of bronrechten toegevoegd.
+
+De nieuwe veertiendaagse kandidaatprojectie combineert het behouden
+historische onderzoek met de nieuwe dagarchieven en afzonderlijke bewijzen.
+Zij loopt op deze peildatum van **17 november t/m 4 december 2026** en telt
+alleen de bewezen actuele ISIN/venue-lijn, binnen de noteringsgrenzen:
+
+| Markt | Dagen opgeslagen | Dagen volledig | Openings-/slotparen | Nog open |
+| --- | ---: | ---: | ---: | ---: |
+| Amsterdam | 14 | 14 | 1.114 / 1.114 | 0 |
+| Brussel | 14 | 14 | 1.470 / 1.470 | 0 |
+| Lissabon | 14 | 14 | 476 / 476 | 0 |
+| Parijs | 14 | 13 | 9.295 / 9.296 | 1 |
+| Dublin | 14 | 13 | 213 / 214 | 1 |
+| Milaan, onderzoeksarchief | 14 | 13 | 5.030 / 5.032 | 2 |
+| Oslo, onderzoeksarchief | 14 | 13 | 3.401 / 3.402 | 1 |
+
+Deze paren omvatten herkenbaar gelabelde prijsreferenties zonder handel;
+zij betekenen geen volledige OHLCV-reeks of openbare toelating van Milaan/Oslo.
+Binnen dit venster heeft Milaan 729 referentieparen en Oslo 140. De zes
+behouden aanvullende prijsparen met onbevestigd volume blijven afzonderlijk
+geteld en worden niet als volledig bewezen transactiekaarsen voorgesteld.
+Beëindigde ESIGM en perioden vóór bewezen nieuwe noteringen tellen niet mee
+als ontbrekende koersdagen. De kandidaatvensters staan nu ook op de bestaande
+statuspagina, inclusief de concrete resterende regels en publicatieblokkade.
+
+**Daadwerkelijk bronwerk:** voor 101 verschillende Milanese/Oslose effecten
+zijn 202 gerichte historische-/quoteaanvragen uitgevoerd. Iedere nieuwe
+referentie verbindt twee aaneengesloten officiële beursdagen aan exact
+ISIN, venue en valuta, ongecorrigeerde prijzen, ongewijzigde bronbytes en
+het al behouden bewijs van afwezige handel. Alle 140 doelen zijn gelukt:
+Milaan 51 op 3 december en 63 op 4 december; Oslo respectievelijk 9 en 17.
+Een gewijzigde referentie, ontbrekende vorige dag, dubbele regel, afwijkende
+valuta/identiteit of aangepaste prijsbasis levert geen opening op. De huidige
+bronbytes blijven buiten de publieke checkout; bronhashes, tijden en
+beslissingen staan in
+`research/admission/2026-12-06/rolling-opening-recovery.json`.
+De verzegelde waarden en uitsluitend prijsvrije metadata staan in de vier
+`*-opening-references.json`-aanvullingen onder `research/admission/daily/`.
+
+**Vaste verwerking verbeterd:** de bestaande kandidaatcollector vraagt nu
+in dezelfde historische bronaanvraag ook de onmiddellijk vorige beursdag
+op. Het bestaande reviewpad controleert de dagregels, en hetzelfde
+versleutelde dagarchief bewaart voortaan ook een bewezen referentieopening.
+Prijsvrije `openingReferenceListings` houden de dekking controleerbaar.
+Er zijn **geen extra netwerkverzoeken per effect**, geen nieuwe scheduler
+en geen tweede publicatieketen. Ontbrekend bewijs blijft een expliciet gat;
+eerder opgeslagen dagarchieven worden niet herschreven. De nieuwe
+`candidate-price-reference-core.mjs`, `candidate-opening-reference.mjs` en
+`candidate-recent-coverage.mjs` delen de kalenderlogica, scheiden prijzen van
+metadata en verifiëren de exact vastgepinde historische onderzoeksbronnen.
+De historische provider ondersteunt optioneel het bewaren van originele
+bronbytes voor private controle; de bestaande standaarduitvoer blijft hetzelfde.
+
+**Werkelijke beperkingen:** MARK (IT0005670960) en VARV (IT0005568461)
+missen op **19 november** nog een uitgevoerde opening. Beide officiële
+historische reeksen zijn gericht opnieuw opgehaald; zij tonen nog steeds
+een slot en positief volume zonder opening. Er is geen broncorrectie gevonden
+en geen prijs ingevuld. Oslo KOG (NO0013536151) op **3 december** blijft een
+apart bron-/transactiedefinitiegeval: het oorspronkelijke onderzoek noemt een
+hercontrole, maar de hier beschikbare bewaarde review levert nog geen
+onafhankelijk herhaalbare aanvullende prijsbevestiging. Dit wordt niet op
+basis van een oude tekst als opgelost geteld. Artois 23 november en Senus
+1 december blijven hun bekende openingshiaten; ze zijn niet opnieuw onderzocht.
+
+Het vorige inhoudelijke bouwblok staat op softwarecommit
+`12d2a1622fcbb318119edf31741496305f88cddc`; de volledige
+[GitHub-regressie #112](https://github.com/maartendubois1975/Koersplein/actions/runs/47602778721)
+is geslaagd met exact `TEST_PUBLICATION_EVIDENCE READY`. Dit blok is niet
+apart gepubliceerd: het werk is doorgezet met deze koersverbeteringen.
+De dertien Duitse bedrijfsbewijzen, Erste-hoofdmarkt en PDF-/aandelenklasse-
+controles blijven inhoudelijk behouden. Duitsland 289/336 activiteiten,
+Wenen 51/51 activiteiten en twee hoofdnoteringen, Madrid 108/108 activiteiten.
+
+**Validatie/publicatie van het uitgebreide bouwblok:** de volledige lokale
+`npm test` en `npm run history:test` zijn geslaagd, inclusief bron-, referentie-,
+archief-, kalender-, privacy-, vaste-verwerkings- en statusproeven.
+GitHub-regressie en exacte liveverificatie worden na uitvoering vastgelegd.
+Laatst geverifieerde live software-SHA blijft voorlopig
+`f2d2415bd01c5a31104276dc7627ac8c86444633`.
+
+**Eerste onafhankelijke vervolg:** bewaar de nieuwe openingsreferenties in
+de eerstvolgende bestaande dagrun en onderzoek KOG's aanvullende prijsbewijs
+met werkelijk herhaalbare transactiebron. MARK/VARV alleen verder met passend
+openings-/transactiebewijs of een broncorrectie. Voor overige Europese markten
+zijn bewezen hoofdnoteringen en passende kosteloze bron-/archiefrechten
+nodig: het aantal bedrijfsactiviteiten is geen koersfeedtoelating. Blijf
+onafhankelijk doorwerken aan de 47 Duitse bedrijfsgevallen en primaire MICs
+Wenen 49, Madrid 108 en Duitsland 333. Milaan/Oslo-koerspublicatie blijft
+rechtstreeks afhankelijk van rechtenbewijs. Europa is nog niet volledig af.
+Main, productie, Cloudflare en bevroren voorspellingen blijven onaangetast.
+
 ### Dertien Duitse bedrijfsgevallen afgerond; Erste-hoofdmarkt en PDF-effectenbewijs aangesloten
 
 **Inhoudelijk resultaat:** Duitsland telt nog steeds **336 kandidaten**, nu

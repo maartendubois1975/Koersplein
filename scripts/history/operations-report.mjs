@@ -17,6 +17,7 @@ import { historyCoverage } from './history-coverage.mjs';
 import { marketSources } from './market-definitions.mjs';
 import { publicCandidateReview } from './archive-candidate-session-reviews.mjs';
 import { checkedForwardArchive, forwardArchiveEnabled } from './candidate-forward-archive.mjs';
+import {candidateRecentCoverage} from './candidate-recent-coverage.mjs';
 import { recentSessionCoverage } from './recent-session-coverage.mjs';
 import { europeAdmissionReport, candidateCollectionMarkets } from './europe-admission.mjs';
 
@@ -241,7 +242,12 @@ export async function operationsReport({ dataDir = 'data', now = new Date(), com
         dailyArchive = { session, status: 'INVALID', archiveValidated: false, reason: error.message };
       }
     }
-    previews.push({ mic, companies: catalog?.shares?.length ?? null, expectedCompanies: contract.expectedCount,
+    let recentSessions=null,recentSessionError=null;
+    if(catalog&&['XMIL','XOSL'].includes(mic)){
+      try{recentSessions=await candidateRecentCoverage({catalog,catalogSha256:createHash('sha256').update(await fs.readFile(join(dataDir,contract.file))).digest('hex'),root:join(dataDir,'..'),now});}
+      catch(error){recentSessionError=error.message;}
+    }
+    previews.push({ mic, recentSessions, recentSessionError, companies: catalog?.shares?.length ?? null, expectedCompanies: contract.expectedCount,
       operational: blockers.length === 0, admissionBlockers: counts, sourceReview, sourceReviewError, dailyArchive });
   }
   for (const row of ledger ?? []) if (row.recordHash) verifyOpportunity(row);

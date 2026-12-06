@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {candidateReferencePrices} from './candidate-price-reference-core.mjs';
 import { constants, createCipheriv, createDecipheriv, createHash, createPublicKey, privateDecrypt, publicEncrypt, randomBytes } from 'node:crypto';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { relative, resolve, sep } from 'node:path';
@@ -22,6 +23,7 @@ export async function forwardSession(catalog, snapshot, evidence, provenance) {
     if (retirement?.effectiveDate <= session && mic === retirement.mic && isin === retirement.isin) return [];
     const source = byIsin.get(isin);
     const reference = status === 'NO_TRADES' && source?.rows.find(row => row.date === session && row.volume === 0);
+    const referencePrices = reference && candidateReferencePrices(market, session, source.rows);
     const prices = status === 'SESSION_UNVERIFIED' &&
       reasonCode === 'CANDIDATE_VOLUME_UNVERIFIED_PRICE_CONFIRMED' && reviewEvidence?.priceVerification;
     const official = prices && source?.rows.find(row => row.date === session);
@@ -33,10 +35,11 @@ export async function forwardSession(catalog, snapshot, evidence, provenance) {
       isin, mic, symbol: retirement?.effectiveDate <= session && isin === retirement.successorIsin
         ? retirement.successorSymbol : symbol,
       currency: shares.get(isin).currency,
-      status, open: status === 'TRADED' ? bar.open : prices ? prices.open : null,
+      status, open: status === 'TRADED' ? bar.open : prices ? prices.open : referencePrices ? referencePrices.openingReference : null,
       close: status === 'TRADED' ? bar.close : prices ? prices.close : reference ? reference.close : null,
       closeType: status === 'TRADED' || prices ? 'EXCHANGE_SESSION_CLOSE' : reference ? 'EXCHANGE_REFERENCE' : null,
       volume: status === 'TRADED' ? bar.volume : status === 'NO_TRADES' ? 0 : null,
+      ...(referencePrices ? {openType:'PREVIOUS_OFFICIAL_CLOSE_REFERENCE',previousSession:referencePrices.previousSession,executedOpeningVerified:false} : {}),
       ...(prices ? { priceVerification: prices.method, volumeStatus: 'UNVERIFIED' } : {}),
       ...(reasonCode ? { reasonCode } : {}), ...(source?.sourceSha256 ? { sourceSha256: source.sourceSha256 } : {}),
     }];

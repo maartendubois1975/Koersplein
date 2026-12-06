@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {projectCandidateOpeningReference,checkedCandidateOpeningReferences} from './candidate-opening-reference.mjs';
+import {candidateReferencePrices,previousCandidateSession} from './candidate-price-reference-core.mjs';
+import {parseEuronextHistoryRows,euronextHistoricalSnapshot} from './providers/euronext-live.mjs';
+import {fetchCandidateSessionEvidence} from './fetch-candidate-session-evidence.mjs';
+import {forwardSession} from './candidate-forward-archive.mjs';
+import {publicCandidateReview} from './archive-candidate-session-reviews.mjs';
+const read=async p=>JSON.parse(await fs.readFile(p)),hash=x=>createHash('sha256').update(x).digest('hex');
+const catalog=await read('research/milan/2026-11-26/approved-companies.json'),share=catalog.shares.find(s=>s.symbol==='ISP');
+const market='XMIL',session='2026-12-03',stamp='2026-12-05T07:00:00Z',now=new Date('2026-12-06T07:00:00Z');
+const historyRaw='<table><tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th></tr><tr><td>02/12/2026</td><td>10</td><td>10</td><td>10</td><td>10</td><td>12</td></tr><tr><td>03/12/2026</td><td>-</td><td>-</td><td>-</td><td>10</td><td>0</td></tr></table>';
+const quoteRaw='<p class="address__text">Euronext Milan '+share.isin+' - Stock</p><span id="header-instrument-currency">€</span>Last traded price 02/12/2026';
+const history={sourceUrl:'https://live.euronext.com/en/ajax/getHistoricalPricePopup/'+share.isin+'-'+share.primaryMic,sourceSha256:hash(historyRaw),raw:historyRaw,rows:parseEuronextHistoryRows(historyRaw),retrievedAt:stamp,request:{adjusted:'N',startDate:'2026-12-02',endDate:session}};
+const quote={sourceUrl:'https://live.euronext.com/en/ajax/getDetailedQuote/'+share.isin+'-'+share.primaryMic,raw:quoteRaw,sourceSha256:hash(quoteRaw),retrievedAt:stamp};
+const noTradeProof={isin:share.isin,mic:share.primaryMic,symbol:share.symbol,lastTradeDate:'2026-12-02',quoteSha256:'a'.repeat(64)};
+const options={market,session,share,noTradeProof,history,quote,now};
+const proof=projectCandidateOpeningReference(options);assert.equal(proof.openingReference,10);assert.equal(proof.closingReference,10);assert.equal(proof.executedOpeningVerified,false);
+assert.equal(previousCandidateSession('XMIL','2026-11-30'),'2026-11-27');
+assert.throws(()=>previousCandidateSession('XMIL','2026-11-29'),/SESSION/);
+for(const changed of [{quote:{...quote,raw:quoteRaw+' '}},{history:{...history,request:{...history.request,adjusted:'Y'}}},{history:{...history,request:{adjusted:'N'}}},{quote:{...quote,retrievedAt:'2027-01-01T00:00:00Z'}}])assert.throws(()=>projectCandidateOpeningReference({...options,...changed}),/SOURCE/);
+const changed=structuredClone(history);changed.rows[0].close=11;assert.throws(()=>projectCandidateOpeningReference({...options,history:changed}),/ROWS_CHANGED/);
+const wrongQuote=quoteRaw.replace(share.isin,'IT0000000000');assert.throws(()=>projectCandidateOpeningReference({...options,quote:{...quote,raw:wrongQuote,sourceSha256:hash(wrongQuote)}}),/QUOTE_IDENTITY/);
+assert.equal(candidateReferencePrices(market,session,[history.rows[1]]),null);
+assert.equal(candidateReferencePrices(market,session,[...history.rows,history.rows[0]]),null);
+assert.equal(candidateReferencePrices(market,session,[history.rows[0],{...history.rows[1],close:11}]),null);
+assert.equal(candidateReferencePrices(market,session,[history.rows[0],{...history.rows[1],volume:5}]),null);
+const payload=await forwardSession(catalog,{market,session,results:[{isin:share.isin,mic:share.primaryMic,symbol:share.symbol,status:'NO_TRADES'}]},{results:[{isin:share.isin,rows:history.rows,sourceSha256:history.sourceSha256}]},{});
+assert.equal(payload.rows[0].open,10);assert.equal(payload.rows[0].status,'NO_TRADES');assert.equal(payload.rows[0].openType,'PREVIOUS_OFFICIAL_CLOSE_REFERENCE');assert.equal(payload.rows[0].executedOpeningVerified,false);
+const fetchBefore=globalThis.fetch,calls=[];
+try{globalThis.fetch=async(url,request)=>{calls.push({url,request});return {ok:true,status:200,text:async()=>url.includes('getDetailedQuote')?quoteRaw:historyRaw};};
+ const fetched=await fetchCandidateSessionEvidence({mic:market,shares:[share]},session,{retainQuote:true});assert.equal(calls.length,2);assert.equal(calls.find(r=>r.request?.method==='POST').request.body.get('startdate'),'2026-12-02');assert.equal(fetched.results[0].rows.length,2);
+ calls.length=0;assert.equal((await euronextHistoricalSnapshot({...share,mic:share.primaryMic},{startDate:'2026-12-02',endDate:session,retainRaw:true})).raw,historyRaw);
+ assert.equal((await euronextHistoricalSnapshot({...share,mic:share.primaryMic},{startDate:'2026-12-02',endDate:session})).raw,undefined);
+}finally{globalThis.fetch=fetchBefore;}
+let total=0;
+for(const [mic,cat] of [['XMIL','research/milan/2026-11-26/approved-companies.json'],['XOSL','research/oslo/2026-11-28/candidate-companies.json']]){
+ const raw=await fs.readFile(cat),c=JSON.parse(raw),catalogSha256=hash(raw);
+ for(const day of ['2026-12-03','2026-12-04']){const dir='research/admission/daily/'+day+'/',baseRaw=await fs.readFile(dir+mic+'.json','utf8'),r=await read(dir+mic+'-opening-references.json');const checked=checkedCandidateOpeningReferences(r,{catalog:c,catalogSha256,baseRaw});assert.equal(checked.unresolved,0);total+=checked.confirmedReferences;
+  assert(!/"(?:open|close|openingReference|closingReference|raw)"\s*:/.test(JSON.stringify(r)));
+  assert.throws(()=>checkedCandidateOpeningReferences({...r,open:10},{catalog:c,catalogSha256,baseRaw}),/REPORT/);
+  assert.throws(()=>checkedCandidateOpeningReferences(r,{catalog:c,catalogSha256,baseRaw:baseRaw+' '}),/REPORT/);
+  const bad=structuredClone(r);bad.listings[0].executedOpeningVerified=true;assert.throws(()=>checkedCandidateOpeningReferences(bad,{catalog:c,catalogSha256,baseRaw}),/PROOF/);
+  const base=JSON.parse(baseRaw),target=r.listings[0],n=base.review.noTradeListings.find(s=>s.isin===target.isin);
+  const report={...base.review,catalogSha256,openingReferenceListings:[{isin:n.isin,mic:n.mic,symbol:n.symbol,previousSession:target.previousSession,sourceSha256:target.sourceSha256,quoteSha256:n.quoteSha256}]};assert.equal(publicCandidateReview(report,c,day,catalogSha256).openingReferenceListings.length,1);
+  report.openingReferenceListings[0].open=10;assert.throws(()=>publicCandidateReview(report,c,day,catalogSha256),/LIST_INVALID/);
+ }
+}
+assert.equal(total,140);
+console.log('140 real reference pairs sealed, exact raw-source replay and quote identity; no guessed execution, duplicate/adjusted/drifting/leaked prices rejected; existing daily collector requests two adjacent dates with no extra calls PASS');

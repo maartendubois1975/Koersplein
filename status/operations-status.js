@@ -226,7 +226,13 @@ async function start() {
     previews.replaceChildren(...report.previews.map(row => expandable(
       row.mic + ' · ' + show(row.companies) + ' bedrijven in catalogus · ' +
       (row.operational ? 'Technische toelatingscontrole geslaagd' : 'Koerspublicatie in voorbereiding'),
-      [...(row.dailyArchive ? [
+      [...(row.recentSessions ? [
+        'Historie ' + row.recentSessions.from + ' t/m ' + row.recentSessions.through + ' · ' + row.recentSessions.archivedSessions + '/' + row.recentSessions.targetSessions + ' beursdagen opgeslagen',
+        row.recentSessions.completePairs + '/' + row.recentSessions.applicablePairs + ' openings- en slotparen · ' + row.recentSessions.completeSessions + '/' + row.recentSessions.targetSessions + ' dagen volledig',
+        row.recentSessions.referencePairs + ' paren met expliciete referentieopening; afzonderlijk van uitgevoerde openingen',
+        ...row.recentSessions.repairs.map(item=>item.date + ' · ' + item.symbol + ' · openings- of slotbewijs nog onvolledig'),
+        'Onderzoeksarchief; openbare koerspublicatie wacht op toelating en bronrechten',
+      ] : []), ...(row.recentSessionError ? ['Historiedekking vraagt broncontrole · ' + row.recentSessionError] : []), ...(row.dailyArchive ? [
         'Dagarchief ' + row.dailyArchive.session + ' · ' +
         (row.dailyArchive.archiveValidated ? 'versleuteld opgeslagen' :
           row.dailyArchive.status === 'MISSING' ? 'ontbreekt' : 'controle vereist'),

@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {previousCandidateSession} from './candidate-price-reference-core.mjs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -15,6 +16,7 @@ export const candidateSessionMarkets = candidateCollectionMarkets();
 export async function fetchCandidateSessionEvidence(catalog, session, { retainQuote = false } = {}) {
   const market = catalog.mic;
   if (!sessionCalendar(market, session).open || session > latestClosedSession(market)) throw Error('CANDIDATE_SESSION_NOT_CLOSED');
+  const start = previousCandidateSession(market, session);
   const results = [];
   await mapConcurrent(catalog.shares, 6, async share => {
     const instrument = { ...share, mic: share.primaryMic };
@@ -23,7 +25,7 @@ export async function fetchCandidateSessionEvidence(catalog, session, { retainQu
       const [response, quote] = await Promise.all([
         fetch(sourceUrl, { method: 'POST', headers: {
           'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest',
-        }, body: new URLSearchParams({ adjusted: 'N', startdate: session, enddate: session, nbSession: '100000' }),
+        }, body: new URLSearchParams({ adjusted: 'N', startdate: start, enddate: session, nbSession: '100000' }),
         signal: AbortSignal.timeout(25000) }),
         euronextQuoteSnapshot(instrument, AbortSignal.timeout(25000), { retainRaw: retainQuote }),
       ]);

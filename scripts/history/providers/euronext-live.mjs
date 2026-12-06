@@ -67,13 +67,13 @@ export function decodeEuronextBody(text){
  if(!html.length)throw Error('EURONEXT_TRANSPORT_NO_HTML');
  return html.join('\n');
 }
-export async function euronextHistoricalSnapshot(i,{startDate,endDate,adjusted='N'},signal){
+export async function euronextHistoricalSnapshot(i,{startDate,endDate,adjusted='N',retainRaw=false},signal){
  if(!['Y','N'].includes(adjusted)||!/^\d{4}-\d{2}-\d{2}$/.test(startDate)||!/^\d{4}-\d{2}-\d{2}$/.test(endDate)||startDate>endDate)throw Error('Invalid historical snapshot range');
  const key=`${i.isin}-${euronextProviderMic(i.mic)}`,sourceUrl=ROOT+encodeURIComponent(key);
  const r=await fetch(sourceUrl,{method:'POST',signal,headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest'},body:new URLSearchParams({adjusted,startdate:startDate,enddate:endDate,nbSession:'100000'})});
  if(!r.ok)throw Error('Euronext HTTP '+r.status);
  const raw=await r.text();
- return {sourceUrl,request:{adjusted,startDate,endDate},rows:parseEuronextHistoryRows(decodeEuronextBody(raw)),sourceSha256:createHash('sha256').update(raw).digest('hex'),retrievedAt:new Date().toISOString()};
+ return {sourceUrl,request:{adjusted,startDate,endDate},rows:parseEuronextHistoryRows(decodeEuronextBody(raw)),sourceSha256:createHash('sha256').update(raw).digest('hex'),retrievedAt:new Date().toISOString(),...(retainRaw?{raw}:{})};
 }
 export async function euronextDailySnapshot(i,date,signal,adjusted='N'){
  return euronextHistoricalSnapshot(i,{startDate:date,endDate:date,adjusted},signal);
