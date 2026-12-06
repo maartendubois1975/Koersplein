@@ -2,6 +2,88 @@
 
 ## Actueel checkpoint — 6 december 2026
 
+### Acht Duitse bedrijfsbewijzen, gecontroleerde PDF-bronnen en twee identiteitsgevallen
+
+**Inhoudelijk resultaat:** acht aanvullende operationele bedrijfsactiviteiten
+zijn aan exacte uitgeversidentiteit en bronbewijs gekoppeld: **SAF-HOLLAND,
+Brockhaus Technologies, JDC Group, TRATON, ZEAL Network, Siemens Energy,
+GBS Software en CGRE**. Duitsland staat nu op **305/336** bewezen
+bedrijfsactiviteiten; **31** blijven open. De 336 kandidaten, drie bewezen
+Xetra-hoofdnoteringen en 336 nog onbevestigde actuele handelsstatussen blijven
+afzonderlijk geteld. Dit blok maakt geen nieuwe koersfeed openbaar. Wenen
+blijft 51 activiteiten / twee hoofdnoteringen; Madrid 108 activiteiten.
+
+**Bronadapter daadwerkelijk uitgebreid:** de bestaande Duitse bedrijfsreview
+verwerkt nu ook een uitgevers-PDF als bedrijfsbron, naast de al ondersteunde
+PDF als effectenidentiteit. `issuer-pdf-source.mjs` vereist de exacte bron-URL,
+oorspronkelijke PDF-bytes, hun SHA-256, een afzonderlijk vastgepinde SHA-256
+van de lokaal geëxtraheerde tekst en een geldige ophaaltijd. Een willekeurige
+transcriptie, gewijzigd document, andere URL of weggelaten PDF-provenance wordt
+geweigerd. De adapter levert uitsluitend bedrijfsbewijs, nooit prijsdata of
+publicatierechten. De bestaande automatische collector slaat bewezen
+activiteiten over en blijft voor niet-beoordeelde PDF's expliciete extractie
+vereisen. Er is geen nieuwe scheduler of publicatieketen.
+
+Vier nieuwe PDF-identiteitsbronnen zijn gecontroleerd: JDC's jaarverslag 2025,
+TRATON's jaarverslag 2024, ZEAL's jaarverslag 2025 en CGRE's uitnodiging voor
+de vergadering van 29 januari 2026. De drie bedrijfsbronnen in PDF-vorm zijn
+JDC 2025, ZEAL 2025 en afzonderlijk TRATON 2025. De documentjaarvelden van de
+jaarverslagen beschrijven het verslagjaar, niet een verzonnen publicatiedatum.
+TRATON's behouden effectenidentiteit en recentere activiteitenbron zijn ieder
+tegen hun eigen document-/teksthash gecontroleerd. De vijf oorspronkelijke
+PDF's worden niet publiek overgenomen; beperkte uittreksels, URL's en hashes
+staan in `research/admission/frankfurt/issuer-business-wave5-2026-12-06.json`.
+ZEAL's uitgeversrapport staat op EQS; de koppeling vanaf de officiële
+uitgevers-AGM-pagina is afzonderlijk vastgelegd in
+`zeal-issuer-report-origin-2026-12-06.json`.
+
+**Issuer/aandelenklasse daadwerkelijk onderzocht:** TRATON's verslag noemt
+gewone aandelen aan toonder en zowel Frankfurt als Stockholm. Dat wordt niet
+omgezet in een bewezen primaire MIC en historische reeksen worden niet
+samengevoegd. Bewijs: `traton-equity-class-review-2026-12-06.json`.
+De Siemens Energy-site verwijst naar Omterra. De actuele officiële
+Omterra-aandelenpagina vermeldt exact **DE000ENER6Y0**, terwijl de juridische
+uitgever **Siemens Energy AG** blijft; de uitgeversvermelding bevestigt die
+naam. De catalogus behoudt ISIN, issuer en juridische naam. Dit is een
+merkovergang, geen nieuw bedrijf of reden om historie te verplaatsen.
+Bewijs: `siemens-energy-brand-review-2026-12-06.json`.
+
+Brockhaus is gekoppeld aan de daadwerkelijk beschreven IHSE-productie; een
+verkochte deelneming wordt niet stilzwijgend als lopende activiteit meegeteld.
+GBS is onderbouwd via de gecontroleerde operationele metaalrecyclingdochter
+ROSAG. De betalingsactiviteit is als voorbereiding op marktintroductie
+beschreven, niet als al bewezen productverkoop. Oude GBS-ISIN's zijn niet
+opnieuw toegelaten. CGRE is onderbouwd als vastgoedontwikkelings-/beheerbedrijf.
+
+**Werkelijk behouden bronbewijs:** vijftien gerichte bronbestanden voor deze
+afronding zijn opgehaald en individueel verwerkt, waaronder de vijf originele
+PDF-documenten. De eerder vastgelegde PDF-fingerprints zijn opnieuw tegen de
+originele bestanden bevestigd. Het gaat om afronding van het al begonnen
+uitgeversonderzoek; eerdere mislukte of lege bronaanvragen worden niet opnieuw
+als een nieuwe oplossing geteld. Metadata en ophaaltijden staan in
+`issuer-wave5-source-access-2026-12-06.json`. Alle acht bedrijfsbewijzen zijn
+herhaalbaar in de volledige registerreconstructie; geen ruwe prijsdata of
+volledige beschrijvingen toegevoegd.
+
+**Validatie/publicatie:** de gerichte acht-bedrijven-/PDF-/identiteitstests en
+de volledige Frankfurt-registerreplay slagen. Ook `npm test` en
+`npm run history:test` zijn volledig geslaagd (exit 0). De laatste
+daadwerkelijk geverifieerde live software-SHA blijft
+voorlopig `4ded827371ca702c75539c9e2c25d57e045c7982`, met livebewijs `cff2a8c`
+en verificatie op 6 december om 07:28:52 CET. Nieuwe GitHub-validatie,
+READY, werkelijke testpublicatie en onafhankelijke liveverificatie worden na
+afronding hier vastgelegd. Main, productie, Cloudflare, bevroren voorspellingen
+en alle vijf bestaande registers blijven onaangetast.
+
+**Eerstvolgende onafhankelijke bouwstap:** ga verder met de 31 resterende
+Duitse activiteiten en bronvaste hoofdnoteringsverklaringen voor Duitsland,
+Wenen en Madrid. Neem de nieuwe PDF-adapter mee voor officiële documenten
+achter lege IR-pagina's. Milaan/Oslo's bronrechtencontrole blijft extern
+afhankelijk; herhaal niet de al vastgelegde dertien voorwaardenaanvragen of
+de twee lege Cboe-referenties zonder nieuw bronbewijs. MARK/VARV/KOG zijn in
+dit bedrijvenblok niet opnieuw onderzocht. Artois en Senus en hun twee
+bestaande berekende openingen blijven ongewijzigd.
+
 ### Milaan/Oslo: alternatieve bronnen en kosteloze vrijstellingsroute uitgewerkt
 
 **Werkelijke uitkomst:** er is een concreet kosteloos EOD-spoor gevonden bij
