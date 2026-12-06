@@ -88,10 +88,23 @@ de twee bestaande kandidaatcollecties en de centrale scheduler/publicatieketen
 zijn niet gewijzigd. Geen betaalde bron of externe e-mail; Artois/Senus zijn
 niet opnieuw bevraagd.
 
-**Validatie/publicatie:** gerichte bron-, register-, hoofdmarkt- en
-profielproeven geslaagd. Volledige regressie en exacte testlivegang worden
-na werkelijke uitvoering hier vastgelegd. De eerder geverifieerde live
-software-SHA blijft voorlopig `79ef1be946252cb028e406ef328463376ca6a49a`.
+**Validatie/publicatie:** de volledige lokale `npm test` en `npm run history:test`
+zijn geslaagd. GitHub-regressie [run 47587044176](https://github.com/maartendubois1975/Koersplein/actions/runs/47587044176)
+is volledig geslaagd; `TEST_PUBLICATION_EVIDENCE READY` geldt voor exact
+softwarecommit `0997762d31d5ff69144c61db09225bcd86d99774`.
+Render-testdeploy `dep-dcaakumk1f9s739bc0i0` is live sinds **6 december 2026
+01:23:41 CET**. Om **01:24:08 CET** zijn de live SHA,
+`HISTORY_TEST_PASSED`, het READY-buildbewijs en alle vijf dagbestanden voor
+4 december (samen 899 ondernemingen) exact tegen die commit gecontroleerd.
+Negen register-/bron-/weergavebestanden zijn bovendien byte voor byte tegen
+de schone GitHub-checkout vergeleken. De live status bevestigt 336 Duitse
+kandidaten, 239 bedrijfsactiviteiten, 97 open bedrijfsgevallen, één bewezen
+hoofdmarkt, 335 open hoofdnoteringen en 336 open actuele handelsstatussen.
+Geen nieuwe koersfeed, automatische collectie of publicatierecht is geactiveerd.
+Bewijs: `test-publication-verification-2026-12-06-expansion.json` in hetzelfde
+Frankfurt-onderzoeksdossier. Dit checkpoint en dat auditbewijs vormen een
+aparte documentatiecommit; de werkelijk live software-SHA blijft bovenstaande
+geteste commit.
 
 **Eerste onafhankelijke vervolg:** actuele uitgeversbronnen voor de 97
 open bedrijfsgevallen, expliciete hoofdmarkt-/handelsstatusbewijzen voor
