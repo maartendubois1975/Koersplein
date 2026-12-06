@@ -93,10 +93,22 @@ gevallen herhaald, waarna de latere besluiten worden toegepast. Geen stille
 verwijdering van oude brongevallen om regressies passend te maken.
 
 **Validatie/publicatie:** de volledige lokale `npm test` en `npm run history:test`
-zijn geslaagd, inclusief bron-, selectie-, aandelenklasse-, segment- en
-historische herhaalproeven. GitHub-regressie en exacte testpublicatie worden
-na uitvoering vastgelegd. Laatst geverifieerde live software-SHA:
-`b078c3b113ba862fb22685070eb62a0c63e94a41` (vorig bouwblok).
+én de volledige [GitHub-regressie #110](https://github.com/maartendubois1975/Koersplein/actions/runs/47598896645)
+zijn geslaagd. `TEST_PUBLICATION_EVIDENCE READY` is vastgelegd voor exact
+softwarecommit `f2d2415bd01c5a31104276dc7627ac8c86444633`.
+Render-testdeploy `dep-dcackdl9el5s738ulk50` is daadwerkelijk live gegaan op
+**6 december 2026 om 03:38:59 CET**; onafhankelijke liveverificatie afgerond
+om **03:39:15 CET**. Live SHA, `HISTORY_TEST_PASSED` en READY-invoerhashes
+komen overeen met GitHub. Alle vijf dagbestanden én de vijf bijbehorende
+archiefbestanden voor **4 december 2026**, samen **899 toegelaten bedrijven**,
+zijn bytegetrouw geverifieerd. Daarnaast zijn **17 gewijzigde bron-, catalogus-,
+contract- en codebestanden** bytegetrouw vergeleken met de exacte commit.
+Live tonen Duitsland 336/276 bedrijfsactiviteiten, Wenen 51/51 en Madrid
+108/108, met de resterende toelatingsblokkades onverminderd actief.
+Het volledige CI-/deploy-/livebewijs staat in
+`research/admission/business-selection-test-verification-2026-12-06.json`.
+De daaropvolgende checkpoint-/bewijscommit is uitsluitend documentatie;
+de geverifieerde live software-SHA blijft de hierboven genoemde commit.
 
 **Eerste onafhankelijke vervolg:** actuele uitgeversbewijzen voor de 60
 resterende Duitse bedrijfsgevallen en specifieke primaire MIC-bewijzen voor

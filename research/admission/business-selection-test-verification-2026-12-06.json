@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "scope": "EXACT_COMMIT_TEST_PUBLICATION_AND_BUSINESS_SELECTION_VERIFICATION",
+  "branch": "consolidation-20261116",
+  "softwareCommit": "f2d2415bd01c5a31104276dc7627ac8c86444633",
+  "productionTouched": false,
+  "publicPriceFeedsAdded": 0,
+  "publicationRightsAdded": false,
+  "localValidation": {
+    "npmTest": "PASSED",
+    "historyTest": "PASSED"
+  },
+  "github": {
+    "runId": 47598896645,
+    "jobId": 145922302613,
+    "url": "https://github.com/maartendubois1975/Koersplein/actions/runs/47598896645",
+    "conclusion": "success",
+    "evidence": {
+      "schemaVersion": 1,
+      "status": "READY",
+      "scope": "TEST_PUBLICATION_ONLY",
+      "branch": "consolidation-20261116",
+      "commit": "f2d2415bd01c5a31104276dc7627ac8c86444633",
+      "verifiedAt": "2026-12-06T02:36:00.072Z",
+      "contractsSha256": "002d1f5e1e2dec4d2ee58008245f14e002a0fa45cdd32e7e198d3cce179753ee",
+      "calendarsSha256": "dfef7b3601507633e413a809d22c853b66240d5b1a4a628e00c9331ac7285b6e",
+      "eventsSha256": "df415274243838edbcbd99b293e5db92ade0bb1688215ccc7d0e3863090689c7",
+      "openingReferencesSha256": "33b3e2d3b85037a34ee12c32415cdff559a490ba78d87025ab00d647b0a52087",
+      "markets": [
+        {
+          "mic": "XLIS",
+          "session": "2026-12-04",
+          "companies": 34,
+          "counts": {
+            "NO_TRADES": 7,
+            "TRADED": 27
+          },
+          "catalogSha256": "a95a778520a8f81574ecaec5c627e7493c56ddd6e12c9537ac1a967ba5c1b8ca",
+          "snapshotSha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5",
+          "archiveSha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5",
+          "tradedHistorySha256": "11a803ff1eafa5503354d78a77b4eacfda34f19b26120c95ccd86f782112977a"
+        },
+        {
+          "mic": "XDUB",
+          "session": "2026-12-04",
+          "companies": 16,
+          "counts": {
+            "TRADED": 14,
+            "NOT_LISTED": 1,
+            "NO_TRADES": 1
+          },
+          "catalogSha256": "1dec06a2ff679f33664b5483a64e779d95fa1fbcb6775c00aef58786a8357669",
+          "snapshotSha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623",
+          "archiveSha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623",
+          "tradedHistorySha256": "71cf0567a7e4a47dd7df5db595435b880caf99318f051f417fc3e0fc36c4abf0"
+        },
+        {
+          "mic": "XAMS",
+          "session": "2026-12-04",
+          "companies": 80,
+          "counts": {
+            "TRADED": 76,
+            "NO_TRADES": 3,
+            "NOT_LISTED": 1
+          },
+          "catalogSha256": "57f0ab26aad82ad7a40f7891208f892e46b5e227de1685c69736ffdafab457b7",
+          "snapshotSha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7",
+          "archiveSha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7",
+          "tradedHistorySha256": "ced0dd899927971807f51880a12615592ce1014d5e5d85550982e0229bbfb08f"
+        },
+        {
+          "mic": "XBRU",
+          "session": "2026-12-04",
+          "companies": 105,
+          "counts": {
+            "TRADED": 98,
+            "NO_TRADES": 7
+          },
+          "catalogSha256": "5671bbb427a8372895176f5d0bb3a6425b9e92a11b2c17d2b715230ed68e30e2",
+          "snapshotSha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510",
+          "archiveSha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510",
+          "tradedHistorySha256": "4e9990e9e65dc7988be78472f15f99ed07e1e9889e38d6b74876942e0c0152da"
+        },
+        {
+          "mic": "XPAR",
+          "session": "2026-12-04",
+          "companies": 664,
+          "counts": {
+            "TRADED": 521,
+            "NO_TRADES": 143
+          },
+          "catalogSha256": "6d7af3dc616f5ca32ec8df39810740a615a935d55a1a042006eebfdf95a39267",
+          "snapshotSha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980",
+          "archiveSha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980",
+          "tradedHistorySha256": "e9e048d4cbd3eb7349bc7be2fb12351a5829e5560ed93cdbd92b61181df4e6b2"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "render": {
+    "serviceId": "srv-dajuqaek1f9s739gu8kg",
+    "workspaceId": "tea-d9mp5th42hec73e77vr0",
+    "deploy": {
+      "commit": {
+        "createdAt": "2026-12-06T02:34:04Z",
+        "id": "f2d2415bd01c5a31104276dc7627ac8c86444633",
+        "message": "Validate Vienna and Madrid businesses; expand German issuer, primary and share-class evidence"
+      },
+      "createdAt": "2026-12-06T02:36:38.086207Z",
+      "finishedAt": "2026-12-06T02:38:59.772991Z",
+      "id": "dep-dcackdl9el5s738ulk50",
+      "startedAt": "2026-12-06T02:36:38.084432Z",
+      "status": "live",
+      "trigger": "api",
+      "updatedAt": "2026-12-06T02:38:59.773203Z"
+    }
+  },
+  "live": {
+    "schemaVersion": 1,
+    "scope": "TEST_PUBLICATION_LIVE_VERIFICATION",
+    "verifiedAt": "2026-12-06T02:39:15.508Z",
+    "commit": "f2d2415bd01c5a31104276dc7627ac8c86444633",
+    "standard": {
+      "status": "LIVE_VERIFIED",
+      "commit": "f2d2415bd01c5a31104276dc7627ac8c86444633",
+      "markets": 5,
+      "url": "https://koersplein-test.onrender.com"
+    },
+    "buildCheck": "HISTORY_TEST_PASSED",
+    "approvedCompanies": 899,
+    "admission": [
+      {
+        "mic": "XETR",
+        "name": "Xetra",
+        "reviewedCompanies": 336,
+        "reviewedIdentityIssues": 0,
+        "reviewedPrimaryIssues": 333,
+        "reviewedBusinessIssues": 60,
+        "reviewedListingIssues": 336,
+        "reviewedCurrencyIssues": 1,
+        "reviewedSymbolIssues": 1,
+        "catalogReferenceDate": "2026-11-01",
+        "catalogSupplementDate": "2026-11-30",
+        "reviewedOverlap": 0,
+        "inventoriedInstruments": 1417,
+        "overlapsWithApproved": 89,
+        "duplicateInventoryIsins": 0,
+        "calendarYears": [
+          "2026",
+          "2027"
+        ],
+        "adapter": null,
+        "automaticCollection": false,
+        "publicRights": false,
+        "blockers": [
+          "COMPANY_REVIEW_REQUIRED",
+          "DAY_SOURCE_ADAPTER_REQUIRED",
+          "AUTOMATIC_COLLECTION_PENDING",
+          "PUBLICATION_RIGHTS_UNVERIFIED"
+        ],
+        "referenceResearch": {
+          "sourceDate": "2026-12-07",
+          "status": "FUTURE_DATED_REFERENCE_ONLY",
+          "instruments": 5585,
+          "shareSeries": 1747,
+          "decisions": {
+            "OTHER_IPO_VENUE_REVIEW": 1308,
+            "FRANKFURT_IPO_REVIEW": 304,
+            "ALREADY_IN_OPERATIONAL_REGISTER": 132,
+            "NON_SHARE": 3838,
+            "INACTIVE": 3
+          },
+          "admissionBlockers": [
+            "FUTURE_REFERENCE_DATE",
+            "CURRENT_PRIMARY_LISTING_UNVERIFIED",
+            "OPERATING_COMPANY_REVIEW_REQUIRED",
+            "ISSUER_DEDUPLICATION_REQUIRED",
+            "PUBLICATION_RIGHTS_UNVERIFIED"
+          ]
+        },
+        "catalogSource": "https://www.cashmarket.deutsche-boerse.com/cash-en/Data-Tech/statistics/listed-companies",
+        "daySource": "https://mfs.deutsche-boerse.com/DETR-posttrade"
+      },
+      {
+        "mic": "XWBO",
+        "name": "Wenen",
+        "reviewedCompanies": 51,
+        "reviewedIdentityIssues": 0,
+        "reviewedPrimaryIssues": 50,
+        "reviewedBusinessIssues": 0,
+        "reviewedListingIssues": 0,
+        "reviewedCurrencyIssues": 0,
+        "reviewedSymbolIssues": 0,
+        "catalogReferenceDate": null,
+        "catalogSupplementDate": null,
+        "reviewedOverlap": 0,
+        "inventoriedInstruments": 35,
+        "overlapsWithApproved": 0,
+        "duplicateInventoryIsins": 0,
+        "calendarYears": [
+          "2026",
+          "2027"
+        ],
+        "adapter": null,
+        "automaticCollection": false,
+        "publicRights": false,
+        "blockers": [
+          "COMPANY_REVIEW_REQUIRED",
+          "DAY_SOURCE_ADAPTER_REQUIRED",
+          "AUTOMATIC_COLLECTION_PENDING",
+          "PUBLICATION_RIGHTS_UNVERIFIED"
+        ],
+        "referenceResearch": null,
+        "catalogSource": "https://www.wienerborse.at/en/market-data/shares-others/",
+        "daySource": "https://www.wienerborse.at/en/market-data/market-data-sales/"
+      },
+      {
+        "mic": "XMAD",
+        "name": "Madrid",
+        "reviewedCompanies": 108,
+        "reviewedIdentityIssues": 0,
+        "reviewedPrimaryIssues": 108,
+        "reviewedBusinessIssues": 0,
+        "reviewedListingIssues": 0,
+        "reviewedCurrencyIssues": 0,
+        "reviewedSymbolIssues": 0,
+        "catalogReferenceDate": null,
+        "catalogSupplementDate": null,
+        "reviewedOverlap": 0,
+        "inventoriedInstruments": 121,
+        "overlapsWithApproved": 4,
+        "duplicateInventoryIsins": 0,
+        "calendarYears": [
+          "2026",
+          "2027"
+        ],
+        "adapter": null,
+        "automaticCollection": false,
+        "publicRights": false,
+        "blockers": [
+          "COMPANY_REVIEW_REQUIRED",
+          "DAY_SOURCE_ADAPTER_REQUIRED",
+          "AUTOMATIC_COLLECTION_PENDING",
+          "PUBLICATION_RIGHTS_UNVERIFIED"
+        ],
+        "referenceResearch": null,
+        "catalogSource": "https://www.bolsasymercados.es/en/bme-exchange/prices-and-markets/shares/listed-companies.html",
+        "daySource": "https://www.bolsasymercados.es/en/bme-exchange/prices-and-markets/market-data-services/end-of-day-and-historical-services.html"
+      }
+    ],
+    "sourceHashes": {
+      "data/company-register-contracts.json": "002d1f5e1e2dec4d2ee58008245f14e002a0fa45cdd32e7e198d3cce179753ee",
+      "research/admission/frankfurt/candidate-companies.json": "93d822568df315b0547da6139a2a8704c7479e4ae39099e318adb51be547bf74",
+      "research/admission/frankfurt/issuer-business-wave2-2026-12-06.json": "3ee0542d0b345e5777f13ddd11262bb6f4e5ecda68dfb356737973e6e2caac7e",
+      "research/admission/frankfurt/issuer-wave2-source-access-2026-12-06.json": "c7296c7aa7a26f3d1b694532e71760e6a69e1395c69f5a7301f1a3f700e1fbb1",
+      "research/admission/frankfurt/takkt-primary-review-2026-12-06.json": "57ad11bac38ecca294e96efd9c17aa6b08b3df1454d49c5aa65d5dbaed393565",
+      "research/admission/frankfurt/bmw-share-class-review-2026-12-06.json": "d10d16c7f7ed5698d9ee58640aeb475831c2b7b817f53d914c0c381feea17065",
+      "research/admission/frankfurt/segment-transfer-review-2026-12-06.json": "f64d4c49ca2b367e31459805839a38f32b54464e08d1eb37a1dcc1ac932bcc5a",
+      "research/admission/vienna/candidate-companies.json": "e4b39a0e11361111050acc1282806cd2522a7e938f330ef616a178c7356718ec",
+      "research/admission/vienna/emerald-business-review-2026-12-06.json": "1ce578ff49042b6eda18698a8a1f1d0003b6dc9865e2e03f2818dc59356bc3c9",
+      "research/admission/vienna/financial-holding-review-2026-12-06.json": "bbd0328df6aaa18f76b4f7465df71be65ae905849257e0ea1464493386e1ed54",
+      "research/admission/vienna/excluded-financial-holding-2026-12-06.json": "4f858d9ca664f90228809c2f8953a2ea9dffa6a3256386c5204566af922a5713",
+      "research/admission/madrid/candidate-companies.json": "8a28336d4551f1fd2f67025252c2dfb9b7312e5c6786c366b8f496ec92b7283c",
+      "research/admission/madrid/financial-holding-review-2026-12-06.json": "399a7e6954de845512e89447974412ac28baad4b56a6b148bc053569786f6fbf",
+      "research/admission/madrid/excluded-financial-holding-2026-12-06.json": "aa67f860180a6ba49cd36beb9c07720eb2811723267b5c3917211c39df1b0c8f",
+      "scripts/history/issuer-financial-holding-review.mjs": "baaed09fe0d8e511c7e4b12aa4fee327c8b195ececab01921469d62705c3e607",
+      "scripts/history/issuer-segment-transfer.mjs": "19d072a6dc0370ad6a3cc2ea25885b55213cd8b2d52b8123955d0eb2c8dfe811",
+      "scripts/history/german-primary-declaration.mjs": "2c03f784db9fcde270715327d7d79e22024c9eeb5b53f5406e203f11b09fe419"
+    }
+  },
+  "additionalDailyArchiveVerification": {
+    "status": "PASSED",
+    "files": [
+      {
+        "mic": "XLIS",
+        "session": "2026-12-04",
+        "archiveSha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5"
+      },
+      {
+        "mic": "XDUB",
+        "session": "2026-12-04",
+        "archiveSha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623"
+      },
+      {
+        "mic": "XAMS",
+        "session": "2026-12-04",
+        "archiveSha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7"
+      },
+      {
+        "mic": "XBRU",
+        "session": "2026-12-04",
+        "archiveSha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510"
+      },
+      {
+        "mic": "XPAR",
+        "session": "2026-12-04",
+        "archiveSha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980"
+      }
+    ]
+  },
+  "outcome": {
+    "businessReviewsAdded": {
+      "XETR": 18,
+      "XWBO": 1
+    },
+    "excluded": {
+      "XWBO": [
+        {
+          "isin": "AT0000640552",
+          "reason": "NON_OPERATING_MINORITY_HOLDING"
+        }
+      ],
+      "XMAD": [
+        {
+          "isin": "ES0169350016",
+          "reason": "NON_OPERATING_RESIDUAL_HOLDING"
+        }
+      ]
+    },
+    "newExactPrimary": {
+      "mic": "XETR",
+      "isin": "DE0007446007",
+      "reportPeriodEnd": "2025-12-31",
+      "currentTradingVerified": false
+    },
+    "shareClassReview": "DE0005190003",
+    "segmentTransferReviews": [
+      "DE0005167902",
+      "DE0005156236"
+    ]
+  },
+  "independentNextStep": {
+    "germanBusinessCases": 60,
+    "primaryCases": {
+      "XWBO": 50,
+      "XMAD": 108,
+      "XETR": 333
+    },
+    "additionalCases": [
+      "PEH admission evidence",
+      "BayWa ordinary-class selection",
+      "AGROB primary listing"
+    ],
+    "separateRightsBlockers": [
+      "Milan",
+      "Oslo"
+    ],
+    "doNotReopenWithoutNewEvidence": [
+      "Artois 2026-11-23",
+      "Senus 2026-12-01"
+    ]
+  }
+}
