@@ -9,11 +9,11 @@ assert(selected.selected.every(r=>r.type==='Equity Share'&&r.market==='Regulated
 assert.equal(selected.selected.filter(r=>r.name==='AUSTRIACARD HOLDINGS AG').length,1);assert.equal(selected.selected.find(r=>r.name==='AUSTRIACARD HOLDINGS AG').isin,'AT0000A325L0');
 for(const isin of ['AT0000A3TYD8','AT0000A3TYE6','AT0000A0Z9H1','NL0000289783','NL0000289817','NL0012650360'])assert(!selected.selected.some(s=>s.isin===isin));
 const catalog=await read('research/admission/vienna/candidate-companies.json');const contract=(await read('data/company-register-contracts.json')).catalogPreviews.XWBO;validateCompanyCatalog(catalog,contract);
-assert.equal(catalog.shares.length,53);assert(!catalog.shares.some(s=>s.isin==='AT0000A325L0'));assert(catalog.shares.every(s=>selected.selected.some(r=>r.isin===s.isin&&r.name===s.name)&&/^[a-f0-9]{64}$/.test(s.listingSourceSha256)));
+assert.equal(catalog.shares.length,52);assert(!catalog.shares.some(s=>s.isin==='AT0000A325L0'));assert(catalog.shares.every(s=>selected.selected.some(r=>r.isin===s.isin&&r.name===s.name)&&/^[a-f0-9]{64}$/.test(s.listingSourceSha256)));
 const admitted=new Set((await approvedCompanyUniverse()).flatMap(c=>c.shares.map(s=>s.isin)));assert(catalog.shares.every(s=>!admitted.has(s.isin)));
 assert.equal(catalog.publicationApproved,false);
 assert.throws(()=>parseViennaDirectory(raw.toString().replace('Type of Security','Unknown')),/HEADER_MISSING/);
 const header='<meta property="og:url" content="https://www.wienerborse.at/en/stock-prime-market/agrana-AT000AGRANA3/"><span class="header-summary"><span>ISIN: </span><span>AT000AGRANA3</span><span> · </span><span>Symbol: </span><span>AGR</span></div>';
 assert.equal(parseViennaListingHeader(header,'AT000AGRANA3').symbol,'AGR');assert.throws(()=>parseViennaListingHeader(header,'AT00000AMAG3'),/IDENTITY_MISMATCH/);
 const ambiguous=selectViennaCandidates([{...selected.selected[0],name:'Same',segment:'standard market auction'},{...selected.selected[1],name:'Same',segment:'standard market auction'}]);assert.equal(ambiguous.selected.length,0);
-console.log('Official Vienna directory: 781 reference rows, 54 regulated reference candidates, 53 retained after transaction review, fund/foreign/extra-line exclusions, listing identities and no operational admission PASS');
+console.log('Official Vienna directory: 781 reference rows, 54 regulated reference candidates, 52 retained after transaction and current non-operating review, fund/foreign/extra-line exclusions, listing identities and no operational admission PASS');

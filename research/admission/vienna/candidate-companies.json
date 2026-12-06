@@ -2,7 +2,7 @@
   "mic": "XWBO",
   "exchange": "Wiener Börse",
   "currency": "EUR",
-  "reviewedOn": "2026-12-05",
+  "reviewedOn": "2026-12-06",
   "publicationApproved": false,
   "shares": [
     {
@@ -341,27 +341,6 @@
       "operatingCompanyProfileSha256": "efb2d4ca4f3f058b449be177439fd25708b30849fbcd53d1bb9bbc90d2bf6012"
     },
     {
-      "name": "Heid Maschinenfabrik AG",
-      "company": "Heid Maschinenfabrik AG",
-      "isin": "AT0000690151",
-      "symbol": "HED",
-      "ticker": "HED",
-      "primaryMic": "XWBO",
-      "mic": "XWBO",
-      "currency": "EUR",
-      "segment": "standard market auction",
-      "instrumentType": "Equity Share",
-      "primaryListingStatus": "RESEARCH_CANDIDATE",
-      "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000690151&page%5Bsize%5D=100",
-      "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/maschinenfabrik-heid-ag-AT0000690151/",
-      "listingSourceSha256": "ae3a7168bf2aa28128e99a8ff51df70feddadacda2e0a262af5974affe1295ec",
-      "operatingCompanyStatus": "REVIEW_PENDING",
-      "issuerId": "LEI:529900LSSXQBKFUWPG42",
-      "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
-      "issuerLegalName": "Maschinenfabrik Heid Aktiengesellschaft",
-      "operatingCompanyReviewDecision": "SOURCE_PROFILE_MISSING"
-    },
-    {
       "name": "Telekom Austria AG",
       "company": "Telekom Austria AG",
       "isin": "AT0000720008",
@@ -424,11 +403,14 @@
       "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000728209&page%5Bsize%5D=100",
       "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/josef-manner-comp-ag-AT0000728209/",
       "listingSourceSha256": "5142948b9f2870dbab2ce7b75ae9014a6b3e48f7de70755a33db6e6b21ae8c70",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "issuerId": "LEI:5493000FHOCPRAERG577",
       "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
       "issuerLegalName": "Josef Manner & Comp. Aktiengesellschaft",
-      "operatingCompanyReviewDecision": "SOURCE_PROFILE_MISSING"
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyEvidence": "https://www.manner.com/de-de/ueber-manner/manner-auf-einen-blick/",
+      "operatingActivity": "Manufacture and sale of wafers, chocolate and other confectionery",
+      "operatingCompanyDocumentSha256": "f409790604f2472b353a434fef10c04d3e559179334f9d1e00fff43216599f80"
     },
     {
       "name": "Andritz AG",
@@ -661,11 +643,14 @@
       "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000797303&page%5Bsize%5D=100",
       "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/stadlauer-malzfabrik-ag-AT0000797303/",
       "listingSourceSha256": "ff4aba51a82a49f76ac5acb870b030b48172e922fce7667716430f797b4c0bb1",
-      "operatingCompanyStatus": "REVIEW_PENDING",
+      "operatingCompanyStatus": "VERIFIED_OPERATING",
       "issuerId": "LEI:52990050GHRKJKDBNL20",
       "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
       "issuerLegalName": "Stadlauer Malzfabrik Aktiengesellschaft",
-      "operatingCompanyReviewDecision": "SOURCE_PROFILE_MISSING"
+      "operatingCompanyReviewDecision": "OPERATING_BUSINESS_ISSUER_DOCUMENT",
+      "operatingCompanyEvidence": "https://www.malzfabrik-ag.at/",
+      "operatingActivity": "Provision of operating premises to STAMAG; property operating company, not the malt-manufacturing GmbH",
+      "operatingCompanyDocumentSha256": "73ae7652d3934ac99774f8c9c59285f9839ee5beb452469790b9b0cdf2f70db2"
     },
     {
       "name": "SW Umwelttechnik Stoiser & Wolschner AG",

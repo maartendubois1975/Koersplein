@@ -4,6 +4,25 @@ const hash=v=>createHash('sha256').update(typeof v==='string'?v:JSON.stringify(v
 // Individually reviewed issuer security-reference pages. This is a research allowlist,
 // not a price-provider approval or an inference of a primary listing.
 export const germanIssuerAuthorities={
+ DE0007030009:'https://www.rheinmetall.com/en/investor-relations/share/basic-information',
+ DE0005439004:'https://www.continental.com/en/investors/shares/share-data/',
+ DE000A3E00M1:'https://www.ionos-group.com/investor-relations/share/details-on-the-share.html',
+ DE000A1ML7J1:'https://www.vonovia.com/en/investors/share-information/basic-information',
+ DE000A0Z2ZZ5:'https://www.freenet.ag/en/investor-relations/share/basic-data/index.html',
+ DE000FRE5EN2:'https://www.fresenius.com/share',
+ DE000TUAG505:'https://www.tuigroup.com/en/investors/share',
+ DE000A2NB601:'https://www.jenoptik.com/investors/aktie',
+ DE000A12DM80:'https://www.scout24.com/en/investor-relations/share/basic-data',
+ DE000A255G02:'https://enapterag.de/investor-relations/aktien/',
+ DE000A3E5E55:'https://ringmetall.de/investor-relations/die-aktie/',
+ DE000PFSE253:'https://www.pfisterer.com/en/shareprice',
+ DE000A1681X5:'https://www.singulus.com/share/',
+ DE0007667107:'https://www.vossloh.com/en/vossloh-stock',
+ DE0007074007:'https://www.kws.com/corp/en/investors/kws-share/',
+ DE0005202303:'https://www.quirinprivatbank.de/ueber-uns/investor-relations',
+ DE000A1K0201:'https://gesco.de/en/investor-relations/shares',
+ DE0006200108:'https://indus.eu/investors/share-coverage/',
+ DE000A0ETBQ4:'https://www.mbb.com/en/investor-relations/shares.html',
  DE0005140008:'https://investor-relations.db.com/share/share-information/share-information',
  DE0005190003:'https://www.bmwgroup.com/en/investor-relations/aktie.html',
  DE0007100000:'https://group.mercedes-benz.com/investors/share/',
@@ -28,4 +47,31 @@ export function applyGermanIssuerBusinesses(catalog,report){
  if(catalog.mic!=='XETR'||report?.scope!=='REVIEWED_GERMAN_ISSUER_BUSINESS_REPORT'||report.publicationApproved!==false||!Number.isFinite(Date.parse(report.reviewedAt))||!Array.isArray(report.results)||new Set(report.results.map(p=>p.isin)).size!==report.results.length)throw Error('GERMAN_BUSINESS_REPORT');
  const shares=catalog.shares.map(s=>({...s}));for(const p of report.results){const share=shares.find(s=>s.isin===p.isin),{metadataSha256,...fields}=p;if(!share||p.scope!=='REVIEWED_GERMAN_ISSUER_BUSINESS_ONLY'||p.mic!=='XETR'||p.issuerId!==share.issuerId||p.symbol!==share.symbol||p.authorityUrl!==germanIssuerAuthorities[p.isin]||p.identityBinding!=='REVIEWED_ISSUER_SECURITY_PAGE_EXACT_ISIN'||!bound(p.authorityUrl,p.sourceUrl)||p.primaryListingVerified!==false||metadataSha256!==hash(fields)||![p.sourceSha256,p.authoritySha256].every(s=>/^[a-f0-9]{64}$/.test(s??''))||![p.retrievedAt,p.authorityRetrievedAt].every(s=>Number.isFinite(Date.parse(s))&&Date.parse(s)<=Date.parse(report.reviewedAt))||!p.activity||p.excerpt.split(/\s+/).length>25)throw Error('GERMAN_BUSINESS_REVIEW_PROOF');share.operatingCompanyStatus='VERIFIED_OPERATING';share.operatingCompanyEvidence=p.sourceUrl;share.operatingActivity=p.activity;share.operatingCompanyReviewDecision='OPERATING_BUSINESS_ISSUER_DOCUMENT';share.operatingCompanyDocumentSha256=p.metadataSha256;}
  return {...catalog,shares};
+}
+
+// On-demand research collection. Uses the existing source projection and skips
+// confirmed activities; this is neither a scheduler nor a publication adapter.
+export async function collectGermanIssuerBusinessSources(catalog,requests,{fetchImpl=globalThis.fetch,now=()=>new Date()}={}){
+ if(catalog.mic!=='XETR'||!Array.isArray(requests)||new Set(requests.map(r=>r.isin)).size!==requests.length)throw Error('GERMAN_BUSINESS_COLLECTION_SCOPE');
+ const results=new Array(requests.length),rawSources=[];let cursor=0;
+ async function get(url,authorityUrl){
+  for(let n=0;n<3;n++){
+   if(!bound(authorityUrl,url))throw Error('GERMAN_BUSINESS_COLLECTION_DOMAIN');
+   const r=await fetchImpl(url,{redirect:'manual',signal:AbortSignal.timeout(25000)});
+   if([301,302,307,308].includes(r.status)){url=new URL(r.headers.get('location'),url).href;continue;}
+   if(!r.ok)throw Error('HTTP_'+r.status);
+   const raw=await r.text();if(raw.length>2_000_000)throw Error('GERMAN_BUSINESS_COLLECTION_SIZE');
+   return {url,raw,sha256:hash(raw),retrievedAt:now().toISOString()};
+  }throw Error('GERMAN_BUSINESS_COLLECTION_REDIRECT_LIMIT');
+ }
+ await Promise.all([0,1].map(async()=>{for(;;){const i=cursor++;if(i>=requests.length)return;const request=requests[i],share=catalog.shares.find(s=>s.isin===request.isin);
+  if(share?.operatingCompanyStatus==='VERIFIED_OPERATING'){results[i]={isin:request.isin,status:'SKIPPED_CONFIRMED_ACTIVITY'};continue;}
+  try{
+   const authorityUrl=germanIssuerAuthorities[request.isin];if(!share||!authorityUrl||!bound(authorityUrl,request.sourceUrl))throw Error('GERMAN_BUSINESS_COLLECTION_TARGET');
+   const authority=await get(authorityUrl,authorityUrl),source=await get(request.sourceUrl,authorityUrl);
+   const proof=projectGermanIssuerBusiness(source,authority,share,request);
+   results[i]={isin:request.isin,status:'PROJECTION_REQUIRES_REVIEW',proof};rawSources.push({isin:request.isin,authority,source});
+  }catch(e){results[i]={isin:request.isin,status:'SOURCE_UNRESOLVED',reason:e.message};}
+ }}));
+ return {report:{scope:'UNREVIEWED_GERMAN_ISSUER_BUSINESS_COLLECTION',publicationApproved:false,reviewedAt:now().toISOString(),results},rawSources};
 }

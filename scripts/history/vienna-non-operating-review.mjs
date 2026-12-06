@@ -1,0 +1,20 @@
+import {createHash} from 'node:crypto';
+import {cleanProfile} from './company-profile-review.mjs';
+const hash=v=>createHash('sha256').update(typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v)).digest('hex');
+const isin='AT0000690151',issuerId='LEI:529900LSSXQBKFUWPG42';
+const sourceUrl=new URL('https://www.heid.info/download/Halbjahresfinanzbericht Maschinenfabrik HEID AG korrigiert 15.10.2026.pdf').href;
+const reviewedDocumentSha256='f39f5ffa0eeb3609de47196aa2ac404e7a022d60c7591180e18b079eeb4a97fc',reviewedTextSha256='fd21208e922a4aa9fa06508328e4f6bfcb53a7e010baa2887e6f8f34c26d4436';
+const excerpts=['Die Gesellschaft erzielt als Beteiligungsholding ausschließlich Finanzerträge.','Umsatzerlöse wurden im ersten Halbjahr 2026 nicht erzielt.'];
+const holdings=[{name:'DVS Technology AG',percentage:7.84},{name:'DVS Management GmbH',percentage:2.13},{name:'DVS Service GmbH',percentage:10}];
+export function projectViennaNonOperating(source,share){
+ const text=cleanProfile(source.text);
+ if(share.isin!==isin||share.issuerId!==issuerId||source.url!==sourceUrl||!Buffer.isBuffer(source.bytes)||source.bytes.subarray(0,5).toString()!=='%PDF-'||hash(source.bytes)!==source.sha256||source.sha256!==reviewedDocumentSha256||hash(source.text)!==reviewedTextSha256||!Number.isFinite(Date.parse(source.retrievedAt))||source.retrievedAt.slice(0,10)<'2026-10-15'||!text.includes(isin)||!text.includes('Lagebericht zum 30.06.2026')||excerpts.some(e=>!text.includes(e))||!text.includes('keine Mitarbeiter beschäftigt')||!text.includes('keine Maschinenfertigung mehr betreibt'))throw Error('VIENNA_NON_OPERATING_SOURCE');
+ for(const [name,value] of [['DVS Technology AG','7,84%'],['DVS Management GmbH','2,13%'],['DVS Service GmbH','10,00%']]){const re=new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[^%]{0,80}'+value.replace('.','\\.'));if(!re.test(text))throw Error('VIENNA_NON_OPERATING_HOLDINGS');}
+ const p={scope:'EXPLICIT_ISSUER_NON_OPERATING_REVIEW',mic:'XWBO',isin,issuerId,symbol:share.symbol,sourceUrl,sourceSha256:source.sha256,textSha256:hash(source.text),retrievedAt:source.retrievedAt,documentCorrectionDate:'2026-10-15',reportPeriodEnd:'2026-06-30',extraction:'pdftotext -layout; pages 13-15 visually reviewed',excerpts,holdings,decision:'NON_OPERATING_FINANCIAL_HOLDING',rationale:'Issuer reports only interest/dividend income, no sales, no employees or manufacturing and only minority operating-company interests; old spare-parts imprint is not current operational evidence.',listingInactive:false};return {...p,metadataSha256:hash(p)};
+}
+export function applyViennaNonOperatingReview(catalog,report){
+ if(catalog.mic!=='XWBO'||report.scope!=='REVIEWED_VIENNA_NON_OPERATING_ISSUERS'||report.publicationApproved!==false||!Number.isFinite(Date.parse(report.reviewedAt))||!Array.isArray(report.results)||report.results.length!==1)throw Error('VIENNA_NON_OPERATING_REPORT');
+ const p=report.results[0],share=catalog.shares.find(s=>s.isin===p.isin),{metadataSha256,...fields}=p;
+ if(!share||p.isin!==isin||p.issuerId!==issuerId||p.issuerId!==share.issuerId||p.symbol!==share.symbol||p.mic!==catalog.mic||p.scope!=='EXPLICIT_ISSUER_NON_OPERATING_REVIEW'||p.sourceUrl!==sourceUrl||p.sourceSha256!==reviewedDocumentSha256||p.textSha256!==reviewedTextSha256||p.decision!=='NON_OPERATING_FINANCIAL_HOLDING'||p.listingInactive!==false||p.documentCorrectionDate!=='2026-10-15'||p.reportPeriodEnd!=='2026-06-30'||JSON.stringify(p.excerpts)!==JSON.stringify(excerpts)||JSON.stringify(p.holdings)!==JSON.stringify(holdings)||p.excerpts.join(' ').split(/\s+/).length>25||metadataSha256!==hash(fields)||![p.sourceSha256,p.textSha256].every(s=>/^[a-f0-9]{64}$/.test(s??''))||!Number.isFinite(Date.parse(p.retrievedAt))||p.retrievedAt.slice(0,10)<p.documentCorrectionDate||Date.parse(p.retrievedAt)>Date.parse(report.reviewedAt))throw Error('VIENNA_NON_OPERATING_REVIEW_CHANGED');
+ return {catalog:{...catalog,reviewedOn:report.reviewedAt.slice(0,10),shares:catalog.shares.filter(s=>s.isin!==isin)},excluded:[{share,reason:p.decision,proof:p}]};
+}

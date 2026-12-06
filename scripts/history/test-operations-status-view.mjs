@@ -43,7 +43,7 @@ assert(nodes.get('previews').textContent.includes(report.previews[0].sourceRevie
 assert(nodes.get('previews').textContent.includes('Herpublicatierechten niet bewezen'));
 for (const preview of report.previews) {
   if (['XATH','XWBO','XMAD','XETR'].includes(preview.mic)) {
-    assert.equal(preview.companies, {XATH:89,XWBO:53,XMAD:109,XETR:336}[preview.mic]);
+    assert.equal(preview.companies, {XATH:89,XWBO:52,XMAD:109,XETR:336}[preview.mic]);
     assert.equal(preview.dailyArchive, null);
     continue;
   }

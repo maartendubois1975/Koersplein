@@ -1,0 +1,74 @@
+{
+  "scope": "ISSUER_SOURCE_ACCESS_ONLY",
+  "publicationApproved": false,
+  "results": [
+    {
+      "isin": "DE0005909006",
+      "decision": "SOURCE_ACCESS_REVIEW_REQUIRED",
+      "sources": [
+        {
+          "url": "https://www.bilfinger.com/en/investors/service-contact/faq/",
+          "error": "HTTP_503"
+        },
+        {
+          "url": "https://www.bilfinger.com/en/about-us/bilfinger-at-a-glance/",
+          "error": "HTTP_503"
+        }
+      ]
+    },
+    {
+      "isin": "DE000UNSE026",
+      "decision": "SOURCE_ACCESS_REVIEW_REQUIRED",
+      "sources": [
+        {
+          "url": "https://www.uniper.energy/investors/share/share-price",
+          "error": "HTTP_403"
+        },
+        {
+          "url": "https://www.uniper.energy/about-uniper",
+          "error": "HTTP_403"
+        }
+      ]
+    },
+    {
+      "isin": "DE000ZEAL241",
+      "decision": "SOURCE_ACCESS_REVIEW_REQUIRED",
+      "sources": [
+        {
+          "url": "https://www.zealnetwork.de/de/investoren/aktie/basisinformationen",
+          "requestedUrl": "https://www.zealnetwork.de/de/investoren/aktie/basisinformationen",
+          "sha256": "9fc9c7f3253df3254e01a1995bb7b80887c89144c14702b8650124065ecbc7cb",
+          "retrievedAt": "2026-12-06T01:07:22.029Z",
+          "visibleIsinPresent": false
+        },
+        {
+          "url": "https://www.zealnetwork.de/en/company",
+          "requestedUrl": "https://www.zealnetwork.de/en/company",
+          "sha256": "9fc9c7f3253df3254e01a1995bb7b80887c89144c14702b8650124065ecbc7cb",
+          "retrievedAt": "2026-12-06T01:07:22.209Z",
+          "visibleIsinPresent": false
+        }
+      ]
+    },
+    {
+      "isin": "DE000TRAT0N7",
+      "decision": "SOURCE_ACCESS_REVIEW_REQUIRED",
+      "sources": [
+        {
+          "url": "https://ir.traton.com/en/share?url_redirect=true",
+          "requestedUrl": "https://ir.traton.com/en/share?url_redirect=true",
+          "sha256": "21c86ce975ec075a91f3ef19d1615fb49b10a6fbded379e40abdbdb4b8aee426",
+          "retrievedAt": "2026-12-06T01:08:42.011Z",
+          "visibleIsinPresent": false
+        },
+        {
+          "url": "https://traton.com/en/company.html",
+          "requestedUrl": "https://traton.com/en/company.html",
+          "sha256": "ba38b79782935e08e1c4d359093b86ec7177de12b85f9087f9aa35cb55f680ea",
+          "retrievedAt": "2026-12-06T01:08:45.616Z",
+          "visibleIsinPresent": false
+        }
+      ]
+    }
+  ]
+}

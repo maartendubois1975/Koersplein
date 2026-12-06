@@ -2,6 +2,105 @@
 
 ## Actueel checkpoint — 6 december 2026
 
+### Actuele uitgevers bewijzen 21 activiteiten; Heid uitgesloten, aandelenomzettingen vastgelegd
+
+**Inhoudelijk resultaat:** Duitsland blijft op **336 kandidaten**, met nu
+**258 bewezen bedrijfsactiviteiten** (was 239), **78 open bedrijfsgevallen**,
+**twee expliciete Xetra-hoofdmarkten** (was één) en 334 open hoofdnoteringen.
+Wenen telt **52 kandidaten**, waarvan **50 met bewezen activiteit** en twee
+open bedrijfsgevallen. De enige al bevestigde Weense hoofdnotering blijft
+Flughafen Wien; 51 hoofdnoteringen blijven open. Geen nieuwe koersfeed is toegelaten.
+
+Negentien actuele uitgeversdossiers zijn afgerond: **Rheinmetall, Continental,
+IONOS, Vonovia, freenet, Fresenius, TUI, Jenoptik, Scout24, Enapter, Ringmetall,
+PFISTERER, Singulus, Vossloh, KWS, Quirin Privatbank, GESCO, INDUS en MBB**.
+Iedere bron is gekoppeld aan een individueel beoordeelde officiële
+ISIN-/effectenpagina, uitgever, ticker en dezelfde uitgeversdomeinfamilie.
+Alleen bronhashes, ophaaltijden, concrete activiteit en maximaal 25 woorden
+bewijs per bron worden vastgelegd; geen koersprojectie of volledige bronpagina.
+De 324 beursprofielen en de eerder afgeronde 239 activiteiten zijn niet opnieuw
+opgehaald. Beurs- en uitgeversbewijzen blijven afzonderlijk herhaalbaar.
+De bestaande uitgeversadapter heeft nu ook een herbruikbare onderzoekscollectie
+met twee gelijktijdige bronaanvragen, gecontroleerde domeinen/redirects,
+bronhashes, time-outs en afzonderlijke bronfouten. Al bevestigde activiteiten
+worden overgeslagen. Collectie levert uitsluitend een nog te beoordelen
+projectie; het resultaat kan zichzelf niet tot beoordeeld registerbewijs promoveren.
+
+De nieuwe dossiers corrigeren onder meer de oude S&R-shellbeschrijving bij
+**Enapter** en de oude groepsstructuren bij **Continental** en **Fresenius**.
+Bij holdings is controle van operationele ondernemingen expliciet nagegaan:
+INDUS verklaart volledige eigendom van zijn industriële bedrijven; GESCO's
+actuele dochtertabel bevat 100%-eigendom en concrete productactiviteiten.
+MBB beschrijft de technologieactiviteiten van zijn operationele dochters;
+Fresenius onderscheidt Kabi en Helios (ieder 100%) van zijn Medical Care-investering.
+Dit is bedrijfsselectie, geen oordeel over financiële gezondheid.
+
+**Fresenius** noemt op zijn actuele effectenpagina uitdrukkelijk
+"Main trading location Frankfurt/Xetra" en heeft nu `VERIFIED_PRIMARY`.
+**TUI** verklaart Frankfurt Stock Exchange als hoofdnotering en noemt
+Xetra afzonderlijk als handelsplatform. TUI blijft daarom
+`PRIMARY_EXCHANGE_ONLY_MIC_REVIEW_REQUIRED`, naast Deutsche Bank.
+Actuele webverklaringen krijgen geen verzonnen verslagperiode; SAPs al
+vastgelegde 2025-verklaring blijft ongewijzigd. Geen van deze verklaringen
+bewijst een uitgevoerde transactie op 4 december.
+
+`issuer-share-class.mjs` verwerkt twee officiële gedateerde omzettingen:
+**PFISTERER** naar geregistreerde aandelen zonder nominale waarde op
+8 oktober 2026, met expliciete voorganger **DE000PFSE212** en huidige
+**DE000PFSE253**; **Fresenius** naar gewone aandelen op naam op 13 augustus
+2026, met huidige **DE000FRE5EN2**. Bij Fresenius is geen voorganger-ISIN
+uit deze bron afgeleid. Beide blijven uitsluitend kandidaatmetadata:
+geen samenvoeging van prijshistorie, nieuwe toelating of wijziging van
+`data/instrument-events.json` of de vijf operationele registers.
+
+In **Wenen** is Manner's oude `manner.at`-website nog onbereikbaar. De
+actuele beursmodule bindt voor dezelfde exacte ISIN/ticker de door de
+uitgever verstrekte IR-contactdomeinnaam **manner.com**. De aangepaste
+uitgeversadapter accepteert deze afzonderlijk beoordeelde binding alleen
+voor Manner; een willekeurige footerlink, bijna gelijk domein of ontbrekend
+contactbewijs wordt geweigerd. De huidige uitgeverspagina bevestigt
+productie en verkoop van wafels en andere zoetwaren.
+**Stadlauer Malzfabrik AG** stelt volgens zijn eigen website bedrijfsruimte
+beschikbaar aan STAMAG. De AG is als vastgoedexploitant beoordeeld; de
+moutproductie van de afzonderlijke GmbH wordt niet aan de AG toegeschreven.
+
+**Maschinenfabrik Heid AG** is uit de operationele kandidatenselectie
+verwijderd. Het gecorrigeerde halfjaarverslag per 30 juni 2026, correctie
+15 oktober, vermeldt uitsluitend financiële inkomsten, geen omzet,
+geen werknemers of machineproductie en minderheidsbelangen van 7,84%,
+2,13% en 10%. De pagina's 13–15 zijn ook visueel gecontroleerd.
+De oude tekst over onderdelenverkoop is daardoor geen actueel
+bedrijfsbewijs. `vienna-non-operating-review.mjs` bindt deze specifieke
+beslissing aan de exacte oorspronkelijke PDF- en extractiehash, ISIN,
+uitgever, correctiedatum en afzonderlijke minderheidsbelangen. Geen omzet
+alleen volstaat nooit voor uitsluiting. Het oorspronkelijke kandidaatrecord
+en bronbewijs blijven bewaard; er wordt geen delisting geclaimd.
+
+Nieuwe bewijsbestanden staan in `research/admission/frankfurt/`:
+`issuer-business-followup-2026-12-06.json`, `primary-followup-2026-12-06.json`,
+`share-class-review-2026-12-06.json` en `issuer-source-access-2026-12-06.json`;
+in `research/admission/vienna/`: `issuer-business-followup-2026-12-06.json`,
+`non-operating-review-2026-12-06.json` en `excluded-issuer-followup-2026-12-06.json`.
+Vier Duitse brontoegangen blijven geïsoleerd open: Bilfinger HTTP 503,
+Uniper HTTP 403, ZEAL lege JavaScript-shell en TRATON zonder zichtbare
+ISIN in de opgehaalde effectenpagina. Deze hebben geen bevestigde activiteit
+gekregen. Geen herhaling van Artois/Senus zonder nieuw transactiebewijs.
+
+**Validatie/publicatie:** de volledige lokale `npm test` en `npm run history:test`
+zijn geslaagd, inclusief herhaal-, bron-, domein-, aandelenklasse- en
+uitsluitingsproeven. GitHub-regressie en exacte testpublicatie worden na
+uitvoering vastgelegd. Laatst geverifieerde live software-SHA:
+`0997762d31d5ff69144c61db09225bcd86d99774` (vorig bouwblok).
+
+**Eerste onafhankelijke vervolg:** actuele uitgeversbewijzen voor de 78
+open Duitse bedrijfsgevallen; exacte primaire MIC en actuele handelsstatus
+blijven afzonderlijke opdrachten (334 respectievelijk 336 open).
+Wenen: Burgenland Holding (operationele zeggenschap) en Emerald Horizon
+(actuele bedrijfsactiviteit); Madrid: Pescanova (huidige operationele inhoud).
+PEH-toelating, BayWa-hoofdklasse en AGROB-hoofdnotering blijven onafhankelijk
+uitvoerbaar. Herhaal de 21 afgeronde activiteiten, twee omzettingen en
+Heid-beslissing alleen bij nieuw bronbewijs of een gerichte broncorrectie.
+
 ### Duitsland: 239 bedrijfsactiviteiten, nieuwe BKG-kandidaat en eerste expliciete Xetra-hoofdmarkt
 
 Het onderbroken bouwblok is inhoudelijk voltooid en de reeds verzamelde

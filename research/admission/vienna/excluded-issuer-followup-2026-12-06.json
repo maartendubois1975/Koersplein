@@ -1,0 +1,66 @@
+{
+  "scope": "RESEARCH_SELECTION_EXCLUSIONS_ONLY",
+  "publicationApproved": false,
+  "excluded": [
+    {
+      "share": {
+        "name": "Heid Maschinenfabrik AG",
+        "company": "Heid Maschinenfabrik AG",
+        "isin": "AT0000690151",
+        "symbol": "HED",
+        "ticker": "HED",
+        "primaryMic": "XWBO",
+        "mic": "XWBO",
+        "currency": "EUR",
+        "segment": "standard market auction",
+        "instrumentType": "Equity Share",
+        "primaryListingStatus": "RESEARCH_CANDIDATE",
+        "issuerEvidence": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=AT0000690151&page%5Bsize%5D=100",
+        "listingSourceUrl": "https://www.wienerborse.at/en/stock-standard-market/maschinenfabrik-heid-ag-AT0000690151/",
+        "listingSourceSha256": "ae3a7168bf2aa28128e99a8ff51df70feddadacda2e0a262af5974affe1295ec",
+        "operatingCompanyStatus": "REVIEW_PENDING",
+        "issuerId": "LEI:529900LSSXQBKFUWPG42",
+        "issuerIdentityMethod": "GLEIF_EXACT_ISIN_FILTER",
+        "issuerLegalName": "Maschinenfabrik Heid Aktiengesellschaft",
+        "operatingCompanyReviewDecision": "SOURCE_PROFILE_MISSING"
+      },
+      "reason": "NON_OPERATING_FINANCIAL_HOLDING",
+      "proof": {
+        "scope": "EXPLICIT_ISSUER_NON_OPERATING_REVIEW",
+        "mic": "XWBO",
+        "isin": "AT0000690151",
+        "issuerId": "LEI:529900LSSXQBKFUWPG42",
+        "symbol": "HED",
+        "sourceUrl": "https://www.heid.info/download/Halbjahresfinanzbericht%20Maschinenfabrik%20HEID%20AG%20korrigiert%2015.10.2026.pdf",
+        "sourceSha256": "f39f5ffa0eeb3609de47196aa2ac404e7a022d60c7591180e18b079eeb4a97fc",
+        "textSha256": "fd21208e922a4aa9fa06508328e4f6bfcb53a7e010baa2887e6f8f34c26d4436",
+        "retrievedAt": "2026-12-06T01:10:47.167Z",
+        "documentCorrectionDate": "2026-10-15",
+        "reportPeriodEnd": "2026-06-30",
+        "extraction": "pdftotext -layout; pages 13-15 visually reviewed",
+        "excerpts": [
+          "Die Gesellschaft erzielt als Beteiligungsholding ausschließlich Finanzerträge.",
+          "Umsatzerlöse wurden im ersten Halbjahr 2026 nicht erzielt."
+        ],
+        "holdings": [
+          {
+            "name": "DVS Technology AG",
+            "percentage": 7.84
+          },
+          {
+            "name": "DVS Management GmbH",
+            "percentage": 2.13
+          },
+          {
+            "name": "DVS Service GmbH",
+            "percentage": 10
+          }
+        ],
+        "decision": "NON_OPERATING_FINANCIAL_HOLDING",
+        "rationale": "Issuer reports only interest/dividend income, no sales, no employees or manufacturing and only minority operating-company interests; old spare-parts imprint is not current operational evidence.",
+        "listingInactive": false,
+        "metadataSha256": "a61da15fa7b62d97368196df2119064f7df423adf3339835de05419825b6746b"
+      }
+    }
+  ]
+}
