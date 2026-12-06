@@ -65,19 +65,39 @@ als een nieuwe oplossing geteld. Metadata en ophaaltijden staan in
 herhaalbaar in de volledige registerreconstructie; geen ruwe prijsdata of
 volledige beschrijvingen toegevoegd.
 
-**Validatie/publicatie:** de gerichte acht-bedrijven-/PDF-/identiteitstests en
-de volledige Frankfurt-registerreplay slagen. Ook `npm test` en
-`npm run history:test` zijn volledig geslaagd (exit 0). De laatste
-daadwerkelijk geverifieerde live software-SHA blijft
-voorlopig `4ded827371ca702c75539c9e2c25d57e045c7982`, met livebewijs `cff2a8c`
-en verificatie op 6 december om 07:28:52 CET. Nieuwe GitHub-validatie,
-READY, werkelijke testpublicatie en onafhankelijke liveverificatie worden na
-afronding hier vastgelegd. Main, productie, Cloudflare, bevroren voorspellingen
-en alle vijf bestaande registers blijven onaangetast.
+**Validatie/publicatie werkelijk afgerond:** softwarecommit
+`6e96cded22971087772f99f350b8021c142e80ba`. `npm test` en `npm run history:test`
+slagen lokaal (exit 0). De volledige GitHub-regressie **119**, run
+`47643428084`, job `146062766878`, is geslaagd, inclusief herhaling van het
+bewaarde grafiekarchief, Parijs-selectiecontrole en **TEST_PUBLICATION_EVIDENCE
+READY voor exact deze SHA**. Vervolgens is uitsluitend de bestaande
+Render-testservice gepind en eenmalig gepubliceerd: deploy
+`dep-dcakc7jrjlhs73aacksg`, werkelijk live op **6 december om 12:27:53 CET**.
+Onafhankelijke HTTP-verificatie op **12:28:50 CET** bevestigt de
+exacte live SHA, `HISTORY_TEST_PASSED`, READY-inputhashes, alle **28** gewijzigde
+bestanden ten opzichte van de vorige live SHA `4ded827` en de vijf dagarchieven
+van 4 december. Daarmee zijn ook de nog niet gepubliceerde, eerder gebouwde
+Cboe-/bronrechtenmetadata daadwerkelijk op TEST terechtgekomen; dit geeft geen
+nieuwe prijsrechten of koersfeedtoelating.
+
+De vijf toegelaten beurzen behouden **899 bedrijven**, veertien volledige
+weergavesessies van 17 november t/m 4 december en exact twee expliciet
+berekende openingen (Parijs en Dublin); oorspronkelijke bewijsstatussen en
+ruwe dagkoersen blijven behouden. Live Duitsland: **305 activiteiten / 31
+open**, drie bewezen hoofdnoteringen en 336 onbevestigde actuele handelsstatussen.
+Milaan blijft 5030/5032 prijsparen en Oslo 3401/3402, beide niet operationeel
+openbaar. Bewijs: `research/admission/2026-12-06/issuer-wave5-test-verification.json`. Main, productie, Cloudflare, bevroren
+voorspellingen en de vijf bestaande registers zijn ongewijzigd. De aansluitende
+bewijs-/overdrachtscommit is geen nieuwe softwarepublicatie en wordt niet
+opnieuw gedeployed.
 
 **Eerstvolgende onafhankelijke bouwstap:** ga verder met de 31 resterende
-Duitse activiteiten en bronvaste hoofdnoteringsverklaringen voor Duitsland,
-Wenen en Madrid. Neem de nieuwe PDF-adapter mee voor officiële documenten
+Duitse activiteiten, te beginnen met **Bilfinger (DE0005909006), E.ON
+(DE000ENAG999) en Uniper (DE000UNSE026)**. Zoek voor elk exact-ISIN
+uitgeversbewijs en operationele activiteit; beoordeel gedateerde hoofdnotering
+en actuele handel afzonderlijk. Ga daarnaast door met bronvaste
+hoofdnoteringsverklaringen voor Duitsland, Wenen en Madrid. Neem de nieuwe
+PDF-adapter mee voor officiële documenten
 achter lege IR-pagina's. Milaan/Oslo's bronrechtencontrole blijft extern
 afhankelijk; herhaal niet de al vastgelegde dertien voorwaardenaanvragen of
 de twee lege Cboe-referenties zonder nieuw bronbewijs. MARK/VARV/KOG zijn in
