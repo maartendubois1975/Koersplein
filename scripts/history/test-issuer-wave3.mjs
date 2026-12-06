@@ -8,7 +8,7 @@ const dir = 'research/admission/frankfurt/';
 const catalog = await read(dir+'candidate-companies.json'), report = await read(dir+'issuer-business-wave3-2026-12-06.json');
 assert.equal(report.results.length,13);
 assert.deepEqual(applyGermanIssuerBusinesses(catalog,report),catalog);
-assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,289);
+assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,297);
 assert.equal(catalog.shares.filter(s=>s.primaryListingStatus==='VERIFIED_PRIMARY').length,3);
 assert(catalog.shares.every(s=>s.currentListingStatus!=='VERIFIED_ACTIVE'));
 for(const p of report.results){assert.equal(p.primaryListingVerified,false);assert(p.excerpt.split(/\s+/).length<=25);}

@@ -60,7 +60,7 @@ async function inspectHistory(file, identity, currency, cutoff) {
   } };
 }
 
-async function reportMarket(catalog, dataDir, now, availability, reviews, openingReviews) {
+async function reportMarket(catalog, dataDir, now, availability, reviews, openingReviews, calculatedPolicy) {
   const { mic, shares } = catalog;
   const closed = latestClosedSession(mic, now);
   const sessions = openDates(mic, closed);
@@ -135,7 +135,7 @@ async function reportMarket(catalog, dataDir, now, availability, reviews, openin
     mic, name: catalog.exchange || mic, approvedCompanies: shares.length,
     latestClosed: closed, latestArchived: [...archived.keys()].at(-1) ?? null,
     latestPublished: latest?.session ?? null, counts: counts ?? null,
-    recentSessions: recentSessionCoverage({ catalog, sessions, snapshots, openingReviews }),
+    recentSessions: recentSessionCoverage({ catalog, sessions, snapshots, openingReviews, calculatedPolicy }),
     history: { archive: companies.filter(row => row.archive).length, legacy: companies.filter(row => row.legacy).length,
       any: companies.filter(row => row.archive || row.legacy).length,
       archiveBars: companies.reduce((total, row) => total + (row.archive?.completeBars ?? 0), 0),
@@ -170,7 +170,8 @@ export async function operationsReport({ dataDir = 'data', now = new Date(), com
   const availability = storedAvailability?.reviewedOn <= now.toISOString().slice(0, 10) ? storedAvailability : null;
   const reviews = await json(join(dataDir, 'history-chart-resolutions.json'));
   const openingReviews = await json(join(dataDir, 'approved-opening-reference-reviews.json'));
-  for (const catalog of catalogs) markets.push(await reportMarket(catalog, dataDir, now, availability, reviews, openingReviews));
+  const calculatedPolicy=await json(join(dataDir,'user-calculated-display-prices.json'));
+  for (const catalog of catalogs) markets.push(await reportMarket(catalog, dataDir, now, availability, reviews, openingReviews, calculatedPolicy));
   const ledger = await json(join(dataDir, 'opportunity-ledger.json'));
   const storedRefresh = await json(join(dataDir, 'forecast-input-refresh-status.json'));
   const storedRecovery = await json(join(dataDir, 'history-recovery-status.json'));

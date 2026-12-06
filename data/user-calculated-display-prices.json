@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "scope": "USER_REQUESTED_CALCULATED_DISPLAY_ONLY",
+  "authorization": "EXPLICIT_USER_INSTRUCTION_2026_12_06",
+  "reviewedOn": "2026-12-06",
+  "rule": "Missing open uses preceding exchange-session display close; missing close uses the same session open; existing prices take precedence.",
+  "results": [
+    {
+      "market": "XPAR",
+      "date": "2026-11-23",
+      "isin": "FR0000076952",
+      "mic": "XPAR",
+      "symbol": "ARTO",
+      "currency": "EUR",
+      "field": "open",
+      "method": "PREVIOUS_SESSION_DISPLAY_CLOSE",
+      "value": 8550,
+      "calculated": true,
+      "executionVerified": false,
+      "forModelUse": false,
+      "targetState": {
+        "date": "2026-11-23",
+        "isin": "FR0000076952",
+        "mic": "XPAR",
+        "symbol": "ARTO",
+        "status": "SESSION_UNVERIFIED",
+        "bar": null,
+        "sourceClose": {
+          "date": "2026-11-23",
+          "isin": "FR0000076952",
+          "mic": "XPAR",
+          "close": 8550,
+          "volume": 90,
+          "kind": "OFFICIAL_CLOSING_VALUE",
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0000076952-XPAR",
+          "sourceSha256": "13e73d932abc0d0b6003ab390113c52c52349743ef78e7448425a6eb3d8f1130",
+          "retrievedAt": "2026-12-03T05:23:31.406Z"
+        }
+      },
+      "targetSnapshotSha256": "9b9f7d031b31e96aac3ddc6cc5424aebd849f9390643c0270ef2510a65b1d79d",
+      "anchorSnapshotSha256": "f38baba4a9bae5b7c276146d254bcf96b3f0019771a42ddbaa26d325dfc9b3af",
+      "anchor": {
+        "date": "2026-11-20",
+        "isin": "FR0000076952",
+        "mic": "XPAR",
+        "symbol": "ARTO",
+        "currency": "EUR",
+        "close": 8550,
+        "basis": "OFFICIAL_REFERENCE"
+      }
+    },
+    {
+      "market": "XDUB",
+      "date": "2026-12-01",
+      "isin": "IE000O0F49R3",
+      "mic": "XACD",
+      "symbol": "SENUS",
+      "currency": "EUR",
+      "field": "open",
+      "method": "PREVIOUS_SESSION_DISPLAY_CLOSE",
+      "value": 6.15,
+      "calculated": true,
+      "executionVerified": false,
+      "forModelUse": false,
+      "targetState": {
+        "date": "2026-12-01",
+        "isin": "IE000O0F49R3",
+        "mic": "XACD",
+        "symbol": "SENUS",
+        "status": "SESSION_UNVERIFIED",
+        "bar": null,
+        "sourceClose": {
+          "date": "2026-12-01",
+          "isin": "IE000O0F49R3",
+          "mic": "XACD",
+          "close": 6.15,
+          "volume": 72332,
+          "kind": "OFFICIAL_CLOSING_VALUE",
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
+          "sourceSha256": "7d36acaa54d540cb84d0b585de6c2ff169c9b30383b011567ab89e465b227f28",
+          "retrievedAt": "2026-12-03T05:23:12.881Z"
+        }
+      },
+      "targetSnapshotSha256": "89f79c126604bf24dde4b2156ab70e81ba0c04ad5784844a56147b74ab514585",
+      "anchorSnapshotSha256": "d883d70225943ba3180e5e343df90144ca22bab81e06a0ec5d569dfb2561c385",
+      "anchor": {
+        "date": "2026-11-30",
+        "isin": "IE000O0F49R3",
+        "mic": "XACD",
+        "symbol": "SENUS",
+        "currency": "EUR",
+        "close": 6.15,
+        "basis": "LAST_CONFIRMED_CLOSE_CARRIED_TO_PREVIOUS_SESSION"
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {calculatedDisplayPrices} from './calculated-price-view.mjs';
 import {approvedMarkets,browserCatalog,browserMarkets,dailyRow,dailyHistoryPath,dailyState,dailyStateLabel,carriedDailyPrices,reviewedSessionClose,reviewedOpeningReference,validSessionDate,listingForRequest,previousConfirmedBar,historyAvailability,historyAvailabilityText} from './daily-session-view.mjs';
 import { renderHistoryChart, validateHistoryDocument, periodStartDate, mergeChartHistoryBars, tradedHistoryRows } from './chart.js';
 import { manifestResolver } from './market-week-core.mjs';
@@ -40,11 +41,14 @@ Promise.all([load('data/markets.json'),load('data/runtime-config.json').catch(()
  const reviewed=reviewedSessionClose(currentState);
  const referenceReview = reviewed && ['XAMS','XBRU','XPAR'].includes(market.mic) && currentState.date <= '2026-12-02'
   ? reviewedOpeningReference(await load('data/approved-opening-reference-reviews.json').catch(()=>null),currentState,market.mic) : null;
+ const calculated=currentState?calculatedDisplayPrices(await load('data/user-calculated-display-prices.json').catch(()=>null),currentState,market.mic,{open:current?.open??carried?.open??referenceReview?.open??null,close:current?.close??carried?.close??reviewed?.close??null,currency:share.currency||market.currency||'EUR'}):null;
  const dayPrice=value=>value.toLocaleString('nl-NL',{style:'currency',currency:share.currency||market.currency||'EUR',maximumFractionDigits:value<0.01?8:4});
  if(carried){
   detail.querySelector('.latest-price').innerHTML='<span>Opening / slot · '+esc(currentState.date)+'</span><strong>'+
    esc(dayPrice(carried.open))+' / '+esc(dayPrice(carried.close))+'</strong><small>'+
    esc(carried.label+(carried.previousDate?' · laatste handel '+carried.previousDate:''))+'</small>';
+ }else if(calculated){
+  detail.querySelector('.latest-price').innerHTML='<span>Opening / slot · '+esc(currentState.date)+'</span><strong>'+esc(dayPrice(calculated.open))+' / '+esc(dayPrice(calculated.close))+'</strong><small>'+esc(calculated.label)+'</small>';
  }else if(reviewed){
   detail.querySelector('.latest-price').innerHTML='<span>Opening / slot · '+esc(currentState.date)+'</span><strong>'+ (referenceReview?esc(dayPrice(referenceReview.open)):'—') +' / '+
    esc(dayPrice(reviewed.close))+'</strong><small>'+esc(referenceReview?referenceReview.label+' · '+reviewed.label.toLowerCase():reviewed.label)+'</small>';

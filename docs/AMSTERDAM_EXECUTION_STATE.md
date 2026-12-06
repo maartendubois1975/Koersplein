@@ -2,6 +2,83 @@
 
 ## Actueel checkpoint — 6 december 2026
 
+### Nieuw bouwblok: twee berekende openingen, acht Duitse bedrijfsbewijzen
+
+**Uitkomst van de expliciete gebruikersopdracht van 6 december:** de twee
+bekende ontbrekende openingen zijn aangevuld in de koersweergave:
+
+| Effect | Beursdag | Berekende opening | Gebruikte vorige beursdag |
+| --- | --- | ---: | --- |
+| Artois, FR0000076952 / XPAR | 23 november 2026 | € 8.550 | 20 november: officiële slotreferentie € 8.550 |
+| Senus, IE000O0F49R3 / XACD binnen Dublin | 1 december 2026 | € 6,15 | 30 november: weergegeven doorgeschoven slot € 6,15 |
+
+Senus' vorige dag bevat zelf een doorgeschoven laatst bevestigd slot van
+18 mei; het is geen bewezen uitgevoerde slottransactie op 30 november.
+Beide aanvullingen heten **berekende opening**. De originele dagbestanden,
+bron-/transactiestatus en bevroren modelinvoer zijn ongewijzigd. De afzonderlijke
+berekeningsregels zijn gekoppeld aan exacte ISIN, venue, datum, valuta,
+doelstatus en SHA-256 van het oorspronkelijke én vorige dagbestand.
+De omgekeerde gebruikersregel (ontbrekend slot = bekende opening dezelfde dag)
+is ondersteund en getest; er is hier geen derde prijs aangevuld.
+
+De bestaande markt- en aandeelpagina tonen de aanvullingen bij de betreffende
+datum. De statuspagina onderscheidt berekende paren van bronbewezen paren.
+Het venster **17 november t/m 4 december** heeft voor alle vijf operationele
+beurzen nu **14/14 dagen met weergegeven opening en slot**: Amsterdam
+1.114/1.114, Brussel 1.470/1.470, Lissabon 476/476, Parijs 9.296/9.296
+(één berekend) en Dublin 214/214 (één berekend). De twee oorspronkelijke
+openingsbewijshiaten blijven apart geregistreerd. Er zijn geen nieuwe echte
+transactiekaarsen of fictieve volumes gemaakt. Artois en Senus zijn niet
+opnieuw extern onderzocht.
+
+**Onafhankelijke Europese registerbouw:** acht nieuwe bedrijfsactiviteiten
+zijn aan eigen uitgeversbronnen met exact ISIN gekoppeld: Nürnberger,
+Branicks, Pentixapharm, RCM, MPC Oceanic, Pyramid, Ascory Bank en Deutsche
+Konsum Real Estate. Duitsland heeft nu **297/336** bewezen operationele
+bedrijfsactiviteiten; **39** blijven open. Drie hoofdnoteringen blijven bewezen,
+333 hoofdnoteringen en 336 actuele handelsstatussen blijven afzonderlijke
+toelatingsvragen. Geen kandidaat is door deze activiteitstoets als koersfeed
+toegelaten. Wenen blijft 51 activiteiten / twee hoofdnoteringen en Madrid
+108 activiteiten. De bestaande vijf registers bevatten ongewijzigd 899 bedrijven.
+
+Branicks' eigen kapitaaltabel onderscheidt **DE000A1X3XX4** (83.565.510
+stukken) en **DE000A41YEE3** (647.607 stukken). De aanvullende lijn is niet
+als bedrijf toegevoegd en koershistorie is niet samengevoegd. Pyramid is
+uitsluitend aan huidig ISIN DE000A41YDL0 gekoppeld; Ascory aan huidig ISIN
+DE000A40ZUV2 en bestaand LEI. Geen oude ISIN-historie is aangeplakt.
+Pentixapharms ontwikkeling is als klinisch onderzoek beschreven; geen
+claim van bewezen werkzaamheid of producttoelating.
+
+**Bronbewijs en beperkingen:** 29 gerichte uitgevers-/Nasdaq-bronaanvragen
+zijn daadwerkelijk uitgevoerd. Twee HTTP-503-bronnen en drie lege zichtbare
+pagina's zijn geïsoleerd en leveren geen bedrijfsbewijs. Bewijs en beperkte
+uittreksels staan in `research/admission/frankfurt/issuer-business-wave4-2026-12-06.json`,
+`issuer-wave4-source-access-2026-12-06.json` en
+`branicks-equity-lines-review-2026-12-06.json`. Nasdaq documenteert afzonderlijke
+productrechten en een Data Link-account met bestandsabonnementen. Die
+productpagina is dus geen onbeveiligde kosteloze referentie-download;
+`research/admission/nordic/reference-source-review-2026-12-06.json` legt dit
+vast zonder nieuwe bron-/prijs-/archiefrechten toe te kennen. Dit blokkeert
+onafhankelijk uitgeversonderzoek niet. Milaan en Oslo blijven onderzoeksarchieven
+met respectievelijk 5.030/5.032 en 3.401/3.402 paren; MARK, VARV en KOG
+zijn in dit blok niet opnieuw onderzocht of aangevuld.
+
+**Validatie en livegang:** volledige lokale `npm test` geslaagd, inclusief
+nieuwe bedrijfsbewijzen, exacte registerreplay, beide marktweergaven, beide
+berekeningsrichtingen, behoud van bron-/modelstatus en publicatiehashbewaking.
+De uitgebreide afzonderlijke publicatietest slaagt ook bij doelbewust gewijzigde
+berekeningsbytes: lokale en live verificatie weigeren die wijziging.
+`npm run history:test` is eveneens volledig geslaagd. GitHub- en livebewijs
+worden na afronding hier toegevoegd. De laatst werkelijk geverifieerde live software-SHA blijft
+voorlopig `61e2c834436f119b0e1bb76ba41ce89625c7dd91` (6 december 07:02:28 CET).
+
+**Eerstvolgende onafhankelijke bouwstap:** ga verder met de 39 onbewezen Duitse
+bedrijfsactiviteiten en expliciete hoofdmarktverklaringen voor Duitsland,
+Wenen en Madrid; verzamel publieke gratis Scandinavische uitgeversidentiteit
+zonder de betaalde referentieroute als gratis adapter te behandelen. Laat de
+bestaande dagroute nieuwe Milaan/Oslo-dagen opslaan. Open kandidaatprijsgevallen
+alleen vervolgen met passend nieuw transactiebewijs of een broncorrectie.
+
 ### Veertiendaagse koersdekking: 140 openingsreferenties hersteld; bestaande dagroute uitgebreid
 
 **Inhoudelijk resultaat:** voor Milaan en Oslo zijn **140 ontbrekende

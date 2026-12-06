@@ -77,6 +77,8 @@ export async function publicationEvidence({
   }
   const openingReferenceBytes = await fs.readFile(join(dataDir, 'approved-opening-reference-reviews.json'))
     .catch(error => { if (error.code === 'ENOENT') return null; throw error; });
+  const calculatedDisplayBytes = await fs.readFile(join(dataDir, 'user-calculated-display-prices.json'))
+    .catch(error => { if (error.code === 'ENOENT') return null; throw error; });
   return {
     schemaVersion: 1, status: errors.length ? 'BLOCKED' : 'READY',
     scope: 'TEST_PUBLICATION_ONLY', branch: DEVELOPMENT_BRANCH, commit, verifiedAt: now.toISOString(),
@@ -84,6 +86,7 @@ export async function publicationEvidence({
     calendarsSha256: hash(await fs.readFile(join(dataDir, 'trading-calendars.json'))),
     eventsSha256: hash(await fs.readFile(join(dataDir, 'instrument-events.json'))),
     ...(openingReferenceBytes ? { openingReferencesSha256: hash(openingReferenceBytes) } : {}),
+    ...(calculatedDisplayBytes ? { calculatedDisplaySha256: hash(calculatedDisplayBytes) } : {}),
     markets, errors,
   };
 }
@@ -95,7 +98,7 @@ export async function verifyPublicationEvidence(evidence, options = {}) {
       new Date(evidence.verifiedAt) > (options.now ?? new Date())) throw Error('PUBLICATION_EVIDENCE_INVALID');
   const current = await publicationEvidence(options);
   if (current.status !== 'READY') throw Error('PUBLICATION_DATA_NOT_READY ' + JSON.stringify(current.errors));
-  for (const field of ['commit', 'contractsSha256', 'calendarsSha256', 'eventsSha256', 'openingReferencesSha256', 'markets']) {
+  for (const field of ['commit', 'contractsSha256', 'calendarsSha256', 'eventsSha256', 'openingReferencesSha256', 'calculatedDisplaySha256', 'markets']) {
     if (!isDeepStrictEqual(evidence[field], current[field])) throw Error('PUBLICATION_EVIDENCE_CHANGED ' + field);
   }
   return current;
@@ -114,7 +117,7 @@ export async function verifyPublishedTest(evidence, { fetchImpl = globalThis.fet
   if (status.commit !== evidence.commit || status.buildCheck !== 'HISTORY_TEST_PASSED') throw Error('PUBLICATION_LIVE_BUILD_MISMATCH');
   const built = JSON.parse(await remote('data/test-publication.json'));
   // Build time may differ. All input bytes and the source commit must match CI.
-  for (const field of ['commit', 'contractsSha256', 'calendarsSha256', 'eventsSha256', 'openingReferencesSha256', 'markets']) {
+  for (const field of ['commit', 'contractsSha256', 'calendarsSha256', 'eventsSha256', 'openingReferencesSha256', 'calculatedDisplaySha256', 'markets']) {
     if (!isDeepStrictEqual(built[field], evidence[field])) throw Error('PUBLICATION_LIVE_EVIDENCE_MISMATCH ' + field);
   }
   if (built.status !== 'READY') throw Error('PUBLICATION_LIVE_DATA_NOT_READY');
@@ -122,6 +125,7 @@ export async function verifyPublishedTest(evidence, { fetchImpl = globalThis.fet
       hash(await remote('data/approved-opening-reference-reviews.json')) !== evidence.openingReferencesSha256) {
     throw Error('PUBLICATION_LIVE_OPENING_REFERENCE_MISMATCH');
   }
+  if(evidence.calculatedDisplaySha256 && hash(await remote('data/user-calculated-display-prices.json'))!==evidence.calculatedDisplaySha256)throw Error('PUBLICATION_LIVE_CALCULATED_DISPLAY_MISMATCH');
   for (const market of evidence.markets) {
     if (hash(await remote('data/daily-session-' + market.mic + '.json')) !== market.snapshotSha256) {
       throw Error('PUBLICATION_LIVE_SESSION_MISMATCH ' + market.mic);

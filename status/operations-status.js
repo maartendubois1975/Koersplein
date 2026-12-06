@@ -155,14 +155,14 @@ async function start() {
     ' · Commit ' + (report.commit?.slice(0, 12) ?? 'onbekend') +
     ' · Historietests ' + (report.buildCheck === 'HISTORY_TEST_PASSED' ? 'geslaagd' : 'onbekend');
   const recent = report.markets.filter(market => market.recentSessions);
-  table(element('recent-sessions'), ['Beurs', 'Periode', 'Dagarchieven', 'Volledige beursdagen', 'Open/slotparen', 'Daarvan referenties', 'Open regels'], recent.map(market => {
+  table(element('recent-sessions'), ['Beurs', 'Periode', 'Dagarchieven', 'Dagen met open/slot', 'Open/slotparen', 'Daarvan referenties', 'Daarvan berekend', 'Open regels'], recent.map(market => {
     const r = market.recentSessions;
     return [market.name, r.from + ' – ' + r.through, r.archivedSessions + '/' + r.targetSessions,
-      r.completeSessions + '/' + r.targetSessions, r.completePairs + '/' + r.applicablePairs, r.referencePairs, r.repairs.length];
+      r.completeSessions + '/' + r.targetSessions, r.completePairs + '/' + r.applicablePairs, r.referencePairs, r.calculatedPairs??0, r.repairs.length];
   }));
   const repairLabels = { SESSION_ARCHIVE_MISSING: 'Dagarchief ontbreekt', OPENING_EVIDENCE_REQUIRED: 'Opening nog bewijzen', SESSION_PRICE_EVIDENCE_REQUIRED: 'Dagkoersen nog bewijzen' };
   element('recent-repairs').replaceChildren(...recent.map(market => expandable(market.name + ' · ' + market.recentSessions.repairs.length + ' open regels',
-    market.recentSessions.repairs.map(row => row.date + ' · ' + row.name + ' · ' + row.symbol + ' · ' + (repairLabels[row.reason] || row.reason)))));
+    [...market.recentSessions.repairs.map(row => row.date + ' · ' + row.name + ' · ' + row.symbol + ' · ' + (repairLabels[row.reason] || row.reason)),...(market.recentSessions.calculatedRows??[]).map(row=>row.date+' · '+row.name+' · '+row.symbol+' · '+row.label)])));
   const recovery = report.historyRecovery;
   if (recovery) element('history-recovery').replaceChildren(expandable('Uitgevoerd historieherstel · ' +
     show(recovery.confirmedRestoredBars) + ' echte koersdagen · ' + recovery.status,

@@ -4,6 +4,15 @@ const hash=v=>createHash('sha256').update(typeof v==='string'||Buffer.isBuffer(v
 // Individually reviewed issuer security-reference pages. This is a research allowlist,
 // not a price-provider approval or an inference of a primary listing.
 export const germanIssuerAuthorities={
+ DE0008435967:"https://www.nuernberger.com/investor-relations/equity-story/aktie/",
+ DE000A1X3XX4:"https://branicks.com/investor-relations/die-aktie/informationen/",
+ DE000A40AEG0:"https://www.pentixapharm.com/investors/stock-information",
+ DE000A1RFMY4:"https://www.rcm-ag.de/investor-relations/",
+ DE000A1TNWJ4:"https://www.mpc-oceanic.com/shareholders/share-research",
+ DE000A41YDL0:"https://pyramid-ag.com/investor-relations/aktie/",
+ DE000A40ZUV2:"https://www.ascory-bank.de/en/investor-relations/company-portrait",
+ DE000A14KRD3:"https://www.deutsche-konsum.de/investor-relations/aktie/basisdaten",
+
  DE0007165607:"https://www.sartorius.com/en/company/sartorius-ag-investor-relations/shares",
  DE0008019001:"https://www.pfandbriefbank.com/investoren/aktieninvestoren/aktie/",
  DE0007203705:"https://investor-relations.snpgroup.com/en/stock-information/",

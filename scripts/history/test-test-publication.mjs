@@ -20,7 +20,7 @@ async function save(file, value) {
 }
 try {
   await fs.symlink(join(process.cwd(), 'research'), join(root, 'research'));
-  for (const file of ['company-register-contracts.json', 'trading-calendars.json', 'instrument-events.json']) {
+  for (const file of ['company-register-contracts.json', 'trading-calendars.json', 'instrument-events.json', 'user-calculated-display-prices.json']) {
     await fs.copyFile(join('data', file), join(dataDir, file));
   }
   await fs.mkdir(join(dataDir, 'history'));
@@ -48,6 +48,12 @@ try {
   assert.equal(evidence.markets.reduce((sum, market) => sum + (market.counts.SESSION_UNVERIFIED || 0), 0), 4);
   assert.equal(evidence.markets.reduce((sum, market) => sum + (market.counts.NOT_LISTED || 0), 0), 2);
   await verifyPublicationEvidence(evidence, options);
+  assert.match(evidence.calculatedDisplaySha256,/^[a-f0-9]{64}$/);
+  const calculatedFile=join(dataDir,'user-calculated-display-prices.json');
+  const calculatedOriginal=await fs.readFile(calculatedFile);
+  await fs.appendFile(calculatedFile,' ');
+  await assert.rejects(()=>verifyPublicationEvidence(evidence,options),/EVIDENCE_CHANGED calculatedDisplaySha256/);
+  await fs.writeFile(calculatedFile,calculatedOriginal);
   await assert.rejects(() => verifyPublicationEvidence(evidence, { ...options, commit: 'a'.repeat(40) }),
     /EVIDENCE_CHANGED commit/, 'A later software revision needs its own completed validation');
   assert.equal((await publicationEvidence({ ...options, commit: 'a'.repeat(40) })).status, 'READY');
@@ -114,6 +120,7 @@ try {
       ? { ok: true, text: async () => JSON.stringify({ commit: 'a'.repeat(40), buildCheck: 'HISTORY_TEST_PASSED' }) }
       : fetchImpl(url),
   }), /LIVE_BUILD_MISMATCH/);
+  await assert.rejects(()=>verifyPublishedTest(live,{fetchImpl:async url=>url.includes('user-calculated-display-prices.json')?{ok:true,text:async()=>'changed after CI'}:fetchImpl(url),now:liveNow,dataDir,commit}),/LIVE_CALCULATED_DISPLAY_MISMATCH/);
   console.log('Published test verification requires the validated commit, build proof and byte-exact five-market responses PASS');
   const script = join(process.cwd(), 'scripts/cloudflare/deploy-approved-test.mjs');
   const output = join(root, 'research/output');

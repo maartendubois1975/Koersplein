@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "scope": "REFERENCE_SOURCE_ACCESS_RESEARCH_ONLY",
+  "reviewedAt": "2026-12-06T06:17:07.196Z",
+  "results": [
+    {
+      "sourceUrl": "https://www.nasdaq.com/products/data/nordic-baltic/nordic-reference-data-files",
+      "sourceSha256": "e3b2088bcbcc7634b658c090bd738a6791e77c9df076cfe0c885bf6306e9499a",
+      "retrievedAt": "2026-12-06T06:11:58.625Z",
+      "reviewTopic": "PRODUCT_ENTITLEMENT_REQUIRED",
+      "excerpt": "each file product being a separate entitlement"
+    },
+    {
+      "sourceUrl": "https://www.nasdaq.com/products/data/nordic-baltic/data-link-files",
+      "sourceSha256": "d6a68d743a2b2e189ac1a271d3ccf4e556869565aac3fd18ed6fe6e928674938",
+      "retrievedAt": "2026-12-06T06:12:00.969Z",
+      "reviewTopic": "FDS_MIGRATION_TO_NASDAQ_DATA_LINK_FILES_JULY_2026",
+      "excerpt": "Nasdaq Data Link account with subscriptions to data files"
+    }
+  ],
+  "decision": "PRODUCT_DOCUMENTATION_IS_NOT_AN_UNAUTHENTICATED_FREE_REFERENCE_DOWNLOAD",
+  "catalogFeedApproved": false,
+  "priceFeedApproved": false,
+  "publicDisplayApproved": false,
+  "historyStorageApproved": false,
+  "nextIndependentStep": "Continue issuer-level company and primary-listing evidence research; seek a demonstrably free reference download separately."
+}
