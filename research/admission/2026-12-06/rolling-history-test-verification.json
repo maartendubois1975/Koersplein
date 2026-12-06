@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "scope": "EXACT_COMMIT_TEST_PUBLICATION_AND_ROLLING_HISTORY_VERIFICATION",
+  "branch": "consolidation-20261116",
+  "softwareCommit": "61e2c834436f119b0e1bb76ba41ce89625c7dd91",
+  "productionTouched": false,
+  "publicationRightsAdded": false,
+  "publicPriceFeedsAdded": 0,
+  "newSchedulerAdded": false,
+  "frozenPredictionsModified": false,
+  "localValidation": {
+    "npmTest": "PASSED",
+    "historyTest": "PASSED"
+  },
+  "github": {
+    "runId": 47615465784,
+    "jobId": 145974478680,
+    "url": "https://github.com/maartendubois1975/Koersplein/actions/runs/47615465784",
+    "conclusion": "success",
+    "evidence": {
+      "schemaVersion": 1,
+      "status": "READY",
+      "scope": "TEST_PUBLICATION_ONLY",
+      "branch": "consolidation-20261116",
+      "commit": "61e2c834436f119b0e1bb76ba41ce89625c7dd91",
+      "verifiedAt": "2026-12-06T05:59:00.581Z",
+      "contractsSha256": "002d1f5e1e2dec4d2ee58008245f14e002a0fa45cdd32e7e198d3cce179753ee",
+      "calendarsSha256": "dfef7b3601507633e413a809d22c853b66240d5b1a4a628e00c9331ac7285b6e",
+      "eventsSha256": "df415274243838edbcbd99b293e5db92ade0bb1688215ccc7d0e3863090689c7",
+      "openingReferencesSha256": "33b3e2d3b85037a34ee12c32415cdff559a490ba78d87025ab00d647b0a52087",
+      "markets": [
+        {
+          "mic": "XLIS",
+          "session": "2026-12-04",
+          "companies": 34,
+          "counts": {
+            "NO_TRADES": 7,
+            "TRADED": 27
+          },
+          "catalogSha256": "a95a778520a8f81574ecaec5c627e7493c56ddd6e12c9537ac1a967ba5c1b8ca",
+          "snapshotSha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5",
+          "archiveSha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5",
+          "tradedHistorySha256": "11a803ff1eafa5503354d78a77b4eacfda34f19b26120c95ccd86f782112977a"
+        },
+        {
+          "mic": "XDUB",
+          "session": "2026-12-04",
+          "companies": 16,
+          "counts": {
+            "TRADED": 14,
+            "NOT_LISTED": 1,
+            "NO_TRADES": 1
+          },
+          "catalogSha256": "1dec06a2ff679f33664b5483a64e779d95fa1fbcb6775c00aef58786a8357669",
+          "snapshotSha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623",
+          "archiveSha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623",
+          "tradedHistorySha256": "71cf0567a7e4a47dd7df5db595435b880caf99318f051f417fc3e0fc36c4abf0"
+        },
+        {
+          "mic": "XAMS",
+          "session": "2026-12-04",
+          "companies": 80,
+          "counts": {
+            "TRADED": 76,
+            "NO_TRADES": 3,
+            "NOT_LISTED": 1
+          },
+          "catalogSha256": "57f0ab26aad82ad7a40f7891208f892e46b5e227de1685c69736ffdafab457b7",
+          "snapshotSha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7",
+          "archiveSha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7",
+          "tradedHistorySha256": "ced0dd899927971807f51880a12615592ce1014d5e5d85550982e0229bbfb08f"
+        },
+        {
+          "mic": "XBRU",
+          "session": "2026-12-04",
+          "companies": 105,
+          "counts": {
+            "TRADED": 98,
+            "NO_TRADES": 7
+          },
+          "catalogSha256": "5671bbb427a8372895176f5d0bb3a6425b9e92a11b2c17d2b715230ed68e30e2",
+          "snapshotSha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510",
+          "archiveSha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510",
+          "tradedHistorySha256": "4e9990e9e65dc7988be78472f15f99ed07e1e9889e38d6b74876942e0c0152da"
+        },
+        {
+          "mic": "XPAR",
+          "session": "2026-12-04",
+          "companies": 664,
+          "counts": {
+            "TRADED": 521,
+            "NO_TRADES": 143
+          },
+          "catalogSha256": "6d7af3dc616f5ca32ec8df39810740a615a935d55a1a042006eebfdf95a39267",
+          "snapshotSha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980",
+          "archiveSha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980",
+          "tradedHistorySha256": "e9e048d4cbd3eb7349bc7be2fb12351a5829e5560ed93cdbd92b61181df4e6b2"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "render": {
+    "serviceId": "srv-dajuqaek1f9s739gu8kg",
+    "workspaceId": "tea-d9mp5th42hec73e77vr0",
+    "deploy": {
+      "commit": {
+        "createdAt": "2026-12-06T05:56:43Z",
+        "id": "61e2c834436f119b0e1bb76ba41ce89625c7dd91",
+        "message": "Recover 140 candidate opening references and integrate rolling 14-session price coverage"
+      },
+      "createdAt": "2026-12-06T05:59:30.611617Z",
+      "finishedAt": "2026-12-06T06:01:49.553033Z",
+      "id": "dep-dcafjgnlk1mc73a3hho0",
+      "startedAt": "2026-12-06T05:59:30.61031Z",
+      "status": "live",
+      "trigger": "api",
+      "updatedAt": "2026-12-06T06:01:49.553195Z"
+    }
+  },
+  "live": {
+    "schemaVersion": 1,
+    "scope": "TEST_PUBLICATION_LIVE_VERIFICATION",
+    "verifiedAt": "2026-12-06T06:02:28.237Z",
+    "commit": "61e2c834436f119b0e1bb76ba41ce89625c7dd91",
+    "standard": {
+      "status": "LIVE_VERIFIED",
+      "commit": "61e2c834436f119b0e1bb76ba41ce89625c7dd91",
+      "markets": 5,
+      "url": "https://koersplein-test.onrender.com"
+    },
+    "buildCheck": "HISTORY_TEST_PASSED",
+    "approvedCompanies": 899,
+    "openingReferencesSealed": 140,
+    "windows": [
+      {
+        "mic": "XLIS",
+        "publicPrices": true,
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "pairs": 476,
+        "applicable": 476,
+        "completeSessions": 14,
+        "repairs": []
+      },
+      {
+        "mic": "XDUB",
+        "publicPrices": true,
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "pairs": 213,
+        "applicable": 214,
+        "completeSessions": 13,
+        "repairs": [
+          {
+            "date": "2026-12-01",
+            "isin": "IE000O0F49R3",
+            "mic": "XACD",
+            "symbol": "SENUS",
+            "name": "Senus",
+            "storageKey": "XACD:IE000O0F49R3",
+            "reason": "OPENING_EVIDENCE_REQUIRED",
+            "status": "SESSION_UNVERIFIED",
+            "sourceReason": "PROVIDER_DATA_UNAVAILABLE"
+          }
+        ]
+      },
+      {
+        "mic": "XAMS",
+        "publicPrices": true,
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "pairs": 1114,
+        "applicable": 1114,
+        "completeSessions": 14,
+        "repairs": []
+      },
+      {
+        "mic": "XBRU",
+        "publicPrices": true,
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "pairs": 1470,
+        "applicable": 1470,
+        "completeSessions": 14,
+        "repairs": []
+      },
+      {
+        "mic": "XPAR",
+        "publicPrices": true,
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "pairs": 9295,
+        "applicable": 9296,
+        "completeSessions": 13,
+        "repairs": [
+          {
+            "date": "2026-11-23",
+            "isin": "FR0000076952",
+            "mic": "XPAR",
+            "symbol": "ARTO",
+            "name": "ARTOIS NOM.",
+            "storageKey": "XPAR:FR0000076952",
+            "reason": "OPENING_EVIDENCE_REQUIRED",
+            "status": "SESSION_UNVERIFIED",
+            "sourceReason": "PROVIDER_DATA_UNAVAILABLE"
+          }
+        ]
+      },
+      {
+        "mic": "XMIL",
+        "publicPrices": false,
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "pairs": 5030,
+        "applicable": 5032,
+        "completeSessions": 13,
+        "repairs": [
+          {
+            "date": "2026-11-19",
+            "isin": "IT0005670960",
+            "mic": "EXGM",
+            "symbol": "MARK",
+            "status": "EXCHANGE_CLOSE_ONLY",
+            "missingOpening": true,
+            "missingClose": false,
+            "reason": "OPENING_EVIDENCE_REQUIRED"
+          },
+          {
+            "date": "2026-11-19",
+            "isin": "IT0005568461",
+            "mic": "EXGM",
+            "symbol": "VARV",
+            "status": "EXCHANGE_CLOSE_ONLY",
+            "missingOpening": true,
+            "missingClose": false,
+            "reason": "OPENING_EVIDENCE_REQUIRED"
+          }
+        ]
+      },
+      {
+        "mic": "XOSL",
+        "publicPrices": false,
+        "from": "2026-11-17",
+        "through": "2026-12-04",
+        "pairs": 3401,
+        "applicable": 3402,
+        "completeSessions": 13,
+        "repairs": [
+          {
+            "date": "2026-12-03",
+            "isin": "NO0013536151",
+            "mic": "XOSL",
+            "symbol": "KOG",
+            "reason": "SESSION_PRICE_EVIDENCE_REQUIRED",
+            "sourceReason": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+          }
+        ]
+      }
+    ],
+    "admission": [
+      {
+        "mic": "XETR",
+        "name": "Xetra",
+        "reviewedCompanies": 336,
+        "reviewedIdentityIssues": 0,
+        "reviewedPrimaryIssues": 333,
+        "reviewedBusinessIssues": 47,
+        "reviewedListingIssues": 336,
+        "reviewedCurrencyIssues": 1,
+        "reviewedSymbolIssues": 1,
+        "catalogReferenceDate": "2026-11-01",
+        "catalogSupplementDate": "2026-11-30",
+        "reviewedOverlap": 0,
+        "inventoriedInstruments": 1417,
+        "overlapsWithApproved": 89,
+        "duplicateInventoryIsins": 0,
+        "calendarYears": [
+          "2026",
+          "2027"
+        ],
+        "adapter": null,
+        "automaticCollection": false,
+        "publicRights": false,
+        "blockers": [
+          "COMPANY_REVIEW_REQUIRED",
+          "DAY_SOURCE_ADAPTER_REQUIRED",
+          "AUTOMATIC_COLLECTION_PENDING",
+          "PUBLICATION_RIGHTS_UNVERIFIED"
+        ],
+        "referenceResearch": {
+          "sourceDate": "2026-12-07",
+          "status": "FUTURE_DATED_REFERENCE_ONLY",
+          "instruments": 5585,
+          "shareSeries": 1747,
+          "decisions": {
+            "OTHER_IPO_VENUE_REVIEW": 1308,
+            "FRANKFURT_IPO_REVIEW": 304,
+            "ALREADY_IN_OPERATIONAL_REGISTER": 132,
+            "NON_SHARE": 3838,
+            "INACTIVE": 3
+          },
+          "admissionBlockers": [
+            "FUTURE_REFERENCE_DATE",
+            "CURRENT_PRIMARY_LISTING_UNVERIFIED",
+            "OPERATING_COMPANY_REVIEW_REQUIRED",
+            "ISSUER_DEDUPLICATION_REQUIRED",
+            "PUBLICATION_RIGHTS_UNVERIFIED"
+          ]
+        },
+        "catalogSource": "https://www.cashmarket.deutsche-boerse.com/cash-en/Data-Tech/statistics/listed-companies",
+        "daySource": "https://mfs.deutsche-boerse.com/DETR-posttrade"
+      },
+      {
+        "mic": "XWBO",
+        "name": "Wenen",
+        "reviewedCompanies": 51,
+        "reviewedIdentityIssues": 0,
+        "reviewedPrimaryIssues": 49,
+        "reviewedBusinessIssues": 0,
+        "reviewedListingIssues": 0,
+        "reviewedCurrencyIssues": 0,
+        "reviewedSymbolIssues": 0,
+        "catalogReferenceDate": null,
+        "catalogSupplementDate": null,
+        "reviewedOverlap": 0,
+        "inventoriedInstruments": 35,
+        "overlapsWithApproved": 0,
+        "duplicateInventoryIsins": 0,
+        "calendarYears": [
+          "2026",
+          "2027"
+        ],
+        "adapter": null,
+        "automaticCollection": false,
+        "publicRights": false,
+        "blockers": [
+          "COMPANY_REVIEW_REQUIRED",
+          "DAY_SOURCE_ADAPTER_REQUIRED",
+          "AUTOMATIC_COLLECTION_PENDING",
+          "PUBLICATION_RIGHTS_UNVERIFIED"
+        ],
+        "referenceResearch": null,
+        "catalogSource": "https://www.wienerborse.at/en/market-data/shares-others/",
+        "daySource": "https://www.wienerborse.at/en/market-data/market-data-sales/"
+      },
+      {
+        "mic": "XMAD",
+        "name": "Madrid",
+        "reviewedCompanies": 108,
+        "reviewedIdentityIssues": 0,
+        "reviewedPrimaryIssues": 108,
+        "reviewedBusinessIssues": 0,
+        "reviewedListingIssues": 0,
+        "reviewedCurrencyIssues": 0,
+        "reviewedSymbolIssues": 0,
+        "catalogReferenceDate": null,
+        "catalogSupplementDate": null,
+        "reviewedOverlap": 0,
+        "inventoriedInstruments": 121,
+        "overlapsWithApproved": 4,
+        "duplicateInventoryIsins": 0,
+        "calendarYears": [
+          "2026",
+          "2027"
+        ],
+        "adapter": null,
+        "automaticCollection": false,
+        "publicRights": false,
+        "blockers": [
+          "COMPANY_REVIEW_REQUIRED",
+          "DAY_SOURCE_ADAPTER_REQUIRED",
+          "AUTOMATIC_COLLECTION_PENDING",
+          "PUBLICATION_RIGHTS_UNVERIFIED"
+        ],
+        "referenceResearch": null,
+        "catalogSource": "https://www.bolsasymercados.es/en/bme-exchange/prices-and-markets/shares/listed-companies.html",
+        "daySource": "https://www.bolsasymercados.es/en/bme-exchange/prices-and-markets/market-data-services/end-of-day-and-historical-services.html"
+      }
+    ],
+    "sourceHashes": {
+      "data/candidate-history-review-sources.json": "3ff9037738b07132dce7863cab25cda5b000bb1b6e4d099be5c667a0bf78ecee",
+      "docs/AMSTERDAM_EXECUTION_STATE.md": "51ed638f35c371253f7bea7b1dfc1e212c10ff279a7082d3224ebfd1ba331882",
+      "package.json": "ca146a7f1fae6643a4e227884a9a863ecd640d6ed9231e24725aa02ba75abd62",
+      "research/admission/2026-12-06/rolling-opening-recovery.json": "9a7db6d4d962012cfff928fd28c98aa92d412c68b2c4221fba8e253b6b170232",
+      "research/admission/business-selection-test-verification-2026-12-06.json": "08b50ffecf02a9803f973ba069c342e7fb0768d8dfcbd80bda4e2dd84d330043",
+      "research/admission/daily/2026-12-03/XMIL-opening-references.json": "21634634dd4c16d740e076bd2f723e390b6fb052876d3ad3c6f6552b377cf663",
+      "research/admission/daily/2026-12-03/XOSL-opening-references.json": "5e908ec713ead60aaad76293c8916ce0e6896b9c5f32642dede4e0c32117a203",
+      "research/admission/daily/2026-12-04/XMIL-opening-references.json": "12bd51eafc5cd557b3caba28e62b86bd18b15acafec194f4eb6141ef11a91445",
+      "research/admission/daily/2026-12-04/XOSL-opening-references.json": "a7ff797756277b0bdb166abb2b5beda26de6b3b51b77091a732e5a7b505cda28",
+      "research/admission/frankfurt/candidate-companies.json": "8b0b3d194e8728a47249a6e009226f39f777330560b21e7c473349abdbca62f0",
+      "research/admission/frankfurt/issuer-business-wave3-2026-12-06.json": "fed3164262b680d0d6773bd4cd72fe20969632aaa642d048183e5bcf54f08672",
+      "research/admission/frankfurt/issuer-wave3-source-access-2026-12-06.json": "93ebba3edf4091eef9efa8858054e05ecb66a991fd349f0a6611178a61e591c6",
+      "research/admission/frankfurt/sartorius-equity-class-review-2026-12-06.json": "82514e7a12f435cbea8b06e73a867e90b31167b06b99a8db50b2b80f799d5565",
+      "research/admission/vienna/candidate-companies.json": "15a3b27d90488550487d5799238e77d78ccbba0b0a3ac4c2f71fdf6123f2ef00",
+      "research/admission/vienna/erste-primary-review-2026-12-06.json": "5c3d2b4a0a27fd61c907ea26b1ba2e34076abbeda172ed6015fa12aea38f261b",
+      "scripts/history/archive-candidate-session-reviews.mjs": "8a6690e79c7772b815d19fdf4013ea0cf5172884c37770ca864eae18794e85f3",
+      "scripts/history/candidate-forward-archive.mjs": "3141d80516095adfcfc4e5f75d88bd0d79ed9ae60363167aff9cd066a3e87c62",
+      "scripts/history/candidate-opening-reference.mjs": "5a96dc52a8ec3e4b28ac4d5a63208447a7b22ebb11b278094b03870626ef3b3f",
+      "scripts/history/candidate-price-reference-core.mjs": "a2d0c2a670b07cb408c9dbfd02360ecab4fb7b6ce4a8deb64bffe9b25ffb61dc",
+      "scripts/history/candidate-recent-coverage.mjs": "5db6a403a4cf325cac62044a4047698b5b06bb87757743d8433ff6ba208aef51",
+      "scripts/history/european-primary-declaration.mjs": "6a3f90d33da4e67c3b664d9267f55b08b03024eab5298313676061992ff9eaa6",
+      "scripts/history/fetch-candidate-session-evidence.mjs": "dd7c757fca21fa5ea02be62a1cf0695588c7d4757883df66542f674b1533b34c",
+      "scripts/history/german-issuer-business.mjs": "cd522060ab4d33a606ef0d738dce531c7c20b11cf9acbc70eb409bf2088e9f94",
+      "scripts/history/operations-report.mjs": "407a5d8e6bed5b471d702fc3f1dd6267600a67faadcf9f86ef92648aa417333f",
+      "scripts/history/providers/euronext-live.mjs": "fcf87cfa537ef65133f98fe227132f0743cae47a5e64c9adff690ff0f9ec9a8d",
+      "scripts/history/refresh-candidate-admission-session.mjs": "a16d1595d47530477ae1e93f99387fe0b9ae7011156085764d639d25a7829eb5",
+      "scripts/history/test-admission-review-fixtures.mjs": "0b62f2c3992c15400186f962862c893d3a937337f8989ad5dabe34a466d9f40a",
+      "scripts/history/test-candidate-opening-reference.mjs": "55d57ab41a3ca80668f431a0b2c2aa59349479ce1319f8f0cfb59f9b4e9eae60",
+      "scripts/history/test-candidate-recent-coverage.mjs": "24381b4d221a3c09301b90d1d3e2adb639b9f567672ab30e70ceb739cc289725",
+      "scripts/history/test-company-profile-review.mjs": "86959dba30fe5846f11ea982ce5edb8f64eabb0a45edb1e7e4ced933d6ae9ada",
+      "scripts/history/test-current-issuer-followup.mjs": "744def9a82a5941cc71ffc80b91df5b8be0303d02ebb4c0b78347d4f315e291b",
+      "scripts/history/test-european-primary-declaration.mjs": "abbff8b039d06791f0f8f37ce63636e786e53d401772f1037b2549e637c86e7d",
+      "scripts/history/test-frankfurt-company-review.mjs": "07687c0d771d3b9ea06d0df17818992987832fd7e7d8f0572a93e35c3ce25c71",
+      "scripts/history/test-german-exchange-profile.mjs": "6949de9527892073a055715d6e69ee671f3cf4ade8dc232268c1eaa2ce93856d",
+      "scripts/history/test-german-issuer-business.mjs": "9f9cfd8878fea9ee4f79efe1c7fd3a0d72af13c887e0b0c792434615b7ff2b1e",
+      "scripts/history/test-issuer-document-review.mjs": "9d6bdac67bfad8f75e550abbae501f4b63c44d6732856a0c5aabe17cc82443e6",
+      "scripts/history/test-issuer-wave2.mjs": "b1a257b362f12b2c11bb9e0d0e36a316c3408f7c3f18d65fffe69e3116ec66e1",
+      "scripts/history/test-issuer-wave3.mjs": "3c78cc92b51871f7d9fe2485646c4cc8925a5fbc49d899e72126270c54e060c9",
+      "scripts/history/test-operations-status-view.mjs": "3ada07a3a0734b85a3d69c18d2e6b190eb7264170eca2ae751cd0f74a387cff0",
+      "status/operations-status.js": "a230fac0f3d2445958016d2316fde1b48fb7da8744f45f1a1053d188d62360e6"
+    },
+    "archivedDailyFiles": [
+      {
+        "mic": "XLIS",
+        "session": "2026-12-04",
+        "sha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5"
+      },
+      {
+        "mic": "XDUB",
+        "session": "2026-12-04",
+        "sha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623"
+      },
+      {
+        "mic": "XAMS",
+        "session": "2026-12-04",
+        "sha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7"
+      },
+      {
+        "mic": "XBRU",
+        "session": "2026-12-04",
+        "sha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510"
+      },
+      {
+        "mic": "XPAR",
+        "session": "2026-12-04",
+        "sha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980"
+      }
+    ]
+  },
+  "outcome": {
+    "openingReferencesSealed": 140,
+    "uniqueInstrumentsRechecked": 101,
+    "bySession": {
+      "XMIL": {
+        "2026-12-03": 51,
+        "2026-12-04": 63
+      },
+      "XOSL": {
+        "2026-12-03": 9,
+        "2026-12-04": 17
+      }
+    },
+    "method": "PREVIOUS_OFFICIAL_CLOSE_REFERENCE_WITH_EQUAL_OFFICIAL_SESSION_REFERENCE",
+    "executedOpeningsInvented": 0,
+    "existingCollector": "ADJACENT_DATE_RANGE_SAME_REQUEST_COUNT",
+    "priorCompanyBlock": {
+      "commit": "12d2a1622fcbb318119edf31741496305f88cddc",
+      "githubRun": 47602778721,
+      "conclusion": "success",
+      "includedInThisDeployment": true,
+      "germanVerifiedBusinesses": 289,
+      "viennaVerifiedBusinesses": 51,
+      "viennaPrimaryDeclarations": 2,
+      "madridVerifiedBusinesses": 108
+    }
+  },
+  "remainingPriceCases": [
+    {
+      "market": "XDUB",
+      "date": "2026-12-01",
+      "isin": "IE000O0F49R3",
+      "mic": "XACD",
+      "symbol": "SENUS",
+      "name": "Senus",
+      "storageKey": "XACD:IE000O0F49R3",
+      "reason": "OPENING_EVIDENCE_REQUIRED",
+      "status": "SESSION_UNVERIFIED",
+      "sourceReason": "PROVIDER_DATA_UNAVAILABLE"
+    },
+    {
+      "market": "XPAR",
+      "date": "2026-11-23",
+      "isin": "FR0000076952",
+      "mic": "XPAR",
+      "symbol": "ARTO",
+      "name": "ARTOIS NOM.",
+      "storageKey": "XPAR:FR0000076952",
+      "reason": "OPENING_EVIDENCE_REQUIRED",
+      "status": "SESSION_UNVERIFIED",
+      "sourceReason": "PROVIDER_DATA_UNAVAILABLE"
+    },
+    {
+      "market": "XMIL",
+      "date": "2026-11-19",
+      "isin": "IT0005670960",
+      "mic": "EXGM",
+      "symbol": "MARK",
+      "status": "EXCHANGE_CLOSE_ONLY",
+      "missingOpening": true,
+      "missingClose": false,
+      "reason": "OPENING_EVIDENCE_REQUIRED"
+    },
+    {
+      "market": "XMIL",
+      "date": "2026-11-19",
+      "isin": "IT0005568461",
+      "mic": "EXGM",
+      "symbol": "VARV",
+      "status": "EXCHANGE_CLOSE_ONLY",
+      "missingOpening": true,
+      "missingClose": false,
+      "reason": "OPENING_EVIDENCE_REQUIRED"
+    },
+    {
+      "market": "XOSL",
+      "date": "2026-12-03",
+      "isin": "NO0013536151",
+      "mic": "XOSL",
+      "symbol": "KOG",
+      "reason": "SESSION_PRICE_EVIDENCE_REQUIRED",
+      "sourceReason": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+    }
+  ],
+  "independentNextStep": [
+    "Observe opening-reference metadata in the next existing daily candidate run",
+    "Obtain independently repeatable KOG 2026-12-03 price/trade-definition evidence",
+    "MARK/VARV 2026-11-19: only new opening/trade evidence or a source correction",
+    "Complete remaining European primary/security/source-rights gates"
+  ],
+  "protectedCasesNotReinvestigated": [
+    "Artois 2026-11-23",
+    "Senus 2026-12-01"
+  ]
+}

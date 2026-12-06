@@ -86,11 +86,23 @@ controles blijven inhoudelijk behouden. Duitsland 289/336 activiteiten,
 Wenen 51/51 activiteiten en twee hoofdnoteringen, Madrid 108/108 activiteiten.
 
 **Validatie/publicatie van het uitgebreide bouwblok:** de volledige lokale
-`npm test` en `npm run history:test` zijn geslaagd, inclusief bron-, referentie-,
-archief-, kalender-, privacy-, vaste-verwerkings- en statusproeven.
-GitHub-regressie en exacte liveverificatie worden na uitvoering vastgelegd.
-Laatst geverifieerde live software-SHA blijft voorlopig
-`f2d2415bd01c5a31104276dc7627ac8c86444633`.
+`npm test` en `npm run history:test` én de volledige
+[GitHub-regressie #113](https://github.com/maartendubois1975/Koersplein/actions/runs/47615465784)
+zijn geslaagd. `TEST_PUBLICATION_EVIDENCE READY` geldt voor exact
+softwarecommit `61e2c834436f119b0e1bb76ba41ce89625c7dd91`.
+Render-testdeploy `dep-dcafjgnlk1mc73a3hho0` is daadwerkelijk live gegaan op
+**6 december 2026 om 07:01:49 CET**. Onafhankelijke verificatie afgerond om
+**07:02:28 CET**: live SHA, `HISTORY_TEST_PASSED`, READY-invoerhashes,
+alle vijf dagbestanden en vijf bijbehorende archiefbestanden voor **4 december**
+kloppen, samen **899 toegelaten bedrijven**. Daarnaast zijn **alle 40 gewijzigde
+bestanden sinds de vorige geverifieerde live softwareversie** bytegetrouw
+vergeleken met de exacte nieuwe commit, inclusief het eerdere bedrijvenblok.
+De live status toont de hierboven vermelde zeven veertiendaagse vensters,
+140 verzegelde referentieopeningen en de drie kandidaatprijsgevallen.
+Het volledige CI-/deploy-/livebewijs staat in
+`research/admission/2026-12-06/rolling-history-test-verification.json`.
+De daaropvolgende checkpoint-/bewijscommit is alleen documentatie;
+de werkelijk geverifieerde live software-SHA blijft de hierboven genoemde.
 
 **Eerste onafhankelijke vervolg:** bewaar de nieuwe openingsreferenties in
 de eerstvolgende bestaande dagrun en onderzoek KOG's aanvullende prijsbewijs
