@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "scope": "TEST_ONLY_ISSUER_FOLLOWUP",
+  "softwareCommit": "b078c3b113ba862fb22685070eb62a0c63e94a41",
+  "ci": {
+    "runId": 47592842298,
+    "jobId": 145902950720,
+    "url": "https://github.com/maartendubois1975/Koersplein/actions/runs/47592842298",
+    "conclusion": "success",
+    "evidence": {
+      "schemaVersion": 1,
+      "status": "READY",
+      "scope": "TEST_PUBLICATION_ONLY",
+      "branch": "consolidation-20261116",
+      "commit": "b078c3b113ba862fb22685070eb62a0c63e94a41",
+      "verifiedAt": "2026-12-06T01:25:23.442Z",
+      "contractsSha256": "3bc45ed4748e7d467c3efce77c633c2b16df9e8e0c65513f4c69ca82412fd82b",
+      "calendarsSha256": "dfef7b3601507633e413a809d22c853b66240d5b1a4a628e00c9331ac7285b6e",
+      "eventsSha256": "df415274243838edbcbd99b293e5db92ade0bb1688215ccc7d0e3863090689c7",
+      "openingReferencesSha256": "33b3e2d3b85037a34ee12c32415cdff559a490ba78d87025ab00d647b0a52087",
+      "markets": [
+        {
+          "mic": "XLIS",
+          "session": "2026-12-04",
+          "companies": 34,
+          "counts": {
+            "NO_TRADES": 7,
+            "TRADED": 27
+          },
+          "catalogSha256": "a95a778520a8f81574ecaec5c627e7493c56ddd6e12c9537ac1a967ba5c1b8ca",
+          "snapshotSha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5",
+          "archiveSha256": "13859b235703ea4591475bde3fe4e36733e9ffe2d993e658f2b88bbf6694fcc5",
+          "tradedHistorySha256": "11a803ff1eafa5503354d78a77b4eacfda34f19b26120c95ccd86f782112977a"
+        },
+        {
+          "mic": "XDUB",
+          "session": "2026-12-04",
+          "companies": 16,
+          "counts": {
+            "TRADED": 14,
+            "NOT_LISTED": 1,
+            "NO_TRADES": 1
+          },
+          "catalogSha256": "1dec06a2ff679f33664b5483a64e779d95fa1fbcb6775c00aef58786a8357669",
+          "snapshotSha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623",
+          "archiveSha256": "ac14800a9dce471c77889b6db9c254cf0bde348499ae6e692894425170cb5623",
+          "tradedHistorySha256": "71cf0567a7e4a47dd7df5db595435b880caf99318f051f417fc3e0fc36c4abf0"
+        },
+        {
+          "mic": "XAMS",
+          "session": "2026-12-04",
+          "companies": 80,
+          "counts": {
+            "TRADED": 76,
+            "NO_TRADES": 3,
+            "NOT_LISTED": 1
+          },
+          "catalogSha256": "57f0ab26aad82ad7a40f7891208f892e46b5e227de1685c69736ffdafab457b7",
+          "snapshotSha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7",
+          "archiveSha256": "0b1dd123b6480ed858afe6481c0aa5c0455f5001e0262d77372f8c28e265bbd7",
+          "tradedHistorySha256": "ced0dd899927971807f51880a12615592ce1014d5e5d85550982e0229bbfb08f"
+        },
+        {
+          "mic": "XBRU",
+          "session": "2026-12-04",
+          "companies": 105,
+          "counts": {
+            "TRADED": 98,
+            "NO_TRADES": 7
+          },
+          "catalogSha256": "5671bbb427a8372895176f5d0bb3a6425b9e92a11b2c17d2b715230ed68e30e2",
+          "snapshotSha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510",
+          "archiveSha256": "548f8b813fcd2b3dfd941fdfcf47215cb74d3175c3da6c66ef602867841bb510",
+          "tradedHistorySha256": "4e9990e9e65dc7988be78472f15f99ed07e1e9889e38d6b74876942e0c0152da"
+        },
+        {
+          "mic": "XPAR",
+          "session": "2026-12-04",
+          "companies": 664,
+          "counts": {
+            "TRADED": 521,
+            "NO_TRADES": 143
+          },
+          "catalogSha256": "6d7af3dc616f5ca32ec8df39810740a615a935d55a1a042006eebfdf95a39267",
+          "snapshotSha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980",
+          "archiveSha256": "46be76ed487fe66a6ddb370d90580b68dae3b384f2ffa8c0ed024455ffee0980",
+          "tradedHistorySha256": "e9e048d4cbd3eb7349bc7be2fb12351a5829e5560ed93cdbd92b61181df4e6b2"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "deploy": {
+    "commit": {
+      "createdAt": "2026-12-06T01:23:28Z",
+      "id": "b078c3b113ba862fb22685070eb62a0c63e94a41",
+      "message": "Resolve 21 issuer businesses, exclude non-operating Heid and verify share-class conversions"
+    },
+    "createdAt": "2026-12-06T01:26:04.528313Z",
+    "finishedAt": "2026-12-06T01:28:26.875695Z",
+    "id": "dep-dcabjb0u01pc73cip7a0",
+    "startedAt": "2026-12-06T01:26:04.526587Z",
+    "status": "live",
+    "trigger": "api",
+    "updatedAt": "2026-12-06T01:28:26.875957Z"
+  },
+  "liveVerification": {
+    "verifiedAt": "2026-12-06T01:29:05.099Z",
+    "status": "LIVE_VERIFIED",
+    "commit": "b078c3b113ba862fb22685070eb62a0c63e94a41",
+    "markets": 5,
+    "url": "https://koersplein-test.onrender.com",
+    "buildCheck": "HISTORY_TEST_PASSED",
+    "approvedCompanies": 899,
+    "session": "2026-12-04",
+    "reviews": {
+      "XETR": {
+        "reviewedCompanies": 336,
+        "reviewedBusinessIssues": 78,
+        "reviewedPrimaryIssues": 334,
+        "reviewedListingIssues": 336,
+        "reviewedCurrencyIssues": 1,
+        "reviewedSymbolIssues": 1
+      },
+      "XWBO": {
+        "reviewedCompanies": 52,
+        "reviewedBusinessIssues": 2,
+        "reviewedPrimaryIssues": 51,
+        "reviewedListingIssues": 0,
+        "reviewedCurrencyIssues": 0,
+        "reviewedSymbolIssues": 0
+      }
+    },
+    "germanOperating": 258,
+    "viennaOperating": 50,
+    "excludedNonOperatingIssuers": 1,
+    "sourceHashes": {
+      "data/company-register-contracts.json": "3bc45ed4748e7d467c3efce77c633c2b16df9e8e0c65513f4c69ca82412fd82b",
+      "research/admission/frankfurt/candidate-companies.json": "c5817a383226a9454707750ba48fd970c636535e415b12f0e6e6717f1b26d24f",
+      "research/admission/frankfurt/issuer-business-followup-2026-12-06.json": "d1fa4623098ec182c7eb3cd2e50d95e0658e98b7dc1a0d4b55130d304c74ece7",
+      "research/admission/frankfurt/primary-followup-2026-12-06.json": "b4352f402509a651914a9e5d969e17e3240b8078ed65d6835e710150d9691a6e",
+      "research/admission/frankfurt/share-class-review-2026-12-06.json": "92ede982b732a6f91e327ab21917da55a4e05050da97d5e827d50cdaeb42ed78",
+      "research/admission/frankfurt/issuer-source-access-2026-12-06.json": "74289387704dac61637fa78f0277edf56a735c66f53747e5501d4b7339af3813",
+      "research/admission/vienna/candidate-companies.json": "05175eba5869b6e86ff875b15792e256a9d0bc5f45a23903d6d689942ac3c46f",
+      "research/admission/vienna/issuer-business-followup-2026-12-06.json": "471d551cb7fdb34e130cd8af06b8ad35b177a82c3c276ebc1e1456bdc36e2c9c",
+      "research/admission/vienna/non-operating-review-2026-12-06.json": "8eaa90e44ddafd73b469412127ecdd183c730fa83546007445da95a46d7c6399",
+      "research/admission/vienna/excluded-issuer-followup-2026-12-06.json": "aef20c771274694d9169cacc05f4e5a65746b7fd63a4940540d81069fa9a1a46",
+      "scripts/history/german-issuer-business.mjs": "ac9ccee4ea2d7219aa57dc03774445244a67cafe65649ba492c56585ab287578",
+      "scripts/history/issuer-share-class.mjs": "81fb035e401e2b43335ef28c820eea6b891e70ec76fb41307959be043e9ae5fb",
+      "scripts/history/vienna-non-operating-review.mjs": "7930368bbcab99550139b1c5eb1d7e5ca43a67ad86b1cb53d7814d5a3f45a605"
+    }
+  },
+  "localValidation": {
+    "commands": [
+      "npm test",
+      "npm run history:test"
+    ],
+    "exitCode": 0
+  },
+  "outcome": {
+    "germanBusinessAdded": 19,
+    "germanOperating": 258,
+    "germanCandidates": 336,
+    "germanPrimary": 2,
+    "viennaBusinessAdded": 2,
+    "viennaOperating": 50,
+    "viennaCandidates": 52,
+    "nonOperatingExcluded": 1,
+    "shareClassConversions": 2,
+    "newPublicFeeds": 0
+  },
+  "limitations": {
+    "germanBusinessPending": 78,
+    "germanPrimaryPending": 334,
+    "germanCurrentTradingPending": 336,
+    "viennaBusinessPending": 2,
+    "viennaPrimaryPending": 51,
+    "madridBusinessPending": 1,
+    "sourceAccessCases": 4,
+    "artoisSenus": "NOT_REOPENED_NO_NEW_TRANSACTION_EVIDENCE",
+    "productionMainCloudflareFrozenForecasts": "UNTOUCHED"
+  },
+  "nextIndependentStep": "Current issuer evidence for 78 remaining German activities and precise primary/trading status; Burgenland Holding control, Emerald Horizon operational activity and Pescanova current operating substance; PEH listing, BayWa and AGROB share selection."
+}

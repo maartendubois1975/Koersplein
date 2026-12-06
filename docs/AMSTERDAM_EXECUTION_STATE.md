@@ -87,10 +87,20 @@ ISIN in de opgehaalde effectenpagina. Deze hebben geen bevestigde activiteit
 gekregen. Geen herhaling van Artois/Senus zonder nieuw transactiebewijs.
 
 **Validatie/publicatie:** de volledige lokale `npm test` en `npm run history:test`
-zijn geslaagd, inclusief herhaal-, bron-, domein-, aandelenklasse- en
-uitsluitingsproeven. GitHub-regressie en exacte testpublicatie worden na
-uitvoering vastgelegd. Laatst geverifieerde live software-SHA:
-`0997762d31d5ff69144c61db09225bcd86d99774` (vorig bouwblok).
+zijn geslaagd, inclusief de nieuwe bron-, domein-, aandelenklasse- en
+uitsluitingsproeven. GitHub-regressie [run 47592842298](https://github.com/maartendubois1975/Koersplein/actions/runs/47592842298)
+is volledig geslaagd; `TEST_PUBLICATION_EVIDENCE READY` geldt voor exact
+softwarecommit `b078c3b113ba862fb22685070eb62a0c63e94a41`.
+Render-testdeploy `dep-dcabjb0u01pc73cip7a0` is live sinds **6 december 2026
+02:28:26 CET**. Om **02:29:05 CET** zijn de live SHA,
+`HISTORY_TEST_PASSED`, het READY-buildbewijs en alle vijf dagbestanden voor
+4 december (samen 899 ondernemingen) exact tegen die commit gecontroleerd.
+Dertien nieuwe register-/bron-/adapterbestanden zijn bovendien byte voor byte
+tegen de schone GitHub-checkout vergeleken. De live status bevestigt de
+bovenstaande Duitse en Weense aantallen, beide zonder automatische collectie
+of publicatierecht. Auditbewijs: `research/admission/issuer-followup-test-verification-2026-12-06.json`.
+Deze overdracht en het auditbewijs vormen een afzonderlijke documentatiecommit;
+de werkelijk live software-SHA blijft de hierboven genoemde geteste commit.
 
 **Eerste onafhankelijke vervolg:** actuele uitgeversbewijzen voor de 78
 open Duitse bedrijfsgevallen; exacte primaire MIC en actuele handelsstatus
