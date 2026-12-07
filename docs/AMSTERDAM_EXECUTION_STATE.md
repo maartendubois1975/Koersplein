@@ -2,6 +2,38 @@
 
 ## Actueel checkpoint — 7 december 2026
 
+### Oslo: laatste open/slot-paar in het besloten 14-dagenvenster afgerond
+
+Voor **KOG (NO0013536151, XOSL, NOK) op 3 december** is het laatste
+ontbrekende openings- en slotpaar opnieuw gecontroleerd. De ongecorrigeerde
+officiële Euronext-dagregel en een afzonderlijk gepubliceerde koersregel voor
+dezelfde Oslo-notering stemmen overeen voor open en slot. De officiële
+detailquote bevestigt identiteit en valuta. Het reeds vastgelegde probleem
+met de transactiedefinitie is niet als opgelost gemarkeerd; het supplement
+slaat geen geverifieerd volume op. De prijswaarden zijn uitsluitend
+versleuteld toegevoegd en het oorspronkelijke dagarchief blijft intact.
+De [aanvulling](../research/admission/daily/2026-12-03/XOSL-price-confirmations.json)
+bevat buiten de encryptie alleen prijsloze bron- en identiteitsmetadata.
+De regressie bewaakt datum, beurs, ongewijzigde bronbytes, koersbasis en
+afwijzing bij tegenstrijdige bronprijzen.
+
+Het actuele besluitvormingsvenster van **17 november t/m 4 december** telt
+voor Oslo nu **14/14 complete weergavesessies en 3.402/3.402 toepasselijke
+open/slot-paren**, inclusief gelabelde referenties bij afwezige handel.
+Dit is dekking in het besloten archief, geen publicatietoestemming en geen
+bevestiging van alle volumes. Milaan houdt zijn twee onbevestigde openingen.
+
+De bestaande aanvraag en aanvulling over kosteloze publicatie en archivering
+voor Oslo en Milaan zijn teruggevonden; bij controle op 7 december was er
+nog geen inhoudelijk antwoord. De [huidige Euronext-documentatie](https://connect.euronext.com/en/data/market-data-agreements)
+geeft geen automatische toestemming. De bestaande aanvraag omvat al de
+vrijstellingsvraag; geen dubbele mail, contract, betaalde bron of nieuwe
+publicatie gebruikt. Eerste vervolg: alleen na bevestigde rechten de
+bestaande testketen gebruiken; geen wijziging aan productie, koersfeed,
+scheduler, bevroren voorspellingen of de vijf bestaande registers.
+
+## Eerder checkpoint — 7 december 2026
+
 ### Laatste 15 Duitse kandidaten nagelopen
 
 Van de 15 resterende kandidaten hebben **vier** nu herhaalbaar bedrijfsbewijs:

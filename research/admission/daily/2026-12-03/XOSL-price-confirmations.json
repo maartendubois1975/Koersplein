@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_CONFIRMED_PRICES_VOLUME_UNVERIFIED",
+  "market": "XOSL",
+  "session": "2026-12-03",
+  "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+  "observedOn": "2026-12-07",
+  "publicationApproved": false,
+  "provenance": {
+    "tapeCsvSha256": "5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552",
+    "originalReviewPayloadSha256": "cda5291e63ff64d6a61e70dc2a45cc9aa873be8e3ad93364f38c43044241aa8b",
+    "method": "OFFICIAL_UNADJUSTED_OPEN_CLOSE_CORROBORATED_BY_PUBLISHED_SAME_VENUE_TABLE",
+    "sources": [
+      {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0013536151-XOSL",
+        "sourceSha256": "34a7bcd82020dff39adf09a4ed5f3070fec7032a137ac1cc055195c5ac9b9964",
+        "retrievedAt": "2026-12-07T05:42:15.830Z"
+      },
+      {
+        "sourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/NO0013536151-XOSL",
+        "sourceSha256": "93fddad95cf1f1812eb318ea30cbaa14016ab74e7206a57c84d64a13960f8d70",
+        "retrievedAt": "2026-12-07T05:42:15.772Z"
+      },
+      {
+        "sourceUrl": "https://stockanalysis.com/quote/osl/KOG/history/",
+        "sourceSha256": "a2ffe2489e73e40a1e2a74f7fa3e12172b5e212ba4337f4fc31653f7069fda4b",
+        "retrievedAt": "2026-12-07T05:42:47.577Z"
+      }
+    ],
+    "volumeVerified": false,
+    "tradeDefinitionResolved": false
+  },
+  "listings": [
+    {
+      "isin": "NO0013536151",
+      "mic": "XOSL",
+      "symbol": "KOG",
+      "sourceSha256": "34a7bcd82020dff39adf09a4ed5f3070fec7032a137ac1cc055195c5ac9b9964"
+    }
+  ],
+  "forwardArchive": {
+    "schemaVersion": 1,
+    "market": "XOSL",
+    "session": "2026-12-03",
+    "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+    "keyId": "98bda13f660a3b4d9b5b121c14d2289463b5530c36e747fe8fbd70e0d600858d",
+    "payloadSha256": "8b3a65b1da06cec70649839edcbe251d351980c79a8e23fb39146a55a4008b94",
+    "wrappedKey": "XVUj8LHP00yGhoA7yrMWRMdrB7R8vkGZCeBcZ3pl/uGfP1sGPGvN9NlP7yw+W/ESJzAjaaoW7Opfqz3X/S7fQTkbs0NLNpLVOaQ6kAn+ihrtMOvy3CslO9n1YSu8Z5Lz1Qq1xKNvm/yViClx7PMNDxDqiKnDjAfShtHtKnCcQd8BRiX87TWmCUo1/RmCnI3x19TDDQMnS4EnCq5DFLTuQkgABFCNlmZEepsVIpA9EBoYFk2vZuWwyz9h/k28zWULX1DERy+gGam1XCgtCvlJ/LLC8bqNyoArjJYBPGiRQwvhrfquJZakA2pARpeRloltYHDrxfb2U9eJbRm5Zbf+6soyoPxZTD9Xp1bFh7gYIIHORFn65NXXK3wOqyoD/iVoYrGXkxSmGjtRKFwzYCcYupYNK/VRIdPOOl/US4Oh4jyTVI0PAo3kLiEvlPbbSwEJXft/Al6MCUJ5R+riyIcKdsKk53tUdGA2l3tRedhWOo+qlpdbDBfjEblzVKjLevHn",
+    "iv": "HvoNKKG5uxz7lJLn",
+    "tag": "QSDcdgp+Nk20QcY6GtcnwQ==",
+    "ciphertext": "fy6UOHcSwEgLlUFUPunZCD95iBpmrUxbWKPydDQ6Z4lhdwYFtAed1QHRNxh3aiW9zpgcVKsXudbDG61a6lv/OaHQaQjFxKQBngVFTVNvTVH8LOrPYu2ym0qfkA/toqhZKSUEKVzJ1IHTpFvltTEqs6ovWnKEzhuI4tnoY0XneVKhg7MtB+kMx41lFuz3QIM9zr5mK9PqkKWO8mcrD1SYEzuC2zvARTDuJU39g1O7ySC0uZ/uNNxWsImFh77ACjyw4A1PqM8xdRN0ocslimh9uXsUkP5WTKUh5BJYoximccQZQpWAUannH8vjSidRrsE9bO9BYA+811k3t1qSV4iIgEBGAcB2v3Vf2YxbV4wxIJwIH+bey9oaFsMoGnGZczjwHNW0alO3aFmAySC6/zjxydPMUnxkFglstZy0zHGHPqZwIgIh/u6kVIYtUtaGGgExzMv8sUOMaToaTwpz4Ovq7Ty563ZY5vt2zDR+Oh1QvPaUydjfSdyXJ11PVdamERlmNXQ8v9JmPgTl/ToIMqzZm1Fh3Pac5rw1eHpDqpIE0gmX06mv364WeA6x/RdvAl69u57/KLwPNDiSJP/rhtC5QjDHGUN8eRY2F7Q4qlsOyK6nkSPW61gauUgN6jZnvTwobyFoJq0eECXU2z6jpbiJWb1+w51H8ED05T+VoK0IkTUyBYhT1k8G1YZ3vlRlH0pbKJ1SfmWzyfvTr37pW6TDIkME+85CAKoHPUo40bgcMu4mk7a/3SO87meRQWqgF1AKvGgf16l9SMu3vUqX/6avarqDxZb6tbanwbITNaD6zOMSn2eEybpiT5zWa+RE7hociuPGLYRJMWmCTkeYFw3MehEPxv6EPIIUnxXykmvw0Qp4GAt4KcDWzLslSSlsmESS8M86CrfuMUaqfPrEy/C5veymiyLvDwOUpcD4X1Zk8p4vQAujs/fOBQXRyFIXJic4Euriv95hFj93VPzhizTa25XtPIaOJs/U29eV1AYzHidf4szxzvtj2Yk9"
+  }
+}

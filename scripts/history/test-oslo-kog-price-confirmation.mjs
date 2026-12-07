@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {projectOsloKogPriceConfirmation as project} from './oslo-kog-price-confirmation.mjs';
+import {checkedForwardArchive} from './candidate-forward-archive.mjs';
+const catalogRaw=await fs.readFile('research/oslo/2026-11-28/candidate-companies.json');
+const read=async n=>JSON.parse(await fs.readFile('research/admission/daily/2026-12-03/'+n));
+const [base,saved]=await Promise.all([read('XOSL.json'),read('XOSL-price-confirmations.json')]);
+const date='2026-12-03',market='XOSL',isin='NO0013536151',time='2026-12-07T06:00:00Z';
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const rec=(n,raw)=>({sourceUrl:saved.provenance.sources[n].sourceUrl,sourceSha256:hash(raw),raw,retrievedAt:time});
+const tr=(a,t='td')=>'<tr>'+a.map(x=>'<'+t+'>'+x+'</'+t+'>').join('')+'</tr>';
+const history={...rec(0,tr(['Date','Open','High','Low','Close','Volume'],'th')+tr(['03/12/2026',10,16,9,13,456])),request:{adjusted:'N',startDate:date,endDate:date}};
+const quote=rec(1,'<p class="address__text">Oslo Børs '+isin+' - Stock</p><span id="header-instrument-currency">NOK</span>');
+const ref=(p=13,venue='OSL')=>'Kongsberg Gruppen ASA ('+venue+':KOG) Currency is NOK'+tr(['Date','Open','High','Low','Close'],'th')+tr(['Dec 3, 2026',10,16,9,p,999]);
+const args={base,catalogRaw,history,quote,corroboration:rec(2,ref())};
+const result=project(args);
+assert.equal(result.publicationApproved,false);
+assert.equal(result.provenance.volumeVerified,false);
+assert.equal(result.provenance.tradeDefinitionResolved,false);
+assert.deepEqual(result.listings.map(x=>[x.isin,x.mic,x.symbol]),[[isin,market,'KOG']]);
+assert.equal(saved.provenance.originalReviewPayloadSha256,base.forwardArchive.payloadSha256);
+assert.equal(saved.provenance.tapeCsvSha256,base.review.provenance.tapeCsvSha256);
+assert.equal(saved.provenance.volumeVerified,false);
+assert.equal(saved.provenance.tradeDefinitionResolved,false);
+for(const x of [saved,result]){
+ checkedForwardArchive(x.forwardArchive,market,date,hash(catalogRaw));
+ assert(!/"(?:raw|open|close|high|low|volume)"\s*:/.test(JSON.stringify(x)));
+}
+assert.throws(()=>project({...args,corroboration:rec(2,ref(15))}),/PRICE_CONFLICT/);
+assert.throws(()=>project({...args,corroboration:rec(2,ref(13,'LON'))}),/CORROBORATION_IDENTITY/);
+assert.throws(()=>project({...args,history:{...history,request:{...history.request,adjusted:'Y'}}}),/PRICE_BASIS/);
+assert.throws(()=>project({...args,history:{...history,raw:history.raw+'x'}}),/SOURCE/);
+assert.throws(()=>project({...args,base:{...base,session:'2026-12-04'}}),/CONTEXT/);
+console.log('Oslo KOG: exact date, venue, unadjusted price corroboration and sealed prices only; other venue, conflicting price and source changes rejected PASS');
