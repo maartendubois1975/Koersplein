@@ -2,6 +2,29 @@
 
 ## Actueel checkpoint — 7 december 2026
 
+### Laatste 15 Duitse kandidaten nagelopen
+
+Van de 15 resterende kandidaten hebben **vier** nu herhaalbaar bedrijfsbewijs:
+Readcrest Capital, LIBERO football finance, Deutsche Beteiligungs AG en
+Rostra. Het register staat op **325/336** bewezen bedrijfsactiviteiten.
+Het [15-stukkendossier](../research/admission/frankfurt/final-issuer-screen-2026-12-07.json)
+documenteert daarnaast **negen voorlopig niet geselecteerde kandidaten**:
+beleggings- of treasuryvehikels, maxx26 na verkoop van Binect, en Advanced
+Blockchain met Düsseldorf als expliciet genoemde hoofdmarkt. Het zijn
+onderzoeksoordelen, geen verwijdering van bronidentiteiten of prijsgegevens.
+**Leo International Precision Health en VANEA** blijven nader te onderbouwen
+met respectievelijk herhaalbare originele bronbytes en actuele groepsactiviteit.
+Geen nieuwe hoofdnotering, handel of koerspublicatie afgeleid.
+
+De vorige versie `151c549b656ab51c0d26399ee691c17acfd29099` stond op
+7 december om 05:34:44 CET live op TEST (Render `dep-dcb3dip7lnhs73demghg`,
+[regressie 47749671976](https://github.com/maartendubois1975/Koersplein/actions/runs/47749671976)).
+Exacte live SHA, READY, het onderzoeksregister en alle vijf bestanden van
+4 december zijn via HTTP gecontroleerd. De vijf bestaande markten, productie,
+prijzen en automatische taken zijn niet veranderd door dit bedrijfsblok.
+
+## Eerder checkpoint — 7 december 2026
+
 ### Duitsland: acht extra operationele bedrijven
 
 Bedrijfsbewijs voor PEH Wertpapier, Deutsche Wohnen, DWS, NAGA, UMT

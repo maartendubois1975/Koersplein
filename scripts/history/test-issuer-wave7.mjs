@@ -10,8 +10,8 @@ const expected=['DE0006201403','DE000A0HN5C6','DE000DWS1007','DE000A41YCM0','DE0
 assert.deepEqual(report.results.map(p=>p.isin),expected);
 assert.deepEqual(applyGermanIssuerBusinesses(catalog,report),catalog);
 assert.equal(catalog.shares.length,336);
-assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,321);
-assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='REVIEW_PENDING').length,15);
+assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,325);
+assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='REVIEW_PENDING').length,11);
 assert.equal(catalog.shares.filter(s=>s.primaryListingStatus==='VERIFIED_PRIMARY').length,3);
 assert.equal(catalog.shares.filter(s=>s.currentListingStatus==='VERIFIED_ACTIVE').length,0);
 assert.equal(catalog.publicationApproved,false);
@@ -23,4 +23,4 @@ for(const [i,edits] of [[0,{issuerId:'LEI:BAD'}],[0,{authorityTextSha256:'0'.rep
  assert.throws(()=>applyGermanIssuerBusinesses(catalog,bad),/GERMAN_BUSINESS_REVIEW_PROOF/);
 }
 assert.throws(()=>applyGermanIssuerBusinesses(catalog,{...report,publicationApproved:true}),/GERMAN_BUSINESS_REPORT/);
-console.log('Eight German issuers independently of listing and prices; 321 activities, 15 pending, authority/PDF tampering and publication promotion rejected PASS');
+console.log('Eight German issuers independently of listing and prices; 325 activities, 11 not verified operating, authority/PDF tampering and publication promotion rejected PASS');
