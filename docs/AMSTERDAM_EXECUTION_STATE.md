@@ -1,6 +1,33 @@
 # Koersplein ontwikkeloverdracht
 
-## Actueel checkpoint — 6 december 2026
+## Actueel checkpoint — 7 december 2026
+
+### Duitsland: acht extra operationele bedrijven
+
+Bedrijfsbewijs voor PEH Wertpapier, Deutsche Wohnen, DWS, NAGA, UMT
+(WAYDEAR in de uitgeversmelding), medondo, HWA en SEVEN PRINCIPLES is
+opgenomen in het [Frankfurt-kandidaatregister](../research/admission/frankfurt/candidate-companies.json).
+Nu zijn **321 van 336 bedrijfsactiviteiten bewezen; 15 blijven open**.
+De [bronbewijzen](../research/admission/frankfurt/issuer-business-wave7-2026-12-07.json)
+bevatten ISIN, herkomst, korte bronpassage en hash. Voor drie
+identiteitsbronnen zijn originele PDF en de afzonderlijke teksthash
+vastgepind. Bij UMT en medondo is het operationele bedrijf gekoppeld aan
+de dochter die het werk uitvoert; DWS wordt als vermogensbeheerder
+beoordeeld, niet als afzonderlijk fonds.
+
+Dit is geen handels- of publicatietoelating. Drie bestaande bewezen
+hoofdnoteringen blijven staan; er is geen nieuwe actuele handelsstatus
+vastgesteld. PEH's oudere Tradegate-beschrijving en latere Scale-overgang
+blijven gedateerde, afzonderlijke feiten. Nieuwe naam of ticker bij
+UMT/NAGA en oude of nieuwe aandelenreeksen zijn niet automatisch gekoppeld.
+Er is geen prijsbestand, voorspelling, productieservice of scheduler gewijzigd.
+
+**Vervolg:** beoordeel de resterende 15, te beginnen met de grens tussen
+operationele dochterbedrijven en passieve beleggingsholdings. Behandel
+bewijs voor hoofdnotering en actuele handel apart. Publiceer op TEST
+uitsluitend na volledige regressie en exact-commit READY.
+
+## Eerder checkpoint — 6 december 2026
 
 ### Acht bedrijfsbewijzen, herstel PDF-tekst en gedateerde beursgebeurtenissen
 

@@ -8,7 +8,7 @@ const dir = 'research/admission/frankfurt/';
 const catalog = await read(dir+'candidate-companies.json'), report = await read(dir+'issuer-business-wave3-2026-12-06.json');
 assert.equal(report.results.length,13);
 assert.deepEqual(applyGermanIssuerBusinesses(catalog,report),catalog);
-assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,313);
+assert.equal(catalog.shares.filter(s=>s.operatingCompanyStatus==='VERIFIED_OPERATING').length,321);
 assert.equal(catalog.shares.filter(s=>s.primaryListingStatus==='VERIFIED_PRIMARY').length,3);
 assert(catalog.shares.every(s=>s.currentListingStatus!=='VERIFIED_ACTIVE'));
 for(const p of report.results){assert.equal(p.primaryListingVerified,false);assert(p.excerpt.split(/\s+/).length<=25);}
@@ -32,5 +32,5 @@ const classes=await read(dir+'sartorius-equity-class-review-2026-12-06.json'),p=
 assert.equal(p.ordinaryIsin,'DE0007165607');assert.equal(p.preferredIsin,'DE0007165631');assert.equal(p.ordinarySymbol,'SRT');assert.equal(p.preferredSymbol,'SRT3');assert.equal(p.priceHistoryJoinApproved,false);assert(p.excerpts.join(' ').split(/\s+/).length<=25);
 assert(catalog.shares.some(s=>s.isin===p.ordinaryIsin));assert(!catalog.shares.some(s=>s.isin===p.preferredIsin));
 const access=await read(dir+'issuer-wave3-source-access-2026-12-06.json');assert.equal(access.results.length,67);assert(access.results.some(r=>r.status==='EMPTY_VISIBLE_BODY_NOT_EVIDENCE'));assert(!JSON.stringify(access).includes('"raw":'));
-for(const isin of ['DE0005909006','DE0007257503','DE000DWS1007','DE000UNSE026','DE000ENAG999','DE000A2N4H07','DE000A2DA588','DE000A40ZTT8'])assert.equal(catalog.shares.find(s=>s.isin===isin).operatingCompanyStatus,(await read(dir+'issuer-business-wave6-2026-12-06.json')).results.some(p=>p.isin===isin)?'VERIFIED_OPERATING':'REVIEW_PENDING');
+for(const isin of ['DE0005909006','DE0007257503','DE000DWS1007','DE000UNSE026','DE000ENAG999','DE000A2N4H07','DE000A2DA588','DE000A40ZTT8'])assert.equal(catalog.shares.find(s=>s.isin===isin).operatingCompanyStatus,[...(await read(dir+'issuer-business-wave6-2026-12-06.json')).results,...(await read(dir+'issuer-business-wave7-2026-12-07.json')).results].some(p=>p.isin===isin)?'VERIFIED_OPERATING':'REVIEW_PENDING');
 console.log('13 issuer activities, exact original PDF security references, IR subdomain binding, Sartorius ordinary/preference separation and isolated empty/redirect/error sources PASS');
