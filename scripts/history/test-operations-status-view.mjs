@@ -28,10 +28,14 @@ assert(!nodes.get('build').textContent.includes('geen leesbaar'));
 const rows = id => nodes.get(id).children[0].children.find(child => child.tagName === 'tbody').children;
 assert.equal(rows('markets').length, 5);
 assert.equal(rows('recent-sessions').length, 5);
-assert(nodes.get('recent-repairs').textContent.includes('ARTO'));
-assert(!nodes.get('recent-repairs').textContent.includes('Dagarchief ontbreekt'));
-assert(nodes.get('recent-repairs').textContent.includes('Berekende opening'));
-assert.equal(report.markets.reduce((n,m)=>n+m.recentSessions.calculatedPairs,0),2);
+const recentRepairs = nodes.get('recent-repairs').textContent;
+for (const market of report.markets) {
+  for (const row of market.recentSessions.calculatedRows) {
+    assert(recentRepairs.includes(row.date + ' · ' + row.name + ' · ' + row.symbol + ' · ' + row.label));
+  }
+}
+assert.equal(recentRepairs.includes('Dagarchief ontbreekt'), report.markets.some(market =>
+  market.recentSessions.repairs.some(row => row.reason === 'SESSION_ARCHIVE_MISSING')));
 assert.equal(rows('europe-admission').length, report.europeAdmission.length);
 assert.equal(report.europeAdmission.length, 26);assert.equal(report.europeAdmission.find(row=>row.mic==='XETR').catalogSupplementDate,'2026-11-30');assert(nodes.get('europe-admission').textContent.includes('aangevuld 2026-11-30'));
 assert.equal(report.europeAdmission.find(row => row.mic === 'XATH').reviewedCompanies, 89);
@@ -59,7 +63,14 @@ for (const preview of report.previews) {
     assert(nodes.get('previews').textContent.includes('aanvullende openings- en slotparen bevestigd'));
   }
 
-  assert.equal(preview.recentSessionError,null);assert.equal(preview.recentSessions.archivedSessions,14);assert.equal(preview.recentSessions.completeSessions,preview.mic==='XOSL'?14:13);
+  assert.equal(preview.recentSessionError, null);
+  const recent = preview.recentSessions;
+  assert.equal(recent.targetSessions, 14);
+  assert.equal(recent.days.length, recent.targetSessions);
+  assert.equal(recent.archivedSessions, recent.days.filter(day => day.archived).length);
+  assert.equal(recent.completeSessions, recent.days.filter(day => day.complete).length);
+  assert(nodes.get('previews').textContent.includes(recent.archivedSessions + '/14 beursdagen opgeslagen'));
+  assert(nodes.get('previews').textContent.includes(recent.completeSessions + '/14 dagen volledig'));
   assert(nodes.get('previews').textContent.includes(preview.recentSessions.completePairs+'/'+preview.recentSessions.applicablePairs+' openings- en slotparen'));
   assert(nodes.get('previews').textContent.includes('afzonderlijk van uitgevoerde openingen'));
   const window = preview.sourceReview.admissionWindow;
