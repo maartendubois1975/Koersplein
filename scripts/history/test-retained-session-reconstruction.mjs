@@ -12,7 +12,7 @@ const hash=x=>createHash('sha256').update(x).digest('hex');
 const reviewedCommit='c7e15b106befac2a802e72a56351c2cd526da4d3';
 try{
  if(spawnSync('git',['cat-file','-e',reviewedCommit+'^{commit}']).status!==0){
-  execFileSync('git',['fetch','--depth=1','origin',reviewedCommit],{stdio:'inherit'});
+  execFileSync('git',['fetch','--depth=1','https://github.com/maartendubois1975/Koersplein.git',reviewedCommit],{stdio:'inherit'});
  }
  const originals=new Map();
  for(const row of review.results){
