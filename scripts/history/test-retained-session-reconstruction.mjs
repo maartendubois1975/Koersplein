@@ -1,15 +1,31 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';import os from 'node:os';import {join,dirname} from 'node:path';import {createHash} from 'node:crypto';
 import {planRetainedSessions,applyRetainedSessions} from './reconstruct-retained-sessions.mjs';
+import {execFileSync,spawnSync} from 'node:child_process';
 const read=async f=>JSON.parse(await fs.readFile(f));
 const review=await read('research/admission/2026-12-05/dublin-lisbon-price-basis-confirmation.json');
 const dataDir=await fs.mkdtemp(join(os.tmpdir(),'kp-reconstructed-test-'));
 const now=new Date('2026-12-05T12:00:00Z');
 const hash=x=>createHash('sha256').update(x).digest('hex');
+// The signed-off review binds exact file bytes. Daily append jobs change the
+// live copies, so replay the review against its original Git snapshot.
+const reviewedCommit='c7e15b106befac2a802e72a56351c2cd526da4d3';
 try{
+ if(spawnSync('git',['cat-file','-e',reviewedCommit+'^{commit}']).status!==0){
+  execFileSync('git',['fetch','--depth=1','origin',reviewedCommit],{stdio:'inherit'});
+ }
  const originals=new Map();
- for(const row of review.results){const file=join(dataDir,'history',row.storageKey+'.json');const raw=await fs.readFile(row.file);await fs.mkdir(dirname(file),{recursive:true});await fs.writeFile(file,raw);originals.set(file,hash(raw));}
- for(const mic of ['XDUB','XLIS'])await fs.copyFile('data/daily-session-'+mic+'.json',join(dataDir,'daily-session-'+mic+'.json'));
+ for(const row of review.results){
+  const file=join(dataDir,'history',row.storageKey+'.json');
+  const raw=execFileSync('git',['show',reviewedCommit+':'+row.file]);
+  await fs.mkdir(dirname(file),{recursive:true});
+  await fs.writeFile(file,raw);
+  originals.set(file,hash(raw));
+ }
+ for(const mic of ['XDUB','XLIS']){
+  const file='daily-session-'+mic+'.json';
+  await fs.writeFile(join(dataDir,file),execFileSync('git',['show',reviewedCommit+':data/'+file]));
+ }
  const pointers=await Promise.all(['XDUB','XLIS'].map(m=>fs.readFile(join(dataDir,'daily-session-'+m+'.json'),'utf8')));
  const options={dataDir,now};const plan=await planRetainedSessions(review,options);
  assert.equal(plan.sessions.length,4);assert.equal(plan.sessions.reduce((n,s)=>n+s.snapshot.counts.TRADED,0),83);
