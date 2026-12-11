@@ -20,10 +20,10 @@ export async function loadCandidateListingBoundaries(root = '.') {
   if (document.schemaVersion !== 1 || document.publicationApproved !== false || document.events.length !== proof.expectedCount) throw Error('LISTING_BOUNDARY_REVIEW_INVALID');
   return document;
 }
-export async function candidateRetirement(catalog, root = '.') {
+export async function candidateRetirements(catalog, root = '.') {
   if (catalog.mic === 'XOSL') {
     const contracts = JSON.parse(await fs.readFile(root + '/data/company-register-contracts.json'));
-    const { file, sha256 } = contracts.candidateOsloDelisting;
+    return Promise.all([contracts.candidateOsloDelisting, contracts.candidateHydrogenProDelisting].map(async ({file,sha256}) => {
     const raw = await fs.readFile(root + '/' + file);
     if (hash(raw) !== sha256) throw Error('CANDIDATE_RETIREMENT_PROOF_CHANGED');
     const event = JSON.parse(raw);
@@ -31,14 +31,15 @@ export async function candidateRetirement(catalog, root = '.') {
         event.publicationApproved !== false || !validSessionDate(event.effectiveDate) ||
         !validSessionDate(event.lastTradingDate) || !validSessionDate(event.issuedDate) ||
         event.issuedDate > event.lastTradingDate || event.lastTradingDate >= event.effectiveDate ||
-        event.mic !== 'XOAS' || !/^OSL_[0-9]{8}_[0-9]+_EUR$/.test(event.noticeId) ||
-        new URL(event.sourceUrl).origin !== 'https://live.euronext.com' ||
+        !['XOAS','XOSL'].includes(event.mic) || !/^(?:OSL_[0-9]{8}_[0-9]+_EUR|[0-9]+)$/.test(event.noticeId) ||
+        !['https://live.euronext.com','https://newsweb.oslobors.no'].includes(new URL(event.sourceUrl).origin) ||
         !catalog.shares.some(row => row.isin === event.isin && row.primaryMic === event.mic && row.symbol === event.symbol)) {
       throw Error('CANDIDATE_RETIREMENT_INVALID');
     }
     return { ...event, sourceSha256: sha256 };
+    }));
   }
-  if (catalog.mic !== 'XMIL') return null;
+  if (catalog.mic !== 'XMIL') return [];
   const contracts = JSON.parse(await fs.readFile(root + '/data/company-register-contracts.json'));
   const { file, sha256 } = contracts.candidateRetirement;
   const raw = await fs.readFile(root + '/' + file);
@@ -49,7 +50,7 @@ export async function candidateRetirement(catalog, root = '.') {
       !catalog.shares.some(row => row.isin === event.isin && row.primaryMic === event.mic && row.symbol === event.symbol) ||
       !catalog.shares.some(row => row.isin === event.successorIsin && row.primaryMic === event.mic) ||
       event.isin === event.successorIsin || !/^[a-f0-9]{64}$/.test(event.sourceSha256)) throw Error('CANDIDATE_RETIREMENT_INVALID');
-  return event;
+  return [event];
 }
 export function reviewListingHistory(share, source, event, { now = new Date() } = {}) {
   const mic = share.primaryMic || share.mic;

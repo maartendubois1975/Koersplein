@@ -12,9 +12,10 @@ for(const [mic,p,total,applicable,gaps]of[['XMIL','research/milan/2026-11-26/app
   assert.equal(nhy?.reason,'VOLUME_EVIDENCE_REQUIRED');
   assert(!updated.repairs.some(row=>row.date===nhy.date&&row.isin===nhy.isin));
   assert(updated.repairs.every(row=>row.symbol!=='NORSE'));
-  assert(updated.repairs.some(row=>row.date==='2026-12-10'&&row.symbol==='HYPRO'));
+  assert.equal(updated.repairs.length,0);
   assert.equal(updated.days.find(day=>day.date==='2026-12-04').notListed,0);
   assert.equal(updated.days.find(day=>day.date==='2026-12-08').notListed,1);
+  assert.equal(updated.days.find(day=>day.date==='2026-12-09').notListed,2);
   assert.equal(updated.completePairs+updated.repairs.length,updated.applicablePairs);
  }
  const temporary=await fs.mkdtemp(join(os.tmpdir(),'kp-coverage-'));try{

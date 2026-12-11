@@ -6,7 +6,7 @@ import { validSessionDate } from '../../daily-session-view.mjs';
 import { isTradedOhlcvBar } from '../cloudflare/europe-run-policy.mjs';
 import { sessionCalendar, latestClosedSession } from './trading-calendar.mjs';
 import { candidateReviewContext } from './archive-candidate-session-reviews.mjs';
-import { candidateRetirement, loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
+import { candidateRetirements, loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
 import { sealForwardArchive, openForwardArchive } from './candidate-forward-archive.mjs';
 import { decodeEuronextBody, parseEuronextHistoryRows, parseEuronextQuoteHeader, corroboratedEuronextNoTrade } from './providers/euronext-live.mjs';
 
@@ -105,7 +105,7 @@ export async function buildHistoricalArchive(market,input,{now=new Date()}={}){
   if(end>latestClosedSession(market,now))throw Error('CANDIDATE_HISTORICAL_SESSION_FUTURE');
   const {catalog,catalogSha256}=await candidateReviewContext(market,end);
   const boundary=new Map((await loadCandidateListingBoundaries()).events.map(e=>[e.mic+':'+e.isin,e]));
-  const retirement=await candidateRetirement(catalog);
+  const retirements=await candidateRetirements(catalog);
   const sessions=dates.slice(1).map(date=>({date,rows:[]}));
   const conflicts=new Map(), offBook=new Map();
   if(market==='XMIL'){
@@ -139,13 +139,13 @@ export async function buildHistoricalArchive(market,input,{now=new Date()}={}){
     else errors[source.error]=(errors[source.error]??0)+1;
     for(const session of sessions){
       const date=session.date,previous=dates[dates.indexOf(date)-1];
-      const retired=retirement?.effectiveDate<=date&&retirement.isin===isin&&retirement.mic===mic;
+      const retired=retirements.some(event=>event.effectiveDate<=date&&event.isin===isin&&event.mic===mic);
       const beforeListing=!!event&&date<event.startDate;
       const prior=(!event||previous>=event.startDate)&&!source.conflicts?.has(previous)&&!conflicts.get(previous)?.has(key)?source.byDate?.get(previous):null;
       const row=classifyHistoricalRow({date,row:source.byDate?.get(date),prior,source,beforeListing,retired,
         conflict:source.conflicts?.has(date)||conflicts.get(date)?.has(key),
         offBookProof:source.conflicts?.has(date)?null:offBook.get(date+':'+key)});
-      session.rows.push({isin,mic,symbol:retirement?.effectiveDate<=date&&isin===retirement.successorIsin?retirement.successorSymbol:symbol,currency,...row});
+      session.rows.push({isin,mic,symbol:retirements.find(event=>event.effectiveDate<=date&&isin===event.successorIsin&&mic===event.mic)?.successorSymbol??symbol,currency,...row});
     }
   }
   if(!Object.keys(sources).length)throw Error('CANDIDATE_HISTORICAL_NO_VERIFIED_SOURCES');

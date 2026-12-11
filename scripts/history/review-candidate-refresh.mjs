@@ -6,7 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import { mergeChartHistoryBars, sameSourcePrice, tradedHistoryRows } from '../../chart.js';
 import { listingIdentity, validSessionDate } from '../../daily-session-view.mjs';
 import { validateSnapshot } from '../cloudflare/archive-approved-session.mjs';
-import { candidateRetirement } from './candidate-listing-history.mjs';
+import { candidateRetirements } from './candidate-listing-history.mjs';
 import { historyCoverage } from './history-coverage.mjs';
 import { retainedHistorySource } from './retained-history-review.mjs';
 import { latestClosedSession, sessionCalendar } from './trading-calendar.mjs';
@@ -173,7 +173,7 @@ export async function reviewCandidateRefresh({ officialDir, retainedDir, end, no
     const { catalog, catalogSha256 } = await candidateReviewContext(market, end);
     if (end > latestClosedSession(market, now)) throw Error('CANDIDATE_REFRESH_SESSION_FUTURE');
     const [priorRaw, dailyRaw] = await Promise.all(['retained-coverage.json', 'snapshot.json'].map(file => fs.readFile(join(base, name, file))));
-    const retirement = await candidateRetirement(catalog);
+    const retirements = await candidateRetirements(catalog);
     const currentStatuses = await archivedCandidateHistoryStatuses({ catalog, catalogSha256, end, now });
     const prior = JSON.parse(priorRaw);
     const snapshot = validateSnapshot(JSON.parse(dailyRaw), catalog, market);
@@ -211,7 +211,8 @@ export async function reviewCandidateRefresh({ officialDir, retainedDir, end, no
         proof.quoteObservedAt = source.quote.retrievedAt;
         step = 'REVIEW';
         const statuses = new Map([[snapshot.session, daily.get(storageKey)], ...(currentStatuses.listings.get(storageKey) ?? [])]);
-        const retired = retirement?.isin === isin && retirement.mic === mic && retirement.effectiveDate <= end;
+        const retirement = retirements.find(event => event.isin === isin && event.mic === mic && event.effectiveDate <= end);
+        const retired = Boolean(retirement);
         const eligibleRows = retired ? officialRows.filter(row => row.date < retirement.effectiveDate) : officialRows;
         const sessions = openSessions(mic, start, end).filter(date => !retired || date < retirement.effectiveDate);
         const assessment = reconcileCandidateRefresh({ identity, overlap, rows: eligibleRows, sessions,

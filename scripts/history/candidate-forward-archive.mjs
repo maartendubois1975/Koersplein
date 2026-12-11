@@ -5,7 +5,7 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validSessionDate } from '../../daily-session-view.mjs';
-import { candidateRetirement } from './candidate-listing-history.mjs';
+import { candidateRetirements } from './candidate-listing-history.mjs';
 
 const config = JSON.parse(await fs.readFile(new URL('../../data/candidate-forward-archive.json', import.meta.url)));
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -16,11 +16,12 @@ export function forwardArchiveEnabled(market, session) {
 
 export async function forwardSession(catalog, snapshot, evidence, provenance) {
   const { market, session } = snapshot;
-  const retirement = await candidateRetirement(catalog);
+  const retirements = await candidateRetirements(catalog);
   const byIsin = new Map(evidence.results.map(source => [source.isin, source]));
   const shares = new Map(catalog.shares.map(share => [share.isin, share]));
   const rows = snapshot.results.flatMap(({ isin, mic, symbol, status, bar, reasonCode, evidence: reviewEvidence }) => {
-    if (retirement?.effectiveDate <= session && mic === retirement.mic && isin === retirement.isin) return [];
+    if (retirements.some(event => event.effectiveDate <= session && mic === event.mic && isin === event.isin)) return [];
+    const successor = retirements.find(event => event.effectiveDate <= session && isin === event.successorIsin && mic === event.mic);
     const source = byIsin.get(isin);
     const reference = status === 'NO_TRADES' && source?.rows.find(row => row.date === session && row.volume === 0);
     const referencePrices = reference && candidateReferencePrices(market, session, source.rows);
@@ -32,8 +33,7 @@ export async function forwardSession(catalog, snapshot, evidence, provenance) {
         prices.open !== official?.open || prices.close !== official?.close)) throw Error('CANDIDATE_CONFIRMED_PRICE_SOURCE_MISMATCH');
 
     return [{
-      isin, mic, symbol: retirement?.effectiveDate <= session && isin === retirement.successorIsin
-        ? retirement.successorSymbol : symbol,
+      isin, mic, symbol: successor?.successorSymbol ?? symbol,
       currency: shares.get(isin).currency,
       status, open: status === 'TRADED' ? bar.open : prices ? prices.open : referencePrices ? referencePrices.openingReference : null,
       close: status === 'TRADED' ? bar.close : prices ? prices.close : reference ? reference.close : null,

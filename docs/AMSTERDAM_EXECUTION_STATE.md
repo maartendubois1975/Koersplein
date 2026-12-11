@@ -10,10 +10,14 @@ referentie van 7 december en drie latere prijsvereisten af. De bewaarde
 dagbestanden blijven intact. Bij nieuwe dagreviews valt de geschrapte
 notering vanaf de ingangsdatum buiten de prijsdekking.
 
-Lokale replay tot en met 10 december: Oslo heeft 13 van 14 dagen met
-volledige prijsdekking en 3.406 van de 3.407 toepasselijke koersparen.
-De drie resterende prijscontroles zijn HYPRO in Oslo en IDNTT en TFIN
-in Milaan, alle op 10 december. Controleer hun officiële ongecorrigeerde
+Oslo Børs heeft ook [HYPRO geschrapt](../research/admission/2026-12-10/hypro-delisting.json)
+per 9 december, na de laatste toelatingsdag op 8 december. Dezelfde
+controle geldt voor beide noteringen.
+
+Lokale replay tot en met 10 december: Oslo heeft 14 van 14 dagen met
+volledige prijsdekking en 3.405 toepasselijke koersparen.
+De resterende prijscontroles zijn IDNTT en TFIN in Milaan op
+10 december. Controleer hun officiële ongecorrigeerde
 dagwaarden tegen beursbewijs voor exact dezelfde notering en sessie.
 Openbare prijsrechten blijven open.
 

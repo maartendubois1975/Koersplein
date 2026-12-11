@@ -6,7 +6,7 @@ import {checkedHistoricalArchive} from './candidate-historical-archive.mjs';
 import {checkedForwardArchive} from './candidate-forward-archive.mjs';
 import {publicCandidateReview} from './archive-candidate-session-reviews.mjs';
 import {checkedCandidateOpeningReferences} from './candidate-opening-reference.mjs';
-import {candidateRetirement,loadCandidateListingBoundaries} from './candidate-listing-history.mjs';
+import {candidateRetirements,loadCandidateListingBoundaries} from './candidate-listing-history.mjs';
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const read=async p=>{try{return await fs.readFile(p,'utf8');}catch(e){if(e.code==='ENOENT')return null;throw e;}};
 export async function candidateRecentCoverage({catalog,catalogSha256,root='.',now=new Date(),size=14}){
@@ -17,8 +17,8 @@ export async function candidateRecentCoverage({catalog,catalogSha256,root='.',no
  if(config.scope!=='CANDIDATE_HISTORY_REVIEW_SOURCE_BINDINGS'||config.publicationApproved!==false||spec?.file!==`research/admission/historical-backfill/2026-11-13--2026-12-02/${market}.json`)throw Error('CANDIDATE_RECENT_HISTORY_SPEC');
  const historicalRaw=await fs.readFile(join(root,spec.file));if(hash(historicalRaw)!==spec.sha256)throw Error('CANDIDATE_RECENT_HISTORY_CHANGED');
  const historical=JSON.parse(historicalRaw);checkedHistoricalArchive(historical);if(historical.catalogSha256!==catalogSha256)throw Error('CANDIDATE_RECENT_CATALOG_CHANGED');
- const boundaries=await loadCandidateListingBoundaries(root),retired=await candidateRetirement(catalog,root),days=[],repairs=[],volumeReviews=[];
- const applicable=date=>catalog.shares.filter(s=>!boundaries.events.some(e=>e.isin===s.isin&&e.mic===s.primaryMic&&date<e.startDate)&&!(retired&&date>=retired.effectiveDate&&s.isin===retired.isin&&s.primaryMic===retired.mic));
+ const boundaries=await loadCandidateListingBoundaries(root),retirements=await candidateRetirements(catalog,root),days=[],repairs=[],volumeReviews=[];
+ const applicable=date=>catalog.shares.filter(s=>!boundaries.events.some(e=>e.isin===s.isin&&e.mic===s.primaryMic&&date<e.startDate)&&!retirements.some(event=>date>=event.effectiveDate&&s.isin===event.isin&&s.primaryMic===event.mic));
  for(const date of dates){
   const active=applicable(date),old=historical.coverage.find(r=>r.date===date);
   if(old){
@@ -40,7 +40,7 @@ export async function candidateRecentCoverage({catalog,catalogSha256,root='.',no
    checkedForwardArchive(p.forwardArchive,market,date,catalogSha256);
   }
   let outside=0;
-  const isRetiredListing=(isin,mic)=>retired&&date>=retired.effectiveDate&&isin===retired.isin&&mic===retired.mic;
+  const isRetiredListing=(isin,mic)=>retirements.some(event=>date>=event.effectiveDate&&isin===event.isin&&mic===event.mic);
   for(const {isin,mic,symbol} of review.noTradeListings??[]){
    const identity=mic+':'+isin;
    if(market==='XOSL'&&isRetiredListing(isin,mic)){

@@ -7,7 +7,7 @@ import { validSessionDate } from '../../daily-session-view.mjs';
 import { latestClosedSession } from './trading-calendar.mjs';
 import { collectApprovedSession } from '../cloudflare/approved-daily-session.mjs';
 import { parseEuronextHistoryRows, decodeEuronextBody, corroboratedEuronextNoTrade, parseEuronextQuoteHeader } from './providers/euronext-live.mjs';
-import { candidateRetirement, loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
+import { candidateRetirements, loadCandidateListingBoundaries } from './candidate-listing-history.mjs';
 import { reconcileTradeDetails } from '../audit/reconcile-euronext-trade-details.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -26,9 +26,9 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
       evidence.session > latestClosedSession(market, now) ||
       !Number.isFinite(Date.parse(evidence.observedAt)) || new Date(evidence.observedAt) > now ||
       evidence.results.length !== catalog.shares.length) throw Error('CANDIDATE_SESSION_CONTEXT_MISMATCH');
-  const retirement = await candidateRetirement(catalog);
-  const isRetired = listing => retirement && evidence.session >= retirement.effectiveDate &&
-    retirement.isin === listing.isin && retirement.mic === listing.mic;
+  const retirements = await candidateRetirements(catalog);
+  const isRetired = listing => retirements.some(event => evidence.session >= event.effectiveDate &&
+    event.isin === listing.isin && event.mic === listing.mic);
   const laterNoticeListings = new Set();
   for (const notice of laterTradeNotices) {
     if (!validSessionDate(notice.publicationDate) || notice.executionDate !== evidence.session || notice.publicationDate <= evidence.session ||
