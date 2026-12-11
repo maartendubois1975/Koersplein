@@ -21,6 +21,23 @@ export async function loadCandidateListingBoundaries(root = '.') {
   return document;
 }
 export async function candidateRetirement(catalog, root = '.') {
+  if (catalog.mic === 'XOSL') {
+    const contracts = JSON.parse(await fs.readFile(root + '/data/company-register-contracts.json'));
+    const { file, sha256 } = contracts.candidateOsloDelisting;
+    const raw = await fs.readFile(root + '/' + file);
+    if (hash(raw) !== sha256) throw Error('CANDIDATE_RETIREMENT_PROOF_CHANGED');
+    const event = JSON.parse(raw);
+    if (event.scope !== 'CANDIDATE_LISTING_RETIREMENT' || event.market !== catalog.mic ||
+        event.publicationApproved !== false || !validSessionDate(event.effectiveDate) ||
+        !validSessionDate(event.lastTradingDate) || !validSessionDate(event.issuedDate) ||
+        event.issuedDate > event.lastTradingDate || event.lastTradingDate >= event.effectiveDate ||
+        event.mic !== 'XOAS' || !/^OSL_[0-9]{8}_[0-9]+_EUR$/.test(event.noticeId) ||
+        new URL(event.sourceUrl).origin !== 'https://live.euronext.com' ||
+        !catalog.shares.some(row => row.isin === event.isin && row.primaryMic === event.mic && row.symbol === event.symbol)) {
+      throw Error('CANDIDATE_RETIREMENT_INVALID');
+    }
+    return { ...event, sourceSha256: sha256 };
+  }
   if (catalog.mic !== 'XMIL') return null;
   const contracts = JSON.parse(await fs.readFile(root + '/data/company-register-contracts.json'));
   const { file, sha256 } = contracts.candidateRetirement;

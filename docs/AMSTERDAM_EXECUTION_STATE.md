@@ -1,5 +1,22 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 11 december 2026
+
+Euronext Oslo Børs heeft NORSE (NO0012885252, XOAS) per 7 december
+geschrapt. De laatste toelatingsdag was 4 december. De geverifieerde
+[noteringsgebeurtenis](../research/admission/2026-12-10/norse-delisting.json)
+is vastgelegd. De recente dekking trekt bij de eerdere archieven de
+referentie van 7 december en drie latere prijsvereisten af. De bewaarde
+dagbestanden blijven intact. Bij nieuwe dagreviews valt de geschrapte
+notering vanaf de ingangsdatum buiten de prijsdekking.
+
+Lokale replay tot en met 10 december: Oslo heeft 13 van 14 dagen met
+volledige prijsdekking en 3.406 van de 3.407 toepasselijke koersparen.
+De drie resterende prijscontroles zijn HYPRO in Oslo en IDNTT en TFIN
+in Milaan, alle op 10 december. Controleer hun officiële ongecorrigeerde
+dagwaarden tegen beursbewijs voor exact dezelfde notering en sessie.
+Openbare prijsrechten blijven open.
+
 ## Actueel checkpoint — 7 december 2026
 
 ### Oslo: laatste open/slot-paar in het besloten 14-dagenvenster afgerond

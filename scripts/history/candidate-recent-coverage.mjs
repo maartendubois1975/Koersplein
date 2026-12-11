@@ -39,10 +39,20 @@ export async function candidateRecentCoverage({catalog,catalogSha256,root='.',no
    for(const r of p.listings){if(confirmed.has(r.mic+':'+r.isin)||!review.unresolved.some(s=>s.isin===r.isin&&s.mic===r.mic&&s.symbol===r.symbol)||!active.some(s=>s.isin===r.isin&&s.primaryMic===r.mic)||!/^[a-f0-9]{64}$/.test(r.sourceSha256??''))throw Error('CANDIDATE_RECENT_PRICE_IDENTITY');confirmed.add(r.mic+':'+r.isin);}
    checkedForwardArchive(p.forwardArchive,market,date,catalogSha256);
   }
-  for(const s of review.noTradeListings??[])if(!references.has(s.mic+':'+s.isin))repairs.push({date,isin:s.isin,mic:s.mic,symbol:s.symbol,reason:'OPENING_REFERENCE_REQUIRED'});
   let outside=0;
+  const isRetiredListing=(isin,mic)=>retired&&date>=retired.effectiveDate&&isin===retired.isin&&mic===retired.mic;
+  for(const {isin,mic,symbol} of review.noTradeListings??[]){
+   const identity=mic+':'+isin;
+   if(market==='XOSL'&&isRetiredListing(isin,mic)){
+    references.delete(identity);
+    outside++;
+   }else if(!references.has(identity))repairs.push({date,isin,mic,symbol,reason:'OPENING_REFERENCE_REQUIRED'});
+  }
   for(const {isin,mic,symbol,reasonCode} of review.unresolved){
-   if(reasonCode==='CANDIDATE_LISTING_RETIRED'&&retired&&date>=retired.effectiveDate&&isin===retired.isin&&mic===retired.mic){
+   const delistedArchiveRow=market==='XOSL'&&reasonCode==='CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED'&&
+     !review.tradeConflicts.some(row=>row.isin===isin&&row.mic===mic)&&
+     !review.otherSessionNotices.some(row=>row.isin===isin&&row.mic===mic);
+   if((reasonCode==='CANDIDATE_LISTING_RETIRED'||delistedArchiveRow)&&isRetiredListing(isin,mic)){
     outside++;
     continue;
    }
