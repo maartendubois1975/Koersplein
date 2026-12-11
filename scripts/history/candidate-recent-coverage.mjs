@@ -17,7 +17,7 @@ export async function candidateRecentCoverage({catalog,catalogSha256,root='.',no
  if(config.scope!=='CANDIDATE_HISTORY_REVIEW_SOURCE_BINDINGS'||config.publicationApproved!==false||spec?.file!==`research/admission/historical-backfill/2026-11-13--2026-12-02/${market}.json`)throw Error('CANDIDATE_RECENT_HISTORY_SPEC');
  const historicalRaw=await fs.readFile(join(root,spec.file));if(hash(historicalRaw)!==spec.sha256)throw Error('CANDIDATE_RECENT_HISTORY_CHANGED');
  const historical=JSON.parse(historicalRaw);checkedHistoricalArchive(historical);if(historical.catalogSha256!==catalogSha256)throw Error('CANDIDATE_RECENT_CATALOG_CHANGED');
- const boundaries=await loadCandidateListingBoundaries(root),retired=await candidateRetirement(catalog,root),days=[],repairs=[];
+ const boundaries=await loadCandidateListingBoundaries(root),retired=await candidateRetirement(catalog,root),days=[],repairs=[],volumeReviews=[];
  const applicable=date=>catalog.shares.filter(s=>!boundaries.events.some(e=>e.isin===s.isin&&e.mic===s.primaryMic&&date<e.startDate)&&!(retired&&date>=retired.effectiveDate&&s.isin===retired.isin&&s.primaryMic===retired.mic));
  for(const date of dates){
   const active=applicable(date),old=historical.coverage.find(r=>r.date===date);
@@ -40,14 +40,27 @@ export async function candidateRecentCoverage({catalog,catalogSha256,root='.',no
    checkedForwardArchive(p.forwardArchive,market,date,catalogSha256);
   }
   for(const s of review.noTradeListings??[])if(!references.has(s.mic+':'+s.isin))repairs.push({date,isin:s.isin,mic:s.mic,symbol:s.symbol,reason:'OPENING_REFERENCE_REQUIRED'});
-  let outside=0;for(const r of review.unresolved){if(r.reasonCode==='CANDIDATE_LISTING_RETIRED'&&retired&&date>=retired.effectiveDate&&r.isin===retired.isin&&r.mic===retired.mic){outside++;continue;}if(!confirmed.has(r.mic+':'+r.isin))repairs.push({date,isin:r.isin,mic:r.mic,symbol:r.symbol,reason:'SESSION_PRICE_EVIDENCE_REQUIRED',sourceReason:r.reasonCode});}
+  let outside=0;
+  for(const {isin,mic,symbol,reasonCode} of review.unresolved){
+   if(reasonCode==='CANDIDATE_LISTING_RETIRED'&&retired&&date>=retired.effectiveDate&&isin===retired.isin&&mic===retired.mic){
+    outside++;
+    continue;
+   }
+   const identity=mic+':'+isin;
+   if(reasonCode==='CANDIDATE_VOLUME_UNVERIFIED_PRICE_CONFIRMED'){
+    if(!active.some(share=>share.isin===isin&&share.primaryMic===mic))throw Error('CANDIDATE_RECENT_PRICE_IDENTITY');
+    confirmed.add(identity);
+   }
+   if(confirmed.has(identity))volumeReviews.push({date,isin,mic,symbol,reason:'VOLUME_EVIDENCE_REQUIRED'});
+   else repairs.push({date,isin,mic,symbol,reason:'SESSION_PRICE_EVIDENCE_REQUIRED',sourceReason:reasonCode});
+  }
   if(outside!==catalog.shares.length-active.length)throw Error('CANDIDATE_RECENT_LISTING_BOUNDARY');
   const completePairs=review.counts.TRADED+references.size+confirmed.size;
   if(completePairs>active.length)throw Error('CANDIDATE_RECENT_DOUBLE_COUNT');
   days.push({date,archived:true,applicable:active.length,completePairs,traded:review.counts.TRADED,referencePairs:references.size,confirmedPricePairs:confirmed.size,notListed:outside,complete:completePairs===active.length,source:'REVIEWED_FORWARD_ARCHIVE'});
  }
  const result={scope:'CANDIDATE_PRICE_DISPLAY_COVERAGE_ONLY',publicationApproved:false,targetSessions:size,assessedSessions:dates.length,from:dates[0],through,
-  archivedSessions:days.filter(d=>d.archived).length,completeSessions:days.filter(d=>d.complete).length,completePairs:days.reduce((n,d)=>n+d.completePairs,0),referencePairs:days.reduce((n,d)=>n+d.referencePairs,0),confirmedPricePairs:days.reduce((n,d)=>n+d.confirmedPricePairs,0),applicablePairs:days.reduce((n,d)=>n+d.applicable,0),days,repairs};
+  archivedSessions:days.filter(d=>d.archived).length,completeSessions:days.filter(d=>d.complete).length,completePairs:days.reduce((n,d)=>n+d.completePairs,0),referencePairs:days.reduce((n,d)=>n+d.referencePairs,0),confirmedPricePairs:days.reduce((n,d)=>n+d.confirmedPricePairs,0),applicablePairs:days.reduce((n,d)=>n+d.applicable,0),days,repairs,volumeReviews};
  if(result.completePairs+repairs.length!==result.applicablePairs||new Set(repairs.map(r=>r.date+'|'+r.mic+'|'+r.isin)).size!==repairs.length)throw Error('CANDIDATE_RECENT_COVERAGE_TOTALS');
  return result;
 }

@@ -6,6 +6,14 @@ for(const [mic,p,total,applicable,gaps]of[['XMIL','research/milan/2026-11-26/app
  assert.equal(r.targetSessions,14);assert.equal(r.archivedSessions,14);assert.equal(r.completeSessions,mic==='XOSL'?14:13);assert.equal(r.from,'2026-11-17');assert.equal(r.through,'2026-12-04');assert.equal(r.completePairs,total);assert.equal(r.applicablePairs,applicable);assert.equal(r.repairs.length,gaps);assert.equal(r.publicationApproved,false);
  assert.equal(r.completePairs+r.repairs.length,r.applicablePairs);assert(!/"(?:open|close|openingReference|closingReference|raw|ciphertext)"\s*:/.test(JSON.stringify(r)));
  if(mic==='XMIL'){assert(r.repairs.every(row=>row.date==='2026-11-19'));assert.equal(r.days.at(-1).notListed,1);}else assert.equal(r.days.find(d=>d.date==='2026-12-03').confirmedPricePairs,1);
+ if(mic==='XOSL'){
+  const updated=await candidateRecentCoverage({catalog,catalogSha256,now:new Date('2026-12-11T08:00:00Z')});
+  const nhy=updated.volumeReviews.find(row=>row.date==='2026-12-10'&&row.symbol==='NHY');
+  assert.equal(nhy?.reason,'VOLUME_EVIDENCE_REQUIRED');
+  assert(!updated.repairs.some(row=>row.date===nhy.date&&row.isin===nhy.isin));
+  assert(updated.repairs.some(row=>row.date==='2026-12-10'&&row.symbol==='NORSE'));
+  assert.equal(updated.completePairs+updated.repairs.length,updated.applicablePairs);
+ }
  const temporary=await fs.mkdtemp(join(os.tmpdir(),'kp-coverage-'));try{
   await fs.mkdir(join(temporary,'data'));await fs.copyFile('data/candidate-history-review-sources.json',join(temporary,'data/candidate-history-review-sources.json'));
   const file='research/admission/historical-backfill/2026-11-13--2026-12-02/'+mic+'.json';await fs.mkdir(join(temporary,'research/admission/historical-backfill/2026-11-13--2026-12-02'),{recursive:true});await fs.writeFile(join(temporary,file),(await fs.readFile(file,'utf8'))+' ');
