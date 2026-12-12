@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { buildListingWorldContext } from './listing-world-context.mjs';
+
+const before = await buildListingWorldContext({ asOf: '2026-12-09T18:59:59Z' });
+const atRate = await buildListingWorldContext({ asOf: '2026-12-09T19:00:00Z' });
+const atCpi = await buildListingWorldContext({ asOf: '2026-12-10T13:30:00Z' });
+assert.deepEqual(before.events, []);
+assert.deepEqual(atRate.events.map(event => event.id), ['fed-fomc-2026-12-09']);
+assert.deepEqual(atCpi.events.map(event => event.id), ['fed-fomc-2026-12-09', 'bls-cpi-2026-11-first-release']);
+assert.equal(atCpi.listings.length, 5);
+const heder = atCpi.listings.find(listing => listing.symbol === 'HEDER');
+assert.equal(heder.startDate, '2026-11-26');
+assert.equal(heder.firstYearEndExclusive, '2027-11-26');
+assert.equal(heder.eventIds.length, 2);
+assert(heder.verifiedPriceDates.includes(heder.startDate));
+assert(!atCpi.listings.some(listing => listing.symbol === 'CDLR'));
+assert.equal(atCpi.publicationApproved, false);
+assert.equal(atCpi.inference, 'CONTEXT_ONLY');
+await assert.rejects(() => buildListingWorldContext({ asOf: '2026-02-30T00:00:00Z' }), /exact UTC timestamp/);
+console.log('First listing year, verified dates and exact macro release cutoffs PASS');
