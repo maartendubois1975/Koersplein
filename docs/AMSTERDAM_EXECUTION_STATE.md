@@ -1,5 +1,44 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, ESMA FIRDS en noteringshistorie
+
+De [ESMA-controle](../research/admission/2026-12-12/firds-listings.json)
+verbindt 103 ISIN/MIC-combinaties met LEI, aandelenklasse ESVUFR en de
+indicator voor een aanvraag of instemming van de uitgevende instelling.
+Alle 89 Atheense lijnen sluiten aan. RCA MIC is een toezichtsgegeven.
+Hoofdnotering en eerste uitvoering blijven onbewezen. Bij CDLR, CTUS,
+CAPT en VLCC staat de nominale valuta USD los van de handelsvaluta NOK.
+
+De [historiecontrole](../research/admission/2026-12-12/listing-continuity.json)
+onderscheidt 70 overeenkomende Atheense datums, twee segmentovergangen
+(PERF en REALCONS) en 17 te onderzoeken voorgangers. ALPHA en ELHA
+halen bij aanvang van het eerdere onderzoek de tien jaar alleen op
+ondernemingsniveau. Houd deze twee apart bij lange vergelijkingen.
+De acht jonge noteringen behouden 52 retrospectieve koppelingen aan
+wereldsignalen. Dertien vastgelegde startdatums in drie landen kloppen.
+Vier beëindigingen liggen vóór de effectieve uitstroom, inclusief TFIN
+waar de schorsingsdagen geen transactiedagen zijn. Geen modelinvoer.
+
+Herhaal met `node scripts/research/test-firds-listings.mjs` (geslaagd).
+Voor bronherhaling leest `node scripts/research/firds-listings.mjs MAP`
+per ISIN een oorspronkelijk ESMA JSON-bestand met ophaaltijd als mtime.
+URL, tijd en SHA-256 staan per regel in het rapport. Het register wijzigt.
+Bronbestanden blijven buiten Git. Controleer vóór verkoop de toepasselijkheid
+van de [ESMA-voorwaarden](https://www.esma.europa.eu/about-esma/governance-structure/legal-notice-data-protection)
+op FIRDS en rechten van derden. Origineel materiaal is gratis bij ESMA.
+
+This document has been drafted using material downloaded from ESMA’s website.
+ESMA does not endorse this publication and in no way is liable for copyright
+or other intellectual property rights infringements nor for any damages
+caused to third parties through this publication.
+
+Zoek vervolgens het voorganger-ISIN en de omwisselingsvoorwaarden voor
+TPEIR rond 22 december 2025. Controleer expliciete hoofdnoteringsdocumenten
+per klasse. De zeven transactiebestanden ontbraken in de werkruimte en
+de 100 recentste GitHub-artefacten bevatten geen herkenbare tape-archieven.
+Dagrun 48850898599 en regressie 49013643434 geslaagd. TEST d23c1abf
+HISTORY_TEST_PASSED t/m 11 december op vijf markten. Geen uitrol.
+
 ## Actueel checkpoint — 12 december 2026, vertraagde transacties
 
 De [herhaling van 11 december](../research/admission/2026-12-12/delayed-tape-replay.json)
