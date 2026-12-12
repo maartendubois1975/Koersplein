@@ -1,0 +1,905 @@
+{
+  "asOf": "2026-12-12T15:53:00Z",
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "releases": [
+    {
+      "id": "bls-payrolls-2026-09-first-release",
+      "available_at": "2026-10-02T12:30:00Z",
+      "sourceSha256": "ad54da46c9379120e7e3f7fb3d1b0e11a344b4be95f57b656242de13c475f47d"
+    },
+    {
+      "id": "bls-cpi-2026-09-first-release",
+      "available_at": "2026-10-14T12:30:00Z",
+      "sourceSha256": "59b3b9a859f0788d4e1e43c2c3bf225aa5b686346f9123ec9ea697e1a460f034"
+    },
+    {
+      "id": "bls-ppi-2026-09-first-release",
+      "available_at": "2026-10-15T12:30:00Z",
+      "sourceSha256": "9d4b38cde8a069e3c4451ca122cea5df1b892183bc980bd4ff1967accd74d357"
+    },
+    {
+      "id": "bls-payrolls-2026-10-first-release",
+      "available_at": "2026-11-06T13:30:00Z",
+      "sourceSha256": "ca6ae3e9d590183c56ab6040076f0f12c6cd712f8c5416f47c4cbd96df292346"
+    },
+    {
+      "id": "bls-cpi-2026-10-first-release",
+      "available_at": "2026-11-10T13:30:00Z",
+      "sourceSha256": "f7eb0a8d92b7eb1cb094d8d9fabf863b4f5d566129d3a786264a92411edefdda"
+    },
+    {
+      "id": "bls-ppi-2026-10-first-release",
+      "available_at": "2026-11-13T13:30:00Z",
+      "sourceSha256": "e9dd0bfd2f2bae7cb24bfef96f0052fa8027e785e3458ee1a23543ce8a081633"
+    },
+    {
+      "id": "bls-payrolls-2026-11-first-release",
+      "available_at": "2026-12-04T13:30:00Z",
+      "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089"
+    },
+    {
+      "id": "fed-fomc-2026-12-09",
+      "available_at": "2026-12-09T19:00:00Z",
+      "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e"
+    },
+    {
+      "id": "bls-cpi-2026-11-first-release",
+      "available_at": "2026-12-10T13:30:00Z",
+      "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73"
+    }
+  ],
+  "listings": [
+    {
+      "symbol": "HEDER",
+      "mic": "XOSL",
+      "isin": "NO0013774166",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ]
+    },
+    {
+      "symbol": "CTUS",
+      "mic": "MERK",
+      "isin": "KYG203121077",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ]
+    },
+    {
+      "symbol": "OUTLT",
+      "mic": "XOSL",
+      "isin": "NO0013757500",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ]
+    },
+    {
+      "symbol": "VLCC",
+      "mic": "MERK",
+      "isin": "SGXZ33616145",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "EVIDENCE_REQUIRED"
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "EVIDENCE_REQUIRED"
+          },
+          "overlapping": [],
+          "bothObserved": false
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "EVIDENCE_REQUIRED"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": false
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "EVIDENCE_REQUIRED"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "PAIR_ONLY"
+          },
+          "overlapping": [],
+          "bothObserved": false
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "NO_TRADE"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "NO_TRADE"
+          },
+          "overlapping": [],
+          "bothObserved": false
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "NO_TRADE"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "NO_TRADE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothObserved": false
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "NO_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": false
+        }
+      ]
+    },
+    {
+      "symbol": "ADPS",
+      "mic": "XATH",
+      "isin": "GRS570003004",
+      "secondary": true,
+      "rows": [
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ]
+    },
+    {
+      "symbol": "METK",
+      "mic": "XATH",
+      "isin": "GRS583003009",
+      "secondary": true,
+      "rows": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ]
+    },
+    {
+      "symbol": "VRLS",
+      "mic": "ENAX",
+      "isin": "GRS575003009",
+      "secondary": true,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": false
+        }
+      ]
+    }
+  ],
+  "evidenceQueue": [
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "date": "2026-11-09",
+      "status": "EVIDENCE_REQUIRED",
+      "diagnostic": "ZERO_VOLUME_REQUIRES_DATED_PROOF",
+      "eventIds": [
+        "bls-payrolls-2026-10-first-release",
+        "bls-cpi-2026-10-first-release"
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "date": "2026-11-05",
+      "status": "EVIDENCE_REQUIRED",
+      "diagnostic": "ZERO_VOLUME_REQUIRES_DATED_PROOF",
+      "eventIds": [
+        "bls-payrolls-2026-10-first-release"
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "date": "2026-11-12",
+      "status": "EVIDENCE_REQUIRED",
+      "diagnostic": "ZERO_VOLUME_REQUIRES_DATED_PROOF",
+      "eventIds": [
+        "bls-ppi-2026-10-first-release"
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "date": "2026-11-16",
+      "status": "PAIR_ONLY",
+      "diagnostic": null,
+      "eventIds": [
+        "bls-ppi-2026-10-first-release"
+      ]
+    },
+    {
+      "symbol": "VRLS",
+      "mic": "ENAX",
+      "isin": "GRS575003009",
+      "date": "2026-12-11",
+      "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+      "diagnostic": null,
+      "eventIds": [
+        "bls-cpi-2026-11-first-release"
+      ]
+    }
+  ]
+}

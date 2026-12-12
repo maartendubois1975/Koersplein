@@ -1,5 +1,35 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, eerste beursjaar in drie landen
+
+Het [aanvullende BLS-archief](../data/research/world-events-autumn-2026.json)
+bewaart de originele publicaties van 2 en 15 oktober en 6 en 10 november
+via URL, SHA-256, publicatiecode en UTC-tijd. CPI en PPI hier zijn
+seizoengecorrigeerde maandmutaties. Het bestaande vijfdelige onderzoek
+blijft reproduceerbaar. De nieuwe analyse leest beide bestanden samen.
+De Amerikaanse banengroei over september was eerst 29.000, vanaf 6 november
+60.000 en vanaf 4 december 3.000. De test bewaakt beide revisiegrenzen.
+
+De [vergelijking](../research/admission/2026-12-12/first-year-windows.json)
+telt 52 vensters met een sessie strikt voor en na de lokale publicatiedag.
+Oslo heeft 23/23 met aan beide kanten een koersstaaf of handelsbewijs,
+Milaan 3/9 en Athene 19/20 met consistente secundaire indicaties. Slechts
+22 van de 45 hebben geen ander geregistreerd bericht tussen beide grenzen
+inclusief de grensdagen. De signalenlijst is onvolledig. Geen causale
+conclusies, modelinvoer of publicatierecht. De selectie is achteraf gedaan.
+Controleer hergebruik en overdracht van beursgegevens afzonderlijk van
+de Amerikaanse overheidsstatistieken.
+
+Hercontrole Milaan vond opnieuw IDNTT zonder opening en veertien OMG-dagen
+met nulvolume. Prioriteer gedateerd handelsbewijs voor OMG op 9 november
+(twee vensters), daarna 5, 12 en 16 november. Op 16 november is alleen
+een archiefpaar bekend. Controleer daarnaast VRLS op 11 december bij een
+toegestane officiële bron. Bevestigde dagen zonder handel blijven apart.
+
+Herhaal met `node scripts/research/test-first-year-windows.mjs` (geslaagd).
+Dagrun 48850898599 en regressie 48993588055 geslaagd. TEST d23c1abf live
+met HISTORY_TEST_PASSED en vijf dagwijzers t/m 11 december. Geen uitrol.
+
 ## Actueel checkpoint — 12 december 2026, twaalf sectoren in Athene
 
 De [vaste referentiegroep](../research/admission/athens/market-context-2026-12-11.json)
