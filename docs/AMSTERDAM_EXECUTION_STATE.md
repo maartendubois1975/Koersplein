@@ -1,5 +1,47 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, Trevi en eerste beursjaar
+
+Onderzoek via `node scripts/research/first-year-archive.mjs 2026-12-12T09:08:00Z`.
+De terugblik verwerkt [Trevi](../research/admission/2026-12-12/trevi-exit.json)
+afzonderlijk. Euronext koppelt MIL_20261126_40543_MTA via detail 2688359 aan
+TFIN, IT0005709909, MTAA. De ingangsdatum 7 december is het begin van
+de schorsing. Webuild bevestigt de schorsing op 7 en 8 december en de
+schrapping per 9 december na de uitkoop. Laatste handel op 4 december.
+De controle bewaart de drie oude referenties van 7–9 december in het archief
+en sluit ze samen met de twee open aanvragen van 10–11 december uit van
+de toepasselijke populatie. Geen vervangende koers of gekoppelde opvolger.
+
+De 14-sessieterugblik t/m 11 december geeft Milaan 5.025/5.026 paren
+(13 complete dagen), Oslo 3.405/3.405 (14 complete dagen). De oude ruwe
+telling voor Milaan blijft 5.028/5.031. Alleen de onderzoeksweergave is
+aangepast. Dagverwerking, operationeel rapport en registers blijven ongewijzigd.
+
+Euronext is weer bereikbaar. [Ongecorrigeerde controle](../research/admission/2026-12-12/milan-gap-status.json)
+via `node --use-env-proxy scripts/research/milan-gap-review.mjs` toont op
+10 december voor IDNTT volume zonder opening, hoogste, laagste of laatste
+transactieprijs. Controleer eerst de transactieclassificaties en eventuele
+correcties tegen de oorspronkelijke tape. Gebruik geen VWAP als opening.
+Voor de veertien resterende OMG-dagen toont de bron nulvolume met alleen
+een slotreferentie. Zoek gedateerde transactiebewijzen per dag. Een latere
+laatste handelsdatum bevestigt geen historische dag zonder handel.
+
+De [BLS-publicatie](https://www.bls.gov/news.release/archives/empsit_12042026.htm)
+van 4 december om 13.30 UTC legt de eerste novemberbanenraming en de toen
+bekende september- en oktoberrevisies vast. De vijf jonge noteringen hebben
+7 december als eerste volledige vervolgsessie. Onderzoekshypothese voor
+Heder Bank (NO0013774166) is dat veranderende renteverwachtingen via
+financieringskosten de rentemarge beïnvloeden. Vergelijk later met DNB
+Bank (NO0010161896, XOSL) en de brede Oslo-markt. Controleer eerst de
+lokale rentecurve, publicatiemomenten en rechten op referentiereeksen.
+Geen aangetoonde blootstelling of modelinvoer. Herpublicatie, commerciële
+opslag en overdracht van brongegevens blijven afzonderlijk te toetsen.
+
+Gerichte tests voor eerste beursjaar, schorsing, conflicten, volumestatus,
+publicatiegrens en revisies slagen. De laatste dagrun 48850898599 slaagde.
+TEST d23c1abf meldde HISTORY_TEST_PASSED en vijf markten t/m 11 december.
+Geen uitrol. Bij ontbrekende tape verder met de hoofdnoteringstoets Athene.
+
 ## Actueel checkpoint — 12 december 2026, uitgevers Athene
 
 De [controle van de uitgevers](../research/admission/athens/gleif-decisions-2026-12-12.json)

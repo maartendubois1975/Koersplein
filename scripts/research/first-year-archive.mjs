@@ -1,3 +1,4 @@
+import { reviewTreviExit } from './milan-exit.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -53,7 +54,14 @@ async function marketReview(market, now) {
   }
   const recent = review.days.slice(-14);
   const sum = key => recent.reduce((n, d) => n + d[key], 0);
-  const pending = review.repairs.filter(row => row.date >= recent[0].date);
+  const original = review.repairs.filter(row => row.date >= recent[0].date);
+  const exit = market === 'XMIL' ? reviewTreviExit(catalog, recent, daily, original, review.volumeReviews) : null;
+  const excluded = exit?.excluded ?? [];
+  const pending = original.filter(row => !(row.isin === exit?.isin && row.mic === exit.mic &&
+    excluded.some(d => d.date === row.date)));
+  const applicablePairs = sum('applicable') - excluded.length;
+  const completePairs = sum('completePairs') - excluded.filter(d => d.archivedReference).length;
+  if (completePairs + pending.length !== applicablePairs) throw Error('EXIT_PAIR_TOTALS');
   const requests = pending.filter(row => row.sourceReason === 'CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED').map(row => {
     const { date, mic, isin, symbol } = row;
     const base = daily.get(date);
@@ -65,8 +73,9 @@ async function marketReview(market, now) {
       post: { adjusted: 'N', startdate: date, enddate: date, nbSession: '100000' } };
   });
   const summary = { market, catalogSha256, from: recent[0].date, through: review.through,
-    completeSessions: recent.filter(d => d.complete).length, completePairs: sum('completePairs'),
-    applicablePairs: sum('applicable'), pending, requests,
+    completeSessions: recent.filter(d => d.archived && !pending.some(r => r.date === d.date)).length,
+    completePairs, applicablePairs, pending, requests,
+    ...(exit && { exit, originalTotals: { applicablePairs: sum('applicable'), completePairs: sum('completePairs') } }),
     volumeReviews: review.volumeReviews.filter(row => row.date >= recent[0].date) };
   return { summary, catalog, review, daily, retired: await candidateRetirements(catalog) };
 }

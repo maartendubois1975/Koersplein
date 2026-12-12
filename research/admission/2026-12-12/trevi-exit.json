@@ -1,0 +1,40 @@
+{
+  "scope": "RESEARCH_LISTING_EXIT",
+  "publicationApproved": false,
+  "market": "XMIL",
+  "mic": "MTAA",
+  "isin": "IT0005709909",
+  "symbol": "TFIN",
+  "noticeId": "MIL_20261126_40543_MTA",
+  "issuedDate": "2026-11-26",
+  "lastTradingDate": "2026-12-04",
+  "suspended": [
+    "2026-12-07",
+    "2026-12-08"
+  ],
+  "effectiveDate": "2026-12-09",
+  "cause": "SQUEEZE_OUT",
+  "acquirer": "Webuild",
+  "sources": [
+    {
+      "url": "https://live.euronext.com/en/ajax/getNoticePublicData/IT0005709909-MTAA?alias=1&pageNum=1&pageSize=25",
+      "sha256": "4deefe0ec960a4b3e384302b451bfb9d42ee1e7da683b6cf0372ee7f64112ed5",
+      "observedAt": "2026-12-12T09:05:11Z"
+    },
+    {
+      "url": "https://live.euronext.com/ajax/getNoticePublicDetail/2688359",
+      "sha256": "7d505ba354536a32466f5eb383f763a2c9c0d731ffe31d7eae9955d470f638c5",
+      "observedAt": "2026-12-12T09:05:49Z"
+    },
+    {
+      "url": "https://www.webuildgroup.com/en/media/press-releases/mandatory-tender-offer-all-ordinary-shares-trevi-finanziaria-industriale/",
+      "sha256": "62130c00e8bc4cddb476bce30114d4e8c09cfd9547d4777f89f255a805cdff2b",
+      "observedAt": "2026-12-12T09:05:57Z"
+    },
+    {
+      "url": "https://www.webuildgroup.com/en/media/press-releases/webuild-completes-squeeze-out-acquires-100-of-trevi/",
+      "sha256": "10b6fd30c5fd8098010046f5cf2e4e7735c6f0c7a45e73b07630d0e33b1b3492",
+      "observedAt": "2026-12-12T09:05:47Z"
+    }
+  ]
+}
