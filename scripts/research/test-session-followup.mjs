@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { build, tapeLink, trace } from './session-followup.mjs';
+
+const report = await build();
+assert.deepEqual(report, JSON.parse(await readFile('research/admission/2026-12-12/session-followup.json')));
+assert.equal(report.unresolved.length, 14);
+assert.equal(report.unresolved.filter(r => r.observation === 'POSITIVE_IN_RANGE').length, 13);
+const rows = report.listings.flatMap(l => l.followup);
+assert.equal(rows.length, 32);
+assert.equal(rows.filter(r => r.complete).length, 22);
+assert.equal(rows.filter(r => r.threeObserved).length, 17);
+assert(rows.every(r => !r.threeObserved || r.complete && !r.confirmedNoTrade.length && !r.pending.length));
+const orange = report.listings.find(r => r.symbol === 'OMG');
+assert.equal(orange.pending.length, 23);
+assert.equal(orange.pending.filter(r => r.affectedReleases.length).length, 7);
+assert(orange.pending.every(r => r.observation === 'ZERO_REQUIRES_DATED_PROOF'));
+const daily = JSON.parse(await readFile('research/admission/daily/2026-12-04/XOSL.json'));
+const yar = report.unresolved.find(r => r.symbol === 'YAR');
+assert.throws(() => tapeLink(yar, '2026-12-03', daily), /TAPE_LINK/);
+assert.throws(() => tapeLink({ ...yar, mic: 'MERK' }, yar.date, daily), /TAPE_LINK/);
+daily.review.unresolved.push(yar);
+assert.throws(() => tapeLink(yar, yar.date, daily), /TAPE_LINK/);
+const listing = { symbol: 'OMG', mic: 'EXGM', isin: orange.isin, sessions: [{date:'2026-11-09', status:'NO_TRADE'}] };
+const record = { ...listing, sessions: [{date:'2026-11-09', archiveStatus:'NO_TRADE', observation:'POSITIVE_IN_RANGE'}] };
+assert.throws(() => trace(listing, record, []), /SOURCE_CONFLICT/);
+assert.throws(() => trace(listing, { ...record, isin: yar.isin }, []), /SESSION_IDENTITY/);
+console.log('Session follow-up PASS (14 tape links, 32 three-session windows)');

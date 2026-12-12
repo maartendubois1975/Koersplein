@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, handelsbewijs Milaan en Oslo
+
+De [hercontrole van 204 sessies](../research/admission/2026-12-12/euronext-session-review.json)
+gebruikt zestien ISIN/MIC-combinaties, quote-identiteit, valuta en de
+ongecorrigeerde Euronext-tabel. Oslo heeft voor HEDER, CTUS, OUTLT en
+VLCC op alle 137 dagen positief volume met consistente dagprijzen. Twaalf
+daarvan hadden alleen een archiefpaar. Voor Orange Media zijn twintig
+dagen positief en 33 zonder volume. Daarvan waren tien dagen al als
+geen handel bevestigd. De veertien eerdere gaten en negen archiefparen
+blijven onbevestigd, inclusief 9 en 16 november. Geen prijzen aangevuld.
+
+Het [vervolgonderzoek](../research/admission/2026-12-12/session-followup.json)
+koppelt twee Milanese en elf Noorse volumevragen aan de controlesom van
+het transactiebestand. Positief tabelvolume bewijst geen overeenstemming
+met de transacties. IDNTT heeft op 10 december nog steeds geen opening.
+Van 32 perioden na negen wereldsignalen waren er 22 verstreken en hadden
+17 alle drie dagen handelsbewijs in de oorspronkelijke beoordeling.
+Zeven open dagen van OMG vallen binnen deze perioden. Overlappende
+perioden zijn geen onafhankelijke waarnemingen.
+
+Gerichte tests test-euronext-session-review.mjs en test-session-followup.mjs
+geslaagd. Dezelfde bronbestanden gaven een bytegelijk rapport. Herhaal met
+`node --use-env-proxy scripts/research/euronext-session-review.mjs /tmp/koersplein-review-NIEUW --collect`
+in een nieuwe map. Laat --collect weg voor lokale herhaling. Alleen
+metadata in Git. Controleer Euronext-rechten voor commerciële opslag,
+herpublicatie en overdracht vóór gebruik. Geen modelinvoer of uitrol.
+
+Hervat bij gedateerde handelsstatus voor OMG op 9 november en controleer
+voor KID op 4, 7 en 10 december welke transactiecategorieën het verschil
+verklaren. Vraag geen externe toestemming zonder opdracht. VRLS op
+11 december wacht op toegestaan ENAX-bewijs. Dagrun 48850898599 en
+regressie 48994643126 geslaagd. TEST d23c1abf HISTORY_TEST_PASSED
+met vijf dagwijzers t/m 11 december. Dagverwerking ongewijzigd.
+
 ## Actueel checkpoint — 12 december 2026, eerste beursjaar in drie landen
 
 Het [aanvullende BLS-archief](../data/research/world-events-autumn-2026.json)
