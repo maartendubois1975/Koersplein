@@ -107,7 +107,7 @@ export function reviewListingHistory(share, source, event, { now = new Date() } 
   };
 }
 
-export async function buildCandidateListingHistory({ root = '.', now = new Date() } = {}) {
+export async function buildCandidateListingHistory({ root = '.', now = new Date(), includeSourceTiming = false } = {}) {
   const base = root + '/' + candidateListingHistoryDir;
   const boundaries = await loadCandidateListingBoundaries(root);
   const catalogs = await Promise.all(['research/milan/2026-11-26/approved-companies.json',
@@ -122,7 +122,8 @@ export async function buildCandidateListingHistory({ root = '.', now = new Date(
     const primary = gunzipSync(await fs.readFile(base + '/' + event.sourceFile));
     if (hash(primary) !== event.sourceSha256) throw Error('LISTING_BOUNDARY_SOURCE_CHANGED');
     const source = JSON.parse(gunzipSync(await fs.readFile(base + '/' + event.isin + '-' + event.mic + '.json.gz')));
-    results.push(reviewListingHistory(share, source, event, { now }));
+    const reviewed = reviewListingHistory(share, source, event, { now });
+    results.push(includeSourceTiming ? { ...reviewed, observedAt: source.observedAt } : reviewed);
   }
   return { schemaVersion: 1, scope: 'CANDIDATE_LISTING_HISTORY_REVIEW', publicationApproved: false,
     companies: results.length, completeDays: results.reduce((n, r) => n + r.bars.length, 0),
