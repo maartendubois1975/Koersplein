@@ -1,5 +1,22 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — eerste beursjaar en wereldcontext
+
+De onderzoeksproef koppelt vijf geverifieerde nieuwe noteringen uit Milaan
+en Oslo aan gebeurtenissen op basis van hun oorspronkelijke publicatietijd.
+De uitvoer bevat 116 gecontroleerde koersdagen en twee officiële
+Amerikaanse publicaties. Gebruik
+`node scripts/research/listing-world-context.mjs 2026-12-12T06:00:00Z`
+om de proef te reproduceren. De uitvoer bevat bronnamen, bronlinks, datums
+en gebeurtenis-ID's. De koerswaarden blijven in het bestaande archief.
+
+De gerichte tests bewaken de grens vóór en op het publicatietijdstip.
+De proef levert context voor onderzoek. De gevoeligheid per onderneming
+en vergelijking met grote sectorgenoten zijn nog niet berekend. Eerstvolgende
+stap is aansluiten van meer gedateerde officiële bronnen en nieuwe
+beursnoteringen, met bron- en tijdsbewijs per waarneming.
+
+
 ## Actueel checkpoint — 11 december 2026
 
 Euronext Oslo Børs heeft NORSE (NO0012885252, XOAS) per 7 december
