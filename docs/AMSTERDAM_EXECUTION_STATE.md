@@ -1,5 +1,37 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, eerste beursjaar Milaan en Oslo
+
+Voer `node scripts/research/first-year-archive.mjs 2026-12-12T06:00:00Z` uit.
+De terugblik gebruikt de bestaande archieven in de checkout. De peildatum begrenst
+de gesloten sessies en beschikbare wereldpublicaties. Latere archiefcorrecties
+kunnen de terugblik wijzigen. Gebruik deze uitvoer uitsluitend voor controle.
+
+Voor HEDER, CTUS, OUTLT, VLCC en OMG zijn in totaal 190 combinaties
+van notering en beursdag gecontroleerd. De verdeling is 116 oorspronkelijke koersdagen, 29
+aanvullende dagreviews met handel, 21 historische paren zonder individuele
+handelsclassificatie, 10 dagen zonder handel en 14 open dagen bij OMG.
+Zes van twintig oorspronkelijke OMG-gaten hebben inmiddels een archiefpaar.
+De eerste volledig volgende sessie na de Fed-publicatie is 10 december,
+na de CPI-publicatie 11 december. Dit geeft geen bewijs van een koerseffect.
+
+Over de laatste veertien gesloten sessies t/m 11 december heeft Oslo
+3.405/3.405 paren (14 complete dagen) en Milaan 5.028/5.031 (12 complete
+dagen). Er zijn afzonderlijk 11 en 2 volumecontroles. De drie
+[bronverzoeken](../research/admission/2026-12-12/milan-definition-check.json)
+gaven tijdens onderhoud HTTP 503. Herhaal
+`node scripts/research/recheck-trade-definitions.mjs 2026-12-12T06:00:00Z`
+(met Node 24 zo nodig `--use-env-proxy` vóór het script). De opdracht
+geeft bij blokkade exitcode 1. Controleer na herstel IDNTT en TFIN op
+10 december en TFIN op 11 december tegen de afzonderlijke transacties.
+Een geldige ongecorrigeerde rij bevestigt op zichzelf geen volume of handelsdefinitie.
+Onafhankelijke vervolgstap is bronbewijs voor de 14 resterende OMG-dagen
+en de hoofdnoteringstoets voor Athene.
+
+`node scripts/research/test-first-year-archive.mjs` slaagt voor archiefdekking,
+publicatietijd, bronuitval, identiteitscontrole en conflicten. Geen uitrol.
+TEST bleef op `d23c1abf` met sessies van 11 december.
+
 ## Actueel checkpoint — eerste beursjaar en wereldcontext
 
 De onderzoeksproef koppelt vijf geverifieerde nieuwe noteringen uit Milaan
