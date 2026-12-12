@@ -3,6 +3,19 @@
   "coverage": "PILOT_INCOMPLETE",
   "events": [
     {
+      "id": "bls-ppi-2026-10-first-release",
+      "family": "inflation",
+      "title": "US final demand producer prices, October 2026 initial estimate",
+      "event_at": "2026-11-13T13:30:00Z",
+      "available_at": "2026-11-13T13:30:00Z",
+      "source": "US Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_11132026.htm",
+      "sourceSha256": "e9dd0bfd2f2bae7cb24bfef96f0052fa8027e785e3458ee1a23543ce8a081633",
+      "releaseId": "USDL 26-1687",
+      "geography": "US",
+      "measurement": { "name": "final_demand_ppi_monthly_seasonally_adjusted", "value": 0.3, "unit": "percent" }
+    },
+    {
       "id": "bls-payrolls-2026-11-first-release",
       "family": "macro",
       "title": "US nonfarm payrolls, November 2026 initial estimate",

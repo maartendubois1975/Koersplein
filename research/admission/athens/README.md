@@ -112,3 +112,25 @@ illustreren waarom een LEI alleen geen koersen aan een specifieke lijn
 kan koppelen. Een extra ISIN bewijst evenmin dat sprake is van een tweede
 aandelennotering. Gebruik per lijn afzonderlijk bewijs voor instrumentsoort,
 hoofdnotering en eventuele opvolging. Deze controle activeert geen markt.
+
+## Noteringsduur per uitgever op 12 december 2026
+
+Voer `node scripts/research/test-athens-listing-age.mjs` uit voor de
+vastgelegde resultaten en afwijzingsproeven. De momentopname gebruikt
+de publieke uitgeversprofielen en hun tab Related Instruments. Alleen
+een rij met product Stock en een exacte tickerlink telt. Een gelijknamig
+derivaat telt niet mee. De hoofdnotering en de eerste handelsdag van de
+individuele lijn blijven open.
+
+Voor een nieuwe controle met rechtmatig verkregen lokale HTML-bestanden
+gebruik je `node scripts/research/athens-listing-age.mjs PROFIELMAP EFFECTENMAP`.
+Beide mappen gebruiken de ticker als bestandsnaam zonder extensie en de
+oorspronkelijke opslagtijd als observatiemoment. Bewaar de bronbestanden
+buiten Git. Het dossier bevat hashes en bronlinks. Zonder dezelfde
+bronbestanden kan alleen de opgeslagen projectie worden gecontroleerd.
+
+De selectie geldt aan het einde van de observatiedag en stopt op de
+eerste verjaardag van de door de beurs opgegeven uitgeversnotering.
+Vergelijkingsbedrijven hebben een andere LEI, dezelfde sector en subsector
+en waren minstens vijf jaar eerder genoteerd. Deze onderzoekskeuze geeft
+geen bewijs van vergelijkbare omvang, huidige handel of historie.

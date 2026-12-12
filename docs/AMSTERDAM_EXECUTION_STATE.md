@@ -1,5 +1,41 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, eerste beursjaar Athene
+
+De [inventaris](../research/admission/athens/listing-age-2026-12-12.json)
+verbindt 89 uitgeversprofielen en 89 officiële effectpagina’s van de uitgevers
+met het GLEIF-dossier. De koppeling gebruikt de ATHEX-uitgever en de link
+van het type Stock naar de kandidaatcode. De ISIN komt uit het bestaande
+register. De beurs vermeldt 82 hoofdmarkt- en 7 Growth-profielen. Voor
+QLCO ontbreekt het oprichtingsjaar. De uitgeversdatum bewijst geen eerste
+transactie van de specifieke lijn en het marktsegment bewijst geen hoofdnotering.
+
+ADPS (opgericht 2004, notering 2 juli 2026), VRLS (2024, 9 oktober 2026)
+en METK (2009, 26 november 2026) vallen binnen hun eerste noteringsjaar.
+Acht vergelijkingen zijn mogelijk met eerder genoteerde uitgevers in dezelfde
+subsector. De selectie zegt niets over omvang of liquiditeit. Begin met
+het toelatingsbericht van METK en toets de exacte ISIN, eerste handelsdag,
+hoofdnotering, voorganger en eventuele herstructurering. Bevestig de
+dagbron en rechten voor opslag, publicatie en overdracht vóór activering.
+
+De eerste Amerikaanse producentenprijsraming voor oktober (+0,3% maand op
+maand, seizoengecorrigeerd) was [13 november om 13.30 UTC](https://www.bls.gov/news.release/archives/ppi_11132026.htm)
+beschikbaar. Bij OMG, OUTLT en VLCC is 16 november de eerstvolgende volledige
+sessie. CTUS en HEDER waren nog niet genoteerd. Onderzoek later of hogere
+inkoopprijzen bij ADPS de brutomarge raken ten opzichte van LANAC en de
+brede Atheense markt. Toets inkoopregio, valuta en prijsdoorberekening
+eerst. Het Amerikaanse cijfer is geen meting van Griekse inkoopkosten.
+De gegevens zijn retrospectief en uitgesloten van modelinvoer.
+
+De tests test-athens-listing-age, test-listing-world-context en
+test-first-year-archive onder scripts/research slagen. De 178 lokale
+bronbestanden leverden bij herhaling dezelfde inventaris op. Dagrun
+48850898599 en TEST d23c1abf met vijf markten t/m 11 december gecontroleerd.
+Geen uitrol. IDNTT en de veertien OMG-dagen geven opnieuw dezelfde
+onvolledige handelsgegevens. De dagworkflow bewaart in het kandidaat-
+artefact alleen de beoordeling. Zoek afzonderlijk toegestaan, gedateerd
+transactiebewijs. De GitHub-artefactdownload gaf HTTP 403.
+
 ## Actueel checkpoint — 12 december 2026, Trevi en eerste beursjaar
 
 Onderzoek via `node scripts/research/first-year-archive.mjs 2026-12-12T09:08:00Z`.
