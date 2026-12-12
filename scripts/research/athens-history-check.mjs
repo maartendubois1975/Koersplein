@@ -11,6 +11,10 @@ const root = 'research/admission/athens/';
 const admissions = JSON.parse(await readFile(root + 'admissions-2026-12-12.json')).records;
 const sample = JSON.parse(await readFile(root + 'classification-review-2026-12-03.json'));
 
+const registry = await readFile(root + 'listing-age-2026-12-12.json');
+if (hash(registry) !== 'b78f82ef7c5a4eea2dbe6564d49f18e1d14f28c4d02a74ed81234905937b6a9a') throw Error('ATHENS_PEER_REGISTRY');
+export const profiles = JSON.parse(registry);
+
 // Read only the published history columns. Never evaluate page scripts or export prices.
 function columns(html) {
   const blocks = [...html.matchAll(/cols:(\["t"[^\]]*\]),v:(\[\[.*?\]\])/gs)];
@@ -28,6 +32,19 @@ export function inspectHistory(record, company, history, through) {
   if (!candidates.some(c => c.symbol === symbol && c.isin === isin && c.mic === mic && c.issuerListingDate === date)) {
     throw Error('ATHENS_HISTORY_ADMISSION');
   }
+  return inspectWindow(record, company, history, through);
+}
+
+export function inspectPeer(subject, symbol, company, history, through) {
+  const profile = profiles.sectorComparisons.find(p => p.symbol === subject);
+  const peer = profile?.peers.find(p => p.symbol === symbol);
+  const date = candidates.find(c => c.symbol === subject)?.issuerListingDate;
+  if (!peer || !date || through < date) throw Error('ATHENS_PEER_IDENTITY');
+  const { sources, sessions } = inspectWindow({ ...peer, date }, company, history, through);
+  return { ...peer, sources, sessions, continuity: inspectContinuity(sessions, history) };
+}
+
+function inspectWindow({ symbol, isin, mic, date }, company, history, through) {
   const sources = [company, history].map(({ raw, observedAt }, i) => {
     const url = 'https://stockanalysis.com/quote/ath/' + symbol + (i ? '/history/' : '/company/');
     if (!raw.includes('<link rel="canonical" href="' + url + '"') || !raw.includes('(ATH:' + symbol + ')') ||
@@ -59,6 +76,27 @@ export function inspectHistory(record, company, history, through) {
     if (sessionCalendar(mic, day).open) sessions.push({ date: day, status: reviewed.get(day) ?? 'MISSING' });
   }
   return { symbol, mic, isin, date, through, sources, beforeAdmission, sessions };
+}
+
+export function continuity(record, company, history, through) {
+  const { sessions } = inspectHistory(record, company, history, through);
+  return inspectContinuity(sessions, history);
+}
+
+function inspectContinuity(sessions, history) {
+  const { t, o, h, l, c } = columns(history.raw);
+  const exceptions = [];
+  for (const [i, day] of sessions.entries()) {
+    if (!['ZERO_VOLUME_UNCONFIRMED', 'POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE'].includes(day.status)) continue;
+    const previous = sessions[i - 1];
+    const j = t.indexOf(day.date);
+    const comparable = previous && !['MISSING', 'REVIEW_REQUIRED'].includes(previous.status);
+    exceptions.push({ ...day, previous: previous ?? null,
+      samePriorClose: comparable ? c[j] === c[t.indexOf(previous.date)] : null,
+      flat: [o[j], h[j], l[j]].every(p => p === c[j]),
+      range: c[j] < l[j] ? 'BELOW' : c[j] > h[j] ? 'ABOVE' : 'WITHIN' });
+  }
+  return exceptions;
 }
 
 export async function buildHistoryCheck(dir, through) {

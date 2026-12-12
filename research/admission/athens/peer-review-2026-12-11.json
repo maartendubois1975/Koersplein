@@ -1,0 +1,1106 @@
+{
+  "baselineHash": "adeee8e2fcce84cd5603309106fae549d1aaf5ee73fbb32afef790474f1e49c1",
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "results": [
+    {
+      "symbol": "ADPS",
+      "through": "2026-12-11",
+      "exceptions": [],
+      "peers": [
+        {
+          "isin": "GRS047063003",
+          "mic": "XATH",
+          "symbol": "LANAC",
+          "sources": [
+            {
+              "url": "https://stockanalysis.com/quote/ath/LANAC/company/",
+              "observedAt": "2026-12-12T14:59:34.219Z",
+              "sha256": "28c0c69a8df13eba1e51bdefcb2d884e0afea1f34229a4069c562cbe4a13890a"
+            },
+            {
+              "url": "https://stockanalysis.com/quote/ath/LANAC/history/",
+              "observedAt": "2026-12-12T14:59:35.418Z",
+              "sha256": "0d26b798f97e6d917ccfbc6eba8e205a4076b4c2ffff54ace552ac072b2520a2"
+            }
+          ],
+          "continuity": [
+            {
+              "date": "2026-07-02",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": null,
+              "samePriorClose": null,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-07-13",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-07-10",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "BELOW"
+            },
+            {
+              "date": "2026-07-15",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-07-14",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-07-17",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-07-16",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "BELOW"
+            },
+            {
+              "date": "2026-07-20",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-07-17",
+                "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-07-24",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-07-23",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "BELOW"
+            },
+            {
+              "date": "2026-08-03",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-07-31",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "BELOW"
+            },
+            {
+              "date": "2026-08-10",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-08-07",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-08-11",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-08-10",
+                "status": "ZERO_VOLUME_UNCONFIRMED"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-08-28",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-08-27",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-09-07",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-09-04",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-09-08",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-09-07",
+                "status": "ZERO_VOLUME_UNCONFIRMED"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "ABOVE"
+            },
+            {
+              "date": "2026-09-09",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-09-08",
+                "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "ABOVE"
+            },
+            {
+              "date": "2026-09-14",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-09-11",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-09-16",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-09-15",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-09-23",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-09-22",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-09-25",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-09-24",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "ABOVE"
+            },
+            {
+              "date": "2026-09-29",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-09-28",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "ABOVE"
+            },
+            {
+              "date": "2026-10-01",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-09-30",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "ABOVE"
+            },
+            {
+              "date": "2026-10-05",
+              "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "previous": {
+                "date": "2026-10-02",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": false,
+              "range": "ABOVE"
+            },
+            {
+              "date": "2026-10-06",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-10-05",
+                "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-10-08",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-10-07",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-10-23",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-10-22",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-10-27",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-10-26",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-04",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-03",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-05",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-04",
+                "status": "ZERO_VOLUME_UNCONFIRMED"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-10",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-09",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-11",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-10",
+                "status": "ZERO_VOLUME_UNCONFIRMED"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-16",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-13",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-19",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-18",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-20",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-19",
+                "status": "ZERO_VOLUME_UNCONFIRMED"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-23",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-20",
+                "status": "ZERO_VOLUME_UNCONFIRMED"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-24",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-23",
+                "status": "ZERO_VOLUME_UNCONFIRMED"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-26",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-25",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-11-27",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-11-26",
+                "status": "ZERO_VOLUME_UNCONFIRMED"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-12-02",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-12-07",
+                "status": "POSITIVE_VOLUME_INDICATION"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ZERO_VOLUME_UNCONFIRMED",
+              "previous": {
+                "date": "2026-12-08",
+                "status": "ZERO_VOLUME_UNCONFIRMED"
+              },
+              "samePriorClose": true,
+              "flat": true,
+              "range": "WITHIN"
+            }
+          ],
+          "total": 116,
+          "consistent": 78,
+          "exceptions": [
+            {
+              "date": "2026-07-02",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-07-13",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-07-15",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-07-17",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-07-20",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-07-24",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-08-03",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-08-10",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-08-11",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-08-28",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-09-07",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-09-08",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-09-09",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-09-14",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-09-16",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-09-23",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-09-25",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-09-29",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-10-01",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-10-05",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+            },
+            {
+              "date": "2026-10-06",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-10-08",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-10-23",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-10-27",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-04",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-05",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-10",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-11",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-16",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-19",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-20",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-23",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-24",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-26",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-11-27",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-12-03",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-12-08",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            },
+            {
+              "date": "2026-12-09",
+              "subject": "POSITIVE_VOLUME_INDICATION",
+              "peer": "ZERO_VOLUME_UNCONFIRMED"
+            }
+          ],
+          "releases": [
+            {
+              "id": "bls-cpi-2026-09-first-release",
+              "nextSession": "2026-10-15",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-ppi-2026-10-first-release",
+              "nextSession": "2026-11-16",
+              "consistentPair": false
+            },
+            {
+              "id": "bls-payrolls-2026-11-first-release",
+              "nextSession": "2026-12-07",
+              "consistentPair": true
+            },
+            {
+              "id": "fed-fomc-2026-12-09",
+              "nextSession": "2026-12-10",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-cpi-2026-11-first-release",
+              "nextSession": "2026-12-11",
+              "consistentPair": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "METK",
+      "through": "2026-12-11",
+      "exceptions": [],
+      "peers": [
+        {
+          "isin": "GRS432003028",
+          "mic": "XATH",
+          "symbol": "AKTR",
+          "sources": [
+            {
+              "url": "https://stockanalysis.com/quote/ath/AKTR/company/",
+              "observedAt": "2026-12-12T14:59:36.580Z",
+              "sha256": "deb2715a3f24ed71dba09b37a92f26b831d8e665c807c9736710443a710bbf6e"
+            },
+            {
+              "url": "https://stockanalysis.com/quote/ath/AKTR/history/",
+              "observedAt": "2026-12-12T14:59:37.690Z",
+              "sha256": "e8637f5b940408f2f34960f19b749c6d69e133a2684aaf3c2feb5750e15d19c6"
+            }
+          ],
+          "continuity": [],
+          "total": 12,
+          "consistent": 12,
+          "exceptions": [],
+          "releases": [
+            {
+              "id": "bls-payrolls-2026-11-first-release",
+              "nextSession": "2026-12-07",
+              "consistentPair": true
+            },
+            {
+              "id": "fed-fomc-2026-12-09",
+              "nextSession": "2026-12-10",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-cpi-2026-11-first-release",
+              "nextSession": "2026-12-11",
+              "consistentPair": true
+            }
+          ]
+        },
+        {
+          "isin": "GRS213213002",
+          "mic": "XATH",
+          "symbol": "AVAX",
+          "sources": [
+            {
+              "url": "https://stockanalysis.com/quote/ath/AVAX/company/",
+              "observedAt": "2026-12-12T14:59:38.828Z",
+              "sha256": "ca129711e19a394a9a13dd92611257b8b027814576a44414504893748a7b0e50"
+            },
+            {
+              "url": "https://stockanalysis.com/quote/ath/AVAX/history/",
+              "observedAt": "2026-12-12T14:59:39.930Z",
+              "sha256": "0c0edce30da2cd363f60b1d7f39f174b06e47528c29990466932d22ea3754565"
+            }
+          ],
+          "continuity": [],
+          "total": 12,
+          "consistent": 12,
+          "exceptions": [],
+          "releases": [
+            {
+              "id": "bls-payrolls-2026-11-first-release",
+              "nextSession": "2026-12-07",
+              "consistentPair": true
+            },
+            {
+              "id": "fed-fomc-2026-12-09",
+              "nextSession": "2026-12-10",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-cpi-2026-11-first-release",
+              "nextSession": "2026-12-11",
+              "consistentPair": true
+            }
+          ]
+        },
+        {
+          "isin": "GRS364253005",
+          "mic": "XATH",
+          "symbol": "DOMIK",
+          "sources": [
+            {
+              "url": "https://stockanalysis.com/quote/ath/DOMIK/company/",
+              "observedAt": "2026-12-12T14:59:41.061Z",
+              "sha256": "00449a51eec16b839f0dd5909db75c8d33fb8d42a3ab8a121bc05b672676beba"
+            },
+            {
+              "url": "https://stockanalysis.com/quote/ath/DOMIK/history/",
+              "observedAt": "2026-12-12T14:59:42.219Z",
+              "sha256": "1bae487dacd14b613e19cc2e319bc1d39671377e70851a254101a5a4405b69a4"
+            }
+          ],
+          "continuity": [],
+          "total": 12,
+          "consistent": 12,
+          "exceptions": [],
+          "releases": [
+            {
+              "id": "bls-payrolls-2026-11-first-release",
+              "nextSession": "2026-12-07",
+              "consistentPair": true
+            },
+            {
+              "id": "fed-fomc-2026-12-09",
+              "nextSession": "2026-12-10",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-cpi-2026-11-first-release",
+              "nextSession": "2026-12-11",
+              "consistentPair": true
+            }
+          ]
+        },
+        {
+          "isin": "GRS222213001",
+          "mic": "XATH",
+          "symbol": "EKTER",
+          "sources": [
+            {
+              "url": "https://stockanalysis.com/quote/ath/EKTER/company/",
+              "observedAt": "2026-12-12T14:59:43.309Z",
+              "sha256": "69803ee78437b0d3215882e1cc9914f243f478e93f4e1d87ac98ecc40697f156"
+            },
+            {
+              "url": "https://stockanalysis.com/quote/ath/EKTER/history/",
+              "observedAt": "2026-12-12T14:59:44.423Z",
+              "sha256": "19a219bca458f68b1fe2d8e4c9206507b40198c1ab032d0263e1b7bde33e94c9"
+            }
+          ],
+          "continuity": [],
+          "total": 12,
+          "consistent": 12,
+          "exceptions": [],
+          "releases": [
+            {
+              "id": "bls-payrolls-2026-11-first-release",
+              "nextSession": "2026-12-07",
+              "consistentPair": true
+            },
+            {
+              "id": "fed-fomc-2026-12-09",
+              "nextSession": "2026-12-10",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-cpi-2026-11-first-release",
+              "nextSession": "2026-12-11",
+              "consistentPair": true
+            }
+          ]
+        },
+        {
+          "isin": "GRS191213008",
+          "mic": "XATH",
+          "symbol": "ELLAKTOR",
+          "sources": [
+            {
+              "url": "https://stockanalysis.com/quote/ath/ELLAKTOR/company/",
+              "observedAt": "2026-12-12T14:59:45.535Z",
+              "sha256": "b33bb8daa6c7a795b7f567155a8f3ebf210ecfa01fc9c1fb18f1c00439e46468"
+            },
+            {
+              "url": "https://stockanalysis.com/quote/ath/ELLAKTOR/history/",
+              "observedAt": "2026-12-12T14:59:46.630Z",
+              "sha256": "70cb182b407f13e3a73f1943eaa9d4cf0d68a6e2a2474e843524210061829382"
+            }
+          ],
+          "continuity": [],
+          "total": 12,
+          "consistent": 12,
+          "exceptions": [],
+          "releases": [
+            {
+              "id": "bls-payrolls-2026-11-first-release",
+              "nextSession": "2026-12-07",
+              "consistentPair": true
+            },
+            {
+              "id": "fed-fomc-2026-12-09",
+              "nextSession": "2026-12-10",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-cpi-2026-11-first-release",
+              "nextSession": "2026-12-11",
+              "consistentPair": true
+            }
+          ]
+        },
+        {
+          "isin": "GRS145003000",
+          "mic": "XATH",
+          "symbol": "GEKTERNA",
+          "sources": [
+            {
+              "url": "https://stockanalysis.com/quote/ath/GEKTERNA/company/",
+              "observedAt": "2026-12-12T14:59:47.728Z",
+              "sha256": "e3b108b76c161a1b725c1abe0399f34a8fd1e7cfd588a3ee80f143b60c05a4c9"
+            },
+            {
+              "url": "https://stockanalysis.com/quote/ath/GEKTERNA/history/",
+              "observedAt": "2026-12-12T14:59:48.854Z",
+              "sha256": "95f275fbccd6eef68ba114ef2f522b877be07e0712af9e28835235eade671f6d"
+            }
+          ],
+          "continuity": [],
+          "total": 12,
+          "consistent": 12,
+          "exceptions": [],
+          "releases": [
+            {
+              "id": "bls-payrolls-2026-11-first-release",
+              "nextSession": "2026-12-07",
+              "consistentPair": true
+            },
+            {
+              "id": "fed-fomc-2026-12-09",
+              "nextSession": "2026-12-10",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-cpi-2026-11-first-release",
+              "nextSession": "2026-12-11",
+              "consistentPair": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "VRLS",
+      "through": "2026-12-11",
+      "exceptions": [
+        {
+          "date": "2026-10-22",
+          "status": "ZERO_VOLUME_UNCONFIRMED",
+          "previous": {
+            "date": "2026-10-21",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "samePriorClose": true,
+          "flat": true,
+          "range": "WITHIN"
+        },
+        {
+          "date": "2026-10-23",
+          "status": "ZERO_VOLUME_UNCONFIRMED",
+          "previous": {
+            "date": "2026-10-22",
+            "status": "ZERO_VOLUME_UNCONFIRMED"
+          },
+          "samePriorClose": true,
+          "flat": true,
+          "range": "WITHIN"
+        },
+        {
+          "date": "2026-10-27",
+          "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+          "previous": {
+            "date": "2026-10-26",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "samePriorClose": true,
+          "flat": false,
+          "range": "BELOW"
+        },
+        {
+          "date": "2026-11-18",
+          "status": "ZERO_VOLUME_UNCONFIRMED",
+          "previous": {
+            "date": "2026-11-17",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "samePriorClose": true,
+          "flat": true,
+          "range": "WITHIN"
+        },
+        {
+          "date": "2026-11-19",
+          "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+          "previous": {
+            "date": "2026-11-18",
+            "status": "ZERO_VOLUME_UNCONFIRMED"
+          },
+          "samePriorClose": true,
+          "flat": false,
+          "range": "BELOW"
+        },
+        {
+          "date": "2026-11-24",
+          "status": "ZERO_VOLUME_UNCONFIRMED",
+          "previous": {
+            "date": "2026-11-23",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "samePriorClose": true,
+          "flat": true,
+          "range": "WITHIN"
+        },
+        {
+          "date": "2026-11-27",
+          "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+          "previous": {
+            "date": "2026-11-26",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "samePriorClose": true,
+          "flat": false,
+          "range": "BELOW"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ZERO_VOLUME_UNCONFIRMED",
+          "previous": {
+            "date": "2026-11-27",
+            "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+          },
+          "samePriorClose": true,
+          "flat": true,
+          "range": "WITHIN"
+        },
+        {
+          "date": "2026-12-11",
+          "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+          "previous": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "samePriorClose": true,
+          "flat": false,
+          "range": "BELOW"
+        }
+      ],
+      "peers": [
+        {
+          "isin": "GRS439003005",
+          "mic": "XATH",
+          "symbol": "EIS",
+          "sources": [
+            {
+              "url": "https://stockanalysis.com/quote/ath/EIS/company/",
+              "observedAt": "2026-12-12T14:59:49.960Z",
+              "sha256": "cb1a2aac6d951417308292f7b644403faa20b73bb8cefecd69b7d3afc702fd8b"
+            },
+            {
+              "url": "https://stockanalysis.com/quote/ath/EIS/history/",
+              "observedAt": "2026-12-12T14:59:51.074Z",
+              "sha256": "8fb47586133a2fbb51852f454983001a5fd34ac1cde116a8f80e53d16e40e2a8"
+            }
+          ],
+          "continuity": [],
+          "total": 45,
+          "consistent": 36,
+          "exceptions": [
+            {
+              "date": "2026-10-22",
+              "subject": "ZERO_VOLUME_UNCONFIRMED",
+              "peer": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "date": "2026-10-23",
+              "subject": "ZERO_VOLUME_UNCONFIRMED",
+              "peer": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "date": "2026-10-27",
+              "subject": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "peer": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "date": "2026-11-18",
+              "subject": "ZERO_VOLUME_UNCONFIRMED",
+              "peer": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "date": "2026-11-19",
+              "subject": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "peer": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "date": "2026-11-24",
+              "subject": "ZERO_VOLUME_UNCONFIRMED",
+              "peer": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "date": "2026-11-27",
+              "subject": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "peer": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "date": "2026-11-30",
+              "subject": "ZERO_VOLUME_UNCONFIRMED",
+              "peer": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "date": "2026-12-11",
+              "subject": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "peer": "POSITIVE_VOLUME_INDICATION"
+            }
+          ],
+          "releases": [
+            {
+              "id": "bls-cpi-2026-09-first-release",
+              "nextSession": "2026-10-15",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-ppi-2026-10-first-release",
+              "nextSession": "2026-11-16",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-payrolls-2026-11-first-release",
+              "nextSession": "2026-12-07",
+              "consistentPair": true
+            },
+            {
+              "id": "fed-fomc-2026-12-09",
+              "nextSession": "2026-12-10",
+              "consistentPair": true
+            },
+            {
+              "id": "bls-cpi-2026-11-first-release",
+              "nextSession": "2026-12-11",
+              "consistentPair": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

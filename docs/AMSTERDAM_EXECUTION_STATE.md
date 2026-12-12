@@ -1,5 +1,44 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, sectorgenoten Athene
+
+De [vergelijking per handelsdag](../research/admission/athens/peer-review-2026-12-11.json)
+koppelt drie jonge noteringen vanaf hun toelating tot 11 december aan acht
+langer genoteerde sectorgenoten. Selectie uit het register van 12 december
+is retrospectief. Omvang, primaire notering en verhandelbaarheid zijn niet
+bevestigd. Op 186 van 233 gekoppelde dagen hebben beide bronnenrijen positief
+volume en een slot binnen het dagbereik. ADPS–LANAC haalt 78/116, METK met
+zes bouwbedrijven 72/72 en VRLS–EIS 36/45.
+
+LANAC heeft 28 onbevestigde nulvolumes en tien afwijkende slotkoersen.
+Bij 37 van deze 38 gevallen is het slot gelijk aan het vorige sessieslot.
+Op 2 juli ontbreekt een voorganger binnen het venster. Voor VRLS geldt die
+gelijkheid bij alle vijf vlakke nulvolumedagen en alle vier slotkoersen
+onder het minimum. Ook een voorganger kan onzeker zijn. Geen koers invullen
+of handelsstilte afleiden. Zoek toegestaan officieel bewijs over de
+slotmethodiek van ENAX en XATH en transacties op 11 december voor VRLS,
+2 juli voor LANAC en 26 november voor METK.
+
+Van 28 koppelingen aan de eerstvolgende sessie na een wereldsignaal vallen
+ADPS–LANAC na de PPI (16 november) en VRLS–EIS na de CPI (11 december) af.
+Toets later of materiaalprijzen de bouwmarges van METK anders raken dan
+die van GEKTERNA, en of loon- of inflatiedruk de personeelskosten van VRLS
+of de vraag bij ADPS anders beïnvloedt dan bij hun sectorgenoot. Controleer
+eerst lokale blootstelling en een brede Griekse marktindex. Amerikaanse
+publicaties zijn geen bewijs voor Griekse kosten of een koersreactie.
+
+Beide gerichte tests geslaagd, inclusief ontbrekende voorganger en
+uitsluiting van afwijkingen. Herhaal met `node scripts/research/test-athens-peer-review.mjs`.
+Voor bronherhaling gebruikt `node scripts/research/athens-peer-review.mjs SUBJECTS PEERS`
+twee lokale mappen met originele Stock Analysis-pagina's SYMBOL.company en
+SYMBOL.history met oorspronkelijke ophaaltijd als mtime. URL, tijd en
+SHA-256 blijven bewaard. Ruwe pagina's blijven buiten Git. Commercieel
+hergebruik, publicatie en overdracht vereisen rechtencontrole. Geen modelinvoer.
+
+Dagrun 48850898599 en regressie 48980691544 geslaagd. TEST d23c1abf
+HISTORY_TEST_PASSED t/m 11 december. Milaan opnieuw gecontroleerd, IDNTT
+en 14 OMG-dagen blijven open. Geen uitrol of wijziging van de dagketen.
+
 ## Actueel checkpoint — 12 december 2026, historische vergelijking Athene
 
 De [prijsloze vergelijking](../research/admission/athens/secondary-history-2026-12-11.json)
