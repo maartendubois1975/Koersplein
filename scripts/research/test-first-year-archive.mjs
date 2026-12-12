@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { classifySession, firstYearArchive } from './first-year-archive.mjs';
 
-const ppiSessions = l => ['OMG', 'OUTLT', 'VLCC'].includes(l.symbol) ? ['2026-11-16'] : [];
+const autumnSessions = l => ['OMG', 'OUTLT', 'VLCC'].includes(l.symbol) ? ['2026-10-15', '2026-11-16'] : [];
 const audit = await firstYearArchive('2026-12-12T06:00:00Z');
 assert.equal(audit.publicationApproved, false);
 assert.equal(audit.modelInput, false);
@@ -27,7 +27,7 @@ for (const listing of audit.listings) {
   assert.equal(dates[0], listing.startDate);
   assert.equal(dates.at(-1), '2026-12-11');
   assert.deepEqual(dates, [...new Set(dates)].sort());
-  assert.deepEqual(listing.releases.map(r => r.firstSubsequentSession), [...ppiSessions(listing), '2026-12-07', '2026-12-10', '2026-12-11']);
+  assert.deepEqual(listing.releases.map(r => r.firstSubsequentSession), [...autumnSessions(listing), '2026-12-07', '2026-12-10', '2026-12-11']);
 }
 const orange = audit.listings.find(l => l.symbol === 'OMG');
 assert.deepEqual(orange.counts, { VERIFIED_BAR: 19, EVIDENCE_REQUIRED: 14, PAIR_ONLY: 9, NO_TRADE: 10, DAILY_TRADE: 1 });
@@ -36,7 +36,7 @@ assert.equal(audit.listings.reduce((n, l) => n + l.counts.VERIFIED_BAR, 0), 116)
 const early = await firstYearArchive('2026-12-10T13:30:00Z');
 for (const l of early.listings) {
   assert.equal(l.sessions.at(-1).date, '2026-12-09');
-  assert.deepEqual(l.releases.map(r => r.firstSubsequentSession), [...ppiSessions(l), '2026-12-07', null, null]);
+  assert.deepEqual(l.releases.map(r => r.firstSubsequentSession), [...autumnSessions(l), '2026-12-07', null, null]);
 }
 assert.throws(() => classifySession({ bar: true, archive: 'REFERENCE' }), /CONFLICTING/);
 assert.throws(() => classifySession({ noTrade: true, archive: 'TRADED' }), /CONFLICTING/);

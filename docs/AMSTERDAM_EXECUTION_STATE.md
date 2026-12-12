@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, Atheense toelatingen
+
+Drie [officiële toelatingsberichten](../research/admission/athens/admissions-2026-12-12.json)
+bevestigen de aandelenklasse CR, de uitgever, de ISIN, het handelssegment,
+de OASIS-code en de ingangsdatum. ADPS is toegelaten op 2 juli, VRLS op
+9 oktober en METK op 26 november 2026. Het formele tijdstip op het formulier
+is afzonderlijk van het publicatietijdstip in Corporate Actions beoordeeld.
+De hoofdnotering, eerste feitelijke transactie en eventuele voorganger zijn
+nog onbevestigd. De startprijs van het bericht telt niet als koers.
+
+Herhaal met `node scripts/research/athens-admissions.mjs --review 2026-12-12T13:00:00.000Z`.
+Van de vijftien sessies (eerste vijf per lijn) hebben vier een bestaande
+transactiesteekproef. METK was op alle vier de eerder beoordeelde XATH-dagen
+aanwezig met uitvoering. De overige elf vereisen dagbewijs. Zoek eerst
+een toegestaan officieel XATH-bestand van 26 november voor GRS583003009.
+Controleer daarna de eerste weken van ADPS en VRLS. Geen automatische
+download, herpublicatie of commerciële overdracht van koersbestanden
+zonder passende rechten.
+
+De [Amerikaanse septemberinflatie](https://www.bls.gov/news.release/archives/cpi_10142026.htm)
+werd beschikbaar op 14 oktober om 12.30 UTC. Dit valt in de eerste week van
+VRLS, vóór de toelating van METK. Onderzoek of gewijzigde loonkosten bij
+VRLS vertraagd doorwerken in contractmarges ten opzichte van EIS en een
+brede Atheense marktindex. Toets lokale loondata, indexatie en contractduur
+afzonderlijk. Het Amerikaanse cijfer is alleen context.
+
+De drie PDF’s zijn opnieuw verwerkt met identieke beslisuitvoer.
+Gerichte tests voor tijdgrenzen, ISIN-conflicten, kalender en ontbrekende
+bestanden slagen. Milaan blijft op 5.025/5.026 toepasselijke paren,
+Oslo op 3.405/3.405 t/m 11 december. De hercontrole geeft voor IDNTT
+volume zonder opening en voor veertien OMG-dagen nulvolume zonder
+aanvullend gedateerd bewijs. Dagrun 48850898599 geslaagd, TEST d23c1abf
+met HISTORY_TEST_PASSED en alle vijf markten t/m 11 december. Geen uitrol.
+
 ## Actueel checkpoint — 12 december 2026, eerste beursjaar Athene
 
 De [inventaris](../research/admission/athens/listing-age-2026-12-12.json)

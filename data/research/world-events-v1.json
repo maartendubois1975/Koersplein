@@ -3,6 +3,19 @@
   "coverage": "PILOT_INCOMPLETE",
   "events": [
     {
+      "id": "bls-cpi-2026-09-first-release",
+      "family": "inflation",
+      "title": "US headline CPI for September 2026, original release",
+      "event_at": "2026-10-14T12:30:00Z",
+      "available_at": "2026-10-14T12:30:00Z",
+      "source": "US Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+      "sourceSha256": "59b3b9a859f0788d4e1e43c2c3bf225aa5b686346f9123ec9ea697e1a460f034",
+      "releaseId": "USDL-26-1574",
+      "geography": "US",
+      "measurement": { "name": "headline_cpi_year_over_year", "value": 3.7, "unit": "percent" }
+    },
+    {
       "id": "bls-ppi-2026-10-first-release",
       "family": "inflation",
       "title": "US final demand producer prices, October 2026 initial estimate",

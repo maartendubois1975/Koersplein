@@ -134,3 +134,22 @@ eerste verjaardag van de door de beurs opgegeven uitgeversnotering.
 Vergelijkingsbedrijven hebben een andere LEI, dezelfde sector en subsector
 en waren minstens vijf jaar eerder genoteerd. Deze onderzoekskeuze geeft
 geen bewijs van vergelijkbare omvang, huidige handel of historie.
+
+## Toelatingsberichten en eerste vijf beurssessies
+
+Het onderzoeksbestand admissions-2026-12-12.json bevat bronlinks,
+tijdstippen en SHA-256 voor de index, het bericht en de PDF. De
+publicatietijd komt uit de bijbehorende rij van Corporate Actions.
+De lokale kopieën blijven buiten de repository. Gebruik voor herhaling
+`node scripts/research/athens-admissions.mjs MAP` met Poppler en per
+uitgever de bestanden corpID (index), newID (bericht) en newID.pdf,
+waarbij ID respectievelijk 1537, 1540 of 1543 is. Vergelijk de hashes
+voordat je gewijzigd bronmateriaal beoordeelt.
+
+De optie `--review 2026-12-12T13:00:00.000Z` werkt offline vanuit
+de bewaarde projectie. Een complete eerdere steekproef bewijst alleen
+dat uitvoering gerapporteerd is. De functie firstWeek verwerkt aangeleverde
+bestanden op datum en bevestigt de eerste uitvoering alleen als alle
+voorgaande sessies expliciet zonder uitvoering waren. De vijf sessies
+zijn een onderzoeksvenster. Prijzen, volledige PDF’s en handelsbestanden
+worden niet gepubliceerd. Licentie voor verder gebruik blijft open.
