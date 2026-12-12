@@ -153,3 +153,18 @@ bestanden op datum en bevestigt de eerste uitvoering alleen als alle
 voorgaande sessies expliciet zonder uitvoering waren. De vijf sessies
 zijn een onderzoeksvenster. Prijzen, volledige PDF’s en handelsbestanden
 worden niet gepubliceerd. Licentie voor verder gebruik blijft open.
+
+## Secundaire historische controle
+
+Gebruik `node scripts/research/athens-history-check.mjs MAP 2026-12-11`
+met rechtmatig verkregen lokale Stock Analysis-pagina’s buiten de checkout.
+Gebruik per ticker de bestanden SYMBOL.company en SYMBOL.history met hun
+oorspronkelijke opslagtijd. De onderzoeksuitvoer bewaart de URL, bronhash,
+observatietijd en classificatie. Er worden geen pagina’s of koersen opgeslagen
+in de repository. Herhaling met latere bronversies kan afwijken.
+
+De kolom voor aangepast slot wordt niet gebruikt. De onderliggende
+correctiebasis blijft onbekend. Positief volume is alleen een aanwijzing.
+Ook als het slot buiten het dagbereik ligt, blijft het volumeteken apart
+zichtbaar. Een nulwaarde bewijst geen afwezige handel. De uitkomsten mogen
+geen officiële transacties, historische grafieken of modelinvoer vervangen.

@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, historische vergelijking Athene
+
+De [prijsloze vergelijking](../research/admission/athens/secondary-history-2026-12-11.json)
+verbindt de officiële toelatingsgrenzen van ADPS, METK en VRLS met een tweede
+bron via ISIN, ticker, ATH en EUR. De 173 verwachte sessies tot en met
+11 december hebben alle een rij. ADPS heeft 116 en METK 12 positieve
+volume-indicaties met consistente dagbereiken. Van de 45 VRLS-dagen hebben
+36 datzelfde resultaat. Vijf hebben onbevestigd nulvolume. Op 27 oktober,
+19 en 27 november en 11 december ligt het gemelde slot buiten het dagbereik
+bij positief volume. Sluit deze vier uit voor koersanalyse. Twee VRLS-rijen
+vóór 9 oktober zijn uitgesloten.
+
+Alle vijftien eersteweeksessies tonen positief volume bij de tweede bron.
+De eerdere officiële beoordeling levert vier METK-steekproeven. De elf
+overige dagen blijven officieel open. Op de vier overlappende dagen klopt
+het aantal positieve dagen per effect met de steekproeftelling (4, 4, 3).
+De VRLS-telling bewijst geen overeenkomst per datum. Let bij de Amerikaanse
+CPI-publicatie van 10 december op de afwijkende VRLS-slotdefinitie op de
+eerstvolgende sessie. De koppelingen zijn retrospectief, zonder modelinvoer.
+
+Herhaal de test met `node scripts/research/test-athens-history-check.mjs`.
+De [voorwaarden](https://athens.euronext.com/en/policy/terms-of-use) beperken
+geautomatiseerde toegang en commercieel gebruik. Geen automatische ATHEX-
+dagbestanden opgehaald. Yahoo gaf HTTP 429. De secundaire waarnemingen
+geven geen toestemming voor commerciële opslag, publicatie of overdracht.
+Zoek eerst toegestaan dagbewijs voor METK op 26 november en de officiële
+ENAX-slotdefinitie voor VRLS. Controleer ook een onafhankelijke bron voor
+de handelsstatus van de vijf nulvolumedagen.
+
+De Milanese hercontrole vond opnieuw volume zonder opening voor IDNTT
+en nulvolume op de veertien OMG-dagen. Dagrun 48850898599 en TEST d23c1abf
+met HISTORY_TEST_PASSED en vijf dagwijzers t/m 11 december gecontroleerd.
+Geen uitrol of wijzigingen aan de dagverwerking.
+
 ## Actueel checkpoint — 12 december 2026, Atheense toelatingen
 
 Drie [officiële toelatingsberichten](../research/admission/athens/admissions-2026-12-12.json)
