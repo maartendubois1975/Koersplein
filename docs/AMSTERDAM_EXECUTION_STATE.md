@@ -1,5 +1,43 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, vertraagde transacties
+
+De [herhaling van 11 december](../research/admission/2026-12-12/delayed-tape-replay.json)
+toetst 604 registerregels. De ZIP-bestanden verschillen van de dagrun,
+de uitgepakte CSV-controlesommen zijn identiek. Milaan telt 301 verhandeld,
+57 zonder handel en twee uitzonderingen (ESIGM en TFIN). Oslo telt 231
+verhandeld, elf zonder handel en twee beëindigde noteringen. Behoud de
+afzonderlijke beoordeling van de uitstroom. Voor alle zestien geselecteerde
+effecten inclusief vijf jonge noteringen klopt het totale tabelvolume.
+Bij elf zou alleen het orderboek te weinig opleveren. KID heeft op
+11 december ook dark volume. Dit verklaart eerdere afwijkingen nog niet.
+
+De [herstellijst](../research/admission/2026-12-12/volume-recovery.json)
+verbindt zeven oorspronkelijke bestanden met dertien onbevestigde volumes
+(zes prijsbevestigingen in de dagrun en zeven aanvullingen) en IDNTT.
+De actuele download bevat geen transacties van eerdere dagen. Zoek eerst
+de originele XOSL-bestanden van 4, 7 en 10 december voor KID in toegestane
+bewaarlocaties. Ook OMG op 9 november vereist nog gedateerd bewijs.
+Werk bij ontbreken daarvan verder aan noteringsidentiteit in Athene.
+
+Gerichte test `node scripts/research/test-delayed-tape-replay.mjs` geslaagd.
+Herhaling met `node scripts/research/delayed-tape-replay.mjs MAP HISTORIE`
+was bytegelijk. MAP bevat MIL.zip en OSL.zip met originele ophaaltijd.
+HISTORIE bevat de oorspronkelijke quote- en tabelbestanden uit de vorige
+hercontrole. Gebruik voor oudere bestanden `node scripts/research/volume-recovery.mjs MAP HISTORIE`
+met MAP/datum/markt/trade.zip. Bewaar alle bronbestanden buiten Git.
+
+De [voorwaarden voor vertraagde transacties](https://www.euronext.com/delayed-data-terms-conditions)
+zijn op 12 december gelezen, PDF SHA-256
+`feac1efaed4c90da3e4a7d72eeb48592581c06c98a36ae4bb3d0405de19c45a3`.
+Art. 1 en 5–8 laten kosteloos intern gebruik toe. Distributie vereist
+bronvermelding waar praktisch mogelijk en een prominente disclaimer.
+Betaalde of commercieel voordelige distributie vereist een overeenkomst
+met Euronext. Toets bij verkoop de overdracht afzonderlijk en controleer
+de rechten op historische tabellen apart. Geen publicatie van ruwe gegevens.
+Dagrun 48850898599 en regressie 49001574941 geslaagd. TEST d23c1abf
+HISTORY_TEST_PASSED met vijf dagwijzers t/m 11 december. Geen uitrol.
+
 ## Actueel checkpoint — 12 december 2026, handelsbewijs Milaan en Oslo
 
 De [hercontrole van 204 sessies](../research/admission/2026-12-12/euronext-session-review.json)

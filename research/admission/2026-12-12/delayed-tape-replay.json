@@ -1,0 +1,233 @@
+{
+  "session": "2026-12-11",
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "markets": [
+    {
+      "market": "XMIL",
+      "traded": 301,
+      "noTrade": 57,
+      "unresolved": [
+        {
+          "isin": "IT0005421885",
+          "mic": "EXGM",
+          "symbol": "ESIGM",
+          "reasonCode": "CANDIDATE_LISTING_RETIRED"
+        },
+        {
+          "isin": "IT0005709909",
+          "mic": "MTAA",
+          "symbol": "TFIN",
+          "reasonCode": "CANDIDATE_TRADE_DEFINITION_REVIEW_REQUIRED"
+        }
+      ],
+      "sourceRows": 229558,
+      "comparisons": [
+        {
+          "symbol": "OMG",
+          "mic": "EXGM",
+          "isin": "IT0005733040",
+          "categories": [
+            "bookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": true
+        },
+        {
+          "symbol": "IDNTT",
+          "mic": "EXGM",
+          "isin": "CH1118852594",
+          "categories": [
+            "bookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": true
+        },
+        {
+          "symbol": "BPE",
+          "mic": "MTAA",
+          "isin": "IT0000066123",
+          "categories": [
+            "bookVolume",
+            "darkVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        },
+        {
+          "symbol": "ENI",
+          "mic": "MTAA",
+          "isin": "IT0003132476",
+          "categories": [
+            "bookVolume",
+            "darkVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        }
+      ],
+      "csvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
+      "zipSha256": "7d0d57d44d91f9917c80293745c180697d935f66df2e8d5971268f4cec39bc1e",
+      "observedAt": "2026-12-12T18:57:34.722Z",
+      "url": "https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/PREVIOUS_TRADING_DAY/MIL"
+    },
+    {
+      "market": "XOSL",
+      "traded": 231,
+      "noTrade": 11,
+      "unresolved": [
+        {
+          "isin": "NO0010892359",
+          "mic": "XOSL",
+          "symbol": "HYPRO",
+          "reasonCode": "CANDIDATE_LISTING_RETIRED"
+        },
+        {
+          "isin": "NO0012885252",
+          "mic": "XOAS",
+          "symbol": "NORSE",
+          "reasonCode": "CANDIDATE_LISTING_RETIRED"
+        }
+      ],
+      "sourceRows": 125966,
+      "comparisons": [
+        {
+          "symbol": "HEDER",
+          "mic": "XOSL",
+          "isin": "NO0013774166",
+          "categories": [
+            "bookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": true
+        },
+        {
+          "symbol": "CTUS",
+          "mic": "MERK",
+          "isin": "KYG203121077",
+          "categories": [
+            "bookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": true
+        },
+        {
+          "symbol": "OUTLT",
+          "mic": "XOSL",
+          "isin": "NO0013757500",
+          "categories": [
+            "bookVolume",
+            "offBookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        },
+        {
+          "symbol": "VLCC",
+          "mic": "MERK",
+          "isin": "SGXZ33616145",
+          "categories": [
+            "bookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": true
+        },
+        {
+          "symbol": "KOG",
+          "mic": "XOSL",
+          "isin": "NO0013536151",
+          "categories": [
+            "bookVolume",
+            "darkVolume",
+            "offBookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        },
+        {
+          "symbol": "YAR",
+          "mic": "XOSL",
+          "isin": "NO0010208051",
+          "categories": [
+            "bookVolume",
+            "offBookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        },
+        {
+          "symbol": "SALM",
+          "mic": "XOSL",
+          "isin": "NO0010310956",
+          "categories": [
+            "bookVolume",
+            "darkVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        },
+        {
+          "symbol": "GJF",
+          "mic": "XOSL",
+          "isin": "NO0010582521",
+          "categories": [
+            "bookVolume",
+            "offBookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        },
+        {
+          "symbol": "KID",
+          "mic": "XOSL",
+          "isin": "NO0010743545",
+          "categories": [
+            "bookVolume",
+            "darkVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        },
+        {
+          "symbol": "ELK",
+          "mic": "XOSL",
+          "isin": "NO0010816093",
+          "categories": [
+            "bookVolume",
+            "offBookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        },
+        {
+          "symbol": "NHY",
+          "mic": "XOSL",
+          "isin": "NO0005052605",
+          "categories": [
+            "bookVolume",
+            "offBookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        },
+        {
+          "symbol": "TEL",
+          "mic": "XOSL",
+          "isin": "NO0010063308",
+          "categories": [
+            "bookVolume",
+            "darkVolume",
+            "offBookVolume"
+          ],
+          "agrees": true,
+          "bookAloneAgrees": false
+        }
+      ],
+      "csvSha256": "2e288477b89d920c918c67d60b374d3617704897b0f0c542b8a29e92bad86bd3",
+      "zipSha256": "4eed9c60e4c2fbad096bbead8c7e295c5d4b52865b8458d31f2d10d62c81f1fa",
+      "observedAt": "2026-12-12T18:57:34.226Z",
+      "url": "https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/PREVIOUS_TRADING_DAY/OSL"
+    }
+  ]
+}
