@@ -3,6 +3,8 @@ import {storageIdentityResolver} from './storage-identity.mjs';
 import { cloudflareCatalog } from './catalog.mjs';
 import { FactoryApiClient } from './client.mjs';
 import {fetchPublicHistoryManifest} from './public-history-manifest.mjs';
+import {latestClosedWeekday} from './europe-run-policy.mjs';
+import {pathToFileURL} from 'node:url';
 
 export function compareCloudflareCoverage(expected, liveCatalog, manifest) {
   if (!Array.isArray(liveCatalog?.instruments) || !manifest?.instruments || typeof manifest.instruments !== 'object') {
@@ -39,31 +41,49 @@ export function compareCloudflareCoverage(expected, liveCatalog, manifest) {
     markets };
 }
 
-export function manifestCoverage(markets, manifest) {
+export function manifestCoverage(markets, manifest, now = new Date()) {
   const rows=Object.entries(manifest.instruments).map(([isin,row])=>({...row,isin}));
   const resolve=storageIdentityResolver(rows);
-  const cutoff=new Date(Date.now()-7*86400000).toISOString().slice(0,10);
+  const cutoff=new Date(now.getTime()-7*86400000).toISOString().slice(0,10);
+  const referenceWeekday=latestClosedWeekday(now);
   const reports=markets.map(m=>{
-    let withHistory=0,recent=0;
+    let withHistory=0,recent=0,reportedThroughReference=0,latestReportedDate=null;
+    const missingListings=[];
     for(const share of m.shares){
       const key=resolve({...share,mic:share.mic||m.mic});
       const row=key&&manifest.instruments[key];
-      if(!row||!(Number(row.recordCount||row.records)>0)||!row.lastDate)continue;
+      const lastDate=row?.lastDate;
+      const parsedDate=new Date(lastDate+'T00:00:00Z');
+      if(!(Number(row?.recordCount||row?.records)>0)||!Number.isFinite(parsedDate.getTime())||
+        parsedDate.toISOString().slice(0,10)!==lastDate||lastDate>now.toISOString().slice(0,10)){
+        missingListings.push({isin:share.isin,symbol:share.symbol||share.ticker||null,
+          company:share.company||share.name||null,
+          reason:row?'NO_USABLE_HISTORY_METADATA':'NO_MATCHING_PUBLIC_MANIFEST_IDENTITY'});
+        continue;
+      }
       withHistory++;
-      if(row.lastDate>=cutoff)recent++;
+      if(lastDate>=cutoff)recent++;
+      if(lastDate>=referenceWeekday)reportedThroughReference++;
+      if(!latestReportedDate||lastDate>latestReportedDate)latestReportedDate=lastDate;
     }
-    return {mic:m.mic,name:m.name,expected:m.shares.length,withHistory,recent,missing:m.shares.length-withHistory,stale:withHistory-recent};
+    return {mic:m.mic,name:m.name,planState:m.state??null,expected:m.shares.length,withHistory,recent,
+      missing:missingListings.length,stale:withHistory-recent,latestReportedDate,reportedThroughReference,missingListings};
   });
   const totals=Object.fromEntries(['expected','withHistory','recent','missing','stale'].map(k=>[k,reports.reduce((n,m)=>n+m[k],0)]));
-  return {schemaVersion:3,generatedAt:new Date().toISOString(),evidence:'PUBLIC_LIVE_MANIFEST_READ_ONLY',warning:'Counts cover listings, including cross-listings, using MIC and ticker. Manifest metadata does not prove individual OHLC bars or complete history since 1990.',totals:{markets:reports.length,...totals},markets:reports};
+  return {schemaVersion:4,generatedAt:now.toISOString(),recentSince:cutoff,referenceWeekday,
+    evidence:'PUBLIC_LIVE_MANIFEST_READ_ONLY',
+    warning:'Counts cover listings, including cross-listings. The reference weekday is a screening date, not an exchange calendar. Manifest metadata does not verify individual OHLC bars, no-trade sessions or full history.',
+    totals:{markets:reports.length,...totals},markets:reports};
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const plan=JSON.parse(await readFile(new URL('../../data/world-fill-plan.json',import.meta.url),'utf8'));
   const markets=[];
-  for(const m of plan.markets.filter(m=>m.state==='COMPLETE')){
+  for(const m of plan.markets){
     const c=JSON.parse(await readFile(new URL(`../../data/euronext-${m.code}.json`,import.meta.url),'utf8'));
-    markets.push({...m,shares:c.shares||c.instruments||[]});
+    const shares=c.shares??c.instruments;
+    if(!Array.isArray(shares)||shares.length===0)throw Error('Missing market catalog: '+m.mic);
+    markets.push({...m,shares});
   }
   const api=String(process.env.KOERSPLEIN_API_URL||'https://koersplein.maarten-dubois1975.workers.dev').replace(/\/$/,'');
   // A transient 30-second Worker timeout must not invalidate the coverage report.

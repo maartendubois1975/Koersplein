@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": 4,
+  "generatedAt": "2026-12-11T07:10:09.258Z",
+  "recentSince": "2026-12-04",
+  "referenceWeekday": "2026-12-10",
+  "evidence": "PUBLIC_LIVE_MANIFEST_READ_ONLY",
+  "warning": "Counts cover listings, including cross-listings. The reference weekday is a screening date, not an exchange calendar. Manifest metadata does not verify individual OHLC bars, no-trade sessions or full history.",
+  "totals": {
+    "markets": 31,
+    "expected": 7104,
+    "withHistory": 6984,
+    "recent": 0,
+    "missing": 120,
+    "stale": 6984
+  },
+  "markets": [
+    {
+      "mic": "XBRU",
+      "name": "Brussel",
+      "planState": "COMPLETE",
+      "expected": 133,
+      "withHistory": 124,
+      "recent": 0,
+      "missing": 9,
+      "stale": 124,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "NL0011794037",
+          "symbol": "AD",
+          "company": "AHOLD DEL",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "LU0569974404",
+          "symbol": "APAM",
+          "company": "APERAM",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "NL0015002IE0",
+          "symbol": "AVTX",
+          "company": "AVANTIUM",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR0010208488",
+          "symbol": "ENGI",
+          "company": "ENGIE",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "NL0015000K93",
+          "symbol": "ECMPA",
+          "company": "EUROCOMMERCIAL",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "NL0006294274",
+          "symbol": "ENX",
+          "company": "EURONEXT",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0003818359",
+          "symbol": "LKFT",
+          "company": "LAKEFRONT BIOTHER.",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR0000062796",
+          "symbol": "POMRY",
+          "company": "MAISON POMMERY",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0974334667",
+          "symbol": "ALWIN",
+          "company": "WINAMP GROUP",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XAMS",
+      "name": "Amsterdam",
+      "planState": "INCOMPLETE",
+      "expected": 124,
+      "withHistory": 114,
+      "recent": 0,
+      "missing": 10,
+      "stale": 114,
+      "latestReportedDate": "2026-10-23",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "BE0003851681",
+          "symbol": "AED",
+          "company": "AEDIFICA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR001400J770",
+          "symbol": "AF",
+          "company": "AIR FRANCE -KLM",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "NL0006294274",
+          "symbol": "ENX",
+          "company": "EURONEXT",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "NL0015000HT4",
+          "symbol": "ONWD",
+          "company": "ONWARD MEDICAL",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BMG7209L1000",
+          "symbol": "PPLAA",
+          "company": "PPLA CLASS A",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BMG7209L1182",
+          "symbol": "PPLAB",
+          "company": "PPLA CLASS B",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "US69355L1098",
+          "symbol": "PPLA",
+          "company": "PPLA European Unit",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0003720340",
+          "symbol": "RET",
+          "company": "RETAIL ESTATES",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0003754687",
+          "symbol": "VASTB",
+          "company": "VASTNED",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0974349814",
+          "symbol": "WDP",
+          "company": "WDP",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XPAR",
+      "name": "Parijs",
+      "planState": "COMPLETE",
+      "expected": 770,
+      "withHistory": 717,
+      "recent": 0,
+      "missing": 53,
+      "stale": 717,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "FR001400ZRT0",
+          "symbol": "ABBS",
+          "company": "AB SCIENCE BSA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR00140118Z8",
+          "symbol": "ABSBS",
+          "company": "AB SCIENCE BSA 25",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR0014011S49",
+          "symbol": "ABBSA",
+          "company": "AB SCIENCE BSAAU25",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0974278104",
+          "symbol": "ABO",
+          "company": "ABO GROUP",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "LU0569974404",
+          "symbol": "APAM",
+          "company": "APERAM",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105658001",
+          "symbol": "MLASO",
+          "company": "APODACA INVERSIONE",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "AU000000AON7",
+          "symbol": "ALAON",
+          "company": "APOLLO MINERALS",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "LU1598757687",
+          "symbol": "MT",
+          "company": "ARCELORMITTAL SA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105661005",
+          "symbol": "MLARE",
+          "company": "AREF THALASSA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105601001",
+          "symbol": "MLARI",
+          "company": "ARIMELIA ITG",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105362000",
+          "symbol": "MLBAR",
+          "company": "BARINGS CORE SPAIN",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0106008008",
+          "symbol": "MLBIM",
+          "company": "BIMMART INVESTMENT",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0974280126",
+          "symbol": "BIOS",
+          "company": "BIOSENIC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR001400OJ72",
+          "symbol": "COBS1",
+          "company": "CASINO BSA1",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0974260896",
+          "symbol": "CYAD",
+          "company": "CELYAD ONCOLOGY",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105660007",
+          "symbol": "MLCOE",
+          "company": "CORE SPAIN HOLDCO",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR0014011219",
+          "symbol": "DRNBS",
+          "company": "DRONE VOLT BSA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR001401ARU9",
+          "symbol": "DV31",
+          "company": "DRONEVOLTBS2031",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR00140188H9",
+          "symbol": "DVBS6",
+          "company": "DRONEVOLTBS31",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105964003",
+          "symbol": "MLESV",
+          "company": "ES VEDRA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105586004",
+          "symbol": "MLCAN",
+          "company": "EUROLOG CANOLA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0974497290",
+          "symbol": "ALEMS",
+          "company": "European Medical S",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0106046008",
+          "symbol": "MLEXX",
+          "company": "EXXITA BE CIRCULAR",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0106046016",
+          "symbol": "MLEXP",
+          "company": "EXXITA BE CIRCULAR",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105553004",
+          "symbol": "MLECE",
+          "company": "FAIFEY INVEST",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR0014010IB4",
+          "symbol": "SIGBS",
+          "company": "GENSIGHT BSA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "IT0005613739",
+          "symbol": "MLGL",
+          "company": "GLASS TO POWER",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105537007",
+          "symbol": "MLNDG",
+          "company": "GLOBAL PIELAGO",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0106042007",
+          "symbol": "MLHA2",
+          "company": "HAY 2 SOCIMI",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105498002",
+          "symbol": "MLHAY",
+          "company": "HEALTHCARE ACTIVOS",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR001400QW73",
+          "symbol": "MLIME",
+          "company": "IMEON ENERGY",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105511002",
+          "symbol": "MLINM",
+          "company": "INMARK",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105473005",
+          "symbol": "MLISP",
+          "company": "INMOSUPA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105417002",
+          "symbol": "MLIPO",
+          "company": "IPOSA PROPERTIES",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105698007",
+          "symbol": "MLKPS",
+          "company": "K PRIME CAPITAL",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR0013472446",
+          "symbol": "MASBS",
+          "company": "MASTRAD BS29",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105977005",
+          "symbol": "MLMED",
+          "company": "MEDITERRANEAN REIT",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105559001",
+          "symbol": "MLMIV",
+          "company": "MERIDIA RE IV",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "NL0015000HT4",
+          "symbol": "ONWD",
+          "company": "ONWARD MEDICAL",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105490009",
+          "symbol": "MLORB",
+          "company": "ORBIS PROPERTIES",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR0011844067",
+          "symbol": "PATBS",
+          "company": "PLANT ADVANCED BS",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105550000",
+          "symbol": "MLJDL",
+          "company": "RES GESTAE SOCIMI",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105651006",
+          "symbol": "MLSAG",
+          "company": "SAGAX REAL ESTATE",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105910006",
+          "symbol": "MLSJA",
+          "company": "SAJA REAL ESTATE",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "IT0005380602",
+          "symbol": "ALIE",
+          "company": "SIPARIO MOVIES",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0003470755",
+          "symbol": "SOLB",
+          "company": "SOLVAY",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "FR001400Z5J4",
+          "symbol": "STEBS",
+          "company": "STREAMWIDE BSAANE",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "BE0974338700",
+          "symbol": "TITC",
+          "company": "TITAN S.A.",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105748000",
+          "symbol": "MLURC",
+          "company": "URCOLESA",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105623005",
+          "symbol": "MLVRE",
+          "company": "VANDOR REAL ESTATE",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105962007",
+          "symbol": "MLVIC",
+          "company": "VICSO",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ES0105492005",
+          "symbol": "MLVRF",
+          "company": "VREF SEVILLE",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "LU2999660207",
+          "symbol": "YOUNW",
+          "company": "YOUNITED FIN. WARR",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XMIL",
+      "name": "Milaan",
+      "planState": "COMPLETE",
+      "expected": 401,
+      "withHistory": 401,
+      "recent": 0,
+      "missing": 0,
+      "stale": 401,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XOSL",
+      "name": "Oslo",
+      "planState": "COMPLETE",
+      "expected": 294,
+      "withHistory": 294,
+      "recent": 0,
+      "missing": 0,
+      "stale": 294,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XDUB",
+      "name": "Dublin",
+      "planState": "COMPLETE",
+      "expected": 23,
+      "withHistory": 22,
+      "recent": 0,
+      "missing": 1,
+      "stale": 22,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "IE000HBCCM49",
+          "symbol": "GDL",
+          "company": "GDL MANAGEMENT GRP",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XLIS",
+      "name": "Lissabon",
+      "planState": "COMPLETE",
+      "expected": 48,
+      "withHistory": 43,
+      "recent": 0,
+      "missing": 5,
+      "stale": 43,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "PTCAP0AM0017",
+          "symbol": "MLARR",
+          "company": "ARRABIDASHOPPING",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "NL0006294274",
+          "symbol": "ENXP",
+          "company": "EURONEXT",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "PTGHP0AM0005",
+          "symbol": "MLGSH",
+          "company": "GAIASHOPPING - SIC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "PTOBW0AM0008",
+          "symbol": "MLOBT",
+          "company": "ORIENTE BT SIGI",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "PTVUO0AM0000",
+          "symbol": "MLVDN",
+          "company": "VILA DOS NUMEROS",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XLON",
+      "name": "Londen",
+      "planState": "COMPLETE",
+      "expected": 1498,
+      "withHistory": 1479,
+      "recent": 0,
+      "missing": 19,
+      "stale": 1479,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "CA00900Q1037",
+          "symbol": "AII",
+          "company": "AIMIA INC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CNE1000001S0",
+          "symbol": "AIRC",
+          "company": "AIR CHINA LD",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB00BNVSX371",
+          "symbol": "ALTR",
+          "company": "ALT RESOURCES PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CNE1000002Z3",
+          "symbol": "DAT",
+          "company": "DATANG INTERNATIONAL POWER GENERATION COMPANY LD",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB00BPCSN963",
+          "symbol": "FJVA",
+          "company": "FIDELITY JAPAN TRUST PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB00BPCSNB84",
+          "symbol": "FJVB",
+          "company": "FIDELITY JAPAN TRUST PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB0004251863",
+          "symbol": "HID",
+          "company": "HIDONG ESTATE PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ZW0009011934",
+          "symbol": "HWA",
+          "company": "HWANGE COLLIERY COMPANY LIMITED",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "KE0000000281",
+          "symbol": "KAKU",
+          "company": "KAKUZI LD",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "VGG5869Z1045",
+          "symbol": "MACA",
+          "company": "MAC ALPHA LIMITED",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "VGG5878H1038",
+          "symbol": "MAC3",
+          "company": "MARWYN ACQUISITION COMPANY III LIMITED",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "ZW0009012114",
+          "symbol": "MIK",
+          "company": "MEIKLES LIMITED",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB00BQSB9762",
+          "symbol": "MINA",
+          "company": "MITON UK MICROCAP TRUST PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB00BQSB9879",
+          "symbol": "MINB",
+          "company": "MITON UK MICROCAP TRUST PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB00C08SQN99",
+          "symbol": "PACA",
+          "company": "PACIFIC ASSETS TRUST PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB00C08SQP14",
+          "symbol": "PACB",
+          "company": "PACIFIC ASSETS TRUST PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB00BXNX1R02",
+          "symbol": "SYSA",
+          "company": "SYSTEM1 GROUP PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GB00BXNX2007",
+          "symbol": "SYSB",
+          "company": "SYSTEM1 GROUP PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "KYG382681016",
+          "symbol": "TGE",
+          "company": "THE GENERATION ESSENTIALS GROUP",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XETR",
+      "name": "Frankfurt / Xetra",
+      "planState": "COMPLETE",
+      "expected": 1417,
+      "withHistory": 1416,
+      "recent": 0,
+      "missing": 1,
+      "stale": 1416,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "DE000A41YEE3",
+          "symbol": "BRN",
+          "company": "BRANICKS GROUP AG NA JGE",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XSWX",
+      "name": "Zürich",
+      "planState": "COMPLETE",
+      "expected": 445,
+      "withHistory": 443,
+      "recent": 0,
+      "missing": 2,
+      "stale": 443,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "CY0109992111",
+          "symbol": "117016316",
+          "company": "Registered Share",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "US02079K3059",
+          "symbol": "29798540",
+          "company": "Sponsored Foreign Shares",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XMAD",
+      "name": "Madrid",
+      "planState": "COMPLETE",
+      "expected": 121,
+      "withHistory": 121,
+      "recent": 0,
+      "missing": 0,
+      "stale": 121,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XSTO",
+      "name": "Stockholm",
+      "planState": "COMPLETE",
+      "expected": 398,
+      "withHistory": 398,
+      "recent": 0,
+      "missing": 0,
+      "stale": 398,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XCSE",
+      "name": "Kopenhagen",
+      "planState": "COMPLETE",
+      "expected": 115,
+      "withHistory": 115,
+      "recent": 0,
+      "missing": 0,
+      "stale": 115,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XHEL",
+      "name": "Helsinki",
+      "planState": "COMPLETE",
+      "expected": 144,
+      "withHistory": 144,
+      "recent": 0,
+      "missing": 0,
+      "stale": 144,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XICE",
+      "name": "Reykjavik",
+      "planState": "COMPLETE",
+      "expected": 27,
+      "withHistory": 27,
+      "recent": 0,
+      "missing": 0,
+      "stale": 27,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XATH",
+      "name": "Athene",
+      "planState": "COMPLETE",
+      "expected": 146,
+      "withHistory": 146,
+      "recent": 0,
+      "missing": 0,
+      "stale": 146,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XWAR",
+      "name": "Warschau",
+      "planState": "COMPLETE",
+      "expected": 394,
+      "withHistory": 394,
+      "recent": 0,
+      "missing": 0,
+      "stale": 394,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XWBO",
+      "name": "Wenen",
+      "planState": "COMPLETE",
+      "expected": 35,
+      "withHistory": 35,
+      "recent": 0,
+      "missing": 0,
+      "stale": 35,
+      "latestReportedDate": "2026-10-23",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XPRA",
+      "name": "Praag",
+      "planState": "COMPLETE",
+      "expected": 30,
+      "withHistory": 30,
+      "recent": 0,
+      "missing": 0,
+      "stale": 30,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XBUD",
+      "name": "Boedapest",
+      "planState": "COMPLETE",
+      "expected": 29,
+      "withHistory": 29,
+      "recent": 0,
+      "missing": 0,
+      "stale": 29,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XBSE",
+      "name": "Boekarest",
+      "planState": "COMPLETE",
+      "expected": 89,
+      "withHistory": 89,
+      "recent": 0,
+      "missing": 0,
+      "stale": 89,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XBUL",
+      "name": "Sofia",
+      "planState": "COMPLETE",
+      "expected": 158,
+      "withHistory": 158,
+      "recent": 0,
+      "missing": 0,
+      "stale": 158,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XZAG",
+      "name": "Zagreb",
+      "planState": "COMPLETE",
+      "expected": 73,
+      "withHistory": 70,
+      "recent": 0,
+      "missing": 3,
+      "stale": 70,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "HRDLPRRA0007",
+          "symbol": "DLPR",
+          "company": "PROFESSIO ENERGIA d.d.",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "HRPLAGPA0005",
+          "symbol": "PLAG2",
+          "company": "PLAVA LAGUNA d. d.",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "HRQTLGRA0001",
+          "symbol": "QTLG",
+          "company": "Quattro logistika d.d.",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XLJU",
+      "name": "Ljubljana",
+      "planState": "COMPLETE",
+      "expected": 17,
+      "withHistory": 16,
+      "recent": 0,
+      "missing": 1,
+      "stale": 16,
+      "latestReportedDate": "2026-10-22",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "SI0031101304",
+          "symbol": "MKOG",
+          "company": "MELAMIN",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XBRA",
+      "name": "Bratislava",
+      "planState": "COMPLETE",
+      "expected": 9,
+      "withHistory": 8,
+      "recent": 0,
+      "missing": 1,
+      "stale": 8,
+      "latestReportedDate": "2026-10-22",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "CS0009005152",
+          "symbol": "1VIP01AE",
+          "company": "Vipo, a.s.",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XLUX",
+      "name": "Luxemburg",
+      "planState": "COMPLETE",
+      "expected": 14,
+      "withHistory": 14,
+      "recent": 0,
+      "missing": 0,
+      "stale": 14,
+      "latestReportedDate": "2026-10-22",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    },
+    {
+      "mic": "XMAL",
+      "name": "Malta",
+      "planState": "COMPLETE",
+      "expected": 33,
+      "withHistory": 31,
+      "recent": 0,
+      "missing": 2,
+      "stale": 31,
+      "latestReportedDate": "2026-10-23",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "MT0000170101",
+          "symbol": "LSR",
+          "company": "LifeStar Holding p.l.c.",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "MT0000170119",
+          "symbol": "LSI",
+          "company": "LifeStar Insurance p.l.c.",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XCYS",
+      "name": "Cyprus",
+      "planState": "COMPLETE",
+      "expected": 49,
+      "withHistory": 38,
+      "recent": 0,
+      "missing": 11,
+      "stale": 38,
+      "latestReportedDate": "2026-10-22",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "CY0200380711",
+          "symbol": "YODA",
+          "company": "Yoda PLC",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GRS804003002",
+          "symbol": "EPIEN",
+          "company": "Selected Energy",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CY0105440511",
+          "symbol": "UGE",
+          "company": "Universal Golf Enterprises",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "GRS820003002",
+          "symbol": "SOLIDUS",
+          "company": "Solidus Securities",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CY0005770710",
+          "symbol": "CLL",
+          "company": "CLR Investment Fund",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CY0006710210",
+          "symbol": "ACT",
+          "company": "Actibond Growth Fund",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CY0007400613",
+          "symbol": "CJ",
+          "company": "Chris Joannou",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CY0001600416",
+          "symbol": "CPIH",
+          "company": "CPI Holdings",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CY0005170218",
+          "symbol": "ISXI",
+          "company": "ISXIS Investment",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CY0006110718",
+          "symbol": "ROL",
+          "company": "Rolandos Enterprises",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        },
+        {
+          "isin": "CY0004980716",
+          "symbol": "UFI",
+          "company": "Unifast Finance & Investments",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XTAL",
+      "name": "Tallinn",
+      "planState": "COMPLETE",
+      "expected": 30,
+      "withHistory": 29,
+      "recent": 0,
+      "missing": 1,
+      "stale": 29,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "EE3100008996",
+          "symbol": "EJTC",
+          "company": "Estonian Japan Trading Company",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XRIS",
+      "name": "Riga",
+      "planState": "COMPLETE",
+      "expected": 15,
+      "withHistory": 14,
+      "recent": 0,
+      "missing": 1,
+      "stale": 14,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": [
+        {
+          "isin": "LV0000101665",
+          "symbol": "FRGTE",
+          "company": "Frigate",
+          "reason": "NO_MATCHING_PUBLIC_MANIFEST_IDENTITY"
+        }
+      ]
+    },
+    {
+      "mic": "XLIT",
+      "name": "Vilnius",
+      "planState": "COMPLETE",
+      "expected": 25,
+      "withHistory": 25,
+      "recent": 0,
+      "missing": 0,
+      "stale": 25,
+      "latestReportedDate": "2026-10-26",
+      "reportedThroughReference": 0,
+      "missingListings": []
+    }
+  ]
+}

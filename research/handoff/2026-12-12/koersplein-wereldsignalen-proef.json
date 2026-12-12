@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "scope": "LISTING_WORLD_CONTEXT_RESEARCH",
+  "asOf": "2026-12-12T06:00:00Z",
+  "worldCoverage": "PILOT_INCOMPLETE",
+  "inference": "CONTEXT_ONLY",
+  "publicationApproved": false,
+  "events": [
+    {
+      "id": "fed-fomc-2026-12-09",
+      "family": "rates",
+      "title": "Federal Reserve raises the federal funds target range",
+      "event_at": "2026-12-09T19:00:00Z",
+      "available_at": "2026-12-09T19:00:00Z",
+      "source": "Federal Reserve",
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "geography": "US",
+      "measurement": {
+        "name": "target_range_change",
+        "value": 25,
+        "unit": "basis_points"
+      }
+    },
+    {
+      "id": "bls-cpi-2026-11-first-release",
+      "family": "inflation",
+      "title": "US headline CPI for November 2026",
+      "event_at": "2026-12-10T13:30:00Z",
+      "available_at": "2026-12-10T13:30:00Z",
+      "source": "US Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "geography": "US",
+      "measurement": {
+        "name": "headline_cpi_year_over_year",
+        "value": 3.7,
+        "unit": "percent"
+      }
+    }
+  ],
+  "listings": [
+    {
+      "isin": "NO0013774166",
+      "mic": "XOSL",
+      "symbol": "HEDER",
+      "startDate": "2026-11-26",
+      "firstYearEndExclusive": "2027-11-26",
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/heder-bank-lists-euronext",
+      "observedAt": "2026-11-29T06:46:10.842Z",
+      "verifiedPriceDates": [
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "eventIds": [
+        "fed-fomc-2026-12-09",
+        "bls-cpi-2026-11-first-release"
+      ]
+    },
+    {
+      "isin": "KYG203121077",
+      "mic": "MERK",
+      "symbol": "CTUS",
+      "startDate": "2026-11-18",
+      "firstYearEndExclusive": "2027-11-18",
+      "sourceUrl": "https://live.euronext.com/en/ipo-showcase/cetus-maritime-holdings-limited",
+      "observedAt": "2026-11-29T06:46:14.618Z",
+      "verifiedPriceDates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "eventIds": [
+        "fed-fomc-2026-12-09",
+        "bls-cpi-2026-11-first-release"
+      ]
+    },
+    {
+      "isin": "NO0013757500",
+      "mic": "XOSL",
+      "symbol": "OUTLT",
+      "startDate": "2026-09-24",
+      "firstYearEndExclusive": "2027-09-24",
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/outlet-group-lists-euronext",
+      "observedAt": "2026-11-29T06:46:24.196Z",
+      "verifiedPriceDates": [
+        "2026-09-24",
+        "2026-09-25",
+        "2026-09-28",
+        "2026-09-29",
+        "2026-09-30",
+        "2026-10-01",
+        "2026-10-02",
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-10-12",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-26",
+        "2026-10-27",
+        "2026-10-28",
+        "2026-10-29",
+        "2026-10-30",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06",
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-12",
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "eventIds": [
+        "fed-fomc-2026-12-09",
+        "bls-cpi-2026-11-first-release"
+      ]
+    },
+    {
+      "isin": "SGXZ33616145",
+      "mic": "MERK",
+      "symbol": "VLCC",
+      "startDate": "2026-10-05",
+      "firstYearEndExclusive": "2027-10-05",
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/volare-shipping-ltd-lists-euronext-growth",
+      "observedAt": "2026-11-29T06:46:24.684Z",
+      "verifiedPriceDates": [
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-10-12",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-26",
+        "2026-10-27",
+        "2026-10-28",
+        "2026-10-29",
+        "2026-10-30",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06",
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-12",
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "eventIds": [
+        "fed-fomc-2026-12-09",
+        "bls-cpi-2026-11-first-release"
+      ]
+    },
+    {
+      "isin": "IT0005733040",
+      "mic": "EXGM",
+      "symbol": "OMG",
+      "startDate": "2026-09-30",
+      "firstYearEndExclusive": "2027-09-30",
+      "sourceUrl": "https://www.euronext.com/en/about/media/euronext-press-releases/orange-media-group-lists-euronext",
+      "observedAt": "2026-11-29T06:46:38.717Z",
+      "verifiedPriceDates": [
+        "2026-09-30",
+        "2026-10-01",
+        "2026-10-02",
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-12",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-19",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-26",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-23"
+      ],
+      "eventIds": [
+        "fed-fomc-2026-12-09",
+        "bls-cpi-2026-11-first-release"
+      ]
+    }
+  ]
+}

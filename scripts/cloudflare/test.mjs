@@ -50,6 +50,17 @@ assert.equal(coverage.markets[0].withHistory,0);
 assert.equal(coverage.markets[1].withHistory,1);
 const legacyCoverage=manifestCoverage([{mic:'XICE',shares:[{isin:'XICE:ALVO',symbol:'ALVO'}]}],{instruments:{OLD:{mic:'XICE',symbol:'ALVO',recordCount:10,lastDate:'2026-01-01'}}});
 assert.equal(legacyCoverage.totals.withHistory,1);
+const incompleteCoverage=manifestCoverage([{
+  mic:'XAMS',state:'INCOMPLETE',shares:[{isin:'NL1',symbol:'ABC'},{isin:'NL2',symbol:'DEF'}]
+}],{instruments:{
+  NL1:{mic:'XAMS',symbol:'ABC',recordCount:10,lastDate:'2026-12-10'},
+  NL2:{mic:'XAMS',symbol:'DEF',recordCount:10,lastDate:'2026-02-30'}
+}},new Date('2026-12-11T08:00:00Z'));
+assert.equal(incompleteCoverage.referenceWeekday,'2026-12-10');
+assert.equal(incompleteCoverage.markets[0].planState,'INCOMPLETE');
+assert.equal(incompleteCoverage.markets[0].latestReportedDate,'2026-12-10');
+assert.equal(incompleteCoverage.markets[0].reportedThroughReference,1);
+assert.equal(incompleteCoverage.markets[0].missingListings[0].isin,'NL2');
 
 await import('./test-zse-cancellation.mjs');
 
