@@ -1,5 +1,28 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, uitgevers Athene
+
+De [controle van de uitgevers](../research/admission/athens/gleif-decisions-2026-12-12.json)
+koppelt alle 82 XATH- en 7 ENAX-kandidaten aan 89 verschillende actieve
+juridische entiteiten met LEI-registratiestatus ISSUED. De GLEIF-versie van
+12 december 00.00 UTC levert per ISIN één uitgever. De omgekeerde koppeling
+bevestigt het effect bij dezelfde uitgever. Bij twaalf uitgevers staan 25
+andere ISIN’s. Houd deze lijnen gescheiden, ook bij identieke bedrijfsnamen.
+Het kandidaatregister en alle toelatingsbesluiten blijven intact.
+
+De lokale test `node scripts/research/test-athens-issuer-review.mjs` slaagt
+voor 203 bronantwoorden, inclusief controle op ontbrekende pagina’s, verwisselde
+uitgevers, bronwijzigingen en ongeldige registraties. De drie Milanese
+dagcontroles en de ongecorrigeerde OMG-historie van 9 oktober t/m 12 november
+gaven opnieuw HTTP 503. De 14 open OMG-sessies blijven open.
+TEST gecontroleerd op d23c1abf. Geen uitrol.
+
+Hervat bij herstel van Euronext de drie controles hieronder. Onderzoek
+onafhankelijk de hoofdnotering van AAAK, GEKTERNA, HTO en PPA aan de
+hand van expliciete uitgevende-instellingsdocumenten per aandelenklasse.
+Verifieer bij de andere kandidaten eveneens de exacte lijn en handelsplaats.
+Bronroute en publicatierechten voor Athene blijven open.
+
 ## Actueel checkpoint — 12 december 2026, eerste beursjaar Milaan en Oslo
 
 Voer `node scripts/research/first-year-archive.mjs 2026-12-12T06:00:00Z` uit.

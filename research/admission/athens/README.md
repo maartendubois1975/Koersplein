@@ -95,3 +95,20 @@ beslissingen, identiteit en bronhashes zijn opgeslagen, geen prijzen.
   en alle kosten. Er is niets aangevraagd of gekocht.
 
 Controle: `node research/admission/athens/classification-review.test.mjs`.
+
+## Juridische identiteit per 12 december 2026
+
+[GLEIF](https://www.gleif.org/en/lei-data/gleif-api) koppelt ISIN aan LEI.
+Het [beslisbestand](gleif-decisions-2026-12-12.json) behoudt de lokale
+ATHEX-identiteit naast de LEI. Voer vanuit de repository
+`node scripts/research/athens-issuer-review.mjs` uit om de koppelingen
+zonder netwerk opnieuw op te bouwen. De bronkopie bevat 114 zoekresultaten
+met exact ISIN-filter en 89 volledige omgekeerde lijsten. Beide richtingen
+moeten dezelfde versie, LEI en instrumentidentiteit opleveren.
+
+Bij AAAK, AEGN, AKTR, BYLOT, ELHA, GEKTERNA, HTO, LAMDA, MOH, OTOEL, PPA
+en TPEIR zijn extra effecten gevonden. De acht andere ISIN’s van TPEIR
+illustreren waarom een LEI alleen geen koersen aan een specifieke lijn
+kan koppelen. Een extra ISIN bewijst evenmin dat sprake is van een tweede
+aandelennotering. Gebruik per lijn afzonderlijk bewijs voor instrumentsoort,
+hoofdnotering en eventuele opvolging. Deze controle activeert geen markt.
