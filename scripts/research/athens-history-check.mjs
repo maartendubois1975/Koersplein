@@ -136,3 +136,18 @@ export async function buildHistoryCheck(dir, through) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(JSON.stringify(await buildHistoryCheck(process.argv[2], process.argv[3]), null, 2));
 }
+
+// Fixed retrospective sample. Never replace a missing reference with a better performer.
+export const references = Object.freeze('AEGN ALPHA BELA ELHA HTO KRI LAMDA MOH PPA PPC PROF SAR'.split(' '));
+export function inspectReference(symbol, company, history) {
+  const row = profiles.rows.find(r => r.symbol === symbol);
+  if (!references.includes(symbol) || !row || row.mic !== 'XATH' || row.chronologyReview ||
+      !row.lei || row.stockLinks.length !== 1 || row.stockLinks[0] !== symbol ||
+      !(row.issuerListingDate <= '2016-07-02' && row.segmentSince <= '2026-07-02')) {
+    throw Error('ATHENS_REFERENCE_IDENTITY');
+  }
+  const { isin, mic, lei, sector } = row;
+  const { sources, sessions } = inspectWindow({ symbol, isin, mic, date: '2026-07-02' },
+    company, history, '2026-12-11');
+  return { symbol, isin, mic, lei, sector: sector.split(' / ')[0], sources, sessions };
+}

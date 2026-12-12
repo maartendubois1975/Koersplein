@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 12 december 2026, twaalf sectoren in Athene
+
+De [vaste referentiegroep](../research/admission/athens/market-context-2026-12-11.json)
+bevat twaalf verschillende LEI's en sectoren uit XATH. De uitgevende
+instellingen waren op 2 juli minstens tien jaar genoteerd. Selectie achteraf
+uit het register van 12 december brengt overlevingsbias mee. Omvang en
+hoofdnotering blijven onbewezen. De groep vertegenwoordigt geen officiële index.
+
+Alle 1.392 referentierijen van 2 juli t/m 11 december hebben een positieve
+volume-indicatie en een slot binnen het dagbereik. Voor ADPS voldoen 1.392
+dagparen, voor METK 144 en voor VRLS 432 van 540. De negen eerdere VRLS-
+uitzonderingen blokkeren samen 108 paren. Voor vijf Amerikaanse publicaties
+zijn beide aangrenzende sessies getoetst, strikt vóór en na de lokale
+publicatiedatum in Athene. Van 156 combinaties voldoen 144. Alle twaalf
+VRLS-combinaties bij de CPI van 10 december blijven buiten de vergelijking.
+Deze controle meet beschikbaarheid en interne consistentie, geen rendement
+of oorzaak. Voor de Fed van 9 december en de CPI van 10 december zijn
+publicatietijd en waarde nagelezen en de controlesommen van de originele
+HTML toegevoegd aan het wereldarchief.
+
+Bronherhaling met `node scripts/research/athens-market-context.mjs MAP`
+op de twaalf oorspronkelijke Stock Analysis-paren (zelfde bestandsvorm
+als hieronder) gaf bytegelijk resultaat. De tests voor marktcontext en
+wereldsignalen slaagden. Commerciële opslag, publicatie en overdracht
+blijven onbevestigd. Geen toelating tot de koersketen of het model.
+
+Dagrun 48850898599 en regressie 48989253721 geslaagd. TEST d23c1abf
+HISTORY_TEST_PASSED met vijf markten t/m 11 december. Milaan opnieuw
+gecontroleerd, IDNTT mist openingsbewijs en OMG veertien dagbevestigingen.
+Zoek vervolgens officieel toegestaan transactie- en slotbewijs voor VRLS
+op 11 december en METK op 26 november. Onderzoek daarnaast een historische
+Griekse indexsamenstelling inclusief verdwenen ondernemingen en bijbehorende
+hergebruiksrechten. Geen uitrol of wijzigingen in de dagelijkse verwerking.
+
 ## Actueel checkpoint — 12 december 2026, sectorgenoten Athene
 
 De [vergelijking per handelsdag](../research/admission/athens/peer-review-2026-12-11.json)

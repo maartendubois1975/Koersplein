@@ -6,7 +6,7 @@ import { profiles, inspectPeer, continuity } from './athens-history-check.mjs';
 
 const baseline = await readFile('research/admission/athens/secondary-history-2026-12-11.json');
 const hash = data => createHash('sha256').update(data).digest('hex');
-const baselineHash = hash(baseline);
+export const baselineHash = hash(baseline);
 if (baselineHash !== 'adeee8e2fcce84cd5603309106fae549d1aaf5ee73fbb32afef790474f1e49c1') throw Error('ATHENS_BASELINE');
 const clean = 'POSITIVE_VOLUME_INDICATION';
 
@@ -24,7 +24,7 @@ export function compare(subject, peer) {
   return { ...identity, total: pairs.length, consistent: pairs.length - exceptions.length, exceptions, releases };
 }
 
-async function load(dir, symbol) {
+export async function load(dir, symbol) {
   return Promise.all(['company', 'history'].map(async kind => {
     const path = join(dir, symbol + '.' + kind);
     return { raw: await readFile(path, 'utf8'), observedAt: (await stat(path)).mtime.toISOString() };
