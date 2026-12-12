@@ -1,5 +1,42 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026 Nederlandse tijd, voorgangers Athene
+
+De [FIRDS-vergelijking](../research/admission/2026-12-12/athens-predecessors.json)
+onderzoekt 17 dossiers. Negen mogelijke voorgangers hebben dezelfde LEI
+en een einddatum één tot vier kalenderdagen vóór de nieuwe lijn. Dit
+bewijst geen omwisseling. AKTR, BIOSK en KEKR hebben een ongepubliceerde
+historische regel. De [GLEIF-controle](../research/admission/2026-12-12/athens-issuer-changes.json)
+behandelt vijf afwijkende LEI's. Bij PLAKR en PROFK verwijzen oude codes
+naar beursorganisaties en bij ELHA naar Viohalco. ALPHA heeft een
+ontbindingsmelding zonder bewezen ruilverhouding. Houd alle reeksen apart.
+
+De [bankmededeling](https://www.piraeusbank.gr/en/business-banking/farmers/farming-news/Announcement-19-12-2025)
+en ESMA en GLEIF onderbouwen de omgekeerde fusie van Piraeus.
+GRS014003032 handelde laatst op 16 december 2025. Juridische fusie en
+einde van de oude registratie op 19 december. Eén oud aandeel gaf recht
+op één nieuw aandeel. Toelating GRS831003009 vanaf 22 december. Geen
+beursdebuut of bewezen eerste transactie. GLEIF registreerde de gebeurtenis
+pas op 21 januari 2026. Exacte aankondigingstijd onbekend. Geen modelinvoer.
+
+Tests test-athens-predecessors.mjs en test-firds-listings.mjs geslaagd.
+Herhaal de twee gelijknamige onderzoeksscripts zonder test-prefix
+(athens-predecessors.mjs en athens-issuer-changes.mjs) met een bronmap.
+Gebruik de opgeslagen URL's, SHA-256 en originele mtime. Bestandsnamen
+XATH en PROF voor de twee zoekopdrachten, LEI voor GLEIF, ISIN voor
+individuele FIRDS-records en 19 voor de bank. Controleer commerciële
+hergebruik- en overdrachtsrechten per bron. ESMA biedt originelen gratis.
+This document has been drafted using material downloaded from ESMA’s website.
+ESMA does not endorse this publication and in no way is liable for copyright
+or other intellectual property rights infringements nor for any damages
+caused to third parties through this publication.
+
+Hervat bij de ALPHA-fusiedocumenten rond 27 juni 2025 en de vier oude
+CREDIA-lijnen. Hercontrole Milaan/Oslo geeft dezelfde zeven ontbrekende
+bestanden. Dagrun 48850898599 en regressie 49026706336 geslaagd.
+TEST d23c1abf HISTORY_TEST_PASSED t/m 11 december, vijf dagwijzers.
+Geen uitrol, koerscorrectie of aanpassing aan de dagelijkse verwerking.
+
 ## Actueel checkpoint — 12 december 2026, ESMA FIRDS en noteringshistorie
 
 De [ESMA-controle](../research/admission/2026-12-12/firds-listings.json)

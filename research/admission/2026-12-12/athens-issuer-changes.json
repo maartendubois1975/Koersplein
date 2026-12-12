@@ -1,0 +1,116 @@
+{
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "sources": [
+    {
+      "url": "https://api.gleif.org/api/v1/lei-records/5299009N55YRQC69CN08",
+      "observedAt": "2026-12-12T22:58:54.831Z",
+      "sha256": "9570edc3d148a9a0a41e92ea6a68be3c11cba02563a7d1b52b14f7d59c78cb31"
+    },
+    {
+      "url": "https://api.gleif.org/api/v1/lei-records/549300U0BOLVY36TGJ31",
+      "observedAt": "2026-12-12T22:58:55.696Z",
+      "sha256": "bd45606a0d301c0b391dc3a0d5bc50b9eed77f6903468975a7811a793a3d7c2a"
+    },
+    {
+      "url": "https://api.gleif.org/api/v1/lei-records/529900A0WHA0NVXY0G45",
+      "observedAt": "2026-12-12T22:58:57.361Z",
+      "sha256": "f4f600601274f270b9dbb2d64b2e01af74e6dfbbc998a889695873b047261a22"
+    },
+    {
+      "url": "https://api.gleif.org/api/v1/lei-records/213800D1EI4B9WTWWD28",
+      "observedAt": "2026-12-12T22:59:24.293Z",
+      "sha256": "d22ac86e7dc0c98988bdd694148754c6028ef317afcaf20519844821a96dae79"
+    },
+    {
+      "url": "https://api.gleif.org/api/v1/lei-records/M6AD1Y1KW32H8THQ6F76",
+      "observedAt": "2026-12-12T22:58:53.645Z",
+      "sha256": "2873540a501fffe589834438d631b27fafa27d536ecf10d99a99e65bc80ad7a1"
+    },
+    {
+      "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AGRS014003032&wt=json&rows=200",
+      "observedAt": "2026-12-12T23:00:32.242Z",
+      "sha256": "65de63d4c5fc7480368cf8c24215fb9fba965522e36ddc892091c1520b5e7d40"
+    },
+    {
+      "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AGRS831003009&wt=json&rows=200",
+      "observedAt": "2026-12-12T21:06:00.286Z",
+      "sha256": "9d17fd74c6df538b5e0caff6bd753dd871958d8442d8fe2a7bf96a7c4b001188"
+    },
+    {
+      "url": "https://www.piraeusbank.gr/en/business-banking/farmers/farming-news/Announcement-19-12-2025",
+      "observedAt": "2026-12-12T22:59:35.872Z",
+      "sha256": "759f8a0f0e5f6a010607bdaedb1d12c77b83dc04bcd10e58f43793c8aa685d32"
+    }
+  ],
+  "reviews": [
+    {
+      "symbol": "ALPHA",
+      "oldIsin": "GRS015003007",
+      "oldLei": "5299009N55YRQC69CN08",
+      "oldName": "ALPHA ΥΠΗΡΕΣΙΩΝ ΚΑΙ ΣΥΜΜΕΤΟΧΩΝ ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ",
+      "registration": "RETIRED",
+      "eventTypes": [
+        "DISSOLUTION"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "symbol": "ELHA",
+      "oldIsin": "GRS281101006",
+      "oldLei": "549300U0BOLVY36TGJ31",
+      "oldName": "VIOHALCO",
+      "registration": "ISSUED",
+      "eventTypes": [],
+      "status": "UNRESOLVED"
+    },
+    {
+      "symbol": "PLAKR",
+      "oldIsin": "GRS326003001",
+      "oldLei": "529900A0WHA0NVXY0G45",
+      "oldName": "Baden-Württembergische Wertpapierbörse GmbH",
+      "registration": "ISSUED",
+      "eventTypes": [],
+      "status": "UNRESOLVED"
+    },
+    {
+      "symbol": "PROFK",
+      "oldIsin": "GRS095001004",
+      "oldLei": "213800D1EI4B9WTWWD28",
+      "oldName": "LONDON STOCK EXCHANGE PLC",
+      "registration": "ISSUED",
+      "eventTypes": [],
+      "status": "UNRESOLVED"
+    },
+    {
+      "symbol": "TPEIR",
+      "oldIsin": "GRS014003032",
+      "oldLei": "M6AD1Y1KW32H8THQ6F76",
+      "oldName": "ΠΕΙΡΑΙΩΣ FINANCIAL HOLDINGS ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ",
+      "registration": "RETIRED",
+      "eventTypes": [
+        "MERGERS_AND_ACQUISITIONS"
+      ],
+      "status": "TERMS_CORROBORATED",
+      "transition": {
+        "type": "REVERSE_MERGER",
+        "oldIsin": "GRS014003032",
+        "newIsin": "GRS831003009",
+        "lastTradingDate": "2025-12-16",
+        "effectiveDate": "2025-12-19",
+        "newAdmission": "2025-12-22",
+        "exchange": {
+          "oldShares": 1,
+          "newShares": 1
+        },
+        "issuedShares": 1235953028,
+        "recordedAt": "2026-01-21T10:04:53Z",
+        "announcementTime": null,
+        "firstExecutionVerified": false,
+        "newIssuerIPO": false,
+        "spliceAllowed": false
+      }
+    }
+  ]
+}

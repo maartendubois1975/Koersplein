@@ -1,0 +1,407 @@
+{
+  "source": "ESMA FIRDS",
+  "retrospectiveOnly": true,
+  "publicationApproved": false,
+  "modelInput": false,
+  "sources": [
+    {
+      "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=mic%3AXATH+AND+gnr_cfi_code%3AESVUFR+AND+latest_received_flag%3A1+AND+status%3ATERM&wt=json&rows=500",
+      "observedAt": "2026-12-12T22:58:27.921Z",
+      "sha256": "fed96758a83fd30ee223ce5a0069f131c162a9093663f29cf75e845715ca7e62"
+    },
+    {
+      "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=mic%3AXATH+AND+isin%3AGRS095*+AND+latest_received_flag%3A1&wt=json&rows=500",
+      "observedAt": "2026-12-12T22:59:14.444Z",
+      "sha256": "27bc7365de9c8bba3c2668bf98bbd9f69a9616d46630819f6c78ea6dd97ad0ef"
+    }
+  ],
+  "results": [
+    {
+      "symbol": "AKTR",
+      "isin": "GRS432003028",
+      "lei": "213800SNEJL2ZM642D98",
+      "start": "2017-08-03",
+      "decision": "UNPUBLISHED_RECORD",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS432003010",
+          "lei": "213800SNEJL2ZM642D98",
+          "start": "2001-11-30",
+          "end": "2017-08-02",
+          "cfi": "ESVUFR",
+          "id": "74853258",
+          "neverPublished": true,
+          "publication": "2026-12-06T08:40:55.159Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "ALPHA",
+      "isin": "GRS830003000",
+      "lei": "213800DBQIB6VBNU5C64",
+      "start": "2025-06-30",
+      "decision": "DIFFERENT_LEI",
+      "distance": 3,
+      "previous": [
+        {
+          "isin": "GRS015003007",
+          "lei": "5299009N55YRQC69CN08",
+          "start": "1925-11-02",
+          "end": "2025-06-27",
+          "cfi": "ESVUFR",
+          "id": "1475235699",
+          "neverPublished": false,
+          "publication": "2026-12-06T06:32:38.928Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "BIOSK",
+      "isin": "GRS084003011",
+      "lei": "2138006TYVPO2HY5D247",
+      "start": "2017-02-10",
+      "decision": "UNPUBLISHED_RECORD",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS084003003",
+          "lei": "2138006TYVPO2HY5D247",
+          "start": "1972-08-30",
+          "end": "2017-02-09",
+          "cfi": "ESVUFR",
+          "id": "74853257",
+          "neverPublished": true,
+          "publication": "2026-12-06T08:40:55.159Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "CREDIA",
+      "isin": "GRS001003052",
+      "lei": "213800FFWYE3BQ1CU978",
+      "start": "2024-10-21",
+      "decision": "SAME_LEI_CANDIDATE",
+      "distance": 3,
+      "previous": [
+        {
+          "isin": "GRS001003045",
+          "lei": "213800FFWYE3BQ1CU978",
+          "start": "2023-03-13",
+          "end": "2024-10-18",
+          "cfi": "ESVUFR",
+          "id": "1367474754",
+          "neverPublished": false,
+          "publication": "2026-12-06T05:46:45.717Z"
+        },
+        {
+          "isin": "GRS001003037",
+          "lei": "213800FFWYE3BQ1CU978",
+          "start": "2021-09-30",
+          "end": "2023-03-10",
+          "cfi": "ESVUFR",
+          "id": "1136254313",
+          "neverPublished": false,
+          "publication": "2026-12-06T08:13:07.809Z"
+        },
+        {
+          "isin": "GRS001003029",
+          "lei": "213800FFWYE3BQ1CU978",
+          "start": "2018-05-04",
+          "end": "2021-09-29",
+          "cfi": "ESVUFR",
+          "id": "948411475",
+          "neverPublished": false,
+          "publication": "2026-12-06T07:40:56.165Z"
+        },
+        {
+          "isin": "GRS001003011",
+          "lei": "213800FFWYE3BQ1CU978",
+          "start": "1964-06-02",
+          "end": "2018-05-03",
+          "cfi": "ESVUFR",
+          "id": "297208280",
+          "neverPublished": false,
+          "publication": "2026-12-06T01:47:50.715Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "ELHA",
+      "isin": "GRS281003004",
+      "lei": "213800EYWS2GY56AWP42",
+      "start": "2019-11-08",
+      "decision": "DIFFERENT_LEI",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS281101006",
+          "lei": "549300U0BOLVY36TGJ31",
+          "start": "1996-12-27",
+          "end": "2019-11-07",
+          "cfi": "ESVUFR",
+          "id": "447241017",
+          "neverPublished": false,
+          "publication": "2026-12-06T05:48:10.779Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "ETE",
+      "isin": "GRS003003035",
+      "lei": "5UMCZOEYKCVFAW8ZLO05",
+      "start": "2018-09-03",
+      "decision": "SAME_LEI_CANDIDATE",
+      "distance": 3,
+      "previous": [
+        {
+          "isin": "GRS003003027",
+          "lei": "5UMCZOEYKCVFAW8ZLO05",
+          "start": "1905-02-22",
+          "end": "2018-08-31",
+          "cfi": "ESVUFR",
+          "id": "1010472743",
+          "neverPublished": false,
+          "publication": "2026-12-06T05:38:16.986Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "FRIGO",
+      "isin": "GRS346003015",
+      "lei": "2138003J1IUF4RSQ4K72",
+      "start": "2024-01-22",
+      "decision": "SAME_LEI_CANDIDATE",
+      "distance": 3,
+      "previous": [
+        {
+          "isin": "GRS346003007",
+          "lei": "2138003J1IUF4RSQ4K72",
+          "start": "2017-07-28",
+          "end": "2024-01-19",
+          "cfi": "ESVUFR",
+          "id": "1324114483",
+          "neverPublished": false,
+          "publication": "2026-12-06T00:45:17.433Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "INTET",
+      "isin": "GRS247003007",
+      "lei": "213800PGX1OKC2PYYC83",
+      "start": "2019-05-06",
+      "decision": "SAME_LEI_CANDIDATE",
+      "distance": 3,
+      "previous": [
+        {
+          "isin": "GRS247183007",
+          "lei": "213800PGX1OKC2PYYC83",
+          "start": "1995-10-09",
+          "end": "2019-05-03",
+          "cfi": "ESVUFR",
+          "id": "298345609",
+          "neverPublished": false,
+          "publication": "2026-12-06T07:23:43.227Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "INTRK",
+      "isin": "GRS087003000",
+      "lei": "213800LNWF1WPJ3CH702",
+      "start": "2018-09-14",
+      "decision": "SAME_LEI_CANDIDATE",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS087103008",
+          "lei": "213800LNWF1WPJ3CH702",
+          "start": "1990-06-28",
+          "end": "2018-09-13",
+          "cfi": "ESVUFR",
+          "id": "297312672",
+          "neverPublished": false,
+          "publication": "2026-12-06T04:37:09.074Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "KEKR",
+      "isin": "GRS070003009",
+      "lei": "213800O4VARRLEDLGU79",
+      "start": "2017-07-05",
+      "decision": "UNPUBLISHED_RECORD",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS070083001",
+          "lei": "213800O4VARRLEDLGU79",
+          "start": "1925-07-13",
+          "end": "2017-07-04",
+          "cfi": "ESVUFR",
+          "id": "74901922",
+          "neverPublished": true,
+          "publication": "2026-12-06T01:06:08.287Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "LAVI",
+      "isin": "GRS246003008",
+      "lei": "213800USC69CRPRGWJ15",
+      "start": "2022-08-01",
+      "decision": "SAME_LEI_CANDIDATE",
+      "distance": 3,
+      "previous": [
+        {
+          "isin": "GRS246073001",
+          "lei": "213800USC69CRPRGWJ15",
+          "start": "1995-11-08",
+          "end": "2022-07-29",
+          "cfi": "ESVUFR",
+          "id": "1054867454",
+          "neverPublished": false,
+          "publication": "2026-12-06T08:37:00.649Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "MOYZK",
+      "isin": "GRS054003009",
+      "lei": "21380021ZMHVZYWRTO10",
+      "start": "2019-09-05",
+      "decision": "SAME_LEI_CANDIDATE",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS054061007",
+          "lei": "21380021ZMHVZYWRTO10",
+          "start": "1991-03-29",
+          "end": "2019-09-04",
+          "cfi": "ESVUFR",
+          "id": "394538539",
+          "neverPublished": false,
+          "publication": "2026-12-06T09:25:27.284Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "NAYP",
+      "isin": "GRS265003004",
+      "lei": "529900QG5FX1GX610F96",
+      "start": "2019-09-20",
+      "decision": "SAME_LEI_CANDIDATE",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS265061002",
+          "lei": "529900QG5FX1GX610F96",
+          "start": "1996-07-08",
+          "end": "2019-09-19",
+          "cfi": "ESVUFR",
+          "id": "408293232",
+          "neverPublished": false,
+          "publication": "2026-12-06T02:04:12.053Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "PAP",
+      "isin": "GRS065003014",
+      "lei": "213800OVUEZXGAS3Q539",
+      "start": "2018-07-13",
+      "decision": "SAME_LEI_CANDIDATE",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS065003006",
+          "lei": "213800OVUEZXGAS3Q539",
+          "start": "1972-08-16",
+          "end": "2018-07-12",
+          "cfi": "ESVUFR",
+          "id": "208516992",
+          "neverPublished": false,
+          "publication": "2026-12-06T04:38:56.210Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "PLAKR",
+      "isin": "GRS326003019",
+      "lei": "21380024BQ2ILRDQFI71",
+      "start": "2017-12-28",
+      "decision": "DIFFERENT_LEI",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS326003001",
+          "lei": "529900A0WHA0NVXY0G45",
+          "start": "1999-05-13",
+          "end": "2017-12-27",
+          "cfi": "ESVUFR",
+          "id": "74962762",
+          "neverPublished": false,
+          "publication": "2026-12-06T00:53:29.091Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "PROFK",
+      "isin": "GRS095003000",
+      "lei": "213800S6DYJBAVLCPB03",
+      "start": "2019-12-31",
+      "decision": "DIFFERENT_LEI",
+      "distance": 1,
+      "previous": [
+        {
+          "isin": "GRS095001004",
+          "lei": "213800D1EI4B9WTWWD28",
+          "start": "1990-08-29",
+          "end": "2019-12-30",
+          "cfi": "ESVUFB",
+          "id": "483497049",
+          "neverPublished": false,
+          "publication": "2026-12-06T04:16:35.663Z"
+        }
+      ],
+      "spliceAllowed": false
+    },
+    {
+      "symbol": "TPEIR",
+      "isin": "GRS831003009",
+      "lei": "213800OYHR1MPQ5VJL60",
+      "start": "2025-12-22",
+      "decision": "DIFFERENT_LEI",
+      "distance": 3,
+      "previous": [
+        {
+          "isin": "GRS014003032",
+          "lei": "M6AD1Y1KW32H8THQ6F76",
+          "start": "2021-04-19",
+          "end": "2025-12-19",
+          "cfi": "ESVUFR",
+          "id": "1574719961",
+          "neverPublished": false,
+          "publication": "2026-12-06T00:42:50.757Z"
+        }
+      ],
+      "spliceAllowed": false
+    }
+  ]
+}
