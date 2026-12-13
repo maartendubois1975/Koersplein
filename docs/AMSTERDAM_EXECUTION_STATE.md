@@ -1,5 +1,36 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, orderboek en getalprecisie
+
+[Orderboekcontrole](../research/admission/2026-12-13/book-evidence.json)
+herhaalt de bestaande controles op beide transactiebestanden van 11 december,
+catalogi en dagrapporten. Van 532 verhandelde noteringen vallen 426 uitsluitend
+in de boekcategorie, 99 hebben gemengde volumes en zeven meerdere mogelijke
+laatste prijzen. Voor 15 van 16 onderzochte noteringen komen eerste, hoogste,
+laagste en laatste gewone boekprijs en totaalvolume overeen met de dagtabel.
+OMG blijft in beoordeling. De laatste boekprijs bepaalt geen officiële slotkoers.
+
+Correctie op de vorige hervattingsstap. CTUS staat op MERK. De boekhoogte
+bevestigt de Euronext-hoogte. De tweede bron is verenigbaar met weergave op
+twee decimalen. Deze dag grenst aan de Amerikaanse CPI-publicatie over november.
+De [precisiecontrole](../research/admission/2026-12-13/precision-review.json)
+herleidt alle 48 afwijkingen. Acht fractionele volumes verschillen één en
+drie twee representatiestappen in IEEE-754 van het gehele beursvolume.
+Geen afronding of automatische acceptatie. VLCC op 19 november heeft een
+werkelijk verschil tussen twee gehele volumes. IDNTT blijft onvolledig
+op 10 december. Voor 34 dubbele nulmeldingen blijft dagbewijs nodig.
+
+Herhaal scripts/research/book-evidence.mjs met de ZIP-map van delayed-tape-replay
+en de bronmap van euronext-session-review. Geef precision-review.mjs dezelfde
+drie bronmappen als secondary-reconciliation. test-book-evidence.mjs geslaagd.
+Geen publicatie van ruwe prijzen, commerciële of overdrachtsrechten blijven
+open. Geen import of uitrol. Zoek het MERK-transactiebestand van 19 november
+voor VLCC en controleer daarna de laatste prijskandidaten van OMG tegen
+de officiële veilingdefinitie. De zeven eerdere trade.zip-bestanden ontbreken.
+Startcontrole dagrun 48850898599 en regressie 49090863993 geslaagd. TEST
+d23c1abf5e97bf7f4f612a4a4d8752bdb4bc86c2 HISTORY_TEST_PASSED, vijf
+markten t/m 11 december. Zie Actions bij deze commit voor de regressie.
+
 ## Actueel checkpoint — 13 december 2026, tweede bron Milaan en Oslo
 
 [Bronvergelijking](../research/admission/2026-12-13/secondary-reconciliation.json)

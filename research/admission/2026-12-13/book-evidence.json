@@ -1,0 +1,282 @@
+{
+  "session": "2026-12-11",
+  "publicationApproved": false,
+  "modelInput": false,
+  "officialCloseDerived": false,
+  "report": [
+    {
+      "market": "XMIL",
+      "csvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
+      "distribution": {
+        "BOOK_ONLY": 242,
+        "MIXED": 53,
+        "AMBIGUOUS_LAST": 6
+      },
+      "checks": [
+        {
+          "symbol": "OMG",
+          "isin": "IT0005733040",
+          "mic": "EXGM",
+          "historyHash": "5a2997f914fb479c4cdae3c210907013321036a5bdfdfb0656d4f6f014121b02",
+          "volume": {
+            "categories": [
+              "bookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": true
+          },
+          "status": "REVIEW"
+        },
+        {
+          "symbol": "IDNTT",
+          "isin": "CH1118852594",
+          "mic": "EXGM",
+          "historyHash": "61825c29b7192d21c4cfce186107cc0f16d46460e398d0df65c3954b4e6f04ad",
+          "volume": {
+            "categories": [
+              "bookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": true
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "BPE",
+          "isin": "IT0000066123",
+          "mic": "MTAA",
+          "historyHash": "68d6aba98f759abfe393390e7695a92f43faec32f4ca191a9c4d3cf6853e74fb",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "darkVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "ENI",
+          "isin": "IT0003132476",
+          "mic": "MTAA",
+          "historyHash": "c7abfd073595727eb055ce32545e43a49af8b8d4826948c7506f5663de683b79",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "darkVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        }
+      ]
+    },
+    {
+      "market": "XOSL",
+      "csvSha256": "2e288477b89d920c918c67d60b374d3617704897b0f0c542b8a29e92bad86bd3",
+      "distribution": {
+        "MIXED": 46,
+        "BOOK_ONLY": 184,
+        "AMBIGUOUS_LAST": 1
+      },
+      "checks": [
+        {
+          "symbol": "HEDER",
+          "isin": "NO0013774166",
+          "mic": "XOSL",
+          "historyHash": "c9955fc99331981d2b332fe40026080c24920d88df889a38c5d3b0fc7a526353",
+          "volume": {
+            "categories": [
+              "bookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": true
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "CTUS",
+          "isin": "KYG203121077",
+          "mic": "MERK",
+          "historyHash": "37cc6e6cd50f2ef7ad6b1236af849918f70748470c9267bfe117e6545101e773",
+          "volume": {
+            "categories": [
+              "bookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": true
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "OUTLT",
+          "isin": "NO0013757500",
+          "mic": "XOSL",
+          "historyHash": "5e0c06423c569d1aa16bd5ff470108156bc24dc063e764bdcb9922ca5e89e335",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "offBookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "VLCC",
+          "isin": "SGXZ33616145",
+          "mic": "MERK",
+          "historyHash": "ab8ed108c47929edd5438cfdacc608de9b4e46a40af47b81631e60abf1fba5c4",
+          "volume": {
+            "categories": [
+              "bookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": true
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "KOG",
+          "isin": "NO0013536151",
+          "mic": "XOSL",
+          "historyHash": "9231df4e9510eb9643f1cf86ad75473805bab12acb3e159e59f800e0ae8a4d86",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "darkVolume",
+              "offBookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "YAR",
+          "isin": "NO0010208051",
+          "mic": "XOSL",
+          "historyHash": "ebb25c9a791d18a9c30e0a0b85fc5c030f513bef14dee3af8c9040409ae96b20",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "offBookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "SALM",
+          "isin": "NO0010310956",
+          "mic": "XOSL",
+          "historyHash": "9ea0056859df8f7be13d044f59cdbade50d30625d2c9f48ec958cd970dcd2ada",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "darkVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "GJF",
+          "isin": "NO0010582521",
+          "mic": "XOSL",
+          "historyHash": "f0d65190d2ae1352df77ecaa7f796f3d40af78ec7301c9025e5bc5681bca7f0c",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "offBookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "KID",
+          "isin": "NO0010743545",
+          "mic": "XOSL",
+          "historyHash": "fee730f12b68f379bdfa9cfb93deb5cd7044e6dca660c1a973720b33558ed2f9",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "darkVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "ELK",
+          "isin": "NO0010816093",
+          "mic": "XOSL",
+          "historyHash": "f7dfb4b7b4d298fd1c8ab2e9d9eed4731d71bc90056358d39ce195078069013d",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "offBookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "NHY",
+          "isin": "NO0005052605",
+          "mic": "XOSL",
+          "historyHash": "6586611476af8b59fa56d807d2f889787573be03cb004560b43e87a6da4fd059",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "offBookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        },
+        {
+          "symbol": "TEL",
+          "isin": "NO0010063308",
+          "mic": "XOSL",
+          "historyHash": "a57e2de1ed87e3853ab6d00d05e63723247567f5ffe3e60e0df0e8e72df676ac",
+          "volume": {
+            "categories": [
+              "bookVolume",
+              "darkVolume",
+              "offBookVolume"
+            ],
+            "agrees": true,
+            "bookAloneAgrees": false
+          },
+          "differing": [],
+          "status": "BOOK_MATCH"
+        }
+      ]
+    }
+  ]
+}
