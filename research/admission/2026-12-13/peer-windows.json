@@ -1,0 +1,1235 @@
+{
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "events": [
+    {
+      "id": "bls-cpi-2026-07-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_08122026.htm",
+      "sourceSha256": "162cea714a48e4fb0d763d5b9b969a3c4161306a481c92bc43cdcfbfe1ada4e8",
+      "available_at": "2026-08-12T12:30:00Z"
+    },
+    {
+      "id": "bls-ppi-2026-07-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_08132026.htm",
+      "sourceSha256": "cb37c6bcc34b5d8139bb3f3bb822918fb4f07cc8cffe41d139bd0c7024c89793",
+      "available_at": "2026-08-13T12:30:00Z"
+    },
+    {
+      "id": "bls-ppi-2026-08-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_09102026.htm",
+      "sourceSha256": "542886a906f231970340646eb651c07dd35d7c4137614759b7d97576017b62ca",
+      "available_at": "2026-09-10T12:30:00Z"
+    },
+    {
+      "id": "bls-cpi-2026-08-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_09112026.htm",
+      "sourceSha256": "f99c9c508daaf3771623a8c1c3aa46c317635096c13f66eface035bdaeba3de3",
+      "available_at": "2026-09-11T12:30:00Z"
+    },
+    {
+      "id": "bls-payrolls-2026-09-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_10022026.htm",
+      "sourceSha256": "ad54da46c9379120e7e3f7fb3d1b0e11a344b4be95f57b656242de13c475f47d",
+      "available_at": "2026-10-02T12:30:00Z"
+    },
+    {
+      "id": "bls-cpi-2026-09-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+      "sourceSha256": "59b3b9a859f0788d4e1e43c2c3bf225aa5b686346f9123ec9ea697e1a460f034",
+      "available_at": "2026-10-14T12:30:00Z"
+    },
+    {
+      "id": "bls-ppi-2026-09-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_10152026.htm",
+      "sourceSha256": "9d4b38cde8a069e3c4451ca122cea5df1b892183bc980bd4ff1967accd74d357",
+      "available_at": "2026-10-15T12:30:00Z"
+    },
+    {
+      "id": "bls-payrolls-2026-10-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
+      "sourceSha256": "ca6ae3e9d590183c56ab6040076f0f12c6cd712f8c5416f47c4cbd96df292346",
+      "available_at": "2026-11-06T13:30:00Z"
+    },
+    {
+      "id": "bls-cpi-2026-10-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+      "sourceSha256": "f7eb0a8d92b7eb1cb094d8d9fabf863b4f5d566129d3a786264a92411edefdda",
+      "available_at": "2026-11-10T13:30:00Z"
+    },
+    {
+      "id": "bls-ppi-2026-10-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_11132026.htm",
+      "sourceSha256": "e9dd0bfd2f2bae7cb24bfef96f0052fa8027e785e3458ee1a23543ce8a081633",
+      "available_at": "2026-11-13T13:30:00Z"
+    },
+    {
+      "id": "bls-payrolls-2026-11-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+      "available_at": "2026-12-04T13:30:00Z"
+    },
+    {
+      "id": "fed-fomc-2026-12-09",
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+      "available_at": "2026-12-09T19:00:00Z"
+    },
+    {
+      "id": "bls-cpi-2026-11-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+      "available_at": "2026-12-10T13:30:00Z"
+    }
+  ],
+  "pairs": [
+    {
+      "symbol": "TLM",
+      "isin": "IT0005683401",
+      "mic": "EXGM",
+      "reference": {
+        "peer": "PRY",
+        "name": "PRYSMIAN",
+        "isin": "IT0004176001",
+        "primaryMic": "MTAA"
+      },
+      "hypothesis": "Stijgende materiaalprijzen drukken de brutomarge wanneer verkoopprijzen later worden aangepast.",
+      "observations": [
+        {
+          "id": "bls-cpi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-11",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-08-13",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [
+            "bls-ppi-2026-07-first-release"
+          ],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-ppi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-12",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-08-14",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [
+            "bls-cpi-2026-07-first-release"
+          ],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-ppi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-09",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [
+            "bls-cpi-2026-08-first-release"
+          ],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-cpi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-10",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-09-14",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release"
+          ],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "pairedBoth": true
+        }
+      ]
+    },
+    {
+      "symbol": "ALMS",
+      "isin": "IT0005717241",
+      "mic": "EXGM",
+      "reference": {
+        "peer": "BZU",
+        "name": "BUZZI",
+        "isin": "IT0001347308",
+        "primaryMic": "MTAA"
+      },
+      "hypothesis": "Hogere energiekosten drukken de operationele marge per verkochte eenheid.",
+      "observations": [
+        {
+          "id": "bls-cpi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-08-13",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-ppi-2026-07-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-12",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-08-14",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-07-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-08-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-09-14",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "pairedBoth": true
+        }
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "isin": "IT0005733040",
+      "mic": "EXGM",
+      "reference": {
+        "peer": "MN",
+        "name": "MONDADORI EDIT",
+        "isin": "IT0001469383",
+        "primaryMic": "MTAA"
+      },
+      "hypothesis": "Een daling van advertentie-uitgaven verlaagt de omzetgroei.",
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "CONFIRMED_NO_TRADE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "CONFIRMED_NO_TRADE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "pairedBoth": false
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "CONFIRMED_NO_TRADE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "CONFIRMED_NO_TRADE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "CONFIRMED_NO_TRADE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "pairedBoth": false
+        }
+      ]
+    },
+    {
+      "symbol": "CTUS",
+      "isin": "KYG203121077",
+      "mic": "MERK",
+      "reference": {
+        "peer": "WAWI",
+        "name": "Wallenius Wilhelmsen ASA",
+        "isin": "NO0010571680",
+        "primaryMic": "XOSL"
+      },
+      "hypothesis": "Hogere brandstofkosten verlagen de marge op reizen zonder brandstoftoeslag.",
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "pairedBoth": true
+        }
+      ]
+    },
+    {
+      "symbol": "OUTLT",
+      "isin": "NO0013757500",
+      "mic": "XOSL",
+      "reference": {
+        "peer": "KID",
+        "name": "KID ASA",
+        "isin": "NO0010743545",
+        "primaryMic": "XOSL"
+      },
+      "hypothesis": "Hogere consumentenprijzen gaan samen met minder verkochte artikelen per winkel.",
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "REVIEW",
+            "paired": false
+          },
+          "overlapping": [],
+          "pairedBoth": false
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "REVIEW",
+            "paired": false
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "pairedBoth": false
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "pairedBoth": true
+        }
+      ]
+    },
+    {
+      "symbol": "VLCC",
+      "isin": "SGXZ33616145",
+      "mic": "MERK",
+      "reference": {
+        "peer": "HAFNI",
+        "name": "Hafnia Limited",
+        "isin": "SGXZ53070850",
+        "primaryMic": "XOSL"
+      },
+      "hypothesis": "Hogere financieringsrente verlaagt de kasstroom na rente per schip.",
+      "observations": [
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "pairedBoth": true
+        }
+      ]
+    },
+    {
+      "symbol": "HEDER",
+      "isin": "NO0013774166",
+      "mic": "XOSL",
+      "reference": {
+        "peer": "DNB",
+        "name": "DNB Bank ASA",
+        "isin": "NO0010161896",
+        "primaryMic": "XOSL"
+      },
+      "hypothesis": "Een rentestijging verhoogt de rentemarge wanneer leningen eerder herprijzen dan deposito’s.",
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "pairedBoth": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "pairedBoth": true
+        }
+      ]
+    }
+  ]
+}

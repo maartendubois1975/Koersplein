@@ -1,5 +1,36 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, jaarcontrole en sectorvergelijkingen
+
+Start dc440a83, regressie 49164144623 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED voor vijf markten t/m 11 december.
+[Jaartoets](../research/admission/2026-12-13/annual-exceptions.json) met
+4.098 sessies op 17 noteringen in Milaan en Oslo vanaf januari t/m 11 december.
+77 overlappende regels van elf noteringen gelijk op zeven velden.
+IDNTT mist bij positief volume op 9 april én 10 december open, hoog, laag
+en laatste transactieprijs. De 86 nulregels vereisen afzonderlijk bewijs.
+Gesloten kalenderdagen buiten de telling. Geen aanvulling uit VWAP of referentieprijzen.
+Euronext Live is dezelfde bron voor beide perioden. Bewaar bij herhaling
+de originele antwoorden buiten Git en controleer de hashes, want revisies zijn mogelijk.
+
+[Sectorvensters](../research/admission/2026-12-13/peer-windows.json) koppelt
+zeven jonge noteringen aan sectorreferenties rond 13 bestaande BLS/Fed-publicaties.
+44 van 58 vensters hebben aan beide kanten voor beide noteringen positieve
+waarnemingen binnen de bandbreedte, 21 zonder andere opgenomen publicatie.
+Publicatiedag uitgesloten. Dit is retrospectieve beschikbaarheid, geen bewijs
+van causaliteit of destijds beschikbare koersen. Geen modelinvoer of import.
+Commercieel hergebruik en overdracht van brondata blijven onbevestigd.
+
+Herhaal met node scripts/research/annual-exceptions.mjs JAARMAP WEEKMAP
+(jaarmap per symbool, extra quotes met suffix .q, weekmap ISIN-MIC gevolgd
+door endpointnaam), daarna node scripts/research/peer-windows.mjs.
+Bewaar stdout in de gekoppelde bestanden. node scripts/research/test-annual-exceptions.mjs
+geslaagd. Volledige regressie en publicatiebewijs per commit in Actions controleren.
+Vervolg met toegestane originele transacties voor Milaan 9 april en 10 december
+en Oslo 3, 4, 9 en 10 december. Alleen 11 december beschikbaar in de huidige
+tape-map. Houd de 13 volumetoetsen en late meldingen open. Bij blokkade
+de overige Europese sectorreferenties op kalender en bronbewijs toetsen.
+
 ## Actueel checkpoint — 13 december 2026, uitstroom en dubbele meldingen
 
 Correctie op het vorige zevendaagse [overzicht](../research/admission/2026-12-13/session-ledger.json).
