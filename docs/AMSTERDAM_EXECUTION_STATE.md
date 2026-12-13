@@ -1,5 +1,36 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, toelatingsdocumenten en novemberbewijs
+
+De [documentcontrole](../research/admission/2026-12-13/placement-documents.json)
+vond in alle zeven Euronext-documenten voor Milaan en Oslo het verwachte
+ISIN. Zes vermelden de geplande handelsstart, voor ALMS blijven Euronext
+en FIRDS de datumbronnen. Paginanummers verwijzen naar de fysieke PDF.
+Per hypothese is een relevante passage gelokaliseerd. Bij OMG bevestigt
+die uitsluitend de activiteit. Geen bewezen effect, eerste transactie of
+exact publicatietijdstip. Brondocumenten blijven buiten Git. Commercieel
+hergebruik en overdracht van bronmateriaal en koersen blijven open.
+
+De [historische aansluiting](../research/admission/2026-12-13/placement-history.json)
+combineert de negen eerder bevestigde dagen zonder handel met de opnieuw
+gecontroleerde Euronext-bron van OMG voor 24–27 november en twee bewaarde
+vergelijkingen van TLM voor 27 november. TLM op 2 december telt eenmaal.
+Van 422 sessies hebben 267 positief volume, 14 bevestigd geen handel en
+141 onbevestigd nulvolume (TLM 119, OMG 22). Het Milanese dagrapport
+van 1 december bevat geen afzonderlijke lijst van de 52 dagen zonder handel
+per notering. Zoek voor OMG op 30 november en 1 december de gedateerde
+quote met bronhash en voor VLCC op 19 november het originele MERK-bestand.
+De TLM-slotregel blijft open. Geen koersimport of uitrol.
+
+Herhaal scripts/research/placement-documents.mjs met Poppler en een map
+met SYMBOL.pdf per bron-URL met originele mtime. Bytegelijk herhaald.
+placement-history.mjs en test-placement-history.mjs gebruiken het archief
+van de repository. Gerichte tests geslaagd na expliciet vastleggen van de
+ontbrekende reviewhash als null bij rechtstreeks herlezen bronmateriaal.
+Startcontrole dagrun 48850898599 en regressie 49125698683 geslaagd.
+TEST d23c1abf5e97bf7f4f612a4a4d8752bdb4bc86c2 HISTORY_TEST_PASSED
+met vijf markten t/m 11 december. Zie Actions bij deze commit.
+
 ## Actueel checkpoint — 13 december 2026, toelatingen en dagen zonder handel
 
 Het [plaatsingsregister](../research/admission/2026-12-13/placement-register.json)

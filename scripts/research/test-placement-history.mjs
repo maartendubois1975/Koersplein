@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { inspect } from './placement-documents.mjs';
+import { build,merge } from './placement-history.mjs';
+
+const read=name=>readFile('research/admission/2026-12-13/'+name+'.json');
+const raw=await read('placement-documents');
+assert.equal(createHash('sha256').update(raw).digest('hex'),'2a26b1f2111cbc3ef6a9a24900dabd692c583d5aad262f23e869717d799a6a0e');
+const docs=JSON.parse(raw).results;
+assert.equal(docs.length,7);
+assert.deepEqual(docs.filter(d=>!d.expectedStartPage).map(d=>d.symbol),['ALMS']);
+assert.ok(docs.every(d=>d.idPages.length && d.publishedAt===null && !d.effectVerified));
+const pages=Array(115).fill('');
+pages[114]='prezzi delle materie prime che possono impattare i costi di produzione';
+assert.throws(()=>inspect(docs[0],pages),/ID_OR_TOPIC/);
+pages[0]=docs[0].isin;
+assert.throws(()=>inspect(docs[0],pages),/DOCUMENT_START/);
+const report=await build();
+assert.deepEqual(report,JSON.parse(await read('placement-history')));
+assert.deepEqual(report.rows.map(r=>[r.symbol,r.positive,Object.keys(r.confirmed).length,r.unconfirmed.length]),
+  [['TLM',127,3,119],['ALMS',120,0,0],['OMG',20,11,22]]);
+assert.equal(report.rows[0].confirmed['2026-12-02'].length,2);
+assert.ok(report.rows[2].unconfirmed.includes('2026-12-01'));
+const r=JSON.parse(await read('placement-sessions')).reports[0];
+const s=JSON.parse(await read('segment-year')).output.find(x=>x.symbol===r.symbol);
+const source={...r,sourceSha256:'a'.repeat(64),quoteSha256:'b'.repeat(64),missingSessions:[],noTradeDates:['2026-11-27']};
+assert.throws(()=>merge(r,s,[source,source]),/DUPLICATE/);
+assert.throws(()=>merge(r,s,[{...source,mic:'MTAA'}]),/IDENTITY/);
+assert.throws(()=>merge(r,s,[{...source,missingSessions:source.noTradeDates}]),/CONFLICT/);
+assert.throws(()=>merge(r,s,[{...source,noTradeDates:['2026-12-11']}]),/CONFLICT/);
+console.log('Placement history PASS');
