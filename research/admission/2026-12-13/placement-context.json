@@ -1,0 +1,406 @@
+{
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "comparisons": [
+    {
+      "symbol": "TLM",
+      "isin": "IT0005683401",
+      "mic": "EXGM",
+      "market": "XMIL",
+      "hypothesis": "Stijgende materiaalprijzen drukken de brutomarge wanneer verkoopprijzen later worden aangepast.",
+      "reference": {
+        "peer": "PRY",
+        "name": "PRYSMIAN",
+        "isin": "IT0004176001",
+        "primaryMic": "MTAA"
+      },
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "available_at": "2026-12-04T13:30:00Z",
+          "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+          "date": "2026-12-07",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 297,
+            "NO_TRADES": 62,
+            "SESSION_UNVERIFIED": 1
+          },
+          "tapeCsvSha256": "75590af34bb9eb9f2d463fbb814350666b233facf2a401e53cfb264e318def08"
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "available_at": "2026-12-09T19:00:00Z",
+          "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+          "date": "2026-12-10",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 304,
+            "NO_TRADES": 53,
+            "SESSION_UNVERIFIED": 3
+          },
+          "tapeCsvSha256": "7567337434a74d6de8a777dd4cf1d08467c2555e865a004dacca18f8016697f7"
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "available_at": "2026-12-10T13:30:00Z",
+          "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+          "date": "2026-12-11",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 301,
+            "NO_TRADES": 57,
+            "SESSION_UNVERIFIED": 2
+          },
+          "tapeCsvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40"
+        }
+      ]
+    },
+    {
+      "symbol": "ALMS",
+      "isin": "IT0005717241",
+      "mic": "EXGM",
+      "market": "XMIL",
+      "hypothesis": "Hogere energiekosten drukken de operationele marge per verkochte eenheid.",
+      "reference": {
+        "peer": "BZU",
+        "name": "BUZZI",
+        "isin": "IT0001347308",
+        "primaryMic": "MTAA"
+      },
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "available_at": "2026-12-04T13:30:00Z",
+          "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+          "date": "2026-12-07",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 297,
+            "NO_TRADES": 62,
+            "SESSION_UNVERIFIED": 1
+          },
+          "tapeCsvSha256": "75590af34bb9eb9f2d463fbb814350666b233facf2a401e53cfb264e318def08"
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "available_at": "2026-12-09T19:00:00Z",
+          "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+          "date": "2026-12-10",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 304,
+            "NO_TRADES": 53,
+            "SESSION_UNVERIFIED": 3
+          },
+          "tapeCsvSha256": "7567337434a74d6de8a777dd4cf1d08467c2555e865a004dacca18f8016697f7"
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "available_at": "2026-12-10T13:30:00Z",
+          "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+          "date": "2026-12-11",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 301,
+            "NO_TRADES": 57,
+            "SESSION_UNVERIFIED": 2
+          },
+          "tapeCsvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40"
+        }
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "isin": "IT0005733040",
+      "mic": "EXGM",
+      "market": "XMIL",
+      "hypothesis": "Een daling van advertentie-uitgaven verlaagt de omzetgroei.",
+      "reference": {
+        "peer": "MN",
+        "name": "MONDADORI EDIT",
+        "isin": "IT0001469383",
+        "primaryMic": "MTAA"
+      },
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "available_at": "2026-12-04T13:30:00Z",
+          "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+          "date": "2026-12-07",
+          "subject": "NO_TRADE",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 297,
+            "NO_TRADES": 62,
+            "SESSION_UNVERIFIED": 1
+          },
+          "tapeCsvSha256": "75590af34bb9eb9f2d463fbb814350666b233facf2a401e53cfb264e318def08"
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "available_at": "2026-12-09T19:00:00Z",
+          "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+          "date": "2026-12-10",
+          "subject": "NO_TRADE",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 304,
+            "NO_TRADES": 53,
+            "SESSION_UNVERIFIED": 3
+          },
+          "tapeCsvSha256": "7567337434a74d6de8a777dd4cf1d08467c2555e865a004dacca18f8016697f7"
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "available_at": "2026-12-10T13:30:00Z",
+          "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+          "date": "2026-12-11",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 301,
+            "NO_TRADES": 57,
+            "SESSION_UNVERIFIED": 2
+          },
+          "tapeCsvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40"
+        }
+      ]
+    },
+    {
+      "symbol": "CTUS",
+      "isin": "KYG203121077",
+      "mic": "MERK",
+      "market": "XOSL",
+      "hypothesis": "Hogere brandstofkosten verlagen de marge op reizen zonder brandstoftoeslag.",
+      "reference": {
+        "peer": "WAWI",
+        "name": "Wallenius Wilhelmsen ASA",
+        "isin": "NO0010571680",
+        "primaryMic": "XOSL"
+      },
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "available_at": "2026-12-04T13:30:00Z",
+          "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+          "date": "2026-12-07",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 237,
+            "NO_TRADES": 6,
+            "SESSION_UNVERIFIED": 1
+          },
+          "tapeCsvSha256": "05b4e35df1dadd73c516ae3b94294ddea479073bf5b2e11d246ce254071af1f0"
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "available_at": "2026-12-09T19:00:00Z",
+          "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+          "date": "2026-12-10",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 224,
+            "NO_TRADES": 14,
+            "SESSION_UNVERIFIED": 6
+          },
+          "tapeCsvSha256": "e0cd5af52378dbbf0b3d56e35edc457e84f77d574294c79838f22da43f02670a"
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "available_at": "2026-12-10T13:30:00Z",
+          "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+          "date": "2026-12-11",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 231,
+            "NO_TRADES": 11,
+            "SESSION_UNVERIFIED": 2
+          },
+          "tapeCsvSha256": "2e288477b89d920c918c67d60b374d3617704897b0f0c542b8a29e92bad86bd3"
+        }
+      ]
+    },
+    {
+      "symbol": "OUTLT",
+      "isin": "NO0013757500",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "hypothesis": "Hogere consumentenprijzen gaan samen met minder verkochte artikelen per winkel.",
+      "reference": {
+        "peer": "KID",
+        "name": "KID ASA",
+        "isin": "NO0010743545",
+        "primaryMic": "XOSL"
+      },
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "available_at": "2026-12-04T13:30:00Z",
+          "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+          "date": "2026-12-07",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "UNRESOLVED",
+          "marketCounts": {
+            "TRADED": 237,
+            "NO_TRADES": 6,
+            "SESSION_UNVERIFIED": 1
+          },
+          "tapeCsvSha256": "05b4e35df1dadd73c516ae3b94294ddea479073bf5b2e11d246ce254071af1f0"
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "available_at": "2026-12-09T19:00:00Z",
+          "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+          "date": "2026-12-10",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "UNRESOLVED",
+          "marketCounts": {
+            "TRADED": 224,
+            "NO_TRADES": 14,
+            "SESSION_UNVERIFIED": 6
+          },
+          "tapeCsvSha256": "e0cd5af52378dbbf0b3d56e35edc457e84f77d574294c79838f22da43f02670a"
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "available_at": "2026-12-10T13:30:00Z",
+          "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+          "date": "2026-12-11",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 231,
+            "NO_TRADES": 11,
+            "SESSION_UNVERIFIED": 2
+          },
+          "tapeCsvSha256": "2e288477b89d920c918c67d60b374d3617704897b0f0c542b8a29e92bad86bd3"
+        }
+      ]
+    },
+    {
+      "symbol": "VLCC",
+      "isin": "SGXZ33616145",
+      "mic": "MERK",
+      "market": "XOSL",
+      "hypothesis": "Hogere financieringsrente verlaagt de kasstroom na rente per schip.",
+      "reference": {
+        "peer": "HAFNI",
+        "name": "Hafnia Limited",
+        "isin": "SGXZ53070850",
+        "primaryMic": "XOSL"
+      },
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "available_at": "2026-12-04T13:30:00Z",
+          "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+          "date": "2026-12-07",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 237,
+            "NO_TRADES": 6,
+            "SESSION_UNVERIFIED": 1
+          },
+          "tapeCsvSha256": "05b4e35df1dadd73c516ae3b94294ddea479073bf5b2e11d246ce254071af1f0"
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "available_at": "2026-12-09T19:00:00Z",
+          "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+          "date": "2026-12-10",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 224,
+            "NO_TRADES": 14,
+            "SESSION_UNVERIFIED": 6
+          },
+          "tapeCsvSha256": "e0cd5af52378dbbf0b3d56e35edc457e84f77d574294c79838f22da43f02670a"
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "available_at": "2026-12-10T13:30:00Z",
+          "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+          "date": "2026-12-11",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 231,
+            "NO_TRADES": 11,
+            "SESSION_UNVERIFIED": 2
+          },
+          "tapeCsvSha256": "2e288477b89d920c918c67d60b374d3617704897b0f0c542b8a29e92bad86bd3"
+        }
+      ]
+    },
+    {
+      "symbol": "HEDER",
+      "isin": "NO0013774166",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "hypothesis": "Een rentestijging verhoogt de rentemarge wanneer leningen eerder herprijzen dan deposito’s.",
+      "reference": {
+        "peer": "DNB",
+        "name": "DNB Bank ASA",
+        "isin": "NO0010161896",
+        "primaryMic": "XOSL"
+      },
+      "observations": [
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "available_at": "2026-12-04T13:30:00Z",
+          "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+          "date": "2026-12-07",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 237,
+            "NO_TRADES": 6,
+            "SESSION_UNVERIFIED": 1
+          },
+          "tapeCsvSha256": "05b4e35df1dadd73c516ae3b94294ddea479073bf5b2e11d246ce254071af1f0"
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "available_at": "2026-12-09T19:00:00Z",
+          "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+          "date": "2026-12-10",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 224,
+            "NO_TRADES": 14,
+            "SESSION_UNVERIFIED": 6
+          },
+          "tapeCsvSha256": "e0cd5af52378dbbf0b3d56e35edc457e84f77d574294c79838f22da43f02670a"
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "available_at": "2026-12-10T13:30:00Z",
+          "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+          "date": "2026-12-11",
+          "subject": "TRADED_BY_EXCLUSION",
+          "peer": "TRADED_BY_EXCLUSION",
+          "marketCounts": {
+            "TRADED": 231,
+            "NO_TRADES": 11,
+            "SESSION_UNVERIFIED": 2
+          },
+          "tapeCsvSha256": "2e288477b89d920c918c67d60b374d3617704897b0f0c542b8a29e92bad86bd3"
+        }
+      ]
+    }
+  ]
+}

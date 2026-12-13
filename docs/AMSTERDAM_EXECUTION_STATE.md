@@ -1,5 +1,40 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, toelatingen en dagen zonder handel
+
+Het [plaatsingsregister](../research/admission/2026-12-13/placement-register.json)
+koppelt zeven officiële Euronext IPO-pagina's op symbool, ISIN, LEI, markt
+en startdatum aan het bedrijfsregister en ESMA. TLM, ALMS, OMG, CTUS en
+VLCC waren private plaatsingen. OUTLT en HEDER waren openbare aanbiedingen.
+ICB-sector, documentdatum en oorspronkelijke documentlink zijn vastgelegd.
+De publicatietijd en de eerste uitvoering blijven open. De gelinkte
+documenten zijn niet inhoudelijk geverifieerd.
+
+De [dagbewijzen](../research/admission/2026-12-13/placement-sessions.json)
+bevestigen op basis van de bewaarde dagcontroles twee sessies zonder handel
+voor TLM en zeven voor OMG in de periode 2–10 december. De eerdere 155
+nulmeldingen splitsen nu in negen bevestigde en 146 onbevestigde dagen
+(TLM 120 en OMG 26). ALMS behoudt 120 positieve rijen. De negen bevestigingen
+berusten op het register, de eerdere laatste handelsdatum en de opgeslagen
+bronhashes. Geen nieuwe verwerking van historische transactiebestanden.
+
+De [vergelijkingen](../research/admission/2026-12-13/placement-context.json)
+leggen zeven retrospectieve hypothesen vast. Voor Amerikaanse arbeidscijfers,
+het Fed-besluit en CPI in december zijn de volgende lokale sessies gekoppeld
+aan sectorreferenties en marktaantallen. Handel is afgeleid door uitsluiting
+uit de gecontroleerde daglijsten. Geen rendementsmeting of bewezen causaliteit.
+Commercieel gebruik en overdraagbaarheid van de brondata blijven open.
+
+Herhaal placement-register.mjs met de HTML-map (slug-live.euronext.com,
+originele mtime), daarna placement-sessions.mjs en placement-context.mjs
+vanuit de repository onder scripts/research. Alle drie bytegelijk of inhoudelijk
+gereproduceerd, test-placement-register.mjs geslaagd. Zoek het dagbewijs
+voor OMG op 1 december, eerdere TLM-dagen en VLCC op 19 november. Toets
+de toelatingsdocumenten en de slotregel voor TLM. Geen import of uitrol.
+Startcontrole dagrun 48850898599 en regressie 49113635222 geslaagd.
+TEST d23c1abf5e97bf7f4f612a4a4d8752bdb4bc86c2 HISTORY_TEST_PASSED
+met vijf markten t/m 11 december. Zie Actions bij deze commit.
+
 ## Actueel checkpoint — 13 december 2026, slotprijzen en eerste segmentjaar
 
 [Slotcontrole](../research/admission/2026-12-13/closing-evidence.json)
