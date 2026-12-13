@@ -1,5 +1,37 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, tweede bron Milaan en Oslo
+
+[Bronvergelijking](../research/admission/2026-12-13/secondary-reconciliation.json)
+op ISIN, symbool, valuta en kalender met Stock Analysis. Bij 392 van 440
+vergelijkingen zijn open, hoog, laag, slot en positief geheel volume gelijk.
+De 48 uitzonderingen omvatten 34 dubbele nulmeldingen (OMG 33, ITD 31
+augustus), 11 onbevestigde volumes, VLCC afwijkend volume 19 november,
+CTUS afwijkend hoog 11 december en IDNTT onvolledig 10 december.
+De 236 sessies van CAPT en ITD vanaf 11 juni blijven zonder bewijs van
+handelsplaats. In Athene zijn 173 dagstatussen bij dezelfde leverancier
+herhaald, inclusief de afwijking VRLS. Geen onafhankelijke bevestiging.
+
+[Gevolgen voor onderzoek](../research/admission/2026-12-13/secondary-impact.json)
+koppelt alle 14 verzoeken aan zeven nog ontbrekende originele transactiebestanden.
+Ook voor de 13 overeenkomende volumeverzoeken blijft de oorspronkelijke CSV
+vereist. Van 32 inflatievensters hebben 13 twee overeenkomende dagen en
+vier daarvan geen overlap met andere geregistreerde publicaties. Geen
+uitspraken over causaliteit. Geen bewezen onafhankelijke bronketen, gelijke
+prijsbasis, commerciële licentie of overdrachtsrechten. Geen import of uitrol.
+
+Herhaal scripts/research/secondary-reconciliation.mjs met drie bronmappen
+(SYMBOL-company en SYMBOL-history met originele mtime, de oorspronkelijke
+euronext-session-review bestanden en de transfer-coverage bestanden).
+Nieuwe Euronext-downloads weken bytegewijs af. De oorspronkelijke bestanden
+zijn op SHA-256 getoetst. Bytegelijke reproductie en test-secondary-reconciliation.mjs
+geslaagd. Draai secondary-impact.mjs vanuit de repository.
+Vervolg met de officiële XOSL-daghoogte CTUS en MERK-volume VLCC en
+gedateerd EXGM-bewijs voor OMG en ITD. Houd nulmeldingen onbevestigd.
+Startcontrole dagrun 48850898599 en regressie 49080420566 geslaagd.
+TEST d23c1abf5e97bf7f4f612a4a4d8752bdb4bc86c2 HISTORY_TEST_PASSED,
+alle vijf archieven en publicaties t/m 11 december. Zie Actions bij deze commit.
+
 ## Actueel checkpoint — 13 december 2026, inflatie bij jonge noteringen
 
 Het [BLS-archief](../data/research/inflation-vintages-2026.json) voegt vier

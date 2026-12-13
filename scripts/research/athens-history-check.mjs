@@ -16,7 +16,7 @@ if (hash(registry) !== 'b78f82ef7c5a4eea2dbe6564d49f18e1d14f28c4d02a74ed81234905
 export const profiles = JSON.parse(registry);
 
 // Read only the published history columns. Never evaluate page scripts or export prices.
-function columns(html) {
+export function columns(html) {
   const blocks = [...html.matchAll(/cols:(\["t"[^\]]*\]),v:(\[\[.*?\]\])/gs)];
   if (blocks.length !== 1) throw Error('ATHENS_HISTORY_TABLE');
   const keys = JSON.parse(blocks[0][1]);
@@ -44,11 +44,15 @@ export function inspectPeer(subject, symbol, company, history, through) {
   return { ...peer, sources, sessions, continuity: inspectContinuity(sessions, history) };
 }
 
-function inspectWindow({ symbol, isin, mic, date }, company, history, through) {
+function inspectWindow(record, company, history, through) {
+  return inspectSecondary(record, company, history, through, 'ath', 'EUR');
+}
+
+export function inspectSecondary({ symbol, isin, mic, date }, company, history, through, exchange, currency) {
   const sources = [company, history].map(({ raw, observedAt }, i) => {
-    const url = 'https://stockanalysis.com/quote/ath/' + symbol + (i ? '/history/' : '/company/');
-    if (!raw.includes('<link rel="canonical" href="' + url + '"') || !raw.includes('(ATH:' + symbol + ')') ||
-        !raw.includes('Currency is EUR') || !Number.isFinite(Date.parse(observedAt)) ||
+    const url = 'https://stockanalysis.com/quote/' + exchange + '/' + symbol + (i ? '/history/' : '/company/');
+    if (!raw.includes('<link rel="canonical" href="' + url + '"') || !raw.includes('(' + exchange.toUpperCase() + ':' + symbol + ')') ||
+        !raw.includes('Currency is ' + currency) || !Number.isFinite(Date.parse(observedAt)) ||
         new Date(observedAt).toISOString() !== observedAt || Date.parse(observedAt) > Date.now() ||
         !validSessionDate(through) || through > latestClosedSession(mic, new Date(observedAt))) throw Error('ATHENS_HISTORY_SOURCE');
     return { url, observedAt, sha256: hash(raw) };
