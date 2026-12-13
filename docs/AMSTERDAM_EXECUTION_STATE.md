@@ -1,5 +1,38 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, ALPHA en CREDIA
+
+De [bankmededelingen](../research/admission/2026-12-13/bank-actions.json)
+onderbouwen drie wisselingen via de gedateerde FIRDS-lijnen. ALPHA
+wisselde één op één. Laatste handelsdag 24 juni 2025, fusie op 27 juni
+en start nieuwe lijn op 30 juni. Attica Bank (huidige CREDIA) kondigde
+150 oude aandelen voor één nieuw aan per 13 maart 2023 en 100 voor één
+per 21 oktober 2024. De laatste handelsdagen waren respectievelijk
+7 maart en 15 oktober. De afzonderlijke verhoudingen mogen niet zonder
+bewijs over tussenliggende emissies en fracties worden doorgetrokken.
+
+De [periodecontrole](../research/admission/2026-12-13/bank-session-review.json)
+houdt inclusief Piraeus twintig kalenderdagen tussen vier oude en nieuwe
+lijnen apart. Weekenden inbegrepen. Geen koersgaten uit deze telling
+afleiden. Negen economische publicaties binnen het eerste jaar van de
+nieuwe Piraeus-lijn blijven buiten het beursdebuutonderzoek. Exacte
+publicatietijden ontbreken. Geen modelinvoer, koerscorrectie of uitrol.
+
+Beide gerichte tests voor bankwisselingen en voorgangers geslaagd.
+Herhaal met `node scripts/research/test-athens-bank-actions.mjs`.
+Voor bronherhaling gebruikt `node scripts/research/athens-bank-actions.mjs MAP`
+de originele PDF's june.pdf, mar.pdf en credia.pdf met oorspronkelijke
+ophaaltijd en Poppler pdftotext. Bytegelijke herhaling gecontroleerd.
+URL en SHA-256 staan per bericht in het dossier. Herpublicatie en
+overdracht van de bankdocumenten vereisen afzonderlijke rechtencontrole.
+
+Zoek vervolgens de oorspronkelijke Attica-mededelingen voor de wissels
+op 4 mei 2018 en 30 september 2021. Geen verhoudingen veronderstellen.
+Milaan en Oslo missen dezelfde zeven bestanden bij de hercontrole.
+Dagrun 48850898599 en regressie 49037948399 geslaagd. TEST d23c1abf
+HISTORY_TEST_PASSED met vijf dagwijzers t/m 11 december. Geen wijzigingen
+aan de dagelijkse verwerking.
+
 ## Actueel checkpoint — 13 december 2026 Nederlandse tijd, voorgangers Athene
 
 De [FIRDS-vergelijking](../research/admission/2026-12-12/athens-predecessors.json)
