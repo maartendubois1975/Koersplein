@@ -1,5 +1,44 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, slotprijzen en eerste segmentjaar
+
+[Slotcontrole](../research/admission/2026-12-13/closing-evidence.json)
+voor de zeven gelijke tijdstempels op 11 december. Zes EXGM en één MERK.
+Bij alle zeven bevestigt de Euronext-quote zowel de laatste prijs als de
+slotwaarde uit de historische tabel. Het totale volume en de uitersten
+kloppen met de transacties. De laatste prijs behoort tot de kandidaten.
+De uitvoeringsvolgorde blijft onbekend. Bij OMG zijn slot en laatste prijs
+gelijk. TLM heeft een apart slot dat ook afwijkt van het berekende
+intervalgemiddelde. Geen gewone boektransactie gevonden in het onderzochte
+Milanese slotveilingvenster. De officiële berekeningsregel blijft open.
+
+[Segmentjaar](../research/admission/2026-12-13/segment-year.json)
+koppelt de zeven registers aan ESMA FIRDS op ISIN, MIC en LEI. Voor TLM
+vanaf 18 december 2025, ALMS vanaf 29 juni 2026 en OMG vanaf 30 september
+2026 zijn respectievelijk 249, 120 en 53 open dagen aanwezig t/m 11 december.
+Daarvan 127, 120 en 20 met positieve consistente handel volgens de tabel.
+122 en 33 nulvolumes bij TLM en OMG vereisen gedateerd bewijs. Twee gesloten
+dagen bij TLM apart. Van 35 vensters rond bestaande publicaties hebben 23
+positieve rijen aan beide kanten. Geen bewezen beursdebuut of hoofdaandeel,
+geen modelinvoer, koersimport of uitrol. Commerciële en overdrachtsrechten
+voor marktdata zijn onbevestigd.
+
+Herhaal scripts/research/closing-evidence.mjs met de bronmap en ZIP-map
+van delayed-tape-replay. Bewaar in de bronmap ISIN-MIC gevolgd door
+getDetailedQuote of getHistoricalPricePopup, FIRDS per ISIN en lange
+historie als ISIN-full met originele mtime. Geef segment-year.mjs alleen
+de bronmap. Segmentrapport bytegelijk herhaald en test-closing-evidence.mjs
+geslaagd. Zoek de oorspronkelijke EXGM-toelatingsberichten van TLM en ALMS
+en de TLM-slotregel. MERK-transacties van 19 november voor VLCC ontbreken
+nog, evenals zeven eerdere dagbestanden. Startcontrole dagrun 48850898599
+en regressie 49102405163 geslaagd. TEST d23c1abf5e97bf7f4f612a4a4d8752bdb4bc86c2
+HISTORY_TEST_PASSED met vijf markten t/m 11 december. Zie Actions bij deze commit.
+
+This document has been drafted using material downloaded from ESMA’s website.
+ESMA does not endorse this publication and in no way is liable for copyright
+or other intellectual property rights infringements nor for any damages caused
+to third parties through this publication.
+
 ## Actueel checkpoint — 13 december 2026, orderboek en getalprecisie
 
 [Orderboekcontrole](../research/admission/2026-12-13/book-evidence.json)

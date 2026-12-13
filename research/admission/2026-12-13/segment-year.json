@@ -1,0 +1,1466 @@
+{
+  "session": "2026-12-11",
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "importAllowed": false,
+  "events": [
+    {
+      "id": "bls-cpi-2026-07-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_08122026.htm",
+      "sourceSha256": "162cea714a48e4fb0d763d5b9b969a3c4161306a481c92bc43cdcfbfe1ada4e8",
+      "available_at": "2026-08-12T12:30:00Z"
+    },
+    {
+      "id": "bls-ppi-2026-07-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_08132026.htm",
+      "sourceSha256": "cb37c6bcc34b5d8139bb3f3bb822918fb4f07cc8cffe41d139bd0c7024c89793",
+      "available_at": "2026-08-13T12:30:00Z"
+    },
+    {
+      "id": "bls-ppi-2026-08-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_09102026.htm",
+      "sourceSha256": "542886a906f231970340646eb651c07dd35d7c4137614759b7d97576017b62ca",
+      "available_at": "2026-09-10T12:30:00Z"
+    },
+    {
+      "id": "bls-cpi-2026-08-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_09112026.htm",
+      "sourceSha256": "f99c9c508daaf3771623a8c1c3aa46c317635096c13f66eface035bdaeba3de3",
+      "available_at": "2026-09-11T12:30:00Z"
+    },
+    {
+      "id": "bls-payrolls-2026-09-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_10022026.htm",
+      "sourceSha256": "ad54da46c9379120e7e3f7fb3d1b0e11a344b4be95f57b656242de13c475f47d",
+      "available_at": "2026-10-02T12:30:00Z"
+    },
+    {
+      "id": "bls-cpi-2026-09-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+      "sourceSha256": "59b3b9a859f0788d4e1e43c2c3bf225aa5b686346f9123ec9ea697e1a460f034",
+      "available_at": "2026-10-14T12:30:00Z"
+    },
+    {
+      "id": "bls-ppi-2026-09-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_10152026.htm",
+      "sourceSha256": "9d4b38cde8a069e3c4451ca122cea5df1b892183bc980bd4ff1967accd74d357",
+      "available_at": "2026-10-15T12:30:00Z"
+    },
+    {
+      "id": "bls-payrolls-2026-10-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
+      "sourceSha256": "ca6ae3e9d590183c56ab6040076f0f12c6cd712f8c5416f47c4cbd96df292346",
+      "available_at": "2026-11-06T13:30:00Z"
+    },
+    {
+      "id": "bls-cpi-2026-10-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+      "sourceSha256": "f7eb0a8d92b7eb1cb094d8d9fabf863b4f5d566129d3a786264a92411edefdda",
+      "available_at": "2026-11-10T13:30:00Z"
+    },
+    {
+      "id": "bls-ppi-2026-10-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_11132026.htm",
+      "sourceSha256": "e9dd0bfd2f2bae7cb24bfef96f0052fa8027e785e3458ee1a23543ce8a081633",
+      "available_at": "2026-11-13T13:30:00Z"
+    },
+    {
+      "id": "bls-payrolls-2026-11-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+      "available_at": "2026-12-04T13:30:00Z"
+    },
+    {
+      "id": "fed-fomc-2026-12-09",
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+      "available_at": "2026-12-09T19:00:00Z"
+    },
+    {
+      "id": "bls-cpi-2026-11-first-release",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+      "available_at": "2026-12-10T13:30:00Z"
+    }
+  ],
+  "output": [
+    {
+      "symbol": "CBB",
+      "mic": "EXGM",
+      "isin": "IT0005377277",
+      "currency": "EUR",
+      "lei": "815600371DB1A0EB6C20",
+      "start": "2021-10-25",
+      "end": null,
+      "priorVenues": [],
+      "recordId": "1453232817",
+      "publication": "2026-12-13T03:32:18.684Z",
+      "notionalCurrency": "EUR",
+      "issuerRequested": true,
+      "rcaMic": "EXGM",
+      "primaryVerified": false,
+      "firstExecutionVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0005377277&wt=json&rows=200",
+          "observedAt": "2026-12-13T13:03:57.862Z",
+          "sha256": "92420df689d83f2b839fd797bddfec92d53a9fe5ee6a1454f675d0e89e9b9e03"
+        }
+      ],
+      "withinYear": false,
+      "ipoVerified": false
+    },
+    {
+      "symbol": "CFV",
+      "mic": "EXGM",
+      "isin": "IT0005379604",
+      "currency": "EUR",
+      "lei": "81560041BD918D09CA11",
+      "start": "2021-10-25",
+      "end": null,
+      "priorVenues": [],
+      "recordId": "1637774401",
+      "publication": "2026-12-13T09:26:58.974Z",
+      "notionalCurrency": "EUR",
+      "issuerRequested": true,
+      "rcaMic": "EXGM",
+      "primaryVerified": false,
+      "firstExecutionVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0005379604&wt=json&rows=200",
+          "observedAt": "2026-12-13T13:03:58.722Z",
+          "sha256": "08e519f4a913f2580cb63b937da92980dd94d9a8e5a4842ed3c7b5f95d14cfd5"
+        }
+      ],
+      "withinYear": false,
+      "ipoVerified": false
+    },
+    {
+      "symbol": "VNE",
+      "mic": "EXGM",
+      "isin": "IT0005556110",
+      "currency": "EUR",
+      "lei": "815600434BAEC78E9228",
+      "start": "2023-08-02",
+      "end": null,
+      "priorVenues": [],
+      "recordId": "1453233193",
+      "publication": "2026-12-13T02:37:41.250Z",
+      "notionalCurrency": "EUR",
+      "issuerRequested": true,
+      "rcaMic": "EXGM",
+      "primaryVerified": false,
+      "firstExecutionVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0005556110&wt=json&rows=200",
+          "observedAt": "2026-12-13T13:03:59.052Z",
+          "sha256": "fe2eadbc1d06d2854793049eac0f69722a8d2352616d7adb2272ac3bd819ded6"
+        }
+      ],
+      "withinYear": false,
+      "ipoVerified": false
+    },
+    {
+      "symbol": "TLM",
+      "mic": "EXGM",
+      "isin": "IT0005683401",
+      "currency": "EUR",
+      "lei": "98450088755769F55947",
+      "start": "2025-12-18",
+      "end": null,
+      "priorVenues": [],
+      "recordId": "1570847245",
+      "publication": "2026-12-13T06:55:25.920Z",
+      "notionalCurrency": "EUR",
+      "issuerRequested": true,
+      "rcaMic": "EXGM",
+      "primaryVerified": false,
+      "firstExecutionVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0005683401&wt=json&rows=200",
+          "observedAt": "2026-12-13T13:03:59.898Z",
+          "sha256": "dbc09f71c960e2fac639900e78b0d8113b05c487e4fbd4b155d6120fc7ac973b"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005683401-EXGM",
+          "observedAt": "2026-12-13T13:04:12.455Z",
+          "sha256": "52495a73413ec969cdf462fc6a16fdd872f9a5b3ddd2272c667f46235592c5c7"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005683401-EXGM",
+          "observedAt": "2026-12-13T13:02:31.782Z",
+          "sha256": "4ba150ff6982bd8081e3e0310604960beb70fd50e8cc6049f6f62f23798e15e8"
+        }
+      ],
+      "withinYear": true,
+      "ipoVerified": false,
+      "post": {
+        "adjusted": "N",
+        "startdate": "2025-12-18",
+        "enddate": "2026-12-11",
+        "nbSession": "100000"
+      },
+      "coverage": {
+        "count": 249,
+        "positiveInRange": 127,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24"
+      ],
+      "exceptions": [
+        {
+          "date": "2026-01-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-23",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-29",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-06",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-23",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-30",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-22",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-05",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-06",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-22",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-30",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-15",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-21",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-22",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-31",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-31",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-15",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-21",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-15",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-30",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-23",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        }
+      ],
+      "windows": [
+        {
+          "id": "bls-cpi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-11",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-08-13",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "overlapping": [
+            "bls-ppi-2026-07-first-release"
+          ],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-ppi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-12",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-08-14",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "overlapping": [
+            "bls-cpi-2026-07-first-release"
+          ],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-ppi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-09",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "overlapping": [
+            "bls-cpi-2026-08-first-release"
+          ],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-cpi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-10",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-09-14",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release"
+          ],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothPositive": true
+        }
+      ]
+    },
+    {
+      "symbol": "ALMS",
+      "mic": "EXGM",
+      "isin": "IT0005717241",
+      "currency": "EUR",
+      "lei": "89450076Z9XJRYK22E20",
+      "start": "2026-06-29",
+      "end": null,
+      "priorVenues": [],
+      "recordId": "1681200904",
+      "publication": "2026-12-13T08:09:23.709Z",
+      "notionalCurrency": "EUR",
+      "issuerRequested": true,
+      "rcaMic": "EXGM",
+      "primaryVerified": false,
+      "firstExecutionVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0005717241&wt=json&rows=200",
+          "observedAt": "2026-12-13T13:04:00.757Z",
+          "sha256": "42f8ecd7d6c24ae06bbd85ca5397f6068d4419af28545284f008a282b8529ad1"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005717241-EXGM",
+          "observedAt": "2026-12-13T13:04:13.231Z",
+          "sha256": "376b39da42108d682a1de216f2088cc88c1e30761322b071e359e39d173d6047"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005717241-EXGM",
+          "observedAt": "2026-12-13T13:02:32.853Z",
+          "sha256": "210d940d9db123b465e658f0c6cd5164314c98169245bf285dcd85e4069effe4"
+        }
+      ],
+      "withinYear": true,
+      "ipoVerified": false,
+      "post": {
+        "adjusted": "N",
+        "startdate": "2026-06-29",
+        "enddate": "2026-12-11",
+        "nbSession": "100000"
+      },
+      "coverage": {
+        "count": 120,
+        "positiveInRange": 120,
+        "missing": []
+      },
+      "closed": [],
+      "exceptions": [],
+      "windows": [
+        {
+          "id": "bls-cpi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-11",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-08-13",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-ppi-2026-07-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-ppi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-12",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-08-14",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-07-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-ppi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-09",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-08-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-cpi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-10",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-09-14",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothPositive": true
+        }
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "currency": "EUR",
+      "lei": "815600911688F3899B60",
+      "start": "2026-09-30",
+      "end": null,
+      "priorVenues": [],
+      "recordId": "1763025531",
+      "publication": "2026-12-13T05:49:20.053Z",
+      "notionalCurrency": "EUR",
+      "issuerRequested": true,
+      "rcaMic": "EXGM",
+      "primaryVerified": false,
+      "firstExecutionVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0005733040&wt=json&rows=200",
+          "observedAt": "2026-12-13T13:04:01.198Z",
+          "sha256": "2dfe00714ce84c2492bac3f357402aed3c2170c40eabe2f91d97576bc5699e26"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005733040-EXGM",
+          "observedAt": "2026-12-13T13:04:48.366Z",
+          "sha256": "fa1fc144099bf170587cf61ae00dd6777a5af8ee383c83ed1faa446032a2b227"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005733040-EXGM",
+          "observedAt": "2026-12-13T13:02:33.968Z",
+          "sha256": "ba4044086f7e7daea25b2c08d5e0bbdd7d2d8290ad158f3e835ec1f9adedffc9"
+        }
+      ],
+      "withinYear": true,
+      "ipoVerified": false,
+      "post": {
+        "adjusted": "N",
+        "startdate": "2026-09-30",
+        "enddate": "2026-12-11",
+        "nbSession": "100000"
+      },
+      "coverage": {
+        "count": 53,
+        "positiveInRange": 20,
+        "missing": []
+      },
+      "closed": [],
+      "exceptions": [
+        {
+          "date": "2026-10-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-23",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-29",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-30",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-05",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-06",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        }
+      ],
+      "windows": [
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "before": {
+            "date": "2026-10-01",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-10-05",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothPositive": true
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "before": {
+            "date": "2026-11-05",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-11-09",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "overlapping": [],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "overlapping": [],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-payrolls-2026-11-first-release",
+          "before": {
+            "date": "2026-12-03",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-12-07",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "overlapping": [],
+          "bothPositive": false
+        },
+        {
+          "id": "fed-fomc-2026-12-09",
+          "before": {
+            "date": "2026-12-08",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "bothPositive": false
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "ZERO_REQUIRES_DATED_PROOF"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_IN_RANGE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothPositive": false
+        }
+      ]
+    },
+    {
+      "symbol": "BARRA",
+      "mic": "MERK",
+      "isin": "SGXZ33675836",
+      "currency": "NOK",
+      "lei": "254900Z1VT9KY0P9EP44",
+      "start": "2021-08-12",
+      "end": null,
+      "priorVenues": [],
+      "recordId": "1453601830",
+      "publication": "2026-12-13T10:44:38.397Z",
+      "notionalCurrency": "SGD",
+      "issuerRequested": true,
+      "rcaMic": "MERK",
+      "primaryVerified": false,
+      "firstExecutionVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ASGXZ33675836&wt=json&rows=200",
+          "observedAt": "2026-12-13T13:04:02.743Z",
+          "sha256": "d3e5794315b0e5f1c7016018cec1670579b42ac084abe667bb740b59ffa4f58d"
+        }
+      ],
+      "withinYear": false,
+      "ipoVerified": false
+    }
+  ]
+}

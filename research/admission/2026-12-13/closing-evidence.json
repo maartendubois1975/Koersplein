@@ -1,0 +1,448 @@
+{
+  "session": "2026-12-11",
+  "post": {
+    "adjusted": "N",
+    "startdate": "2026-12-03",
+    "enddate": "2026-12-11",
+    "nbSession": "100000"
+  },
+  "retrospectiveOnly": true,
+  "publicationApproved": false,
+  "modelInput": false,
+  "results": [
+    {
+      "symbol": "CBB",
+      "mic": "EXGM",
+      "isin": "IT0005377277",
+      "currency": "EUR",
+      "csvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005377277-EXGM",
+          "observedAt": "2026-12-13T13:02:27.187Z",
+          "sha256": "b0651d4872cc4ad207bcaaf900f246119176dfa3ac1ac6291ccb1014a024b131"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005377277-EXGM",
+          "observedAt": "2026-12-13T13:02:27.849Z",
+          "sha256": "9e4b3711450fadbee35b78eb8258351c13be46e1ff8bc524be6e485330494f30"
+        }
+      ],
+      "candidates": 2,
+      "executionOrderKnown": false,
+      "officialLastAmongCandidates": true,
+      "closeEqualsLast": true,
+      "closeAmongCandidates": true,
+      "closeEqualsDailyVwap": false,
+      "finalIntervalMatches": null,
+      "closingPhasePriceCount": 0,
+      "coverage": {
+        "count": 7,
+        "positiveInRange": 6,
+        "missing": []
+      },
+      "sessions": [
+        {
+          "date": "2026-12-03",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-07",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-09",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-11",
+          "status": "POSITIVE_IN_RANGE"
+        }
+      ]
+    },
+    {
+      "symbol": "CFV",
+      "mic": "EXGM",
+      "isin": "IT0005379604",
+      "currency": "EUR",
+      "csvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005379604-EXGM",
+          "observedAt": "2026-12-13T13:02:28.689Z",
+          "sha256": "343392be184e2512666a0d51586385b9a2729a50a7c69f009d7e81699383dd05"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005379604-EXGM",
+          "observedAt": "2026-12-13T13:02:29.370Z",
+          "sha256": "7e465aede8bc0423c003db2f01a41509bd5ee800de9d2de9cda54208bb3ad7bf"
+        }
+      ],
+      "candidates": 2,
+      "executionOrderKnown": false,
+      "officialLastAmongCandidates": true,
+      "closeEqualsLast": true,
+      "closeAmongCandidates": true,
+      "closeEqualsDailyVwap": false,
+      "finalIntervalMatches": null,
+      "closingPhasePriceCount": 0,
+      "coverage": {
+        "count": 7,
+        "positiveInRange": 7,
+        "missing": []
+      },
+      "sessions": [
+        {
+          "date": "2026-12-03",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-07",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-09",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-11",
+          "status": "POSITIVE_IN_RANGE"
+        }
+      ]
+    },
+    {
+      "symbol": "VNE",
+      "mic": "EXGM",
+      "isin": "IT0005556110",
+      "currency": "EUR",
+      "csvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005556110-EXGM",
+          "observedAt": "2026-12-13T13:02:30.253Z",
+          "sha256": "90b1fc73ed8a36b8fefa1b9d4d10ff5b23f8c986121fdaef9ccc1abc152fcea7"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005556110-EXGM",
+          "observedAt": "2026-12-13T13:02:30.753Z",
+          "sha256": "1dd820bf5077475289985c375c16eca886f752da0d406c856da4365506d58bb5"
+        }
+      ],
+      "candidates": 2,
+      "executionOrderKnown": false,
+      "officialLastAmongCandidates": true,
+      "closeEqualsLast": true,
+      "closeAmongCandidates": true,
+      "closeEqualsDailyVwap": false,
+      "finalIntervalMatches": null,
+      "closingPhasePriceCount": 0,
+      "coverage": {
+        "count": 7,
+        "positiveInRange": 7,
+        "missing": []
+      },
+      "sessions": [
+        {
+          "date": "2026-12-03",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-07",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-09",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-11",
+          "status": "POSITIVE_IN_RANGE"
+        }
+      ]
+    },
+    {
+      "symbol": "TLM",
+      "mic": "EXGM",
+      "isin": "IT0005683401",
+      "currency": "EUR",
+      "csvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005683401-EXGM",
+          "observedAt": "2026-12-13T13:02:31.307Z",
+          "sha256": "6ca60b59d4ec677806e63b25a8ee74637efe3d19787298bf546f67f74da501b7"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005683401-EXGM",
+          "observedAt": "2026-12-13T13:02:31.782Z",
+          "sha256": "4ba150ff6982bd8081e3e0310604960beb70fd50e8cc6049f6f62f23798e15e8"
+        }
+      ],
+      "candidates": 2,
+      "executionOrderKnown": false,
+      "officialLastAmongCandidates": true,
+      "closeEqualsLast": false,
+      "closeAmongCandidates": false,
+      "closeEqualsDailyVwap": false,
+      "finalIntervalMatches": false,
+      "closingPhasePriceCount": 0,
+      "coverage": {
+        "count": 7,
+        "positiveInRange": 6,
+        "missing": []
+      },
+      "sessions": [
+        {
+          "date": "2026-12-03",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-07",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-09",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-11",
+          "status": "POSITIVE_IN_RANGE"
+        }
+      ]
+    },
+    {
+      "symbol": "ALMS",
+      "mic": "EXGM",
+      "isin": "IT0005717241",
+      "currency": "EUR",
+      "csvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005717241-EXGM",
+          "observedAt": "2026-12-13T13:02:32.387Z",
+          "sha256": "998b7109a870fefb5161c06b3c009816d0a9b718a0b0d49931377ffc152da4e1"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005717241-EXGM",
+          "observedAt": "2026-12-13T13:02:32.853Z",
+          "sha256": "210d940d9db123b465e658f0c6cd5164314c98169245bf285dcd85e4069effe4"
+        }
+      ],
+      "candidates": 2,
+      "executionOrderKnown": false,
+      "officialLastAmongCandidates": true,
+      "closeEqualsLast": true,
+      "closeAmongCandidates": true,
+      "closeEqualsDailyVwap": false,
+      "finalIntervalMatches": null,
+      "closingPhasePriceCount": 0,
+      "coverage": {
+        "count": 7,
+        "positiveInRange": 7,
+        "missing": []
+      },
+      "sessions": [
+        {
+          "date": "2026-12-03",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-07",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-09",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-11",
+          "status": "POSITIVE_IN_RANGE"
+        }
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "currency": "EUR",
+      "csvSha256": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005733040-EXGM",
+          "observedAt": "2026-12-13T13:02:33.363Z",
+          "sha256": "a1dc1ca8fbdd7abdb33d880b51c27f60043d22c893392d83f6fb3edbf1a24c60"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005733040-EXGM",
+          "observedAt": "2026-12-13T13:02:33.968Z",
+          "sha256": "ba4044086f7e7daea25b2c08d5e0bbdd7d2d8290ad158f3e835ec1f9adedffc9"
+        }
+      ],
+      "candidates": 2,
+      "executionOrderKnown": false,
+      "officialLastAmongCandidates": true,
+      "closeEqualsLast": true,
+      "closeAmongCandidates": true,
+      "closeEqualsDailyVwap": false,
+      "finalIntervalMatches": null,
+      "closingPhasePriceCount": 0,
+      "coverage": {
+        "count": 7,
+        "positiveInRange": 1,
+        "missing": []
+      },
+      "sessions": [
+        {
+          "date": "2026-12-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-11",
+          "status": "POSITIVE_IN_RANGE"
+        }
+      ]
+    },
+    {
+      "symbol": "BARRA",
+      "mic": "MERK",
+      "isin": "SGXZ33675836",
+      "currency": "NOK",
+      "csvSha256": "2e288477b89d920c918c67d60b374d3617704897b0f0c542b8a29e92bad86bd3",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getDetailedQuote/SGXZ33675836-MERK",
+          "observedAt": "2026-12-13T13:02:34.628Z",
+          "sha256": "f8383050e118cfe59e85bd16b537240ee717509d537c32fc02aaa9129b4be2c9"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/SGXZ33675836-MERK",
+          "observedAt": "2026-12-13T13:02:35.221Z",
+          "sha256": "7049b876d687e33877820c9c02d6c6ca80463cd4480232f979ce96ad5267760c"
+        }
+      ],
+      "candidates": 3,
+      "executionOrderKnown": false,
+      "officialLastAmongCandidates": true,
+      "closeEqualsLast": true,
+      "closeAmongCandidates": true,
+      "closeEqualsDailyVwap": false,
+      "finalIntervalMatches": null,
+      "closingPhasePriceCount": null,
+      "coverage": {
+        "count": 7,
+        "positiveInRange": 2,
+        "missing": []
+      },
+      "sessions": [
+        {
+          "date": "2026-12-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-07",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-11",
+          "status": "POSITIVE_IN_RANGE"
+        }
+      ]
+    }
+  ]
+}
