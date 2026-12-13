@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { build, snapshot } from './inflation-context.mjs';
+
+const {events} = JSON.parse(await readFile('data/research/inflation-vintages-2026.json'));
+const july = cutoff => snapshot([...events].reverse(),cutoff).ppi['2026-07']?.value;
+assert.equal(july('2026-08-13T12:29:59Z'),undefined);
+assert.equal(july('2026-08-13T12:30:00Z'),0);
+assert.equal(july('2026-09-10T12:30:00Z'),0.1);
+assert.equal(july('2026-11-13T13:29:59Z'),0.2);
+assert.equal(july('2026-11-13T13:30:00Z'),0.1);
+assert.throws(()=>snapshot(events.slice(2),'2026-12-01T00:00:00Z'),/BROKEN_VINTAGE/);
+assert.throws(()=>snapshot(events,'2026-11-13'),/UTC_CUTOFF/);
+const report = await build();
+assert.deepEqual(report,JSON.parse(await readFile('research/admission/2026-12-13/inflation-context.json')));
+assert.equal(report.revisions.length,6);
+assert.equal(report.listings.length,8);
+const rows = report.listings.flatMap(l=>l.rows);
+assert.equal(rows.length,32);
+assert.equal(rows.filter(r=>r.bothObserved).length,28);
+assert.equal(report.listings.find(l=>l.symbol==='ADPS').priorDayContext.cpi,null);
+assert.equal(report.listings.find(l=>l.symbol==='OMG').priorDayContext.ppi['2026-07'].value,0.1);
+assert.equal(report.listings.find(l=>l.mic==='ENAX').rows.at(-1).peerIndications[0].symbol,'EIS');
+assert.deepEqual(report.evidenceQueue.map(e=>e.symbol),['OMG','OMG','OMG','VRLS']);
+console.log('Inflation vintages PASS');

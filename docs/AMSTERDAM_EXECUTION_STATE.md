@@ -1,5 +1,32 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, inflatie bij jonge noteringen
+
+Het [BLS-archief](../data/research/inflation-vintages-2026.json) voegt vier
+publicaties over juli en augustus toe. Twee bestaande PPI-bronnen zijn
+opnieuw opgehaald met dezelfde SHA-256. Tabel 1, Final demand, bevat zes
+herzieningen voor juli t/m september. Gebruik per peiltijd alleen de toen
+vrijgegeven versie. Herhaal scripts/research/inflation-vintages.mjs met
+de zes bronbestanden per URL-bestandsnaam zonder .htm in één bronmap.
+Bytegelijke reproductie en test-inflation-context.mjs geslaagd.
+
+De [reconstructie](../research/admission/2026-12-13/inflation-context.json)
+via scripts/research/inflation-context.mjs scheidt de stand vóór de eerste
+lokale sessie van latere publicaties. Oslo 12 van 12 vensters met beide
+waarnemingen, Milaan 2 van 5, Athene 14 van 15 alleen secundaire indicaties.
+Bij 22 van 32 vensters overlapt een ander geregistreerd bericht. Geen
+causaliteit of modelinvoer. De Griekse vergelijkingen gebruiken de bestaande
+acht referentienoteringen. Commercieel hergebruik en overdracht van
+bronmateriaal blijven te toetsen, in het bijzonder de secundaire koersbron.
+
+Hervat met een officiële EXGM-transactielijst voor ITD op 31 augustus.
+Geen dagbestand in de werkruimte, ook de zeven eerdere trade.zip-bestanden
+ontbreken. Controleer onafhankelijk OMG op 9, 12 en 16 november en VRLS
+op 11 december (slot buiten koersbereik). Geen koersimport of uitrol.
+Startbewijs dagrun 48850898599 en regressie 49070879334 geslaagd.
+TEST d23c1abf5e97bf7f4f612a4a4d8752bdb4bc86c2 HISTORY_TEST_PASSED
+met vijf markten t/m 11 december. Zie Actions voor de regressie bij deze commit.
+
 ## Actueel checkpoint — 13 december 2026, marktverhuizingen Oslo en Milaan
 
 Het [FIRDS-register](../research/admission/2026-12-13/transfer-register.json)

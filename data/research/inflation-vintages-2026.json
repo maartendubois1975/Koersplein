@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "coverage": "PILOT_INCOMPLETE",
+  "events": [
+    {
+      "id": "bls-cpi-2026-07-first-release",
+      "family": "inflation",
+      "event_at": "2026-08-12T12:30:00Z",
+      "available_at": "2026-08-12T12:30:00Z",
+      "releaseId": "USDL-26-1378",
+      "geography": "US",
+      "source": "US Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_08122026.htm",
+      "sourceSha256": "162cea714a48e4fb0d763d5b9b969a3c4161306a481c92bc43cdcfbfe1ada4e8",
+      "measurement": {
+        "name": "headline_cpi_year_over_year",
+        "value": 3.4,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "bls-ppi-2026-07-first-release",
+      "family": "inflation",
+      "event_at": "2026-08-13T12:30:00Z",
+      "available_at": "2026-08-13T12:30:00Z",
+      "releaseId": "USDL 26-1380",
+      "geography": "US",
+      "source": "US Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_08132026.htm",
+      "sourceSha256": "cb37c6bcc34b5d8139bb3f3bb822918fb4f07cc8cffe41d139bd0c7024c89793",
+      "measurement": {
+        "name": "final_demand_ppi_monthly_seasonally_adjusted",
+        "value": 0,
+        "unit": "percent"
+      },
+      "vintage": {
+        "2026-07": 0
+      }
+    },
+    {
+      "id": "bls-ppi-2026-08-first-release",
+      "family": "inflation",
+      "event_at": "2026-09-10T12:30:00Z",
+      "available_at": "2026-09-10T12:30:00Z",
+      "releaseId": "USDL 26-1495",
+      "geography": "US",
+      "source": "US Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_09102026.htm",
+      "sourceSha256": "542886a906f231970340646eb651c07dd35d7c4137614759b7d97576017b62ca",
+      "measurement": {
+        "name": "final_demand_ppi_monthly_seasonally_adjusted",
+        "value": 0.4,
+        "unit": "percent"
+      },
+      "vintage": {
+        "2026-07": 0.1,
+        "2026-08": 0.4
+      }
+    },
+    {
+      "id": "bls-cpi-2026-08-first-release",
+      "family": "inflation",
+      "event_at": "2026-09-11T12:30:00Z",
+      "available_at": "2026-09-11T12:30:00Z",
+      "releaseId": "USDL-26-1496",
+      "geography": "US",
+      "source": "US Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_09112026.htm",
+      "sourceSha256": "f99c9c508daaf3771623a8c1c3aa46c317635096c13f66eface035bdaeba3de3",
+      "measurement": {
+        "name": "headline_cpi_year_over_year",
+        "value": 3.4,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "bls-ppi-2026-09-first-release",
+      "family": "inflation",
+      "event_at": "2026-10-15T12:30:00Z",
+      "available_at": "2026-10-15T12:30:00Z",
+      "releaseId": "USDL 26-1576",
+      "geography": "US",
+      "source": "US Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_10152026.htm",
+      "sourceSha256": "9d4b38cde8a069e3c4451ca122cea5df1b892183bc980bd4ff1967accd74d357",
+      "measurement": {
+        "name": "final_demand_ppi_monthly_seasonally_adjusted",
+        "value": 1.3,
+        "unit": "percent"
+      },
+      "vintage": {
+        "2026-07": 0.2,
+        "2026-08": 0.5,
+        "2026-09": 1.3
+      }
+    },
+    {
+      "id": "bls-ppi-2026-10-first-release",
+      "family": "inflation",
+      "event_at": "2026-11-13T13:30:00Z",
+      "available_at": "2026-11-13T13:30:00Z",
+      "releaseId": "USDL 26-1687",
+      "geography": "US",
+      "source": "US Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_11132026.htm",
+      "sourceSha256": "e9dd0bfd2f2bae7cb24bfef96f0052fa8027e785e3458ee1a23543ce8a081633",
+      "measurement": {
+        "name": "final_demand_ppi_monthly_seasonally_adjusted",
+        "value": 0.3,
+        "unit": "percent"
+      },
+      "vintage": {
+        "2026-07": 0.1,
+        "2026-08": 0.4,
+        "2026-09": 1.4,
+        "2026-10": 0.3
+      }
+    }
+  ]
+}

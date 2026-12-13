@@ -1,0 +1,927 @@
+{
+  "asOf": "2026-12-12T15:53:00Z",
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "revisions": [
+    {
+      "month": "2026-07",
+      "previous": 0,
+      "value": 0.1,
+      "id": "bls-ppi-2026-08-first-release",
+      "available_at": "2026-09-10T12:30:00Z"
+    },
+    {
+      "month": "2026-07",
+      "previous": 0.1,
+      "value": 0.2,
+      "id": "bls-ppi-2026-09-first-release",
+      "available_at": "2026-10-15T12:30:00Z"
+    },
+    {
+      "month": "2026-08",
+      "previous": 0.4,
+      "value": 0.5,
+      "id": "bls-ppi-2026-09-first-release",
+      "available_at": "2026-10-15T12:30:00Z"
+    },
+    {
+      "month": "2026-07",
+      "previous": 0.2,
+      "value": 0.1,
+      "id": "bls-ppi-2026-10-first-release",
+      "available_at": "2026-11-13T13:30:00Z"
+    },
+    {
+      "month": "2026-08",
+      "previous": 0.5,
+      "value": 0.4,
+      "id": "bls-ppi-2026-10-first-release",
+      "available_at": "2026-11-13T13:30:00Z"
+    },
+    {
+      "month": "2026-09",
+      "previous": 1.3,
+      "value": 1.4,
+      "id": "bls-ppi-2026-10-first-release",
+      "available_at": "2026-11-13T13:30:00Z"
+    }
+  ],
+  "listings": [
+    {
+      "symbol": "HEDER",
+      "mic": "XOSL",
+      "isin": "NO0013774166",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ],
+      "start": "2026-11-26",
+      "priorDayContext": {
+        "cpi": {
+          "period": "2026-10",
+          "value": 0.4,
+          "id": "bls-cpi-2026-10-first-release"
+        },
+        "ppi": {
+          "2026-07": {
+            "value": 0.1,
+            "id": "bls-ppi-2026-10-first-release"
+          },
+          "2026-08": {
+            "value": 0.4,
+            "id": "bls-ppi-2026-10-first-release"
+          },
+          "2026-09": {
+            "value": 1.4,
+            "id": "bls-ppi-2026-10-first-release"
+          },
+          "2026-10": {
+            "value": 0.3,
+            "id": "bls-ppi-2026-10-first-release"
+          }
+        }
+      }
+    },
+    {
+      "symbol": "CTUS",
+      "mic": "MERK",
+      "isin": "KYG203121077",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ],
+      "start": "2026-11-18",
+      "priorDayContext": {
+        "cpi": {
+          "period": "2026-10",
+          "value": 0.4,
+          "id": "bls-cpi-2026-10-first-release"
+        },
+        "ppi": {
+          "2026-07": {
+            "value": 0.1,
+            "id": "bls-ppi-2026-10-first-release"
+          },
+          "2026-08": {
+            "value": 0.4,
+            "id": "bls-ppi-2026-10-first-release"
+          },
+          "2026-09": {
+            "value": 1.4,
+            "id": "bls-ppi-2026-10-first-release"
+          },
+          "2026-10": {
+            "value": 0.3,
+            "id": "bls-ppi-2026-10-first-release"
+          }
+        }
+      }
+    },
+    {
+      "symbol": "OUTLT",
+      "mic": "XOSL",
+      "isin": "NO0013757500",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ],
+      "start": "2026-09-24",
+      "priorDayContext": {
+        "cpi": {
+          "period": "2026-08",
+          "value": 3.4,
+          "id": "bls-cpi-2026-08-first-release"
+        },
+        "ppi": {
+          "2026-07": {
+            "value": 0.1,
+            "id": "bls-ppi-2026-08-first-release"
+          },
+          "2026-08": {
+            "value": 0.4,
+            "id": "bls-ppi-2026-08-first-release"
+          }
+        }
+      }
+    },
+    {
+      "symbol": "VLCC",
+      "mic": "MERK",
+      "isin": "SGXZ33616145",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "DAILY_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true
+        }
+      ],
+      "start": "2026-10-05",
+      "priorDayContext": {
+        "cpi": {
+          "period": "2026-08",
+          "value": 3.4,
+          "id": "bls-cpi-2026-08-first-release"
+        },
+        "ppi": {
+          "2026-07": {
+            "value": 0.1,
+            "id": "bls-ppi-2026-08-first-release"
+          },
+          "2026-08": {
+            "value": 0.4,
+            "id": "bls-ppi-2026-08-first-release"
+          }
+        }
+      }
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "secondary": false,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "VERIFIED_BAR"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "EVIDENCE_REQUIRED"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "VERIFIED_BAR"
+          },
+          "overlapping": [],
+          "bothObserved": false
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "EVIDENCE_REQUIRED"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "PAIR_ONLY"
+          },
+          "overlapping": [],
+          "bothObserved": false
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "NO_TRADE"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "DAILY_TRADE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": false
+        }
+      ],
+      "start": "2026-09-30",
+      "priorDayContext": {
+        "cpi": {
+          "period": "2026-08",
+          "value": 3.4,
+          "id": "bls-cpi-2026-08-first-release"
+        },
+        "ppi": {
+          "2026-07": {
+            "value": 0.1,
+            "id": "bls-ppi-2026-08-first-release"
+          },
+          "2026-08": {
+            "value": 0.4,
+            "id": "bls-ppi-2026-08-first-release"
+          }
+        }
+      }
+    },
+    {
+      "symbol": "ADPS",
+      "mic": "XATH",
+      "isin": "GRS570003004",
+      "secondary": true,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-08-13",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-ppi-2026-07-first-release"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "LANAC",
+              "isin": "GRS047063003",
+              "before": "ZERO_VOLUME_UNCONFIRMED",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        },
+        {
+          "id": "bls-ppi-2026-07-first-release",
+          "before": {
+            "date": "2026-08-12",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-08-14",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-cpi-2026-07-first-release"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "LANAC",
+              "isin": "GRS047063003",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        },
+        {
+          "id": "bls-ppi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-cpi-2026-08-first-release"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "LANAC",
+              "isin": "GRS047063003",
+              "before": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        },
+        {
+          "id": "bls-cpi-2026-08-first-release",
+          "before": {
+            "date": "2026-09-10",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-09-14",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "LANAC",
+              "isin": "GRS047063003",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "ZERO_VOLUME_UNCONFIRMED"
+            }
+          ]
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "LANAC",
+              "isin": "GRS047063003",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "LANAC",
+              "isin": "GRS047063003",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "LANAC",
+              "isin": "GRS047063003",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "ZERO_VOLUME_UNCONFIRMED"
+            }
+          ]
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "LANAC",
+              "isin": "GRS047063003",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "ZERO_VOLUME_UNCONFIRMED"
+            }
+          ]
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "LANAC",
+              "isin": "GRS047063003",
+              "before": "ZERO_VOLUME_UNCONFIRMED",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        }
+      ],
+      "start": "2026-07-02",
+      "priorDayContext": {
+        "cpi": null,
+        "ppi": {}
+      }
+    },
+    {
+      "symbol": "METK",
+      "mic": "XATH",
+      "isin": "GRS583003009",
+      "secondary": true,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "AKTR",
+              "isin": "GRS432003028",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "symbol": "AVAX",
+              "isin": "GRS213213002",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "symbol": "DOMIK",
+              "isin": "GRS364253005",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "symbol": "EKTER",
+              "isin": "GRS222213001",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "symbol": "ELLAKTOR",
+              "isin": "GRS191213008",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            },
+            {
+              "symbol": "GEKTERNA",
+              "isin": "GRS145003000",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        }
+      ],
+      "start": "2026-11-26",
+      "priorDayContext": {
+        "cpi": {
+          "period": "2026-10",
+          "value": 0.4,
+          "id": "bls-cpi-2026-10-first-release"
+        },
+        "ppi": {
+          "2026-07": {
+            "value": 0.1,
+            "id": "bls-ppi-2026-10-first-release"
+          },
+          "2026-08": {
+            "value": 0.4,
+            "id": "bls-ppi-2026-10-first-release"
+          },
+          "2026-09": {
+            "value": 1.4,
+            "id": "bls-ppi-2026-10-first-release"
+          },
+          "2026-10": {
+            "value": 0.3,
+            "id": "bls-ppi-2026-10-first-release"
+          }
+        }
+      }
+    },
+    {
+      "symbol": "VRLS",
+      "mic": "ENAX",
+      "isin": "GRS575003009",
+      "secondary": true,
+      "rows": [
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-13",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-15",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-ppi-2026-09-first-release"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "EIS",
+              "isin": "GRS439003005",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "before": {
+            "date": "2026-10-14",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-16",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-cpi-2026-09-first-release"
+          ],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "EIS",
+              "isin": "GRS439003005",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "EIS",
+              "isin": "GRS439003005",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "before": {
+            "date": "2026-11-12",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-11-16",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true,
+          "peerIndications": [
+            {
+              "symbol": "EIS",
+              "isin": "GRS439003005",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        },
+        {
+          "id": "bls-cpi-2026-11-first-release",
+          "before": {
+            "date": "2026-12-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-12-11",
+            "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+          },
+          "overlapping": [
+            "fed-fomc-2026-12-09"
+          ],
+          "bothObserved": false,
+          "peerIndications": [
+            {
+              "symbol": "EIS",
+              "isin": "GRS439003005",
+              "before": "POSITIVE_VOLUME_INDICATION",
+              "after": "POSITIVE_VOLUME_INDICATION"
+            }
+          ]
+        }
+      ],
+      "start": "2026-10-09",
+      "priorDayContext": {
+        "cpi": {
+          "period": "2026-08",
+          "value": 3.4,
+          "id": "bls-cpi-2026-08-first-release"
+        },
+        "ppi": {
+          "2026-07": {
+            "value": 0.1,
+            "id": "bls-ppi-2026-08-first-release"
+          },
+          "2026-08": {
+            "value": 0.4,
+            "id": "bls-ppi-2026-08-first-release"
+          }
+        }
+      }
+    }
+  ],
+  "evidenceQueue": [
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "date": "2026-11-09",
+      "status": "EVIDENCE_REQUIRED",
+      "diagnostic": "ZERO_VOLUME_REQUIRES_DATED_PROOF",
+      "eventIds": [
+        "bls-cpi-2026-10-first-release"
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "date": "2026-11-12",
+      "status": "EVIDENCE_REQUIRED",
+      "diagnostic": "ZERO_VOLUME_REQUIRES_DATED_PROOF",
+      "eventIds": [
+        "bls-ppi-2026-10-first-release"
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "date": "2026-11-16",
+      "status": "PAIR_ONLY",
+      "diagnostic": null,
+      "eventIds": [
+        "bls-ppi-2026-10-first-release"
+      ]
+    },
+    {
+      "symbol": "VRLS",
+      "mic": "ENAX",
+      "isin": "GRS575003009",
+      "date": "2026-12-11",
+      "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE",
+      "diagnostic": null,
+      "eventIds": [
+        "bls-cpi-2026-11-first-release"
+      ]
+    }
+  ]
+}
