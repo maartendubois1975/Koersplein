@@ -1,5 +1,36 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, uitstroom en dubbele meldingen
+
+Correctie op het vorige zevendaagse [overzicht](../research/admission/2026-12-13/session-ledger.json).
+De eerder gedocumenteerde TFIN-schorsing op 7–8 december en schrapping
+vanaf 9 december ontbraken in de telling. De bestaande reviewTreviExit
+controleert nu de drie oude referenties en twee onterechte herstelverzoeken.
+De ruwe telling blijft bewaard. Onderzoek 3–11 december na correctie
+geeft Milaan 2.507 van 2.508 toepasselijke paren, Oslo 1.700 van 1.700.
+Alleen IDNTT op 10 december mist een opening. Dertien volumetoetsen
+blijven open. De drie Milanese marktvensters sluiten TFIN uit. De 16 van
+21 vergelijkingen met voldoende handel veranderen niet.
+
+De [Oslo-controle](../research/admission/2026-12-13/notice-replay.json)
+groepeert elf meldingen voor zes noteringsdagen op uitvoeringsdatum en
+publicatiedatum. GitHub-runs 47178496564, 47400993719, 48377579140 en
+48620453007 vermelden kandidaatbeoordelingen. Download tweemaal HTTP 403.
+De workflow bewaart daar uitsluitend de beoordeling. De vier oorspronkelijke
+CSV-bestanden in ZIP ontbreken. Geen uitspraak over werkelijk dubbele
+transacties of hersteld volume. Geen koersimport, uitrol of wijziging van
+dagarchieven. Commerciële en overdrachtsrechten blijven open.
+
+Gerichte tests test-session-ledger.mjs en test-notice-replay.mjs geslaagd,
+inclusief synthetische dubbele en conflicterende transactienummers. Herhaal
+scripts/research/notice-replay.mjs met de bronmap DATUM/XOSL/trade.zip
+voor 3, 4, 9 en 10 december en als tweede argument de bronmap van
+euronext-session-review. Zoek daarnaast het IDNTT-transactiebestand
+van 10 december en controleer de openingsdefinitie. Startcontrole dagrun
+48850898599 en regressie 49151837209 geslaagd. TEST
+d23c1abf5e97bf7f4f612a4a4d8752bdb4bc86c2 HISTORY_TEST_PASSED met vijf
+markten t/m 11 december. Zie Actions voor de regressie bij deze commit.
+
 ## Actueel checkpoint — 13 december 2026, latere meldingen en marktvergelijkingen
 
 Het [dagoverzicht](../research/admission/2026-12-13/session-ledger.json)

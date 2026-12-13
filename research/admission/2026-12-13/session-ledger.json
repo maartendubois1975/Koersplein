@@ -45,34 +45,54 @@
           "date": "2026-12-07",
           "reviewHash": "c1a22d91495f6ecab72756fb67abdaf2e8c919e825df4d409c03526ba7e127a8",
           "csv": "75590af34bb9eb9f2d463fbb814350666b233facf2a401e53cfb264e318def08",
-          "applicable": 359,
-          "completePairs": 359,
-          "noTrade": 62,
+          "original": {
+            "applicable": 359,
+            "completePairs": 359,
+            "noTrade": 62
+          },
+          "applicable": 358,
+          "completePairs": 358,
+          "noTrade": 61,
           "review": []
         },
         {
           "date": "2026-12-08",
           "reviewHash": "6cbf3d69cf63a615b4ffe9c9453c9dff2fe14e1adba1bcdf0e2c7f4781c8d797",
           "csv": "bd960d842848c2b42f64b5b7ae8de6a0e8c90852a5f2a15e10cf7c7503b52d22",
-          "applicable": 359,
-          "completePairs": 359,
-          "noTrade": 74,
+          "original": {
+            "applicable": 359,
+            "completePairs": 359,
+            "noTrade": 74
+          },
+          "applicable": 358,
+          "completePairs": 358,
+          "noTrade": 73,
           "review": []
         },
         {
           "date": "2026-12-09",
           "reviewHash": "f03ef5aa67e4b97c7158dcc2636da5d60793423807fe56fdd47e75ad23708eb1",
           "csv": "b05ab4cb97873acdec5cd8e186bb9aeb934bb6af8db43a3d7fd480cfad60e7f5",
-          "applicable": 359,
-          "completePairs": 359,
-          "noTrade": 56,
+          "original": {
+            "applicable": 359,
+            "completePairs": 359,
+            "noTrade": 56
+          },
+          "applicable": 358,
+          "completePairs": 358,
+          "noTrade": 55,
           "review": []
         },
         {
           "date": "2026-12-10",
           "reviewHash": "b588359351f4b74fee55b204a4281d06e5f568e10c255b0d36642c1e3039c457",
           "csv": "7567337434a74d6de8a777dd4cf1d08467c2555e865a004dacca18f8016697f7",
-          "applicable": 359,
+          "original": {
+            "applicable": 359,
+            "completePairs": 357,
+            "noTrade": 53
+          },
+          "applicable": 358,
           "completePairs": 357,
           "noTrade": 53,
           "review": [
@@ -82,13 +102,6 @@
               "symbol": "IDNTT",
               "status": "PRICE_REVIEW",
               "laterNotice": false
-            },
-            {
-              "mic": "MTAA",
-              "isin": "IT0005709909",
-              "symbol": "TFIN",
-              "status": "PRICE_REVIEW",
-              "laterNotice": false
             }
           ]
         },
@@ -96,21 +109,58 @@
           "date": "2026-12-11",
           "reviewHash": "d5678fb9c6b0d58c35fc554d1b033b79e77deff41dd951c8732ca28cfce0cfb7",
           "csv": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
-          "applicable": 359,
+          "original": {
+            "applicable": 359,
+            "completePairs": 358,
+            "noTrade": 57
+          },
+          "applicable": 358,
           "completePairs": 358,
           "noTrade": 57,
-          "review": [
-            {
-              "mic": "MTAA",
-              "isin": "IT0005709909",
-              "symbol": "TFIN",
-              "status": "PRICE_REVIEW",
-              "laterNotice": false
-            }
-          ]
+          "review": []
         }
       ],
-      "notices": []
+      "notices": [],
+      "exit": {
+        "file": "research/admission/2026-12-12/trevi-exit.json",
+        "noticeId": "MIL_20261126_40543_MTA",
+        "isin": "IT0005709909",
+        "mic": "MTAA",
+        "symbol": "TFIN",
+        "effectiveDate": "2026-12-09",
+        "excluded": [
+          {
+            "date": "2026-12-07",
+            "reason": "SUSPENDED",
+            "reviewSha256": "c1a22d91495f6ecab72756fb67abdaf2e8c919e825df4d409c03526ba7e127a8",
+            "archivedReference": true
+          },
+          {
+            "date": "2026-12-08",
+            "reason": "SUSPENDED",
+            "reviewSha256": "6cbf3d69cf63a615b4ffe9c9453c9dff2fe14e1adba1bcdf0e2c7f4781c8d797",
+            "archivedReference": true
+          },
+          {
+            "date": "2026-12-09",
+            "reason": "DELISTED",
+            "reviewSha256": "f03ef5aa67e4b97c7158dcc2636da5d60793423807fe56fdd47e75ad23708eb1",
+            "archivedReference": true
+          },
+          {
+            "date": "2026-12-10",
+            "reason": "DELISTED",
+            "reviewSha256": "b588359351f4b74fee55b204a4281d06e5f568e10c255b0d36642c1e3039c457",
+            "archivedReference": false
+          },
+          {
+            "date": "2026-12-11",
+            "reason": "DELISTED",
+            "reviewSha256": "d5678fb9c6b0d58c35fc554d1b033b79e77deff41dd951c8732ca28cfce0cfb7",
+            "archivedReference": false
+          }
+        ]
+      }
     },
     {
       "market": "XOSL",
