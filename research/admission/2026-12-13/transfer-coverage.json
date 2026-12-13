@@ -1,0 +1,163 @@
+{
+  "method": "POST",
+  "adjusted": "N",
+  "nbSession": "100000",
+  "venueAttribution": "UNRESOLVED_IDENTICAL_SERIES",
+  "importAllowed": false,
+  "modelInput": false,
+  "commercialRightsVerified": false,
+  "transferRightsVerified": false,
+  "results": [
+    {
+      "symbol": "CAPT",
+      "isin": "MHY1096C1093",
+      "oldMic": "MERK",
+      "mic": "XOSL",
+      "start": "2026-03-17",
+      "end": "2026-11-24",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/MHY1096C1093-MERK",
+          "observedAt": "2026-12-13T05:11:38.936Z",
+          "sha256": "d21fa691902b617eda22c370e1f24481c45cee7bf4f02b4d42a953d4c24cad67"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/MHY1096C1093-XOSL",
+          "observedAt": "2026-12-13T05:12:04.432Z",
+          "sha256": "528c610dbd0231762399b4443e03a492bfaee6f43d4f3189c9486833f15d0a70"
+        }
+      ],
+      "matched": 178,
+      "count": 175,
+      "positiveInRange": 175,
+      "missing": [],
+      "closedReferences": [
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "calendarSource": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "windows": [
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "available_at": "2026-10-02T12:30:00Z",
+          "sourceSha256": "ad54da46c9379120e7e3f7fb3d1b0e11a344b4be95f57b656242de13c475f47d",
+          "date": "2026-10-05",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "available_at": "2026-10-14T12:30:00Z",
+          "sourceSha256": "59b3b9a859f0788d4e1e43c2c3bf225aa5b686346f9123ec9ea697e1a460f034",
+          "date": "2026-10-15",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "available_at": "2026-10-15T12:30:00Z",
+          "sourceSha256": "9d4b38cde8a069e3c4451ca122cea5df1b892183bc980bd4ff1967accd74d357",
+          "date": "2026-10-16",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "available_at": "2026-11-06T13:30:00Z",
+          "sourceSha256": "ca6ae3e9d590183c56ab6040076f0f12c6cd712f8c5416f47c4cbd96df292346",
+          "date": "2026-11-09",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "available_at": "2026-11-10T13:30:00Z",
+          "sourceSha256": "f7eb0a8d92b7eb1cb094d8d9fabf863b4f5d566129d3a786264a92411edefdda",
+          "date": "2026-11-11",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "available_at": "2026-11-13T13:30:00Z",
+          "sourceSha256": "e9dd0bfd2f2bae7cb24bfef96f0052fa8027e785e3458ee1a23543ce8a081633",
+          "date": "2026-11-16",
+          "status": "POSITIVE_IN_RANGE"
+        }
+      ]
+    },
+    {
+      "symbol": "ITD",
+      "isin": "IT0005337818",
+      "oldMic": "EXGM",
+      "mic": "MTAA",
+      "start": "2026-01-01",
+      "end": "2026-11-20",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005337818-EXGM",
+          "observedAt": "2026-12-13T05:11:39.524Z",
+          "sha256": "1568b67efeee2b1a30b217fcf9afc71dcbec2139596059f696e027b78dafe825"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005337818-MTAA",
+          "observedAt": "2026-12-13T05:12:05.460Z",
+          "sha256": "24b124f7b993afad3ba82a99eda0de73caa477e65e9ac319d12f9e4ad480125c"
+        }
+      ],
+      "matched": 228,
+      "count": 228,
+      "positiveInRange": 227,
+      "missing": [],
+      "closedReferences": [],
+      "exceptions": [
+        {
+          "date": "2026-08-31",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        }
+      ],
+      "calendarSource": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "windows": [
+        {
+          "id": "bls-payrolls-2026-09-first-release",
+          "available_at": "2026-10-02T12:30:00Z",
+          "sourceSha256": "ad54da46c9379120e7e3f7fb3d1b0e11a344b4be95f57b656242de13c475f47d",
+          "date": "2026-10-05",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-cpi-2026-09-first-release",
+          "available_at": "2026-10-14T12:30:00Z",
+          "sourceSha256": "59b3b9a859f0788d4e1e43c2c3bf225aa5b686346f9123ec9ea697e1a460f034",
+          "date": "2026-10-15",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-ppi-2026-09-first-release",
+          "available_at": "2026-10-15T12:30:00Z",
+          "sourceSha256": "9d4b38cde8a069e3c4451ca122cea5df1b892183bc980bd4ff1967accd74d357",
+          "date": "2026-10-16",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-payrolls-2026-10-first-release",
+          "available_at": "2026-11-06T13:30:00Z",
+          "sourceSha256": "ca6ae3e9d590183c56ab6040076f0f12c6cd712f8c5416f47c4cbd96df292346",
+          "date": "2026-11-09",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-cpi-2026-10-first-release",
+          "available_at": "2026-11-10T13:30:00Z",
+          "sourceSha256": "f7eb0a8d92b7eb1cb094d8d9fabf863b4f5d566129d3a786264a92411edefdda",
+          "date": "2026-11-11",
+          "status": "POSITIVE_IN_RANGE"
+        },
+        {
+          "id": "bls-ppi-2026-10-first-release",
+          "available_at": "2026-11-13T13:30:00Z",
+          "sourceSha256": "e9dd0bfd2f2bae7cb24bfef96f0052fa8027e785e3458ee1a23543ce8a081633",
+          "date": "2026-11-16",
+          "status": "POSITIVE_IN_RANGE"
+        }
+      ]
+    }
+  ]
+}

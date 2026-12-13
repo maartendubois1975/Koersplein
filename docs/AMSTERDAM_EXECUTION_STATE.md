@@ -1,5 +1,38 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, marktverhuizingen Oslo en Milaan
+
+Het [FIRDS-register](../research/admission/2026-12-13/transfer-register.json)
+bevestigt retrospectief CAPT MERK t/m 24 november en XOSL vanaf 25 november,
+ITD EXGM t/m 20 november en MTAA vanaf 23 november. Geen nieuwe beursdebuten.
+Voor ITD begint het geldigheidsbewijs van de gebruikte oude regel op 20 mei
+2025, later dan de opgegeven handelsstart in 2021.
+
+De [dagvergelijking](../research/admission/2026-12-13/transfer-coverage.json)
+vanaf 17 maart voor CAPT en 1 januari voor ITD vindt 175 en 228 open
+sessies zonder ontbrekende rijen. CAPT heeft drie extra referenties op
+sluitingsdagen. ITD heeft 227 consistente positieve rijen en op 31 augustus
+onbevestigd nulvolume. Alle 406 geparseerde rijen zijn gelijk onder oude
+en nieuwe MIC. Zoek onafhankelijk marktgebonden transactiebewijs voor
+beide reeksen, eerst EXGM op 31 augustus. Ook de zeven eerdere bestanden
+ontbreken. Geen import, modelinvoer of toestemming voor commerciële
+publicatie of overdracht. Zes bestaande officiële publicaties per reeks
+zijn gekoppeld aan de eerstvolgende sessie na de lokale publicatiedag.
+Dit zijn onderzoeksvensters zonder uitspraak over een koerseffect.
+
+Herhaal scripts/research/transfer-register.mjs met FIRDS-bestanden per ISIN
+en transfer-coverage.mjs met Euronext-bestanden per ISIN-MIC met originele
+wijzigingstijden. POST startdate en enddate volgen start en end per reeks.
+Beide rapporten bytegelijk herhaald en test-transfer-coverage.mjs geslaagd.
+Startcontrole dagrun 48850898599 en regressie 49060293268 geslaagd.
+TEST d23c1abf5e97bf7f4f612a4a4d8752bdb4bc86c2 HISTORY_TEST_PASSED
+t/m 11 december. Geen uitrol. Controleer de regressie bij deze commit.
+
+This document has been drafted using material downloaded from ESMA’s website.
+ESMA does not endorse this publication and in no way is liable for copyright
+or other intellectual property rights infringements nor for any damages caused
+to third parties through this publication.
+
 ## Actueel checkpoint — 13 december 2026, oudere historie en kapitaalwijzigingen
 
 De [controle van voorgangers](../research/admission/2026-12-13/transfer-history.json)
