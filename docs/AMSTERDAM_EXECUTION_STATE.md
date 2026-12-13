@@ -1,5 +1,37 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, latere meldingen en marktvergelijkingen
+
+Het [dagoverzicht](../research/admission/2026-12-13/session-ledger.json)
+verbindt 14 gecontroleerde dagarchieven van 3–11 december met de
+noteringsgrenzen en bronhashes. Milaan 2.510 van 2.513 toepasselijke
+openings- en slotparen, inclusief 416 referentieparen. Oslo 1.700 van
+1.700, inclusief 75 referentieparen. Dertien volumes blijven onbevestigd.
+Elf latere transactiemeldingen in Oslo raken zes noteringsdagen op 3 en
+9 december. De uitvoeringsdag krijgt een aparte waarschuwing naast de
+bestaande volumetoets op de publicatiedag. Geen volume of prijs gewijzigd.
+
+De [marktvensters](../research/admission/2026-12-13/market-windows.json)
+gebruiken de open sessies direct vóór en na de lokale publicatiedag van
+de Amerikaanse arbeidsmarktcijfers, het Fed-besluit en CPI. Zestien van
+21 bedrijfsvergelijkingen hebben aan beide kanten handel zonder open
+waarschuwing volgens deze dagrapporten. OMG heeft drie vensters met
+minstens één dag zonder handel, OUTLT twee met onbevestigd volume bij KID.
+Overlappende publicaties blijven zichtbaar. Retrospectieve controle tot
+11 december, geen effectmeting of modelinvoer. Geen rechten op commerciële
+publicatie of overdracht afgeleid. Geen koersimport of uitrol.
+
+Herhaal scripts/research/session-ledger.mjs en market-windows.mjs vanuit
+de repository. test-session-ledger.mjs geslaagd inclusief dubbele meldingen,
+onjuiste MIC en tijdgrenzen. De GitHub-runs 44431402815 en 46719599719
+leverden geen kandidaatbestanden voor VLCC op 19 november of OMG op
+1 december. Voor OMG ontbreekt ook 30 november. Zoek eerst de oorspronkelijke
+Oslo-bestanden van 3 en 4 december voor YAR, SALM en GJF en controleer
+de transactienummers over beide dagen zonder dubbel te tellen.
+Startcontrole dagrun 48850898599 en regressie 49138280474 geslaagd.
+TEST d23c1abf5e97bf7f4f612a4a4d8752bdb4bc86c2 HISTORY_TEST_PASSED met
+vijf markten t/m 11 december. Zie Actions bij deze commit.
+
 ## Actueel checkpoint — 13 december 2026, toelatingsdocumenten en novemberbewijs
 
 De [documentcontrole](../research/admission/2026-12-13/placement-documents.json)

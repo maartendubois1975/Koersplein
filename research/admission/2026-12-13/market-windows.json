@@ -1,0 +1,476 @@
+{
+  "through": "2026-12-11",
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "windows": [
+    {
+      "market": "XMIL",
+      "id": "bls-payrolls-2026-11-first-release",
+      "available_at": "2026-12-04T13:30:00Z",
+      "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+      "before": "2026-12-03",
+      "after": "2026-12-07",
+      "counts": {
+        "BOTH_TRADED": 274,
+        "NO_TRADE": 85,
+        "OUTSIDE": 1
+      },
+      "profiles": [
+        {
+          "subject": {
+            "symbol": "TLM",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "PRY",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "ALMS",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "BZU",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "OMG",
+            "before": "NO_TRADE",
+            "after": "NO_TRADE",
+            "laterNotice": false,
+            "status": "NO_TRADE"
+          },
+          "peer": {
+            "symbol": "MN",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": false
+        }
+      ],
+      "overlapping": []
+    },
+    {
+      "market": "XMIL",
+      "id": "fed-fomc-2026-12-09",
+      "available_at": "2026-12-09T19:00:00Z",
+      "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+      "before": "2026-12-08",
+      "after": "2026-12-10",
+      "counts": {
+        "BOTH_TRADED": 267,
+        "NO_TRADE": 90,
+        "OUTSIDE": 1,
+        "PRICE_REVIEW": 2
+      },
+      "profiles": [
+        {
+          "subject": {
+            "symbol": "TLM",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "PRY",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "ALMS",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "BZU",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "OMG",
+            "before": "NO_TRADE",
+            "after": "NO_TRADE",
+            "laterNotice": false,
+            "status": "NO_TRADE"
+          },
+          "peer": {
+            "symbol": "MN",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": false
+        }
+      ],
+      "overlapping": [
+        "bls-cpi-2026-11-first-release"
+      ]
+    },
+    {
+      "market": "XMIL",
+      "id": "bls-cpi-2026-11-first-release",
+      "available_at": "2026-12-10T13:30:00Z",
+      "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+      "before": "2026-12-09",
+      "after": "2026-12-11",
+      "counts": {
+        "BOTH_TRADED": 283,
+        "NO_TRADE": 75,
+        "OUTSIDE": 1,
+        "PRICE_REVIEW": 1
+      },
+      "profiles": [
+        {
+          "subject": {
+            "symbol": "TLM",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "PRY",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "ALMS",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "BZU",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "OMG",
+            "before": "NO_TRADE",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "NO_TRADE"
+          },
+          "peer": {
+            "symbol": "MN",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": false
+        }
+      ],
+      "overlapping": [
+        "fed-fomc-2026-12-09"
+      ]
+    },
+    {
+      "market": "XOSL",
+      "id": "bls-payrolls-2026-11-first-release",
+      "available_at": "2026-12-04T13:30:00Z",
+      "sourceSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+      "before": "2026-12-03",
+      "after": "2026-12-07",
+      "counts": {
+        "BOTH_TRADED": 228,
+        "NO_TRADE": 10,
+        "LATER_NOTICE": 3,
+        "VOLUME_REVIEW": 2,
+        "OUTSIDE": 1
+      },
+      "profiles": [
+        {
+          "subject": {
+            "symbol": "CTUS",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "WAWI",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "OUTLT",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "KID",
+            "before": "TRADED",
+            "after": "VOLUME_REVIEW",
+            "laterNotice": false,
+            "status": "VOLUME_REVIEW"
+          },
+          "bothSidesTraded": false
+        },
+        {
+          "subject": {
+            "symbol": "VLCC",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "HAFNI",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "HEDER",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "DNB",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        }
+      ],
+      "overlapping": []
+    },
+    {
+      "market": "XOSL",
+      "id": "fed-fomc-2026-12-09",
+      "available_at": "2026-12-09T19:00:00Z",
+      "sourceSha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+      "before": "2026-12-08",
+      "after": "2026-12-10",
+      "counts": {
+        "BOTH_TRADED": 220,
+        "NO_TRADE": 18,
+        "VOLUME_REVIEW": 4,
+        "OUTSIDE": 2
+      },
+      "profiles": [
+        {
+          "subject": {
+            "symbol": "CTUS",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "WAWI",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "OUTLT",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "KID",
+            "before": "TRADED",
+            "after": "VOLUME_REVIEW",
+            "laterNotice": false,
+            "status": "VOLUME_REVIEW"
+          },
+          "bothSidesTraded": false
+        },
+        {
+          "subject": {
+            "symbol": "VLCC",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "HAFNI",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "HEDER",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "DNB",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        }
+      ],
+      "overlapping": [
+        "bls-cpi-2026-11-first-release"
+      ]
+    },
+    {
+      "market": "XOSL",
+      "id": "bls-cpi-2026-11-first-release",
+      "available_at": "2026-12-10T13:30:00Z",
+      "sourceSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+      "before": "2026-12-09",
+      "after": "2026-12-11",
+      "counts": {
+        "BOTH_TRADED": 224,
+        "NO_TRADE": 14,
+        "VOLUME_REVIEW": 1,
+        "LATER_NOTICE": 3,
+        "OUTSIDE": 2
+      },
+      "profiles": [
+        {
+          "subject": {
+            "symbol": "CTUS",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "WAWI",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "OUTLT",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "KID",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "VLCC",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "HAFNI",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        },
+        {
+          "subject": {
+            "symbol": "HEDER",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "peer": {
+            "symbol": "DNB",
+            "before": "TRADED",
+            "after": "TRADED",
+            "laterNotice": false,
+            "status": "BOTH_TRADED"
+          },
+          "bothSidesTraded": true
+        }
+      ],
+      "overlapping": [
+        "fed-fomc-2026-12-09"
+      ]
+    }
+  ]
+}

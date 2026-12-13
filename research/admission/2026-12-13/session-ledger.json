@@ -1,0 +1,454 @@
+{
+  "through": "2026-12-11",
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "markets": [
+    {
+      "market": "XMIL",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "sessions": [
+        {
+          "date": "2026-12-03",
+          "reviewHash": "3a7981b18b56f3488b460a020d44e724d4cd09bf2d1f075f6d5bb0a9b07abdc7",
+          "csv": "eee04f103d141129c0a3a70362f310d31e9abdcec4438a262834fe311050a110",
+          "applicable": 359,
+          "completePairs": 359,
+          "noTrade": 51,
+          "review": []
+        },
+        {
+          "date": "2026-12-04",
+          "reviewHash": "95d94d9cff20a5e6ee02b8ab16f2d7e102b5251f8217e842e00d9f458d709db9",
+          "csv": "e8a4806a5a5cb086adccccbda150b90a6dccc59a63daba737d3ae0d4d659b80d",
+          "applicable": 359,
+          "completePairs": 359,
+          "noTrade": 63,
+          "review": [
+            {
+              "mic": "MTAA",
+              "isin": "IT0000066123",
+              "symbol": "BPE",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "MTAA",
+              "isin": "IT0003132476",
+              "symbol": "ENI",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            }
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "reviewHash": "c1a22d91495f6ecab72756fb67abdaf2e8c919e825df4d409c03526ba7e127a8",
+          "csv": "75590af34bb9eb9f2d463fbb814350666b233facf2a401e53cfb264e318def08",
+          "applicable": 359,
+          "completePairs": 359,
+          "noTrade": 62,
+          "review": []
+        },
+        {
+          "date": "2026-12-08",
+          "reviewHash": "6cbf3d69cf63a615b4ffe9c9453c9dff2fe14e1adba1bcdf0e2c7f4781c8d797",
+          "csv": "bd960d842848c2b42f64b5b7ae8de6a0e8c90852a5f2a15e10cf7c7503b52d22",
+          "applicable": 359,
+          "completePairs": 359,
+          "noTrade": 74,
+          "review": []
+        },
+        {
+          "date": "2026-12-09",
+          "reviewHash": "f03ef5aa67e4b97c7158dcc2636da5d60793423807fe56fdd47e75ad23708eb1",
+          "csv": "b05ab4cb97873acdec5cd8e186bb9aeb934bb6af8db43a3d7fd480cfad60e7f5",
+          "applicable": 359,
+          "completePairs": 359,
+          "noTrade": 56,
+          "review": []
+        },
+        {
+          "date": "2026-12-10",
+          "reviewHash": "b588359351f4b74fee55b204a4281d06e5f568e10c255b0d36642c1e3039c457",
+          "csv": "7567337434a74d6de8a777dd4cf1d08467c2555e865a004dacca18f8016697f7",
+          "applicable": 359,
+          "completePairs": 357,
+          "noTrade": 53,
+          "review": [
+            {
+              "mic": "EXGM",
+              "isin": "CH1118852594",
+              "symbol": "IDNTT",
+              "status": "PRICE_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "MTAA",
+              "isin": "IT0005709909",
+              "symbol": "TFIN",
+              "status": "PRICE_REVIEW",
+              "laterNotice": false
+            }
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "reviewHash": "d5678fb9c6b0d58c35fc554d1b033b79e77deff41dd951c8732ca28cfce0cfb7",
+          "csv": "4bb07197aa4a64ac48d6cfe846535d2b0ef923db501108340db50aef10743d40",
+          "applicable": 359,
+          "completePairs": 358,
+          "noTrade": 57,
+          "review": [
+            {
+              "mic": "MTAA",
+              "isin": "IT0005709909",
+              "symbol": "TFIN",
+              "status": "PRICE_REVIEW",
+              "laterNotice": false
+            }
+          ]
+        }
+      ],
+      "notices": []
+    },
+    {
+      "market": "XOSL",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sessions": [
+        {
+          "date": "2026-12-03",
+          "reviewHash": "0ffc02014335dfee2c0c2170c223c47bd22af2ed9dc9c448321828ce758ee52c",
+          "csv": "5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552",
+          "applicable": 244,
+          "completePairs": 244,
+          "noTrade": 9,
+          "review": [
+            {
+              "mic": "XOSL",
+              "isin": "NO0010582521",
+              "symbol": "GJF",
+              "status": "TRADED",
+              "laterNotice": true
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0013536151",
+              "symbol": "KOG",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0010310956",
+              "symbol": "SALM",
+              "status": "TRADED",
+              "laterNotice": true
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0010208051",
+              "symbol": "YAR",
+              "status": "TRADED",
+              "laterNotice": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "reviewHash": "4b741fa91b3bab46bbd0da8e4ed1ae364b1ebf990ee47ad169254f2c20013e55",
+          "csv": "22c9cfbac4af3a060a2b0be73391c069b50d85036dfd2fdadeae06458254f551",
+          "applicable": 244,
+          "completePairs": 244,
+          "noTrade": 17,
+          "review": [
+            {
+              "mic": "XOSL",
+              "isin": "NO0010582521",
+              "symbol": "GJF",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0010743545",
+              "symbol": "KID",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0010310956",
+              "symbol": "SALM",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0010208051",
+              "symbol": "YAR",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            }
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "reviewHash": "d4ffd5eb1d42efa51093f7f3ebc2e76f200066dc65072c23e2e9325cabc056a2",
+          "csv": "05b4e35df1dadd73c516ae3b94294ddea479073bf5b2e11d246ce254071af1f0",
+          "applicable": 243,
+          "completePairs": 243,
+          "noTrade": 5,
+          "review": [
+            {
+              "mic": "XOSL",
+              "isin": "NO0010743545",
+              "symbol": "KID",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "reviewHash": "7750b3ca9749236609ed1c06d03a576103e8405f68e99eccdeb9634f23517ed2",
+          "csv": "4e72c26db5bf91b9501390ebff19faee3a8c199ff09215ae260caeec9696bd91",
+          "applicable": 243,
+          "completePairs": 243,
+          "noTrade": 13,
+          "review": []
+        },
+        {
+          "date": "2026-12-09",
+          "reviewHash": "05640ee367ebb0d922dfff82ea137b688de8202fedb3cf8cb881d678d8312778",
+          "csv": "c0c78f00128e21b3b0bce7ed2337ba850775c31642840cc82ac324a2187f3b9a",
+          "applicable": 242,
+          "completePairs": 242,
+          "noTrade": 6,
+          "review": [
+            {
+              "mic": "XOSL",
+              "isin": "NO0010816093",
+              "symbol": "ELK",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0010582521",
+              "symbol": "GJF",
+              "status": "TRADED",
+              "laterNotice": true
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0005052605",
+              "symbol": "NHY",
+              "status": "TRADED",
+              "laterNotice": true
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0010063308",
+              "symbol": "TEL",
+              "status": "TRADED",
+              "laterNotice": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "reviewHash": "1680ed7745f214bbd7497a6ac66794dd3bf77e8d9ebd078e530cffb15f0753bd",
+          "csv": "e0cd5af52378dbbf0b3d56e35edc457e84f77d574294c79838f22da43f02670a",
+          "applicable": 242,
+          "completePairs": 242,
+          "noTrade": 14,
+          "review": [
+            {
+              "mic": "XOSL",
+              "isin": "NO0010582521",
+              "symbol": "GJF",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0010743545",
+              "symbol": "KID",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0005052605",
+              "symbol": "NHY",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            },
+            {
+              "mic": "XOSL",
+              "isin": "NO0010063308",
+              "symbol": "TEL",
+              "status": "VOLUME_REVIEW",
+              "laterNotice": false
+            }
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "reviewHash": "9a02f02b89b2b974d1d0a3ffebde6d1c40c0a8c4559be3c24fb9bcc61b0e9283",
+          "csv": "2e288477b89d920c918c67d60b374d3617704897b0f0c542b8a29e92bad86bd3",
+          "applicable": 242,
+          "completePairs": 242,
+          "noTrade": 11,
+          "review": []
+        }
+      ],
+      "notices": [
+        {
+          "isin": "NO0010208051",
+          "mic": "XOSL",
+          "executionDate": "2026-12-03",
+          "publicationDate": "2026-12-04",
+          "tradeId": "5DD1AB4C",
+          "modification": "-",
+          "symbol": "YAR",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552",
+          "publicationCsv": "22c9cfbac4af3a060a2b0be73391c069b50d85036dfd2fdadeae06458254f551"
+        },
+        {
+          "isin": "NO0010310956",
+          "mic": "XOSL",
+          "executionDate": "2026-12-03",
+          "publicationDate": "2026-12-04",
+          "tradeId": "5DD1AB4D",
+          "modification": "-",
+          "symbol": "SALM",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552",
+          "publicationCsv": "22c9cfbac4af3a060a2b0be73391c069b50d85036dfd2fdadeae06458254f551"
+        },
+        {
+          "isin": "NO0010582521",
+          "mic": "XOSL",
+          "executionDate": "2026-12-03",
+          "publicationDate": "2026-12-04",
+          "tradeId": "5DD1AB4E",
+          "modification": "-",
+          "symbol": "GJF",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552",
+          "publicationCsv": "22c9cfbac4af3a060a2b0be73391c069b50d85036dfd2fdadeae06458254f551"
+        },
+        {
+          "isin": "NO0010310956",
+          "mic": "XOSL",
+          "executionDate": "2026-12-03",
+          "publicationDate": "2026-12-04",
+          "tradeId": "5DD1AB4F",
+          "modification": "-",
+          "symbol": "SALM",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552",
+          "publicationCsv": "22c9cfbac4af3a060a2b0be73391c069b50d85036dfd2fdadeae06458254f551"
+        },
+        {
+          "isin": "NO0010310956",
+          "mic": "XOSL",
+          "executionDate": "2026-12-03",
+          "publicationDate": "2026-12-04",
+          "tradeId": "5DD1AB4G",
+          "modification": "-",
+          "symbol": "SALM",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552",
+          "publicationCsv": "22c9cfbac4af3a060a2b0be73391c069b50d85036dfd2fdadeae06458254f551"
+        },
+        {
+          "isin": "NO0010310956",
+          "mic": "XOSL",
+          "executionDate": "2026-12-03",
+          "publicationDate": "2026-12-04",
+          "tradeId": "5DD1AB4H",
+          "modification": "-",
+          "symbol": "SALM",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552",
+          "publicationCsv": "22c9cfbac4af3a060a2b0be73391c069b50d85036dfd2fdadeae06458254f551"
+        },
+        {
+          "isin": "NO0010310956",
+          "mic": "XOSL",
+          "executionDate": "2026-12-03",
+          "publicationDate": "2026-12-04",
+          "tradeId": "5DD1AB4I",
+          "modification": "-",
+          "symbol": "SALM",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "5ae60a73708f9f3924ef659897266b2007c75572898100fea9a197483f43f552",
+          "publicationCsv": "22c9cfbac4af3a060a2b0be73391c069b50d85036dfd2fdadeae06458254f551"
+        },
+        {
+          "isin": "NO0010582521",
+          "mic": "XOSL",
+          "executionDate": "2026-12-09",
+          "publicationDate": "2026-12-10",
+          "tradeId": "5DD1ACC0",
+          "modification": "-",
+          "symbol": "GJF",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "c0c78f00128e21b3b0bce7ed2337ba850775c31642840cc82ac324a2187f3b9a",
+          "publicationCsv": "e0cd5af52378dbbf0b3d56e35edc457e84f77d574294c79838f22da43f02670a"
+        },
+        {
+          "isin": "NO0010063308",
+          "mic": "XOSL",
+          "executionDate": "2026-12-09",
+          "publicationDate": "2026-12-10",
+          "tradeId": "5DD1ACC1",
+          "modification": "-",
+          "symbol": "TEL",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "c0c78f00128e21b3b0bce7ed2337ba850775c31642840cc82ac324a2187f3b9a",
+          "publicationCsv": "e0cd5af52378dbbf0b3d56e35edc457e84f77d574294c79838f22da43f02670a"
+        },
+        {
+          "isin": "NO0005052605",
+          "mic": "XOSL",
+          "executionDate": "2026-12-09",
+          "publicationDate": "2026-12-10",
+          "tradeId": "5DD1ACC2",
+          "modification": "-",
+          "symbol": "NHY",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "c0c78f00128e21b3b0bce7ed2337ba850775c31642840cc82ac324a2187f3b9a",
+          "publicationCsv": "e0cd5af52378dbbf0b3d56e35edc457e84f77d574294c79838f22da43f02670a"
+        },
+        {
+          "isin": "NO0005052605",
+          "mic": "XOSL",
+          "executionDate": "2026-12-09",
+          "publicationDate": "2026-12-10",
+          "tradeId": "5DD1ACC3",
+          "modification": "-",
+          "symbol": "NHY",
+          "executionStatus": "TRADED",
+          "publicationStatus": "VOLUME_REVIEW",
+          "executionCsv": "c0c78f00128e21b3b0bce7ed2337ba850775c31642840cc82ac324a2187f3b9a",
+          "publicationCsv": "e0cd5af52378dbbf0b3d56e35edc457e84f77d574294c79838f22da43f02670a"
+        }
+      ]
+    }
+  ]
+}
