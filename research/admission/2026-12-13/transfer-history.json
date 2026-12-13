@@ -1,0 +1,226 @@
+{
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "results": [
+    {
+      "symbol": "CAPT",
+      "isin": "MHY1096C1093",
+      "mic": "XOSL",
+      "start": "2026-11-25",
+      "predecessor": {
+        "isin": "MHY1096C1093",
+        "mic": "MERK"
+      },
+      "post": {
+        "adjusted": "N",
+        "startdate": "2026-09-01",
+        "enddate": "2026-11-24",
+        "nbSession": "100000"
+      },
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/MHY1096C1093-MERK",
+          "observedAt": "2026-12-13T03:07:50.958Z",
+          "sha256": "97012c0164c360fa2b7e8a087f9118f6864e80e4cdfdb67abb75a00d81034cb9"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getDetailedQuote/MHY1096C1093-MERK",
+          "observedAt": "2026-12-13T03:08:21.018Z",
+          "sha256": "1e8c1b4f816adeba0aeb2b7ecf347c4779de42ab06ba95b94c2c8d46d7ca9cfb"
+        }
+      ],
+      "status": "CURRENT_VENUE_RETURNED",
+      "coverage": {
+        "count": 61,
+        "positiveInRange": 61,
+        "missing": []
+      },
+      "importAllowed": false,
+      "ipoEligible": false
+    },
+    {
+      "symbol": "ITD",
+      "isin": "IT0005337818",
+      "mic": "MTAA",
+      "start": "2026-11-23",
+      "predecessor": {
+        "isin": "IT0005337818",
+        "mic": "EXGM"
+      },
+      "post": {
+        "adjusted": "N",
+        "startdate": "2026-09-01",
+        "enddate": "2026-11-22",
+        "nbSession": "100000"
+      },
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005337818-EXGM",
+          "observedAt": "2026-12-13T03:07:51.386Z",
+          "sha256": "19a0d93811601dbd95024a81af0596d08dcd0ceb9bd83904239cfbcd42629d2d"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getDetailedQuote/IT0005337818-EXGM",
+          "observedAt": "2026-12-13T03:08:21.570Z",
+          "sha256": "d835b3f2b41a994b18c38f6dc5c27f79c9fec2a38fd633195a350593ca92a076"
+        }
+      ],
+      "status": "CURRENT_VENUE_RETURNED",
+      "coverage": {
+        "count": 59,
+        "positiveInRange": 59,
+        "missing": []
+      },
+      "importAllowed": false,
+      "ipoEligible": false
+    },
+    {
+      "symbol": "MTVFR",
+      "isin": "FR001401B312",
+      "mic": "EXGM",
+      "start": "2026-10-26",
+      "predecessor": {
+        "isin": "FR0014011ND8",
+        "mic": "EXGM"
+      },
+      "post": {
+        "adjusted": "N",
+        "startdate": "2026-09-01",
+        "enddate": "2026-10-25",
+        "nbSession": "100000"
+      },
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/FR0014011ND8-EXGM",
+          "observedAt": "2026-12-13T03:07:51.866Z",
+          "sha256": "e92d55639a66895d3cb248a9885a6251f5d563b23b0fc685b7ca7c19cec11f28"
+        },
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AFR0014011ND8&wt=json&rows=200",
+          "observedAt": "2026-12-13T03:07:53.483Z",
+          "sha256": "34af9c2c7c001f2d50d11878b3c4caca37d5252caea98875f8f5081f9ecd854e"
+        }
+      ],
+      "status": "NO_EXACT_MIC",
+      "coverage": {
+        "count": 0,
+        "positiveInRange": 0,
+        "missing": [
+          "2026-09-01",
+          "2026-09-02",
+          "2026-09-03",
+          "2026-09-04",
+          "2026-09-07",
+          "2026-09-08",
+          "2026-09-09",
+          "2026-09-10",
+          "2026-09-11",
+          "2026-09-14",
+          "2026-09-15",
+          "2026-09-16",
+          "2026-09-17",
+          "2026-09-18",
+          "2026-09-21",
+          "2026-09-22",
+          "2026-09-23",
+          "2026-09-24",
+          "2026-09-25",
+          "2026-09-28",
+          "2026-09-29",
+          "2026-09-30",
+          "2026-10-01",
+          "2026-10-02",
+          "2026-10-05",
+          "2026-10-06",
+          "2026-10-07",
+          "2026-10-08",
+          "2026-10-09",
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-21",
+          "2026-10-22",
+          "2026-10-23"
+        ]
+      },
+      "importAllowed": false,
+      "ipoEligible": false
+    },
+    {
+      "symbol": "ADV",
+      "isin": "IT0005735722",
+      "mic": "EXGM",
+      "start": "2026-10-19",
+      "predecessor": {
+        "isin": "IT0005607715",
+        "mic": "EXGM"
+      },
+      "post": {
+        "adjusted": "N",
+        "startdate": "2026-09-01",
+        "enddate": "2026-10-18",
+        "nbSession": "100000"
+      },
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0005607715-EXGM",
+          "observedAt": "2026-12-13T03:07:52.242Z",
+          "sha256": "ac7321985801dac3c47f4349e2907c466a66413cf27aa7f9e51fbaf88a7d85d4"
+        },
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0005607715&wt=json&rows=200",
+          "observedAt": "2026-12-13T03:07:54.308Z",
+          "sha256": "623f2965f166a69cd143c0c86576698dfc762a808350f8495ec33df1dd54fc9c"
+        }
+      ],
+      "status": "NO_EXACT_MIC",
+      "coverage": {
+        "count": 0,
+        "positiveInRange": 0,
+        "missing": [
+          "2026-09-01",
+          "2026-09-02",
+          "2026-09-03",
+          "2026-09-04",
+          "2026-09-07",
+          "2026-09-08",
+          "2026-09-09",
+          "2026-09-10",
+          "2026-09-11",
+          "2026-09-14",
+          "2026-09-15",
+          "2026-09-16",
+          "2026-09-17",
+          "2026-09-18",
+          "2026-09-21",
+          "2026-09-22",
+          "2026-09-23",
+          "2026-09-24",
+          "2026-09-25",
+          "2026-09-28",
+          "2026-09-29",
+          "2026-09-30",
+          "2026-10-01",
+          "2026-10-02",
+          "2026-10-05",
+          "2026-10-06",
+          "2026-10-07",
+          "2026-10-08",
+          "2026-10-09",
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15",
+          "2026-10-16"
+        ]
+      },
+      "importAllowed": false,
+      "ipoEligible": false
+    }
+  ]
+}

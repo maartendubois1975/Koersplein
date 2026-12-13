@@ -1,0 +1,170 @@
+{
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "sources": [
+    {
+      "id": "2021",
+      "url": "https://www.crediabank.com/media/ueonldy1/annual-report-2021.pdf",
+      "sha256": "c3b7c6429081821503b2d78b5da69fdf2289311a71a8ffa2727aab8b01147712",
+      "pages": [
+        66,
+        232,
+        233
+      ],
+      "observedAt": "2026-12-13T03:04:40.068Z"
+    },
+    {
+      "id": "2022",
+      "url": "https://www.crediabank.com/media/pefpaq0j/annual-report-2022.pdf",
+      "sha256": "c6fc59dc960d3f2d06524130f0ff09ed1216fb41346d4af1096441f119b8e5e5",
+      "pages": [
+        67
+      ],
+      "observedAt": "2026-12-13T03:05:51.891Z"
+    },
+    {
+      "id": "2023",
+      "url": "https://www.crediabank.com/media/3owlhadc/annual-report-2023_.pdf",
+      "sha256": "27cce2213990550154fcfadd1a8d14b135ef4f8e95aaccb2ff523c8a32f2eb03",
+      "pages": [
+        266,
+        267
+      ],
+      "observedAt": "2026-12-13T03:06:25.043Z"
+    },
+    {
+      "id": "merger",
+      "url": "https://www.crediabank.com/media/tgphezrw/20240910_eng_announcement_admission-to-trading-of-new-shares.pdf",
+      "sha256": "5431932eba7109108aa22f38121c1ad37cc6a0447dc63c031b153c77c9eea9eb",
+      "pages": [
+        1,
+        2
+      ],
+      "observedAt": "2026-12-13T03:06:38.074Z"
+    },
+    {
+      "id": "credia",
+      "url": "https://www.crediabank.com/media/qkufeacx/20241014_eng_announcement-reverse-split_f.pdf",
+      "sha256": "9d12c5e3c8bce96f369fd6541115e2988e5b74a7a418e6f4e77a2150997a8d66",
+      "pages": [
+        1
+      ],
+      "observedAt": "2026-12-13T00:59:16.495Z"
+    }
+  ],
+  "transitions": [
+    {
+      "start": "2018-05-04",
+      "oldIsin": "GRS001003011",
+      "newIsin": "GRS001003029",
+      "source": "2021",
+      "before": 2339353394,
+      "oldSharesPerNew": "14.1799999741806",
+      "issued": 164975557,
+      "movements": [
+        {
+          "event": "2018_RIGHTS",
+          "source": "2021",
+          "added": 296278456,
+          "cancelled": 0,
+          "total": 461254013
+        }
+      ],
+      "evidence": "RETROSPECTIVE_REPORT",
+      "lastTradingDate": null,
+      "availableAt": null,
+      "spliceAllowed": false,
+      "ipoEligible": false
+    },
+    {
+      "start": "2021-09-30",
+      "oldIsin": "GRS001003029",
+      "newIsin": "GRS001003037",
+      "source": "2021",
+      "before": 461254013,
+      "oldSharesPerNew": "60",
+      "issued": 7687567,
+      "movements": [
+        {
+          "event": "2021_WARRANTS",
+          "source": "2021",
+          "added": 16541878,
+          "cancelled": 0,
+          "total": 24229445
+        },
+        {
+          "event": "2021_RIGHTS",
+          "source": "2021",
+          "added": 1200000000,
+          "cancelled": 0,
+          "total": 1224229445
+        },
+        {
+          "event": "2022_WARRANTS",
+          "source": "2022",
+          "added": 271448946,
+          "cancelled": 0,
+          "total": 1495678391
+        }
+      ],
+      "evidence": "RETROSPECTIVE_REPORT",
+      "lastTradingDate": null,
+      "availableAt": null,
+      "spliceAllowed": false,
+      "ipoEligible": false
+    },
+    {
+      "start": "2023-03-13",
+      "oldIsin": "GRS001003037",
+      "newIsin": "GRS001003045",
+      "source": "2023",
+      "before": 1495678391,
+      "oldSharesPerNew": "150",
+      "issued": 9971190,
+      "movements": [
+        {
+          "event": "2023_RIGHTS",
+          "source": "2023",
+          "added": 35062731,
+          "cancelled": 0,
+          "total": 45033921
+        },
+        {
+          "event": "2023_RESERVE",
+          "source": "2023",
+          "added": 4980256,
+          "cancelled": 0,
+          "total": 50014177
+        },
+        {
+          "event": "2024_PANCRETA_ANNOUNCED",
+          "source": "merger",
+          "added": 5557131,
+          "cancelled": 2506921,
+          "total": 53064387
+        }
+      ],
+      "evidence": "DATED_NOTICE",
+      "lastTradingDate": "2023-03-07",
+      "availableAt": null,
+      "spliceAllowed": false,
+      "ipoEligible": false
+    },
+    {
+      "start": "2024-10-21",
+      "oldIsin": "GRS001003045",
+      "newIsin": "GRS001003052",
+      "source": "credia",
+      "before": 53064387,
+      "oldSharesPerNew": "100",
+      "issued": 530644,
+      "movements": [],
+      "evidence": "DATED_NOTICE",
+      "lastTradingDate": "2024-10-15",
+      "availableAt": null,
+      "spliceAllowed": false,
+      "ipoEligible": false
+    }
+  ]
+}

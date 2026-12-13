@@ -1,5 +1,43 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 13 december 2026, oudere historie en kapitaalwijzigingen
+
+De [controle van voorgangers](../research/admission/2026-12-13/transfer-history.json)
+vond vanaf 1 september 61 consistente rijen voor CAPT tot de overgang
+van MERK naar XOSL en 59 voor ITD van EXGM naar MTAA. Beide aanvragen
+voor de oude notering leveren bij de identiteitscontrole de huidige
+handelsplaats terug. Geen import. Voor MTVFR en ADV werden geen bruikbare
+oude rijen gevonden. De twee historische ISIN-zoekopdrachten bij ESMA
+leverden geen exacte EXGM-combinatie. De ontbrekende datums zijn
+zoekvensters, geen bewijs van ontbrekende handel. De zeven oudere
+transactiebestanden voor de volumetoets ontbreken nog steeds.
+
+De [Attica-reconstructie](../research/admission/2026-12-13/attica-capital.json)
+gebruikt de jaarverslagen 2021–2023 en twee bankmededelingen. Het verslag
+2021 vermeldt 14,1799999741806 oude aandelen per nieuw aandeel voor de
+eerste samenvoeging en 60 voor de tweede. De koppeling aan 2018 en 2021
+is retrospectief via de geregistreerde lijnen. Laatste handelsdagen en
+exacte publicatietijden blijven open. Zeven kapitaalmutaties verbinden
+de vier samenvoegingen. Bij Pancreta leiden 50.014.177 aandelen plus
+5.557.131 en min 2.506.921 tot 53.064.387 vóór de samenvoeging van 2024.
+Geen doorlopende koerscorrectie, beursdebuut of modelinvoer afgeleid.
+
+Beide gerichte tests geslaagd. Herhaal attica-capital.mjs met een map
+met 2021.pdf, 2022.pdf, 2023.pdf, merger.pdf en credia.pdf en Poppler.
+Bytegelijke herhaling gecontroleerd. Voor transfer-history.mjs bevat de
+bronmap de tabellen per symbool, quotes per ISIN-MIC en FIRDS per ISIN.
+Bewaar oorspronkelijke mtime en controleer hashes. Hergebruik en overdracht
+van bronmateriaal vereisen afzonderlijke rechtencontrole.
+This document has been drafted using material downloaded from ESMA’s website.
+ESMA does not endorse this publication and in no way is liable for copyright
+or other intellectual property rights infringements nor for any damages
+caused to third parties through this publication.
+
+Zoek gedateerde instrumentbewijzen van vóór de segmentwissels bij CAPT
+en ITD en de oorspronkelijke Attica-handelsberichten. Dagrun 48850898599
+en regressie 49049082245 geslaagd. TEST d23c1abf HISTORY_TEST_PASSED
+met vijf dagwijzers t/m 11 december. Geen uitrol of wijziging van de dagketen.
+
 ## Actueel checkpoint — 13 december 2026, ALPHA en CREDIA
 
 De [bankmededelingen](../research/admission/2026-12-13/bank-actions.json)
