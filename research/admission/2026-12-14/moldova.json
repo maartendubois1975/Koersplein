@@ -1,0 +1,151 @@
+{
+  "admitted": 0,
+  "archived": 0,
+  "confirmedNoTrade": 0,
+  "invalidISIN": {
+    "MTF": [],
+    "PR": [
+      "MD14ARGO1006"
+    ]
+  },
+  "mic": "XMOL",
+  "mode": "RESEARCH_ONLY",
+  "registerRows": {
+    "MTF": 16,
+    "PR": 13
+  },
+  "repairs": {
+    "XALS": "https://www.alse.al/ and https://amf.gov.al/ blocked HTTP 403. Retry official equity register.",
+    "XMOL": "Obtain official opens and closes. Exclude auctions and offers. Missing reports are unknown.",
+    "XTIR": "ISO register lacks website. Confirm operating venue with Albanian regulator."
+  },
+  "restrictions": "Primary listing, operations, calendar, storage, commercial reuse and transfer unverified.",
+  "sessions": {
+    "MTF-2026-11-18": {
+      "counts": {
+        "outsideInteractiveShares": 1
+      },
+      "matched": []
+    },
+    "MTF-2026-11-23": {
+      "counts": {
+        "outsideInteractiveShares": 1
+      },
+      "matched": []
+    },
+    "MTF-2026-11-24": {
+      "counts": {
+        "outsideInteractiveShares": 2
+      },
+      "matched": []
+    },
+    "MTF-2026-12-01": {
+      "counts": {
+        "outsideInteractiveShares": 47
+      },
+      "matched": []
+    },
+    "MTF-2026-12-14": {
+      "counts": {
+        "outsideInteractiveShares": 1
+      },
+      "matched": []
+    },
+    "PR-2026-12-04": {
+      "counts": {
+        "rangeAndSharesOnly": 1
+      },
+      "matched": [
+        "MD14AGIB1008"
+      ]
+    },
+    "PR-2026-12-07": {
+      "counts": {
+        "rangeAndSharesOnly": 2
+      },
+      "matched": [
+        "MD14AGIB1008",
+        "MD14BFCM1001"
+      ]
+    },
+    "PR-2026-12-08": {
+      "counts": {
+        "rangeAndSharesOnly": 2
+      },
+      "matched": [
+        "MD14AGIB1008",
+        "MD14BFCM1001"
+      ]
+    },
+    "PR-2026-12-09": {
+      "counts": {
+        "rangeAndSharesOnly": 1
+      },
+      "matched": [
+        "MD14AGIB1008"
+      ]
+    },
+    "PR-2026-12-14": {
+      "counts": {
+        "rangeAndSharesOnly": 1
+      },
+      "matched": [
+        "MD14BFCM1001"
+      ]
+    }
+  },
+  "sources": {
+    "Shares_MTF": {
+      "sha256": "e0f97a0d7eefbe7539799c941de08f3f386c57a8f0f8bf7ddd18d70310f7df8d",
+      "url": "https://www.bvm.md/ro/Shares_MTF"
+    },
+    "Shares_PR": {
+      "sha256": "7ac3d06fab341516fd23d33b1fb9c532c22002266a6100d4902643ba0106d545",
+      "url": "https://www.bvm.md/ro/Shares_PR"
+    },
+    "Statistica_zilnic_MTF_01_12_2026.xls": {
+      "sha256": "78ebeb85ffe073d1730393b08b91003162182f3190afb158fb68c6f3b78fa4e7",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/statist%20mtc/Statistica_zilnic_MTF_01_12_2026.xls"
+    },
+    "Statistica_zilnic_MTF_14_12_2026.xls": {
+      "sha256": "524ab87219da65fac99ab12117db58cd560965033e88d90f3ecbedbc529e6bc8",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/statist%20mtc/Statistica_zilnic_MTF_14_12_2026.xls"
+    },
+    "Statistica_zilnic_MTF_18_11_2026.xls": {
+      "sha256": "b1e13931cd1dd4f6099ee92dfca0fdb9315bfff01baf0678745db873ac3a3e6e",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/statist%20mtc/Statistica_zilnic_MTF_18_11_2026.xls"
+    },
+    "Statistica_zilnic_MTF_23_11_2026.xls": {
+      "sha256": "130909afd0b0679ec6949400afa3e6f209360765e31c2f0746493b6ce2c688fe",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/statist%20mtc/Statistica_zilnic_MTF_23_11_2026.xls"
+    },
+    "Statistica_zilnic_MTF_24_11_2026.xls": {
+      "sha256": "8d60563abe60aec4657bc05a1607e658fba7376fa61e49f6fcb7be8eaed0a5a3",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/statist%20mtc/Statistica_zilnic_MTF_24_11_2026.xls"
+    },
+    "Statistica_zilnic_PR_04_12_2026.xls": {
+      "sha256": "f1dff380848f1deaf95b8490b64729c8042d475034b1f74a08888b9645db1747",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/Statistica_zilnic_PR_04_12_2026.xls"
+    },
+    "Statistica_zilnic_PR_07_12_2026.xls": {
+      "sha256": "03caf57654e17c6f87b6dce0ab0522a8c5a38dc4fd2038d674cfdfbb0432fa09",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/Statistica_zilnic_PR_07_12_2026.xls"
+    },
+    "Statistica_zilnic_PR_08_12_2026.xls": {
+      "sha256": "4c7340aed77bfdaf0fd38239ccaf00bd91d580397ee2c0e4c56001884306cfe9",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/Statistica_zilnic_PR_08_12_2026.xls"
+    },
+    "Statistica_zilnic_PR_09_12_2026.xls": {
+      "sha256": "ee28726f21638cdc7331c32f71c112d73a19c237fc42ef70c0404bc36f818ffc",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/Statistica_zilnic_PR_09_12_2026.xls"
+    },
+    "Statistica_zilnic_PR_14_12_2026.xls": {
+      "sha256": "3d75bdf0420e3df576b4dd45b98128973f9346ec7b9da0a5e2e057cbc07cfa72",
+      "url": "https://www.bvm.md/fckeditorfiles/statiatica%20saptamin/Statistica_zilnic_PR_14_12_2026.xls"
+    },
+    "info": {
+      "sha256": "189945a9e0fce3cf44f594902e9c4fa54ae8a3791b2d3c19772ae72be3599be0",
+      "url": "https://www.bvm.md/ro/info"
+    }
+  }
+}

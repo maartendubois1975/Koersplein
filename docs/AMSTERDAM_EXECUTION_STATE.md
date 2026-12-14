@@ -1,5 +1,24 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Moldavië en Albanië
+
+Start 4beacca9, regressie 49333904623 en dagrun 48850898599 geslaagd.
+TEST d23c1abf live, HISTORY_TEST_PASSED, vijf markten, alleen uitgelezen.
+XMOL gedeeltelijk. Twee BVM-registers met 13 PR en 16 MTF geldige codes,
+inclusief mogelijke voorlopige noteringen. MD14ARGO1006 afgezonderd wegens
+ongeldig controlecijfer. Tien dagrapporten 18 november t/m 14 december.
+Zeven regels van twee banken gekoppeld aan naam, ISIN, nominale waarde en
+uitgifteomvang. Geen officiële opening of slot afgeleid. 52 regels buiten
+interactieve aandelenhandel apart gehouden. Geen toelating of archivering.
+Werklijst, bronnen en hashes in research/admission/2026-12-14/moldova.json.
+Herhaal met python3 scripts/research/moldova-reports.py BRONMAP (xlrd).
+Gerichte test en bytevergelijking geslaagd. Volledige regressie en exact
+publicatiebewijs per SHA in Actions. Geen uitrol. Kalender, hoofdnotering,
+bedrijfsactiviteit en commerciële en overdrachtsrechten blijven open.
+XALS en toezichthouder HTTP 403 vanuit cloud, XTIR zonder ISO-website.
+Vervolg met aanvullende aandelenmarkten in Sofia en Bratislava na vergelijking
+met de bestaande inventaris. Individuele uitzonderingen blijven apart.
+
 
 ## Actueel checkpoint — 14 december 2026, Balkan
 Run 49332694396 op 3b85b253 miste na sluiting een nog niet verwerkt dagarchief.
