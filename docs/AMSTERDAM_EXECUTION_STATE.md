@@ -1,5 +1,30 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Nasdaq Nordic
+
+Start 52a892b0, regressie 49250778408 en dagrun 48850898599 geslaagd.
+TEST d23c1abf alleen gelezen, HISTORY_TEST_PASSED, vijf publicaties t/m 11 december.
+Geen uitrol of verandering aan dagelijkse verwerking.
+
+Aanvulling Europese werklijst in research/admission/2026-12-14/nordic-main.json.
+XSTO 412/275, XCSE 117/76, XHEL 149/119 en XICE 28/0 (aandelenregels
+op de hoofdmarkt / voorlopige overeenkomsten). Alle vier gedeeltelijk.
+Van de 470 hebben 48 ook een T7-verwijzing. Geen toelating op grond van
+sector of symbool. 249 herstelregels inclusief 13 afwezige inventarisregels.
+Bij 27 IJslandse tijdelijke codes alleen symboolovereenkomst. Verifieer na
+de brede ronde de oorspronkelijke identiteit en splits aandelenklassen per
+uitgever. Voor alle regels bedrijfsactiviteit en hoofdnotering staven.
+Commerciële opslag, publicatie en overdraagbaarheid onbevestigd. Nasdaq
+lastSalePrice is geen bewezen dagslot. Geen koersimport of archivering.
+Aandelenkalender 2026 en 2027 inclusief halve dagen alleen in onderzoek.
+
+De 13 bronnen staan met URL, bestandsnaam, mtime en hash in het bewijs.
+Ruwe reacties tijdelijk buiten Git. node scripts/research/nordic-main.mjs MAP
+gaf bytegelijk resultaat op dezelfde bestanden. Gerichte tests geslaagd via
+node scripts/research/test-nordic-main.mjs. Volledige regressie en bewijs
+per commit via Actions. Vervolg met Londen en Zwitserland, daarna Warschau
+en Praag. Gebruik beschikbare toegestane historie en parkeer losse gevallen.
+
 ## Actueel checkpoint — 14 december 2026, Europese hoofdmarkten
 
 Start 46a70408, regressie 49246020434 en dagrun 48850898599 geslaagd.
