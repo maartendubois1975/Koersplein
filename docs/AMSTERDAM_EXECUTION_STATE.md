@@ -1,5 +1,37 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Kongsberg en registratieversies Milaan
+
+Start 655d76c3, regressie 49203092903 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED en vijf markten
+gearchiveerd en gepubliceerd t/m 11 december.
+
+[Oslo](../research/admission/2026-12-14/kongsberg-split.json) koppelt
+de notulen van 7 mei 2025 en artikel 4 van de statuten aan het eerdere
+FIRDS-bewijs. Eén oud aandeel Kongsberg van NOK 1,25 werd vijf aandelen
+van NOK 0,25. Registratie oude ISIN t/m 2 juni, nieuwe vanaf 3 juni,
+aandeelhoudersregistratie 4 juni. De notulen bewijzen de verhouding.
+De prijsbasis voor de 103 oudere sessies onder de nieuwe ISIN blijft open.
+Geen samenvoeging, correctiefactor of import. Publicatietijd onbekend.
+
+[Milaan](../research/admission/2026-12-14/milan-versions.json) verbindt
+Prysmian-record 1140285545 t/m 15 september 2026 met 1748355616 vanaf
+16 september. 432 van 527 open sessies retrospectief gedekt. Voor IDNTT
+ontbreekt een eerdere EXGM-versie voor 95 sessies. Acht vensters verliezen
+de PRY-beperking, geen extra volledig venster. Zeven van 58 blijven volledig
+volgens de eerdere retrospectieve criteria. Geen destijds beschikbare
+ESMA-versie aangetoond, geen modelinvoer. Commerciële rechten op gebruik
+en overdracht van documenten en gegevens nog te bevestigen.
+
+Herhaal node scripts/research/kongsberg-split.mjs PDFMAP met pdftotext
+en node scripts/research/milan-versions.mjs FIRDSMAP met de originele
+antwoorden per ISIN. URL, opnametijd en SHA-256 in de rapporten.
+node scripts/research/test-listing-versions.mjs geslaagd. Volledige
+regressies en READY per commit in Actions controleren. Vervolg met bewijs
+van de ongecorrigeerde prijsbasis voor KOG en gedateerde EXGM-registers
+voor IDNTT. Alleen tapes van 11 december beschikbaar. Bij blokkade
+prioriteit voor voorgangers en hoofdnoteringen Athene.
+
 ## Actueel checkpoint — 14 december 2026, referentie-identiteit en Kongsberg
 
 Start 044f80b5, regressie 49189535809 en dagrun 48850898599 geslaagd.

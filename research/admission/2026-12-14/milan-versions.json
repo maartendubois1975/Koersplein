@@ -1,0 +1,256 @@
+{
+  "retrospectiveOnly": true,
+  "publicationApproved": false,
+  "modelInput": false,
+  "versions": [
+    {
+      "symbol": "IDNTT",
+      "isin": "CH1118852594",
+      "mic": "EXGM",
+      "lei": "506700Z0QO1174H1NX91",
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ACH1118852594&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:43.470Z",
+          "sha256": "d0b79729aa7f820a19800b17a9bc46ab37f31a2bd665a5816082011dcf97f556"
+        }
+      ],
+      "prior": null,
+      "current": "1453233555",
+      "covered": 0,
+      "remaining": 95
+    },
+    {
+      "symbol": "PRY",
+      "isin": "IT0004176001",
+      "mic": "MTAA",
+      "lei": "529900X0H1IO3RS1A464",
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0004176001&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:55.833Z",
+          "sha256": "496cfcada3541aeee07b6d312331d586814f2becc997a456a3c77c047be46850"
+        }
+      ],
+      "prior": {
+        "recordId": "1140285545",
+        "start": "2023-03-28",
+        "end": "2026-09-15",
+        "publication": "2026-12-13T14:09:09.524Z"
+      },
+      "current": "1748355616",
+      "covered": 432,
+      "remaining": 0
+    }
+  ],
+  "changes": [
+    {
+      "symbol": "TLM",
+      "before": {
+        "id": "bls-cpi-2026-07-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [
+          {
+            "symbol": "PRY",
+            "reasons": [
+              "EARLIER_VERSION_REQUIRED"
+            ]
+          }
+        ],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      },
+      "after": {
+        "id": "bls-cpi-2026-07-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      }
+    },
+    {
+      "symbol": "TLM",
+      "before": {
+        "id": "bls-ppi-2026-07-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [
+          {
+            "symbol": "PRY",
+            "reasons": [
+              "EARLIER_VERSION_REQUIRED"
+            ]
+          }
+        ],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      },
+      "after": {
+        "id": "bls-ppi-2026-07-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      }
+    },
+    {
+      "symbol": "TLM",
+      "before": {
+        "id": "bls-ppi-2026-08-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [
+          {
+            "symbol": "PRY",
+            "reasons": [
+              "EARLIER_VERSION_REQUIRED"
+            ]
+          }
+        ],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      },
+      "after": {
+        "id": "bls-ppi-2026-08-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      }
+    },
+    {
+      "symbol": "TLM",
+      "before": {
+        "id": "bls-cpi-2026-08-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [
+          {
+            "symbol": "PRY",
+            "reasons": [
+              "EARLIER_VERSION_REQUIRED"
+            ]
+          }
+        ],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      },
+      "after": {
+        "id": "bls-cpi-2026-08-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      }
+    },
+    {
+      "symbol": "ALMS",
+      "before": {
+        "id": "bls-cpi-2026-07-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [
+          {
+            "symbol": "PRY",
+            "reasons": [
+              "EARLIER_VERSION_REQUIRED"
+            ]
+          }
+        ],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      },
+      "after": {
+        "id": "bls-cpi-2026-07-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      }
+    },
+    {
+      "symbol": "ALMS",
+      "before": {
+        "id": "bls-ppi-2026-07-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [
+          {
+            "symbol": "PRY",
+            "reasons": [
+              "EARLIER_VERSION_REQUIRED"
+            ]
+          }
+        ],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      },
+      "after": {
+        "id": "bls-ppi-2026-07-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      }
+    },
+    {
+      "symbol": "ALMS",
+      "before": {
+        "id": "bls-ppi-2026-08-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [
+          {
+            "symbol": "PRY",
+            "reasons": [
+              "EARLIER_VERSION_REQUIRED"
+            ]
+          }
+        ],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      },
+      "after": {
+        "id": "bls-ppi-2026-08-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      }
+    },
+    {
+      "symbol": "ALMS",
+      "before": {
+        "id": "bls-cpi-2026-08-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [
+          {
+            "symbol": "PRY",
+            "reasons": [
+              "EARLIER_VERSION_REQUIRED"
+            ]
+          }
+        ],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      },
+      "after": {
+        "id": "bls-cpi-2026-08-first-release",
+        "afterListing": true,
+        "placementKnown": false,
+        "blocked": [],
+        "previouslyComplete": false,
+        "retrospectiveComplete": false
+      }
+    }
+  ]
+}
