@@ -1,5 +1,30 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, vijf markten en Europese werklijst
+
+Start 3c7abbfe, regressie 49294124943 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED, vijf publicaties t/m 11 december.
+research/admission/2026-12-14/europe-round.json bundelt 31 markten met
+bewijsverwijzingen, 5 operationeel, 23 gedeeltelijk en 3 geblokkeerd.
+Dit is geen volledige Europese dekking. Geen uitrol of nieuwe toelating.
+
+XLJU 90 officiële daglijsten 10 augustus–11 december, 1.002 gecontroleerde
+regels op 16 ISIN's en 528 nulmeldingen. CT en AUCT zonder blokhandel.
+XMAL 30 overeenkomsten van officiële primaire aandelen met laatste transactie,
+geen OHLC. XLUX zeven exacte registerovereenkomsten uit 18 bronregels.
+Voorselectie respectievelijk 15, 24 en 5. Activiteit, hoofdnotering, kalender,
+slotdefinitie, opslag en commerciële overdrachtsrechten verder onderbouwen.
+XBRA PriceList/GetShare 11 december HTTP 400, XCYS companies alleen dynamische
+pagina zonder verifieerbare registerregels. Parkeer afzonderlijke uitzonderingen.
+
+Bewaar 95 bronbestanden buiten Git met naam en mtime uit sources, voor lux
+ook het POST-object als query. node scripts/research/europe-round.mjs MAP
+met pdftotext gaf bytegelijke uitvoer. test-europe-round.mjs en
+test-southeast.mjs geslaagd. Volledige regressies en TEST_PUBLICATION_EVIDENCE
+per commit in Actions. Vervolg met de aanvullende MIC's uit europe-reference.json,
+eerst Duitse handelsplaatsen en Bern, verifieer markt versus segment en
+voorkom dubbeltelling. Daarna verdere ontbrekende Europese markten.
+
 ## Actueel checkpoint — 14 december 2026, Zuidoost-Europa
 
 Start e4f0d0ce, regressie 49272427938 en dagrun 48850898599 geslaagd.

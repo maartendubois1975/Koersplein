@@ -19,7 +19,12 @@ export function previousClose(row) {
 const root='https://www.bse-sofia.bg/en/';
 const startDate='2026-01-01',endDate='2026-12-11';
 const csv=line=>line.split(',').map(x=>x.replace(/^"|"$/g,''));
-export function zagreb(raw,date) {
+export function zagreb(raw,date) { return regionalList(raw,date,'XZAG'); }
+
+export function regionalList(raw,date,mic) {
+  if (!['XZAG','XLJU'].includes(mic)) throw Error('UNKNOWN_MARKET');
+  const models=mic==='XLJU'?['CT','AUCT']:['CT','CTLL'];
+  const segments=mic==='XLJU'?['A','B']:['RP','RO','RR'];
   const [head,...lines]=raw.trim().split(/\r?\n/);
   const keys=csv(head);
   if (!lines.length || new Date(date).toISOString().slice(0,10)!==date) throw Error('EMPTY_OR_INVALID');
@@ -28,8 +33,8 @@ export function zagreb(raw,date) {
     const fields=csv(line);
     if (fields.length!==keys.length) throw Error('CSV_WIDTH');
     const r=Object.fromEntries(keys.map((k,i)=>[k,fields[i]]));
-    if (r.date!==date || r.mic!=='XZAG') throw Error('SESSION_MISMATCH');
-    if (!['CT','CTLL'].includes(r.model)||r.security_class!=='EQTY'||r.security_type!=='ORD-SHARE'||!['RP','RO','RR'].includes(r.segment)) continue;
+    if (r.date!==date || r.mic!==mic) throw Error('SESSION_MISMATCH');
+    if (!models.includes(r.model)||r.security_class!=='EQTY'||r.security_type!=='ORD-SHARE'||!segments.includes(r.segment)) continue;
     if (!validIsin(r.isin)||result.has(r.isin)) throw Error(date+' '+r.isin+' '+result.has(r.isin));
     const v=Number(r.volume), n=Number(r.num_trades);
     const [o,h,l,c]=[r.open_price,r.high_price,r.low_price,r.close_price].map(Number);
