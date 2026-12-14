@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Europese rentebesluiten
+
+Start 1d296b22, regressie 49228748010 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED en vijf markten
+gearchiveerd en gepubliceerd t/m 11 december. Alleen tapes van 11 december
+aangetroffen. Eerdere IDNTT-, KOG- en dagbronvragen blijven open.
+
+[Rentearchief](../research/admission/2026-12-14/european-policy.json)
+met zeven ECB- en zeven Norges Bank-besluiten in 2026 inclusief vier
+verhogingen. Rentes in basispunten. Norges Bank publiceert om 10 uur
+plaatselijke tijd. Voor de ECB is 14.15 CET uit de officiële planning
+conservatief als 13.15 UTC verwerkt, ook in de zomer. Geen bevestigde
+minuut van feitelijke vrijgave. Revisietijden onbekend. Ophaaltijd apart.
+
+[Vergelijkingen](../research/admission/2026-12-14/policy-windows.json)
+voor zeven jonge noteringen Milaan en Oslo en drie in Athene. Alleen
+na toelating, publicatiedag uitgesloten. Van 14 vensters Milaan en Oslo
+hebben zes bruikbare indicaties bij bedrijf en sectorgenoot aan beide kanten.
+Twee voldoen ook aan de bredere toets op referenties, identiteit en overlap.
+Geen van vier secundaire vensters Athene is volledig. Vier extra koppelingen
+met bestaande dagvragen voor LANAC en VRLS, nu negen in totaal.
+Overlappingen uitsluitend binnen de opgenomen publicaties. Financieringskosten
+zijn een hypothese. Geen causaal bewijs, koersimport of modelinvoer.
+Herpublicatie, commercieel gebruik en overdracht blijven te toetsen.
+
+Herhaal node scripts/research/european-policy.mjs MAP met HTML per URL
+(laatste padsegment, ECB-planning als index), controleer hashes en bewaar
+stdout als european-policy.json. Draai daarna policy-windows.mjs en
+athens-day-checks.mjs in scripts/research. Gerichte tests european-policy,
+athens-day-checks en annual-exceptions geslaagd. Volledige regressie en
+READY per commit controleren. Vervolg met gedateerde transactiebestanden
+en de negen Atheense dagvragen. Bij blokkade toets de rentehypothese aan
+de oorspronkelijke schuld- en rentegegevens uit de plaatsingsdocumenten.
+
 ## Actueel checkpoint — 14 december 2026, correctie Athene en gecombineerde sessietoets
 
 Start 51e3290d, regressie 49220105349 en dagrun 48850898599 geslaagd.

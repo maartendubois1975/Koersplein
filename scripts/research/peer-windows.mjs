@@ -15,10 +15,11 @@ export function side(session,peer){
     peer.closed.includes(date)?'CLOSED':peer.exceptions.find(x=>x.date===date)?.status??positive;
   return {date,status,reference,paired:status===positive&&reference===positive};
 }
-export async function build(){
+export async function build(extraEvents=[]){
   const {comparisons}=await read('2026-12-13/placement-context');
   const {listings,post}=await read('2026-12-13/annual-exceptions');
   const {events,output}=await read('2026-12-13/segment-year');
+  events.push(...extraEvents);
   const {rows}=await read('2026-12-13/placement-history');
   const {results}=await read('2026-12-12/euronext-session-review');
   const pairs=comparisons.map(({symbol,isin,mic,reference,hypothesis})=>{

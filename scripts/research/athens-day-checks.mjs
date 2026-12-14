@@ -21,6 +21,7 @@ export async function build(dir){
   const {results,baselineHash:hash}=await read('athens/peer-review-2026-12-11');
   const {shares}=await read('athens/candidate-companies');
   if(hash!==baselineHash) throw Error('ATHENS_BASELINE');
+  const {secondary}=await read('2026-12-14/policy-windows');
   const requests=new Map();
   for(const s of results){
     const panel=screens.find(p=>p.symbol===s.symbol);
@@ -34,7 +35,8 @@ export async function build(dir){
       const key=[date,r.mic,r.isin].join('/');
       const prior=requests.get(key);
       if(prior&&prior.secondary!==status) throw Error('DAY_CONFLICT');
-      const events=panel.windows.filter(w=>[w.before,w.after].includes(date)).map(w=>w.id);
+      const policy=secondary.find(x=>x.symbol===s.symbol).observations;
+      const events=[...panel.windows,...policy].filter(w=>[w.before?.date??w.before,w.after?.date??w.after].includes(date)).map(w=>w.id);
       requests.set(key,{date,symbol,isin:r.isin,mic:r.mic,secondary:status,
         events:[...new Set([...(prior?.events??[]),...events])]});
     }

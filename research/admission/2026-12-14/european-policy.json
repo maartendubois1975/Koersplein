@@ -1,0 +1,322 @@
+{
+  "schedule": [
+    {
+      "url": "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html",
+      "observedAt": "2026-12-14T06:43:23.567Z",
+      "sha256": "543696b222147fce895e668d8211232d1adc1d23e4b52a53a6238c574147d311"
+    }
+  ],
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "events": [
+    {
+      "id": "nb-policy-2026-01-22",
+      "bank": "NB",
+      "family": "rates",
+      "source": "Norges Bank",
+      "markets": [
+        "XOSL"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "policy": 400
+      },
+      "timeBasis": "PUBLISHED_OSLO",
+      "available_at": "2026-01-22T09:00:00Z",
+      "sourceUrl": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-01-22-rate/",
+      "sourceSha256": "72ac67da3af8176628f25c60b18e82496c74e554979501f9ef625a5ff5ccc334",
+      "observedAt": "2026-12-14T06:44:01.898Z",
+      "revisionTime": null,
+      "changeBps": null
+    },
+    {
+      "id": "ecb-policy-2026-02-05",
+      "bank": "ECB",
+      "family": "rates",
+      "source": "European Central Bank",
+      "markets": [
+        "XMIL",
+        "XATH"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "deposit": 200,
+        "refinancing": 215,
+        "marginal": 240
+      },
+      "effectiveDate": null,
+      "timeBasis": "SCHEDULE_14_15_CET_CONSERVATIVE",
+      "available_at": "2026-02-05T13:15:00Z",
+      "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260205~001d26959b.en.html",
+      "sourceSha256": "0164c5c1ffb85c3f12230ce974583fcdadb01a53d54f3b10d1150da40d133077",
+      "observedAt": "2026-12-14T06:43:37.089Z",
+      "revisionTime": null,
+      "changeBps": null
+    },
+    {
+      "id": "ecb-policy-2026-03-19",
+      "bank": "ECB",
+      "family": "rates",
+      "source": "European Central Bank",
+      "markets": [
+        "XMIL",
+        "XATH"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "deposit": 200,
+        "refinancing": 215,
+        "marginal": 240
+      },
+      "effectiveDate": null,
+      "timeBasis": "SCHEDULE_14_15_CET_CONSERVATIVE",
+      "available_at": "2026-03-19T13:15:00Z",
+      "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260319~3057739775.en.html",
+      "sourceSha256": "ba04b6c08be7133aa58464beebc452ab041a0203d57d588d7f065bc1a4794d21",
+      "observedAt": "2026-12-14T06:43:36.756Z",
+      "revisionTime": null,
+      "changeBps": 0
+    },
+    {
+      "id": "nb-policy-2026-03-26",
+      "bank": "NB",
+      "family": "rates",
+      "source": "Norges Bank",
+      "markets": [
+        "XOSL"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "policy": 400
+      },
+      "timeBasis": "PUBLISHED_OSLO",
+      "available_at": "2026-03-26T09:00:00Z",
+      "sourceUrl": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-03-26-rate/",
+      "sourceSha256": "a12553ca5791af4ea180e86380c4c503190d418ac0bc7964a107239bf102c0cd",
+      "observedAt": "2026-12-14T06:44:02.222Z",
+      "revisionTime": null,
+      "changeBps": 0
+    },
+    {
+      "id": "ecb-policy-2026-04-30",
+      "bank": "ECB",
+      "family": "rates",
+      "source": "European Central Bank",
+      "markets": [
+        "XMIL",
+        "XATH"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "deposit": 200,
+        "refinancing": 215,
+        "marginal": 240
+      },
+      "effectiveDate": null,
+      "timeBasis": "SCHEDULE_14_15_CET_CONSERVATIVE",
+      "available_at": "2026-04-30T13:15:00Z",
+      "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260430~81b7179e6f.en.html",
+      "sourceSha256": "cc3b40e7c6b6993b4e2603afb74664e0f4575a5be73c3b6b7b0001103a979967",
+      "observedAt": "2026-12-14T06:43:36.251Z",
+      "revisionTime": null,
+      "changeBps": 0
+    },
+    {
+      "id": "nb-policy-2026-05-07",
+      "bank": "NB",
+      "family": "rates",
+      "source": "Norges Bank",
+      "markets": [
+        "XOSL"
+      ],
+      "action": "RAISE",
+      "ratesBps": {
+        "policy": 425
+      },
+      "timeBasis": "PUBLISHED_OSLO",
+      "available_at": "2026-05-07T08:00:00Z",
+      "sourceUrl": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-05-07-rate/",
+      "sourceSha256": "f04f3e577dab8ac189181348152d476272436db0be5d5103742cdf58916efd14",
+      "observedAt": "2026-12-14T06:44:02.584Z",
+      "revisionTime": null,
+      "changeBps": 25
+    },
+    {
+      "id": "ecb-policy-2026-06-11",
+      "bank": "ECB",
+      "family": "rates",
+      "source": "European Central Bank",
+      "markets": [
+        "XMIL",
+        "XATH"
+      ],
+      "action": "RAISE",
+      "ratesBps": {
+        "deposit": 225,
+        "refinancing": 240,
+        "marginal": 265
+      },
+      "effectiveDate": "2026-06-17",
+      "timeBasis": "SCHEDULE_14_15_CET_CONSERVATIVE",
+      "available_at": "2026-06-11T13:15:00Z",
+      "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html",
+      "sourceSha256": "e1340898497e106029ecc8413ce9e440350d0ff62fe6ddd53be96d3764f2d9e6",
+      "observedAt": "2026-12-14T06:43:35.977Z",
+      "revisionTime": null,
+      "changeBps": 25
+    },
+    {
+      "id": "nb-policy-2026-06-18",
+      "bank": "NB",
+      "family": "rates",
+      "source": "Norges Bank",
+      "markets": [
+        "XOSL"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "policy": 425
+      },
+      "timeBasis": "PUBLISHED_OSLO",
+      "available_at": "2026-06-18T08:00:00Z",
+      "sourceUrl": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-06-18-rate/",
+      "sourceSha256": "2275ac0e0d5b513b920b24d082162c9d0e84e41b613be2a769d372499fcd163e",
+      "observedAt": "2026-12-14T06:44:02.874Z",
+      "revisionTime": null,
+      "changeBps": 0
+    },
+    {
+      "id": "ecb-policy-2026-07-23",
+      "bank": "ECB",
+      "family": "rates",
+      "source": "European Central Bank",
+      "markets": [
+        "XMIL",
+        "XATH"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "deposit": 225,
+        "refinancing": 240,
+        "marginal": 265
+      },
+      "effectiveDate": null,
+      "timeBasis": "SCHEDULE_14_15_CET_CONSERVATIVE",
+      "available_at": "2026-07-23T13:15:00Z",
+      "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html",
+      "sourceSha256": "942fef17850ccd8831c233f1059becd1a7ca23c197f4caa1a62607b288102a8b",
+      "observedAt": "2026-12-14T06:43:35.564Z",
+      "revisionTime": null,
+      "changeBps": 0
+    },
+    {
+      "id": "nb-policy-2026-08-13",
+      "bank": "NB",
+      "family": "rates",
+      "source": "Norges Bank",
+      "markets": [
+        "XOSL"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "policy": 425
+      },
+      "timeBasis": "PUBLISHED_OSLO",
+      "available_at": "2026-08-13T08:00:00Z",
+      "sourceUrl": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-08-13-rate/",
+      "sourceSha256": "8450867b76044edbe95f1d2cb1b221b6249e31fc7493d34d32c5263c82f5d1ec",
+      "observedAt": "2026-12-14T06:44:03.154Z",
+      "revisionTime": null,
+      "changeBps": 0
+    },
+    {
+      "id": "ecb-policy-2026-09-10",
+      "bank": "ECB",
+      "family": "rates",
+      "source": "European Central Bank",
+      "markets": [
+        "XMIL",
+        "XATH"
+      ],
+      "action": "RAISE",
+      "ratesBps": {
+        "deposit": 250,
+        "refinancing": 265,
+        "marginal": 290
+      },
+      "effectiveDate": "2026-09-16",
+      "timeBasis": "SCHEDULE_14_15_CET_CONSERVATIVE",
+      "available_at": "2026-09-10T13:15:00Z",
+      "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+      "sourceSha256": "01a1221b441565bf00314c717e4981ed23059b653862be3655b1172fc2106a9e",
+      "observedAt": "2026-12-14T06:43:35.134Z",
+      "revisionTime": null,
+      "changeBps": 25
+    },
+    {
+      "id": "nb-policy-2026-09-24",
+      "bank": "NB",
+      "family": "rates",
+      "source": "Norges Bank",
+      "markets": [
+        "XOSL"
+      ],
+      "action": "RAISE",
+      "ratesBps": {
+        "policy": 450
+      },
+      "timeBasis": "PUBLISHED_OSLO",
+      "available_at": "2026-09-24T08:00:00Z",
+      "sourceUrl": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-09-24-rate/",
+      "sourceSha256": "e7ecbf03e188dc71b8b1d1d33f0085163afe04d7bbb933a1b132d0b60c1dd7f6",
+      "observedAt": "2026-12-14T06:44:03.582Z",
+      "revisionTime": null,
+      "changeBps": 25
+    },
+    {
+      "id": "ecb-policy-2026-10-29",
+      "bank": "ECB",
+      "family": "rates",
+      "source": "European Central Bank",
+      "markets": [
+        "XMIL",
+        "XATH"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "deposit": 250,
+        "refinancing": 265,
+        "marginal": 290
+      },
+      "effectiveDate": null,
+      "timeBasis": "SCHEDULE_14_15_CET_CONSERVATIVE",
+      "available_at": "2026-10-29T13:15:00Z",
+      "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+      "sourceSha256": "dc21a2987e213fec70ea38dd17d3c8efd5f27b41385101a1af73dc2650ca2285",
+      "observedAt": "2026-12-14T06:43:34.606Z",
+      "revisionTime": null,
+      "changeBps": 0
+    },
+    {
+      "id": "nb-policy-2026-11-05",
+      "bank": "NB",
+      "family": "rates",
+      "source": "Norges Bank",
+      "markets": [
+        "XOSL"
+      ],
+      "action": "HOLD",
+      "ratesBps": {
+        "policy": 450
+      },
+      "timeBasis": "PUBLISHED_OSLO",
+      "available_at": "2026-11-05T09:00:00Z",
+      "sourceUrl": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-11-05-rate/",
+      "sourceSha256": "57e1f6ba05ac3f7880f8d4911c96befa4013ba8a67396cfe2805228f6936013d",
+      "observedAt": "2026-12-14T06:44:03.842Z",
+      "revisionTime": null,
+      "changeBps": 0
+    }
+  ]
+}

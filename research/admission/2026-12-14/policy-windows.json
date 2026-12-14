@@ -1,0 +1,955 @@
+{
+  "retrospectiveOnly": true,
+  "publicationApproved": false,
+  "modelInput": false,
+  "hypothesis": "Bij variabele schuld kan een renteverhoging de rentelasten verhogen. Toets de rentelasten ten opzichte van de gemiddelde schuld in het volgende kwartaal tegen sectorgenoten, rekening houdend met renteafdekking.",
+  "athensMarketReferences": [
+    "AEGN",
+    "ALPHA",
+    "BELA",
+    "ELHA",
+    "HTO",
+    "KRI",
+    "LAMDA",
+    "MOH",
+    "PPA",
+    "PPC",
+    "PROF",
+    "SAR"
+  ],
+  "targets": [
+    {
+      "symbol": "TLM",
+      "isin": "IT0005683401",
+      "mic": "EXGM",
+      "start": "2025-12-18",
+      "reference": {
+        "peer": "PRY",
+        "name": "PRYSMIAN",
+        "isin": "IT0004176001",
+        "primaryMic": "MTAA"
+      },
+      "observations": [
+        {
+          "id": "ecb-policy-2026-02-05",
+          "before": {
+            "date": "2026-02-04",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-02-06",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "pairedBoth": false,
+          "comparison": {
+            "id": "ecb-policy-2026-02-05",
+            "before": "2026-02-04",
+            "after": "2026-02-06",
+            "available": [
+              "BPE",
+              "ENI",
+              "BZU",
+              "MN"
+            ],
+            "excluded": [
+              {
+                "symbol": "IDNTT",
+                "before": "ZERO_REQUIRES_DATED_PROOF",
+                "after": "POSITIVE_IN_RANGE"
+              }
+            ],
+            "pairedBoth": false,
+            "overlapping": [],
+            "complete": false
+          },
+          "review": {
+            "id": "ecb-policy-2026-02-05",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        },
+        {
+          "id": "ecb-policy-2026-03-19",
+          "before": {
+            "date": "2026-03-18",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-03-20",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "pairedBoth": false,
+          "comparison": {
+            "id": "ecb-policy-2026-03-19",
+            "before": "2026-03-18",
+            "after": "2026-03-20",
+            "available": [
+              "BPE",
+              "ENI",
+              "BZU",
+              "MN"
+            ],
+            "excluded": [
+              {
+                "symbol": "IDNTT",
+                "before": "POSITIVE_IN_RANGE",
+                "after": "ZERO_REQUIRES_DATED_PROOF"
+              }
+            ],
+            "pairedBoth": false,
+            "overlapping": [],
+            "complete": false
+          },
+          "review": {
+            "id": "ecb-policy-2026-03-19",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        },
+        {
+          "id": "ecb-policy-2026-04-30",
+          "before": {
+            "date": "2026-04-29",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-05-04",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true,
+          "comparison": {
+            "id": "ecb-policy-2026-04-30",
+            "before": "2026-04-29",
+            "after": "2026-05-04",
+            "available": [
+              "IDNTT",
+              "BPE",
+              "ENI",
+              "BZU",
+              "MN"
+            ],
+            "excluded": [],
+            "pairedBoth": true,
+            "overlapping": [],
+            "complete": true
+          },
+          "review": {
+            "id": "ecb-policy-2026-04-30",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": true,
+            "retrospectiveComplete": true
+          }
+        },
+        {
+          "id": "ecb-policy-2026-06-11",
+          "before": {
+            "date": "2026-06-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-06-12",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "pairedBoth": false,
+          "comparison": {
+            "id": "ecb-policy-2026-06-11",
+            "before": "2026-06-10",
+            "after": "2026-06-12",
+            "available": [
+              "BPE",
+              "ENI",
+              "BZU",
+              "MN"
+            ],
+            "excluded": [
+              {
+                "symbol": "IDNTT",
+                "before": "ZERO_REQUIRES_DATED_PROOF",
+                "after": "POSITIVE_IN_RANGE"
+              }
+            ],
+            "pairedBoth": false,
+            "overlapping": [],
+            "complete": false
+          },
+          "review": {
+            "id": "ecb-policy-2026-06-11",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        },
+        {
+          "id": "ecb-policy-2026-07-23",
+          "before": {
+            "date": "2026-07-22",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-07-24",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": false,
+          "comparison": {
+            "id": "ecb-policy-2026-07-23",
+            "before": "2026-07-22",
+            "after": "2026-07-24",
+            "available": [
+              "IDNTT",
+              "BPE",
+              "ENI",
+              "BZU",
+              "MN"
+            ],
+            "excluded": [],
+            "pairedBoth": false,
+            "overlapping": [],
+            "complete": false
+          },
+          "review": {
+            "id": "ecb-policy-2026-07-23",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        },
+        {
+          "id": "ecb-policy-2026-09-10",
+          "before": {
+            "date": "2026-09-09",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release",
+            "bls-cpi-2026-08-first-release"
+          ],
+          "pairedBoth": false,
+          "comparison": {
+            "id": "ecb-policy-2026-09-10",
+            "before": "2026-09-09",
+            "after": "2026-09-11",
+            "available": [
+              "BPE",
+              "ENI",
+              "BZU",
+              "MN"
+            ],
+            "excluded": [
+              {
+                "symbol": "IDNTT",
+                "before": "ZERO_REQUIRES_DATED_PROOF",
+                "after": "ZERO_REQUIRES_DATED_PROOF"
+              }
+            ],
+            "pairedBoth": false,
+            "overlapping": [
+              "bls-ppi-2026-08-first-release",
+              "bls-cpi-2026-08-first-release"
+            ],
+            "complete": false
+          },
+          "review": {
+            "id": "ecb-policy-2026-09-10",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        },
+        {
+          "id": "ecb-policy-2026-10-29",
+          "before": {
+            "date": "2026-10-28",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-10-30",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "pairedBoth": false,
+          "comparison": {
+            "id": "ecb-policy-2026-10-29",
+            "before": "2026-10-28",
+            "after": "2026-10-30",
+            "available": [
+              "BPE",
+              "ENI",
+              "BZU",
+              "MN"
+            ],
+            "excluded": [
+              {
+                "symbol": "IDNTT",
+                "before": "ZERO_REQUIRES_DATED_PROOF",
+                "after": "POSITIVE_IN_RANGE"
+              }
+            ],
+            "pairedBoth": false,
+            "overlapping": [],
+            "complete": false
+          },
+          "review": {
+            "id": "ecb-policy-2026-10-29",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "ALMS",
+      "isin": "IT0005717241",
+      "mic": "EXGM",
+      "start": "2026-06-29",
+      "reference": {
+        "peer": "BZU",
+        "name": "BUZZI",
+        "isin": "IT0001347308",
+        "primaryMic": "MTAA"
+      },
+      "observations": [
+        {
+          "id": "ecb-policy-2026-07-23",
+          "before": {
+            "date": "2026-07-22",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-07-24",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true,
+          "comparison": {
+            "id": "ecb-policy-2026-07-23",
+            "before": "2026-07-22",
+            "after": "2026-07-24",
+            "available": [
+              "IDNTT",
+              "BPE",
+              "ENI",
+              "PRY",
+              "MN"
+            ],
+            "excluded": [],
+            "pairedBoth": true,
+            "overlapping": [],
+            "complete": true
+          },
+          "review": {
+            "id": "ecb-policy-2026-07-23",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": true,
+            "retrospectiveComplete": true
+          }
+        },
+        {
+          "id": "ecb-policy-2026-09-10",
+          "before": {
+            "date": "2026-09-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release",
+            "bls-cpi-2026-08-first-release"
+          ],
+          "pairedBoth": true,
+          "comparison": {
+            "id": "ecb-policy-2026-09-10",
+            "before": "2026-09-09",
+            "after": "2026-09-11",
+            "available": [
+              "BPE",
+              "ENI",
+              "PRY",
+              "MN"
+            ],
+            "excluded": [
+              {
+                "symbol": "IDNTT",
+                "before": "ZERO_REQUIRES_DATED_PROOF",
+                "after": "ZERO_REQUIRES_DATED_PROOF"
+              }
+            ],
+            "pairedBoth": true,
+            "overlapping": [
+              "bls-ppi-2026-08-first-release",
+              "bls-cpi-2026-08-first-release"
+            ],
+            "complete": false
+          },
+          "review": {
+            "id": "ecb-policy-2026-09-10",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        },
+        {
+          "id": "ecb-policy-2026-10-29",
+          "before": {
+            "date": "2026-10-28",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-30",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": true,
+          "comparison": {
+            "id": "ecb-policy-2026-10-29",
+            "before": "2026-10-28",
+            "after": "2026-10-30",
+            "available": [
+              "BPE",
+              "ENI",
+              "PRY",
+              "MN"
+            ],
+            "excluded": [
+              {
+                "symbol": "IDNTT",
+                "before": "ZERO_REQUIRES_DATED_PROOF",
+                "after": "POSITIVE_IN_RANGE"
+              }
+            ],
+            "pairedBoth": true,
+            "overlapping": [],
+            "complete": false
+          },
+          "review": {
+            "id": "ecb-policy-2026-10-29",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "isin": "IT0005733040",
+      "mic": "EXGM",
+      "start": "2026-09-30",
+      "reference": {
+        "peer": "MN",
+        "name": "MONDADORI EDIT",
+        "isin": "IT0001469383",
+        "primaryMic": "MTAA"
+      },
+      "observations": [
+        {
+          "id": "ecb-policy-2026-10-29",
+          "before": {
+            "date": "2026-10-28",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-10-30",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "pairedBoth": false,
+          "comparison": {
+            "id": "ecb-policy-2026-10-29",
+            "before": "2026-10-28",
+            "after": "2026-10-30",
+            "available": [
+              "BPE",
+              "ENI",
+              "PRY",
+              "BZU"
+            ],
+            "excluded": [
+              {
+                "symbol": "IDNTT",
+                "before": "ZERO_REQUIRES_DATED_PROOF",
+                "after": "POSITIVE_IN_RANGE"
+              }
+            ],
+            "pairedBoth": false,
+            "overlapping": [],
+            "complete": false
+          },
+          "review": {
+            "id": "ecb-policy-2026-10-29",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "CTUS",
+      "isin": "KYG203121077",
+      "mic": "MERK",
+      "start": "2026-11-18",
+      "reference": {
+        "peer": "WAWI",
+        "name": "Wallenius Wilhelmsen ASA",
+        "isin": "NO0010571680",
+        "primaryMic": "XOSL"
+      },
+      "observations": []
+    },
+    {
+      "symbol": "OUTLT",
+      "isin": "NO0013757500",
+      "mic": "XOSL",
+      "start": "2026-09-24",
+      "reference": {
+        "peer": "KID",
+        "name": "KID ASA",
+        "isin": "NO0010743545",
+        "primaryMic": "XOSL"
+      },
+      "observations": [
+        {
+          "id": "nb-policy-2026-09-24",
+          "before": null,
+          "after": {
+            "date": "2026-09-25",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "pairedBoth": false,
+          "comparison": {
+            "id": "nb-policy-2026-09-24",
+            "before": null,
+            "after": "2026-09-25",
+            "available": [],
+            "excluded": [
+              {
+                "symbol": "KOG",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              },
+              {
+                "symbol": "YAR",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              },
+              {
+                "symbol": "SALM",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              },
+              {
+                "symbol": "GJF",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              },
+              {
+                "symbol": "ELK",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              },
+              {
+                "symbol": "NHY",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              },
+              {
+                "symbol": "TEL",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              },
+              {
+                "symbol": "WAWI",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              },
+              {
+                "symbol": "HAFNI",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              },
+              {
+                "symbol": "DNB",
+                "before": "OUTSIDE",
+                "after": "POSITIVE_IN_RANGE"
+              }
+            ],
+            "pairedBoth": false,
+            "overlapping": [],
+            "complete": false
+          },
+          "review": {
+            "id": "nb-policy-2026-09-24",
+            "afterListing": false,
+            "placementKnown": false,
+            "blocked": [
+              {
+                "symbol": "KID",
+                "reasons": [
+                  "NO_SESSION"
+                ]
+              }
+            ],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        },
+        {
+          "id": "nb-policy-2026-11-05",
+          "before": {
+            "date": "2026-11-04",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-06",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-payrolls-2026-10-first-release"
+          ],
+          "pairedBoth": true,
+          "comparison": {
+            "id": "nb-policy-2026-11-05",
+            "before": "2026-11-04",
+            "after": "2026-11-06",
+            "available": [
+              "KOG",
+              "YAR",
+              "SALM",
+              "GJF",
+              "ELK",
+              "NHY",
+              "TEL",
+              "WAWI",
+              "HAFNI",
+              "DNB"
+            ],
+            "excluded": [],
+            "pairedBoth": true,
+            "overlapping": [
+              "bls-payrolls-2026-10-first-release"
+            ],
+            "complete": false
+          },
+          "review": {
+            "id": "nb-policy-2026-11-05",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [
+              {
+                "symbol": "KOG",
+                "reasons": [
+                  "IDENTITY_REVIEW"
+                ]
+              },
+              {
+                "symbol": "ELK",
+                "reasons": [
+                  "IDENTITY_REVIEW"
+                ]
+              },
+              {
+                "symbol": "NHY",
+                "reasons": [
+                  "IDENTITY_REVIEW"
+                ]
+              }
+            ],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "VLCC",
+      "isin": "SGXZ33616145",
+      "mic": "MERK",
+      "start": "2026-10-05",
+      "reference": {
+        "peer": "HAFNI",
+        "name": "Hafnia Limited",
+        "isin": "SGXZ53070850",
+        "primaryMic": "XOSL"
+      },
+      "observations": [
+        {
+          "id": "nb-policy-2026-11-05",
+          "before": {
+            "date": "2026-11-04",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-06",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-payrolls-2026-10-first-release"
+          ],
+          "pairedBoth": true,
+          "comparison": {
+            "id": "nb-policy-2026-11-05",
+            "before": "2026-11-04",
+            "after": "2026-11-06",
+            "available": [
+              "KOG",
+              "YAR",
+              "SALM",
+              "GJF",
+              "KID",
+              "ELK",
+              "NHY",
+              "TEL",
+              "WAWI",
+              "DNB"
+            ],
+            "excluded": [],
+            "pairedBoth": true,
+            "overlapping": [
+              "bls-payrolls-2026-10-first-release"
+            ],
+            "complete": false
+          },
+          "review": {
+            "id": "nb-policy-2026-11-05",
+            "afterListing": true,
+            "placementKnown": false,
+            "blocked": [
+              {
+                "symbol": "KOG",
+                "reasons": [
+                  "IDENTITY_REVIEW"
+                ]
+              },
+              {
+                "symbol": "ELK",
+                "reasons": [
+                  "IDENTITY_REVIEW"
+                ]
+              },
+              {
+                "symbol": "NHY",
+                "reasons": [
+                  "IDENTITY_REVIEW"
+                ]
+              }
+            ],
+            "previouslyComplete": false,
+            "retrospectiveComplete": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "HEDER",
+      "isin": "NO0013774166",
+      "mic": "XOSL",
+      "start": "2026-11-26",
+      "reference": {
+        "peer": "DNB",
+        "name": "DNB Bank ASA",
+        "isin": "NO0010161896",
+        "primaryMic": "XOSL"
+      },
+      "observations": []
+    }
+  ],
+  "secondary": [
+    {
+      "symbol": "ADPS",
+      "isin": "GRS570003004",
+      "mic": "XATH",
+      "start": "2026-07-02",
+      "peers": [
+        "LANAC"
+      ],
+      "observations": [
+        {
+          "id": "ecb-policy-2026-07-23",
+          "before": {
+            "date": "2026-07-22",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-07-24",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true,
+          "excluded": [
+            "LANAC"
+          ],
+          "secondaryConsistent": false
+        },
+        {
+          "id": "ecb-policy-2026-09-10",
+          "before": {
+            "date": "2026-09-09",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release",
+            "bls-cpi-2026-08-first-release"
+          ],
+          "bothObserved": true,
+          "excluded": [
+            "LANAC"
+          ],
+          "secondaryConsistent": false
+        },
+        {
+          "id": "ecb-policy-2026-10-29",
+          "before": {
+            "date": "2026-10-27",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "after": {
+            "date": "2026-10-30",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": true,
+          "excluded": [
+            "LANAC"
+          ],
+          "secondaryConsistent": false
+        }
+      ]
+    },
+    {
+      "symbol": "METK",
+      "isin": "GRS583003009",
+      "mic": "XATH",
+      "start": "2026-11-26",
+      "peers": [
+        "AKTR",
+        "AVAX",
+        "DOMIK",
+        "EKTER",
+        "ELLAKTOR",
+        "GEKTERNA"
+      ],
+      "observations": []
+    },
+    {
+      "symbol": "VRLS",
+      "isin": "GRS575003009",
+      "mic": "ENAX",
+      "start": "2026-10-09",
+      "peers": [
+        "EIS"
+      ],
+      "observations": [
+        {
+          "id": "ecb-policy-2026-10-29",
+          "before": {
+            "date": "2026-10-27",
+            "status": "POSITIVE_VOLUME_CLOSE_OUTSIDE_RANGE"
+          },
+          "after": {
+            "date": "2026-10-30",
+            "status": "POSITIVE_VOLUME_INDICATION"
+          },
+          "overlapping": [],
+          "bothObserved": false,
+          "excluded": [],
+          "secondaryConsistent": false
+        }
+      ]
+    }
+  ]
+}
