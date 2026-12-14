@@ -1,5 +1,33 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, vier Europese markten
+
+Start 73662e25, regressie 49252917034 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED, vijf publicaties t/m 11 december.
+Werklijst en herstelregels in research/admission/2026-12-14/central-{europe,screen}.json.
+Vier gedeeltelijke koppelingen, nul toelatingen. Alleen broncontrole buiten de dagketen.
+
+SIX januari–november 2026, 204 ISIN's met 45.451 gecontroleerde CHF-dagregels
+op 231 waargenomen datums. 1.640 ontbrekende combinaties zijn geen bewezen
+gaten, 24 dubbele en negen prijsproblemen apart. Geen certificaten, gesponsorde
+of secundaire segmenten. GPW 3–11 december, 2.583 gecontroleerde regels voor
+383 ISIN's, 175 nulmeldingen apart. Geen bewijs voor definitieve nulhandel.
+Praag 30 ISIN/segment-overeenkomsten, tickers open. Londen 14 uitzonderingen
+vanaf kerst 2026 t/m 2027. Voorselectie XSWX 143, XWAR 347, XPRA 23,
+XLON 20. Naamfilters zijn geen bedrijfsbewijs. Primaire notering, activiteit,
+kalender, slotdefinitie en commerciële opslag- en overdrachtsrechten open.
+Geen koerswaarden gepubliceerd, geen archiefimport of uitrol.
+
+22 URL's en hashes van ongecomprimeerde reacties in central-europe.json.
+Ruwe bestanden tijdelijk buiten Git. Voor herhaling bewaar onder file met
+oorspronkelijke mtime en gzip waar vermeld. Python met xlrd 2.0.1 via
+python scripts/research/central-europe.py MAP gaf bytegelijke uitvoer.
+Daarna node scripts/research/central-screen.mjs en gerichte controle
+node scripts/research/test-central-screen.mjs geslaagd. Volledige regressie
+en TEST_PUBLICATION_EVIDENCE per commit in Actions.
+Vervolg met Boedapest, Boekarest, Sofia en Zagreb, hergebruik bestaande
+prijsproviders en parkeer losse uitzonderingen tot na de Europese ronde.
+
 ## Actueel checkpoint — 14 december 2026, Nasdaq Nordic
 
 Start 52a892b0, regressie 49250778408 en dagrun 48850898599 geslaagd.
