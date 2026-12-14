@@ -1,5 +1,30 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, breedte Europa
+
+Start 4a1cdb7e, regressie 49234356822 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED, vijf markten t/m 11 december.
+Eerst alle haalbare Europese aansluitingen. Neem toegestane beschikbare historie
+mee zonder minimum. Parkeer individuele gaten en uitzonderingen tot na deze ronde.
+
+Nasdaq Baltic, sessie 11 december. Tallinn 29 noteringen (24 met handel, 5 nul,
+15 onderzoekskandidaten), Riga 13 (11, 2, 6), Vilnius 25 (22, 3, 10).
+66 van 67 passen bij de bestaande inventaris. Vergelijking binnen één bron.
+Een gerapporteerde nul vormt geen koers. Laatste prijs is geen bewezen officiële
+slotkoers. Actuele bedrijfsomschrijving dient alleen als voorselectie.
+Geen toelating, archiefimport of publicatie zonder hoofdnotering, bedrijfscontrole,
+kalender, prijsbasis en rechten voor opslag, commercieel gebruik en overdracht.
+
+Bewijs in research/admission/2026-12-14/baltic-session.json met 135 URL's,
+ophaaltijden en hashes. Ruwe pagina's alleen tijdelijk buiten Git. Bewaar bij
+herhaling de daglijst als shares, trading als ISIN en company als c plus ISIN.
+node scripts/research/baltic-session.mjs MAP 2026-12-11 gaf bij herhaling
+identieke uitvoer met dezelfde bestanden en mtime. Gerichte controle geslaagd
+met node scripts/research/test-baltic-session.mjs. Volledige regressie en
+publicatiebewijs per commit in Actions controleren. Geen uitrol.
+Vervolg met de gezamenlijke dagcontrole voor de kandidaatcatalogi XETR,
+XMAD en XWBO en ga bij bronblokkades direct door naar de volgende markt.
+
 ## Actueel checkpoint — 14 december 2026, publicatiebewijs Oslo en balans Milaan
 
 Start 0b0b0ef2, regressie 49232278109 en dagrun 48850898599 geslaagd.
