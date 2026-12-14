@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {regionalList} from './southeast.mjs';
+import {history,match} from './growth-venues.mjs';
+
+const proof=JSON.parse(readFileSync('research/admission/2026-12-14/growth-venues.json'));
+assert.equal(proof.mode,'RESEARCH_ONLY');
+assert.deepEqual([proof.admitted,proof.archived,proof.confirmedNoTrade],[0,0,0]);
+for (const [mic,count,checked,zero] of [['XZAP',3,62,651],['XLJM',36,157,2485],['XTND',11,3052,0]]) {
+  const series=Object.values(proof.markets[mic].series);
+  assert.equal(series.length,count);
+  const statuses=series.flatMap(s=>Object.values(s.days));
+  assert.equal(statuses.filter(s=>s==='CHECKED').length,checked);
+  assert.equal(statuses.filter(s=>s==='ZERO_REPORTED').length,zero);
+}
+assert.equal(proof.markets.XTND.issuerCount,19);
+assert.equal(proof.markets.AeRO.status,'BLOCKED');
+const date='2026-12-11',isin='HRBCINRA0003';
+const header='date,mic,segment,symbol,isin,model,open_price,high_price,low_price,close_price,trade_date,num_trades,volume,security_class,security_type,price_currency';
+const line='2026-12-11,XZAP,SS,BCIN,HRBCINRA0003,CTLL,,,,35,2026-12-09,0,0,EQTY,ORD-SHARE,EUR';
+const parse=row=>regionalList(header+'\n'+row,date,'XZAP').get(isin);
+assert.equal(parse(line).status,'ZERO_REPORTED');
+assert.equal(parse(line.replace(',0,0,',',0,,')).status,'VOLUME_UNVERIFIED');
+assert.throws(()=>parse(line.replace('ORD-SHARE','PREF-SHARE')));
+assert.throws(()=>parse(line.replace('XZAP','XZAG')));
+assert.throws(()=>parse(line+'\n'+line));
+const row={...parse(line),isin,name:'Example',security_class:'EQTY',security_type:'ORD-SHARE',segment_listing_date:'2026-01-01'};
+assert.equal(match([row],row,isin,date),row);
+assert.equal(match([row,row],row,isin,date),null);
+assert.equal(match([{...row,segment_delisting_date:date}],row,isin,date),null);
+assert.equal(match([row],{...row,symbol:'OTHER'},isin,date),null);
+const bar=[Date.parse('2026-12-10T23:00:00Z'),2,3,1,2,20,10];
+const check=b=>history([b],'2025-01-01')[date];
+assert.equal(check(bar),'CHECKED');
+assert.equal(check(bar.with(5,1000)),'TURNOVER_REVIEW');
+assert.equal(check(bar.with(6,0)),'VOLUME_UNVERIFIED');
+assert.equal(check(bar.with(4,4)),'PRICE_UNVERIFIED');
+assert.throws(()=>history([bar,bar],'2025-01-01'));
+assert.equal(history([bar.with(0,Date.parse('2026-04-03'))],'2025-01-01')['2026-04-03'],'CALENDAR_REVIEW');
+console.log('Growth venue register, prior close and Budapest local date checks PASS');

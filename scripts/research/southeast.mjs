@@ -22,9 +22,9 @@ const csv=line=>line.split(',').map(x=>x.replace(/^"|"$/g,''));
 export function zagreb(raw,date) { return regionalList(raw,date,'XZAG'); }
 
 export function regionalList(raw,date,mic) {
-  if (!['XZAG','XLJU'].includes(mic)) throw Error('UNKNOWN_MARKET');
-  const models=mic==='XLJU'?['CT','AUCT']:['CT','CTLL'];
-  const segments=mic==='XLJU'?['A','B']:['RP','RO','RR'];
+  if (!['XZAG','XLJU','XZAP','XLJM'].includes(mic)) throw Error('UNKNOWN_MARKET');
+  const models=mic==='XLJM'?['AUCT']:mic==='XLJU'?['CT','AUCT']:['CT','CTLL'];
+  const segments=mic==='XLJM'?['N','O']:mic==='XZAP'?['SS']:mic==='XLJU'?['A','B']:['RP','RO','RR'];
   const [head,...lines]=raw.trim().split(/\r?\n/);
   const keys=csv(head);
   if (!lines.length || new Date(date).toISOString().slice(0,10)!==date) throw Error('EMPTY_OR_INVALID');
@@ -43,7 +43,7 @@ export function regionalList(raw,date,mic) {
     else if (r.num_trades==='0' && v===0) status='ZERO_REPORTED';
     else if (r.trade_date!==date || !Number.isSafeInteger(n)||n<=0||v===0) status='TRADE_UNVERIFIED';
     else if ([o,h,l,c].every(x=>Number.isFinite(x)&&x>=l&&x<=h)&&l>0) status='CHECKED';
-    result.set(r.isin,{symbol:r.symbol,currency:r.price_currency,status});
+    result.set(r.isin,{symbol:r.symbol,currency:r.price_currency,status,...(['XZAP','XLJM'].includes(mic)?{segment:r.segment,model:r.model}:{})});
   }
   if (!result.size) throw Error('NO_EQUITIES');
   return result;

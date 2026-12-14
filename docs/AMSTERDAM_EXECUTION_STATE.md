@@ -1,5 +1,25 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Europese groeimarkten
+
+Start 271929f0, regressie 49339036056 en dagrun 48850898599 geslaagd.
+TEST d23c1abf live, HISTORY_TEST_PASSED op vijf markten, alleen gelezen.
+Werklijst en bronhashes research/admission/2026-12-14/growth-venues.json.
+XZAP 238 en XLJM 240 daglijsten januari t/m 11 december 2026. Respectievelijk
+62 en 157 gecontroleerde koersregels. 651 en 2485 nulmeldingen apart.
+Historische segmenten tellen niet als nieuwe actieve bedrijven. Oude slotprijzen
+niet overnemen. Ontbrekende werkdagen zijn geen bewezen beurssluitingen.
+XTND 19 uitgevers, 11 gewone aandelen gekoppeld, zeven met 3052 gecontroleerde
+grafiekregels vanaf 21 oktober 2021. Negen prijsafwijkingen en één omzetafwijking.
+Kalenderbewijs Boedapest alleen 2026. AeRO beide BVB-hosts HTTP 500.
+Geen toelating, archivering of uitrol. Verifieer bedrijfsactiviteit, hoofdnotering,
+kalender, slotdefinitie, bewaarbevoegdheid, commercieel gebruik en overdracht.
+Herhaal node scripts/research/growth-venues.mjs MAP met bestanden volgens sources.
+Bytevergelijking en gerichte tests growth-venues, southeast en europe-round geslaagd.
+Volledige regressie en TEST_PUBLICATION_EVIDENCE per SHA in Actions.
+Vervolg Europese breedte met nog ontbrekende groeimarkten in Warschau en Praag,
+controleer eerst overlap met de registers. Laat detailherstel op de werklijst.
+
 ## Actueel checkpoint — 14 december 2026, Sofia en Bratislava
 
 Start b29c4460, regressie 49336160813 en dagrun 48850898599 geslaagd.
