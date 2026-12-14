@@ -1,5 +1,30 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Zuidoost-Europa
+
+Start e4f0d0ce, regressie 49272427938 en dagrun 48850898599 geslaagd.
+TEST d23c1abf alleen gelezen, HISTORY_TEST_PASSED en vijf publicaties t/m 11 december.
+Werklijst, bronnen en herstelregels in research/admission/2026-12-14/southeast.json.
+Gedeeltelijk XBUL, XZAG en XBUD. Geblokkeerd XBSE door HTTP 500 op
+https://www.bvb.ro/FinancialInstruments/Markets/Shares en CurrentTrading.
+Geen nieuwe toelatingen of archiefimport. Controleer bedrijfsactiviteit,
+hoofdnotering, kalender, prijsbasis en commerciële opslag- en overdrachtsrechten.
+
+Sofia 158 profielen, alleen gewone Premium/Standard aandelen op de hoofdmarkt.
+56 grafieken in actuele EUR-basis, 6.084 gecontroleerde regels 5 januari–11 december.
+Geen aanname over ontbrekende grafiekdagen. Zagreb 89 lijsten 10 augustus–11 december,
+2.948 gecontroleerde regels voor 60 ISIN's, 3.127 nulmeldingen, 422 ontbrekende
+combinaties. CT en CTLL apart van blokhandel. 18 november HTTP 400, geen
+bewijs van sluiting. Boedapest 21 gedateerde vorige slotreferenties zonder
+dagvolume. Voorselectie Sofia 40, Zagreb 55, Boedapest 18, Boekarest nul.
+
+304 bronbestanden tijdelijk buiten Git. Bewaar bij herhaling naam en mtime,
+gebruik POST met opgegeven velden voor Sofia-profielen. node scripts/research/southeast.mjs MAP
+leverde bytegelijke uitvoer. node scripts/research/test-southeast.mjs geslaagd.
+Volledige regressie en TEST_PUBLICATION_EVIDENCE via Actions per commit.
+Geen uitrol. Vervolg met Ljubljana, Bratislava, Luxemburg, Malta en Cyprus.
+Parkeer losse gevallen tot na de brede Europese aansluiting.
+
 ## Actueel checkpoint — 14 december 2026, vier Europese markten
 
 Start 73662e25, regressie 49252917034 en dagrun 48850898599 geslaagd.
