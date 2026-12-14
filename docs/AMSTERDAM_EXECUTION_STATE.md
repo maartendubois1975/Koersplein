@@ -1,5 +1,24 @@
 # Koersplein ontwikkeloverdracht
 
+
+## Actueel checkpoint — 14 december 2026, Balkan
+
+Start 18928512, regressie 49329746637 en dagrun 48850898599 geslaagd.
+TEST d23c1abf alleen gelezen, HISTORY_TEST_PASSED, vijf markten met 899 bedrijven t/m 11 december.
+Werklijst en bronhashes in research/admission/2026-12-14/balkan-sessions.json.
+Vier gedeeltelijke bronlezers, geen nieuwe toelating of archivering.
+XSSE en XBLB 44 werkdagen 13 oktober t/m 11 december, geen bevestigde kalender.
+XSSE 141 registerkandidaten, 144 OHLCV, 5760 nulmeldingen zonder handelsbewijs,
+25 november leeg. XBLB 105 prijsindicaties uit ranglijsten, omzet is geen volume.
+XMNX acht profielen met 72 prijsindicaties. XBEL vijf OHLCV op 14 december.
+XMAE beide hosts HTTP 503. ISIN, bedrijfsactiviteit, kalender, bewaarbevoegdheid,
+commercieel gebruik en overdracht blijven toelatingsvoorwaarden. Geen ruwe data in Git.
+Herhaal met python3 scripts/research/balkan-sessions.py BRONMAP (xlrd en openpyxl),
+bestandsnamen volgens sources, behoud mtime voor identieke uitvoer.
+Gerichte test en bytevergelijking geslaagd. Controleer volledige regressie en
+TEST_PUBLICATION_EVIDENCE per commit in Actions. Geen uitrol.
+Vervolg Europese breedte met officiële aandelenregisters van Moldavië en Albanië,
+controleer eerst of er operationele aandelenuitgevers zijn. Detailherstel blijft apart.
 ## Actueel checkpoint — 14 december 2026, Duitse regionale uitgevers
 
 Start 12a29a63, regressie 49327511433 en dagrun 48850898599 geslaagd.

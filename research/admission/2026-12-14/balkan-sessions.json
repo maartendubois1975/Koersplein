@@ -1,0 +1,1149 @@
+{
+  "admitted": 0,
+  "archived": 0,
+  "confirmedNoTrade": 0,
+  "markets": {
+    "XBEL": {
+      "date": "2026-12-14",
+      "next": "Match ISIN and verify operating status and final session.",
+      "ohlcv": 5
+    },
+    "XBLB": {
+      "next": "Replace ranked samples with full share reports including volume and ISIN.",
+      "sessions": {
+        "2026-10-13": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-10-14": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-10-15": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-10-16": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-10-19": {
+          "conflicts": 0,
+          "priceOnly": 4
+        },
+        "2026-10-20": {
+          "conflicts": 0,
+          "priceOnly": 4
+        },
+        "2026-10-21": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-10-22": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-10-23": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-10-26": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-10-27": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-10-28": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-10-29": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-10-30": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-11-02": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-11-03": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-11-04": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-11-05": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-11-06": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-11-09": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-11-10": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-11-11": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-11-12": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-11-13": {
+          "conflicts": 0,
+          "priceOnly": 4
+        },
+        "2026-11-16": {
+          "conflicts": 0,
+          "priceOnly": 6
+        },
+        "2026-11-17": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-11-18": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-11-19": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-11-20": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-11-23": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-11-24": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-11-25": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-11-26": {
+          "conflicts": 0,
+          "priceOnly": 1
+        },
+        "2026-11-27": {
+          "conflicts": 0,
+          "priceOnly": 6
+        },
+        "2026-11-30": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-12-01": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-12-02": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-12-03": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-12-04": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-12-07": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-12-08": {
+          "conflicts": 0,
+          "priceOnly": 2
+        },
+        "2026-12-09": {
+          "conflicts": 0,
+          "priceOnly": 3
+        },
+        "2026-12-10": {
+          "conflicts": 0,
+          "priceOnly": 4
+        },
+        "2026-12-11": {
+          "conflicts": 0,
+          "priceOnly": 1
+        }
+      }
+    },
+    "XMAE": {
+      "blocked": [
+        "https://www.mse.mk/en",
+        "https://www.mse.org.mk/en"
+      ],
+      "next": "Retry official register after HTTP 503."
+    },
+    "XMNX": {
+      "next": "Verify issuer activity and obtain dated volume and session evidence.",
+      "profiles": {
+        "1473": {
+          "priceOnly": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ]
+        },
+        "149": {
+          "priceOnly": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ]
+        },
+        "163": {
+          "priceOnly": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ]
+        },
+        "201": {
+          "excluded": 1
+        },
+        "244": {
+          "priceOnly": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ]
+        },
+        "792": {
+          "priceOnly": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ]
+        },
+        "85": {
+          "priceOnly": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ]
+        },
+        "93": {
+          "excluded": 1
+        },
+        "94": {
+          "priceOnly": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ]
+        },
+        "999": {
+          "priceOnly": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ]
+        }
+      }
+    },
+    "XSSE": {
+      "next": "Verify ISIN, issuer activity and session calendar. Zero is inconclusive.",
+      "screened": 141,
+      "sessions": {
+        "2026-10-13": {
+          "ohlcv": 5,
+          "outsideSelection": 108,
+          "zeroReported": 127
+        },
+        "2026-10-14": {
+          "ohlcv": 5,
+          "outsideSelection": 108,
+          "zeroReported": 127
+        },
+        "2026-10-15": {
+          "ohlcv": 2,
+          "outsideSelection": 108,
+          "zeroReported": 130
+        },
+        "2026-10-16": {
+          "ohlcv": 4,
+          "outsideSelection": 107,
+          "zeroReported": 128
+        },
+        "2026-10-19": {
+          "ohlcv": 3,
+          "outsideSelection": 107,
+          "zeroReported": 129
+        },
+        "2026-10-20": {
+          "ohlcv": 4,
+          "outsideSelection": 108,
+          "zeroReported": 128
+        },
+        "2026-10-21": {
+          "ohlcv": 5,
+          "outsideSelection": 108,
+          "zeroReported": 127
+        },
+        "2026-10-22": {
+          "ohlcv": 5,
+          "outsideSelection": 107,
+          "zeroReported": 127
+        },
+        "2026-10-23": {
+          "ohlcv": 3,
+          "outsideSelection": 107,
+          "zeroReported": 129
+        },
+        "2026-10-26": {
+          "ohlcv": 2,
+          "outsideSelection": 107,
+          "zeroReported": 130
+        },
+        "2026-10-27": {
+          "ohlcv": 4,
+          "outsideSelection": 107,
+          "zeroReported": 128
+        },
+        "2026-10-28": {
+          "ohlcv": 4,
+          "outsideSelection": 107,
+          "zeroReported": 128
+        },
+        "2026-10-29": {
+          "ohlcv": 1,
+          "outsideSelection": 107,
+          "zeroReported": 131
+        },
+        "2026-10-30": {
+          "ohlcv": 1,
+          "outsideSelection": 107,
+          "zeroReported": 131
+        },
+        "2026-11-02": {
+          "ohlcv": 4,
+          "outsideSelection": 106,
+          "zeroReported": 128
+        },
+        "2026-11-03": {
+          "ohlcv": 4,
+          "outsideSelection": 104,
+          "zeroReported": 129
+        },
+        "2026-11-04": {
+          "ohlcv": 6,
+          "outsideSelection": 104,
+          "zeroReported": 127
+        },
+        "2026-11-05": {
+          "ohlcv": 1,
+          "outsideSelection": 104,
+          "zeroReported": 132
+        },
+        "2026-11-06": {
+          "ohlcv": 2,
+          "outsideSelection": 97,
+          "zeroReported": 139
+        },
+        "2026-11-09": {
+          "ohlcv": 2,
+          "outsideSelection": 97,
+          "zeroReported": 139
+        },
+        "2026-11-10": {
+          "ohlcv": 3,
+          "outsideSelection": 98,
+          "zeroReported": 138
+        },
+        "2026-11-11": {
+          "ohlcv": 3,
+          "outsideSelection": 97,
+          "zeroReported": 138
+        },
+        "2026-11-12": {
+          "ohlcv": 3,
+          "outsideSelection": 97,
+          "zeroReported": 138
+        },
+        "2026-11-13": {
+          "ohlcv": 2,
+          "outsideSelection": 99,
+          "zeroReported": 139
+        },
+        "2026-11-16": {
+          "ohlcv": 3,
+          "outsideSelection": 97,
+          "zeroReported": 138
+        },
+        "2026-11-17": {
+          "ohlcv": 3,
+          "outsideSelection": 98,
+          "zeroReported": 138
+        },
+        "2026-11-18": {
+          "ohlcv": 3,
+          "outsideSelection": 97,
+          "zeroReported": 138
+        },
+        "2026-11-19": {
+          "ohlcv": 4,
+          "outsideSelection": 97,
+          "zeroReported": 137
+        },
+        "2026-11-20": {
+          "ohlcv": 4,
+          "outsideSelection": 97,
+          "zeroReported": 137
+        },
+        "2026-11-23": {
+          "ohlcv": 1,
+          "outsideSelection": 97,
+          "zeroReported": 140
+        },
+        "2026-11-24": {
+          "ohlcv": 2,
+          "outsideSelection": 97,
+          "zeroReported": 139
+        },
+        "2026-11-25": {
+          "emptyReport": 1
+        },
+        "2026-11-26": {
+          "ohlcv": 6,
+          "outsideSelection": 97,
+          "zeroReported": 135
+        },
+        "2026-11-27": {
+          "ohlcv": 4,
+          "outsideSelection": 97,
+          "zeroReported": 137
+        },
+        "2026-11-30": {
+          "ohlcv": 3,
+          "outsideSelection": 98,
+          "zeroReported": 138
+        },
+        "2026-12-01": {
+          "ohlcv": 4,
+          "outsideSelection": 98,
+          "zeroReported": 137
+        },
+        "2026-12-02": {
+          "ohlcv": 5,
+          "outsideSelection": 98,
+          "zeroReported": 136
+        },
+        "2026-12-03": {
+          "ohlcv": 4,
+          "outsideSelection": 98,
+          "zeroReported": 137
+        },
+        "2026-12-04": {
+          "ohlcv": 4,
+          "outsideSelection": 98,
+          "zeroReported": 137
+        },
+        "2026-12-07": {
+          "ohlcv": 2,
+          "outsideSelection": 99,
+          "zeroReported": 139
+        },
+        "2026-12-08": {
+          "ohlcv": 2,
+          "outsideSelection": 101,
+          "zeroReported": 139
+        },
+        "2026-12-09": {
+          "ohlcv": 5,
+          "outsideSelection": 100,
+          "zeroReported": 136
+        },
+        "2026-12-10": {
+          "ohlcv": 4,
+          "outsideSelection": 100,
+          "zeroReported": 137
+        },
+        "2026-12-11": {
+          "ohlcv": 3,
+          "outsideSelection": 100,
+          "zeroReported": 138
+        }
+      }
+    }
+  },
+  "mode": "RESEARCH_ONLY",
+  "rights": "Commercial use, retention and transfer unverified. No issuer approved.",
+  "sources": {
+    "b2026-10-13": {
+      "fileTimeUTC": "2026-12-14T16:10:07.754892+00:00",
+      "post": null,
+      "sha256": "d5c0377dfb1e0885543c5d958cd2a7b1c1b14cb07808ad9142c53a9aee9748bc",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2013-10-2026.xls"
+    },
+    "b2026-10-14": {
+      "fileTimeUTC": "2026-12-14T16:10:07.531898+00:00",
+      "post": null,
+      "sha256": "c2fce3481a40c5f36ca523a127ffd2b5f8613b91cf0faefb032ce2860964198a",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2014-10-2026.xls"
+    },
+    "b2026-10-15": {
+      "fileTimeUTC": "2026-12-14T16:10:06.748796+00:00",
+      "post": null,
+      "sha256": "b431cbd26b4d6cfff8e68bb62eb18fae5718a459eb82a85a87af5a2ee837a4a7",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2015-10-2026.xls"
+    },
+    "b2026-10-16": {
+      "fileTimeUTC": "2026-12-14T16:10:05.882032+00:00",
+      "post": null,
+      "sha256": "4b48a170a7df927dcc521e2cf0a30f6e3f62a13a942cad1704c5c1609e7953d2",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2016-10-2026.xls"
+    },
+    "b2026-10-19": {
+      "fileTimeUTC": "2026-12-14T16:10:05.385175+00:00",
+      "post": null,
+      "sha256": "fa3b9e736344d0f886e3558a729751013384f45049fb7adce92942da25454dc5",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2019-10-2026.xls"
+    },
+    "b2026-10-20": {
+      "fileTimeUTC": "2026-12-14T16:10:04.822056+00:00",
+      "post": null,
+      "sha256": "4a4ff93b3616027d48d53e433a0d8f90c3a22a8726be69292eeb3af6af229aca",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2020-10-2026.xls"
+    },
+    "b2026-10-21": {
+      "fileTimeUTC": "2026-12-14T16:10:04.101337+00:00",
+      "post": null,
+      "sha256": "bd5932dfaa436c4931c27226644bd71bd88a6763f664eb81f535d41a0b8fd837",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2021-10-2026.xls"
+    },
+    "b2026-10-22": {
+      "fileTimeUTC": "2026-12-14T16:10:03.886351+00:00",
+      "post": null,
+      "sha256": "5980c12092b38751353449b72929702f7d45c3dd76c4fcc215d4a04a73335e1a",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2022-10-2026.xls"
+    },
+    "b2026-10-23": {
+      "fileTimeUTC": "2026-12-14T16:10:03.243572+00:00",
+      "post": null,
+      "sha256": "962261a4ee68872d0a869339b9a7bc9494dbb907e597fdbe036d732b956a2119",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2023-10-2026.xls"
+    },
+    "b2026-10-26": {
+      "fileTimeUTC": "2026-12-14T16:10:02.622608+00:00",
+      "post": null,
+      "sha256": "2dda15e4068ac8a134c66d7c1a5ca36af7e4df4d51921749f1ea5e5ce9b63439",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2026-10-2026.xls"
+    },
+    "b2026-10-27": {
+      "fileTimeUTC": "2026-12-14T16:10:01.494872+00:00",
+      "post": null,
+      "sha256": "684f123b44631a8ef95c55b900ae4c4d9f899155b716bb2453e78d44564a8612",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2027-10-2026.xls"
+    },
+    "b2026-10-28": {
+      "fileTimeUTC": "2026-12-14T16:10:00.927442+00:00",
+      "post": null,
+      "sha256": "27267fe44da4593752174c808c9da58123f637678394949c7f5dc9b3c8c91ae7",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2028-10-2026.xls"
+    },
+    "b2026-10-29": {
+      "fileTimeUTC": "2026-12-14T16:10:00.317834+00:00",
+      "post": null,
+      "sha256": "88363f5db4a38d934d4ccebd42f045eb06cf78bd91f9caa29108a00158cd4d7d",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2029-10-2026.xls"
+    },
+    "b2026-10-30": {
+      "fileTimeUTC": "2026-12-14T16:10:00.102746+00:00",
+      "post": null,
+      "sha256": "ff58503fc1fec7aa653c1efa7ab8d52ca2c5628077d7e5165b658cedf0941e9c",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2030-10-2026.xls"
+    },
+    "b2026-11-02": {
+      "fileTimeUTC": "2026-12-14T16:09:59.359036+00:00",
+      "post": null,
+      "sha256": "3a4c7f2a64404854a1baa6a4e5e375393f0fdd55d5cf81c088b1ddb28f5af2a9",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2002-11-2026.xls"
+    },
+    "b2026-11-03": {
+      "fileTimeUTC": "2026-12-14T16:09:58.845260+00:00",
+      "post": null,
+      "sha256": "7c2cd0497cf7dca0f1f4bab9f81fc8d3e30e35f208851523844061ad725a8fa5",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2003-11-2026.xls"
+    },
+    "b2026-11-04": {
+      "fileTimeUTC": "2026-12-14T16:09:58.301665+00:00",
+      "post": null,
+      "sha256": "d988bb9830f252ad1ee9f789a2b12dd162360e6f5744de950960d057b95e30fe",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2004-11-2026.xls"
+    },
+    "b2026-11-05": {
+      "fileTimeUTC": "2026-12-14T16:09:58.136824+00:00",
+      "post": null,
+      "sha256": "44e3bab820595264c933890eac6e697b676ea3a61bdae3b7224d25ef21e0b13c",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2005-11-2026.xls"
+    },
+    "b2026-11-06": {
+      "fileTimeUTC": "2026-12-14T16:09:57.198050+00:00",
+      "post": null,
+      "sha256": "6b9e992c318e7634cf2e7e074e8df8d6b027a5f08841caf1cac0b01175f7685b",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2006-11-2026.xls"
+    },
+    "b2026-11-09": {
+      "fileTimeUTC": "2026-12-14T16:09:57.357954+00:00",
+      "post": null,
+      "sha256": "7aa9d3665d065d1114251a335b76557d426a47da9a20662d2f24a874392986c8",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2009-11-2026.xls"
+    },
+    "b2026-11-10": {
+      "fileTimeUTC": "2026-12-14T16:09:56.368837+00:00",
+      "post": null,
+      "sha256": "0a470a2170b47db540486106bc976c86e695fd6204edd3388df44aabe271cdf8",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2010-11-2026.xls"
+    },
+    "b2026-11-11": {
+      "fileTimeUTC": "2026-12-14T16:09:55.175162+00:00",
+      "post": null,
+      "sha256": "0186bb91550d54279e35ff1ce8e7bcf0b6cfdf57f3f397bbb7583396858e8bf0",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2011-11-2026.xls"
+    },
+    "b2026-11-12": {
+      "fileTimeUTC": "2026-12-14T16:09:54.957813+00:00",
+      "post": null,
+      "sha256": "c9ab614d17635f92d1ce8b2fba12e1af0c1a6055e88663bd4be897d20b4f8128",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2012-11-2026.xls"
+    },
+    "b2026-11-13": {
+      "fileTimeUTC": "2026-12-14T16:09:54.696555+00:00",
+      "post": null,
+      "sha256": "f04b0abfdc78975d443ca782f4175aab563a4cc3dc9b639dc99ea1561f227062",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2013-11-2026.xls"
+    },
+    "b2026-11-16": {
+      "fileTimeUTC": "2026-12-14T16:09:54.082073+00:00",
+      "post": null,
+      "sha256": "f04f882800581492868daeb22e8977baf7d6f556b72f5da93c64f7f954b01daf",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2016-11-2026.xls"
+    },
+    "b2026-11-17": {
+      "fileTimeUTC": "2026-12-14T16:09:53.221133+00:00",
+      "post": null,
+      "sha256": "57c435c310bedd17bc6a7d5ea6a79de4c68dad2673b7210179d41b5b0ead63bd",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2017-11-2026.xls"
+    },
+    "b2026-11-18": {
+      "fileTimeUTC": "2026-12-14T16:09:53.060325+00:00",
+      "post": null,
+      "sha256": "4cf494993e5e93fb9abbd9eddba81584840240a06a445bf908babda9b5283f87",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2018-11-2026.xls"
+    },
+    "b2026-11-19": {
+      "fileTimeUTC": "2026-12-14T16:09:51.788867+00:00",
+      "post": null,
+      "sha256": "1c52c6eb62dbf49b02caadcd5c86005dabdbe527fba8e9516587912ceb29185b",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2019-11-2026.xls"
+    },
+    "b2026-11-20": {
+      "fileTimeUTC": "2026-12-14T16:09:50.894134+00:00",
+      "post": null,
+      "sha256": "fb5148c8bf177aede76b19b8127af0af58dfec7ae9d9ef8f6bc135f4ce062cb9",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2020-11-2026.xls"
+    },
+    "b2026-11-23": {
+      "fileTimeUTC": "2026-12-14T16:09:50.403762+00:00",
+      "post": null,
+      "sha256": "dbd5a1226df4fbeddb02e8f585c0b9b4daf067e799517c5c530bb046dd665784",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2023-11-2026.xls"
+    },
+    "b2026-11-24": {
+      "fileTimeUTC": "2026-12-14T16:09:50.247241+00:00",
+      "post": null,
+      "sha256": "7f3c764a4f8d147e6398287b5fbf137dfdbd4df2bd1b4826534bbf05df05a055",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2024-11-2026.xls"
+    },
+    "b2026-11-25": {
+      "fileTimeUTC": "2026-12-14T16:09:49.415973+00:00",
+      "post": null,
+      "sha256": "6339a83ddad3bccc2e33a6fc9d9e3c9b315536010824b69b0ec73fcab61d5c89",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2025-11-2026.xls"
+    },
+    "b2026-11-26": {
+      "fileTimeUTC": "2026-12-14T16:09:48.819438+00:00",
+      "post": null,
+      "sha256": "be078cdde8ab5cafee59e39b7d655b417ffe0a9bf26afd229cae278f6660d036",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2026-11-2026.xls"
+    },
+    "b2026-11-27": {
+      "fileTimeUTC": "2026-12-14T16:09:48.370383+00:00",
+      "post": null,
+      "sha256": "e7942b4338821e18e9768a5c42147a19b79a4574963e82121e3e0148a2ddec53",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2027-11-2026.xls"
+    },
+    "b2026-11-30": {
+      "fileTimeUTC": "2026-12-14T16:09:47.585597+00:00",
+      "post": null,
+      "sha256": "99815c36910011ebe1e6881d5c69e8f962ed9ef651fca42a267f96c1fa45c1b2",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2030-11-2026.xls"
+    },
+    "b2026-12-01": {
+      "fileTimeUTC": "2026-12-14T16:09:47.095248+00:00",
+      "post": null,
+      "sha256": "e8d249c99f982389c09d0dd4c36ae1f1a2debfb4f36e831bad32af433bd2571a",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2001-12-2026.xls"
+    },
+    "b2026-12-02": {
+      "fileTimeUTC": "2026-12-14T16:09:46.442455+00:00",
+      "post": null,
+      "sha256": "91ba5fa25e5f1fb6624c1bea290f13d0cbb70e840e4910c89ccb688921243dc1",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2002-12-2026.xls"
+    },
+    "b2026-12-03": {
+      "fileTimeUTC": "2026-12-14T16:09:45.506245+00:00",
+      "post": null,
+      "sha256": "b2426bc0dc92efb04a614b5855b6bdd703eaf6dff981ae94cea127e96f119ca9",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2003-12-2026.xls"
+    },
+    "b2026-12-04": {
+      "fileTimeUTC": "2026-12-14T16:09:44.917357+00:00",
+      "post": null,
+      "sha256": "d8a55dcceffacd834fdc2fcd0799033688f14997566fe72bf05e6ae0cde15fe7",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2004-12-2026.xls"
+    },
+    "b2026-12-07": {
+      "fileTimeUTC": "2026-12-14T16:09:44.092854+00:00",
+      "post": null,
+      "sha256": "da8920b53127042cd6afc799d215250168d968d8f34152a68c325ea6316a6842",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2007-12-2026.xls"
+    },
+    "b2026-12-08": {
+      "fileTimeUTC": "2026-12-14T16:09:43.563256+00:00",
+      "post": null,
+      "sha256": "c116bc6e94902bdbc2ce236fb90485f3cbfd67b0552da3b9ff73e7b12edde319",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2008-12-2026.xls"
+    },
+    "b2026-12-09": {
+      "fileTimeUTC": "2026-12-14T16:09:42.819415+00:00",
+      "post": null,
+      "sha256": "1d963dc088b9e3d46f1709a62532044cea553eb5f1cc70982b6d01ed6a6ffce7",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2009-12-2026.xls"
+    },
+    "b2026-12-10": {
+      "fileTimeUTC": "2026-12-14T16:09:42.268112+00:00",
+      "post": null,
+      "sha256": "d077507076deacf00a880a43a18b7f651c405ea5ed8e7f4da0d2208b3c2ebcc1",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2010-12-2026.xls"
+    },
+    "b2026-12-11": {
+      "fileTimeUTC": "2026-12-14T16:09:41.557571+00:00",
+      "post": null,
+      "sha256": "24f1409cd03125034bfb6900c1cf65ebc99225db99b7b7ba19686d5778ae7c2e",
+      "url": "https://www.blberza.com/files/generated/mediareports/VecNovXLS/VN%2011-12-2026.xls"
+    },
+    "bg.xlsx": {
+      "fileTimeUTC": "2026-12-14T16:10:30.901222+00:00",
+      "post": null,
+      "sha256": "2b55e69b8886741e8ce94cf4786792ec4c59e4ad6ae10e8ed0e7bd9358812850",
+      "url": "https://bgdx.rs/data/2026/12/00147827.xlsx"
+    },
+    "f5": {
+      "fileTimeUTC": "2026-12-14T16:08:24.935684+00:00",
+      "post": null,
+      "sha256": "ed63406a4b3877cbdf42d2ac6a1b33fd30eca4a1fac656f614eba4ff94128b38",
+      "url": "https://www.mnse.me/"
+    },
+    "issuers": {
+      "fileTimeUTC": "2026-12-14T16:09:50.477719+00:00",
+      "post": "type=3&lng=1",
+      "sha256": "bd54081f95024547a8e1d6430be82b946f92732c000eb23e8c69a816d83b8e69",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "me1473": {
+      "fileTimeUTC": "2026-12-14T16:09:40.041517+00:00",
+      "post": null,
+      "sha256": "ae448937e5a2993bce485d26e8217a6e788326eebf9692678ffebb9c4149dcb8",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=1473"
+    },
+    "me149": {
+      "fileTimeUTC": "2026-12-14T16:09:39.056205+00:00",
+      "post": null,
+      "sha256": "79a1bfda18340bf5a39c8c938856d4c620fd029f83e3e3f0f3f598bf3f22994b",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=149"
+    },
+    "me163": {
+      "fileTimeUTC": "2026-12-14T16:09:40.862026+00:00",
+      "post": null,
+      "sha256": "0860a21d91ea43270d692bda9f43ba787434b8e15a1b24fcd7c1a065073b8d6e",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=163"
+    },
+    "me201": {
+      "fileTimeUTC": "2026-12-14T16:09:41.043340+00:00",
+      "post": null,
+      "sha256": "7038ca29701341ce152b3af3f5117dde77c91f281578239d78835935c80086cf",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=201"
+    },
+    "me244": {
+      "fileTimeUTC": "2026-12-14T16:09:38.589230+00:00",
+      "post": null,
+      "sha256": "0bae71ce77cc444d916104ac353cd3410d112ffc45c8df83b6b6a671594efd60",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=244"
+    },
+    "me792": {
+      "fileTimeUTC": "2026-12-14T16:09:41.605261+00:00",
+      "post": null,
+      "sha256": "86ba2330f2f91f87df56194fff5644ea715e80b3aff3c3a18ea62fb3ce2ce63b",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=792"
+    },
+    "me85": {
+      "fileTimeUTC": "2026-12-14T16:09:39.831202+00:00",
+      "post": null,
+      "sha256": "15bbb86199c4c4bcf50324c463ca1534daaded390c6d4d0dd8926f42f99b08e5",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=85"
+    },
+    "me93": {
+      "fileTimeUTC": "2026-12-14T16:09:38.853412+00:00",
+      "post": null,
+      "sha256": "bbaf3c76bad112032fd715162cb37f80ba0ea67dd2dc8f33c82f16010929fdfe",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=93"
+    },
+    "me94": {
+      "fileTimeUTC": "2026-12-14T16:09:39.861053+00:00",
+      "post": null,
+      "sha256": "6275b2e4557b7c0ee6ec052f4144b4787526e7fdf9986a6518f8c819c109383b",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=94"
+    },
+    "me999": {
+      "fileTimeUTC": "2026-12-14T16:09:40.765712+00:00",
+      "post": null,
+      "sha256": "3e56435a44a7efcee2475c89121128b2692a1da812ada707b0305ed373606672",
+      "url": "https://www.mnse.me/code/navigate.asp?Id=121&stockId=999"
+    },
+    "s2026-10-13": {
+      "fileTimeUTC": "2026-12-14T16:10:08.765494+00:00",
+      "post": "id=1&type=23&dateFrom=13.10.2026&start=1&lng=1",
+      "sha256": "489493e5c2a8b62e92641ff541bc152e0175690fe05960b7826343772cf7dcd0",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-14": {
+      "fileTimeUTC": "2026-12-14T16:10:07.841506+00:00",
+      "post": "id=1&type=23&dateFrom=14.10.2026&start=1&lng=1",
+      "sha256": "9f80c0fd6ce57e792a9b0a9c678c8018781f4e5a585df0d91051e0195ae9dbe4",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-15": {
+      "fileTimeUTC": "2026-12-14T16:10:06.961516+00:00",
+      "post": "id=1&type=23&dateFrom=15.10.2026&start=1&lng=1",
+      "sha256": "de65c7ba5ed2ecf2093d453942a6f8c7642594a44fddd6d58d225fd2c61a9d60",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-16": {
+      "fileTimeUTC": "2026-12-14T16:10:06.201526+00:00",
+      "post": "id=1&type=23&dateFrom=16.10.2026&start=1&lng=1",
+      "sha256": "be76e0956ce32a6d62b3c9dab8fd6a8bf50a6f8796320f2de05fb659f2fdb8c6",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-19": {
+      "fileTimeUTC": "2026-12-14T16:10:05.477535+00:00",
+      "post": "id=1&type=23&dateFrom=19.10.2026&start=1&lng=1",
+      "sha256": "b4392a1d684b453fa65eb0f1c692011046e8cfcd1711664c52ad77df79c94c2b",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-20": {
+      "fileTimeUTC": "2026-12-14T16:10:04.893542+00:00",
+      "post": "id=1&type=23&dateFrom=20.10.2026&start=1&lng=1",
+      "sha256": "e452c87b4c4ddec095d872da2dd330633d2c25143388ca94650b98a1e53e8752",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-21": {
+      "fileTimeUTC": "2026-12-14T16:10:05.069540+00:00",
+      "post": "id=1&type=23&dateFrom=21.10.2026&start=1&lng=1",
+      "sha256": "528c476e31956c756f6dc4a3e974b66a501ba4702cfd991488524adb39d591e2",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-22": {
+      "fileTimeUTC": "2026-12-14T16:10:04.617545+00:00",
+      "post": "id=1&type=23&dateFrom=22.10.2026&start=1&lng=1",
+      "sha256": "5c1fb75ef2c23e26f32042e6d864583117e618d310ca1387c946dfd489a1ecf7",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-23": {
+      "fileTimeUTC": "2026-12-14T16:10:03.353560+00:00",
+      "post": "id=1&type=23&dateFrom=23.10.2026&start=1&lng=1",
+      "sha256": "0a6b0fa6eb2aa20af3eaad4e7b9b9d432f75272247292a1d9a2d917be48ff136",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-26": {
+      "fileTimeUTC": "2026-12-14T16:10:03.633557+00:00",
+      "post": "id=1&type=23&dateFrom=26.10.2026&start=1&lng=1",
+      "sha256": "d81362294e962c9d49fe2a76d27e1b3e612396becbbef1a4d463a94e324690b7",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-27": {
+      "fileTimeUTC": "2026-12-14T16:10:02.057576+00:00",
+      "post": "id=1&type=23&dateFrom=27.10.2026&start=1&lng=1",
+      "sha256": "981712826a2580378e1169c65caad9f20e4744d946c1db374606d2ba619a3bc6",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-28": {
+      "fileTimeUTC": "2026-12-14T16:10:02.009577+00:00",
+      "post": "id=1&type=23&dateFrom=28.10.2026&start=1&lng=1",
+      "sha256": "31d71fd558596151a6809bb2cacfdd518a5683009941f12ae38fdd767427872c",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-29": {
+      "fileTimeUTC": "2026-12-14T16:10:00.381597+00:00",
+      "post": "id=1&type=23&dateFrom=29.10.2026&start=1&lng=1",
+      "sha256": "7acf3a587b173a73867087eb237ab77a5173079655b324b2468306477679400f",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-10-30": {
+      "fileTimeUTC": "2026-12-14T16:10:00.665594+00:00",
+      "post": "id=1&type=23&dateFrom=30.10.2026&start=1&lng=1",
+      "sha256": "fa0a931ad3a256dfd3cf8599f8b5c1fbb73ade44db5b7334a93545799a2c51fd",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-02": {
+      "fileTimeUTC": "2026-12-14T16:09:59.697605+00:00",
+      "post": "id=1&type=23&dateFrom=02.11.2026&start=1&lng=1",
+      "sha256": "eed0cbdaf731f3a2c6a8e2cb036f485a4210a47b871fbd7c291d1ce0f14970a0",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-03": {
+      "fileTimeUTC": "2026-12-14T16:09:59.473608+00:00",
+      "post": "id=1&type=23&dateFrom=03.11.2026&start=1&lng=1",
+      "sha256": "4e58674f50b37afb31d0684457b74a27b145f7ef84608a5b35cb9cffc3fb0b19",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-04": {
+      "fileTimeUTC": "2026-12-14T16:09:58.053626+00:00",
+      "post": "id=1&type=23&dateFrom=04.11.2026&start=1&lng=1",
+      "sha256": "3845fd6e6a5bdeb3dc9dab608d4d135114f1ab7675da33414f8d7c177d53eabb",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-05": {
+      "fileTimeUTC": "2026-12-14T16:09:58.461621+00:00",
+      "post": "id=1&type=23&dateFrom=05.11.2026&start=1&lng=1",
+      "sha256": "9fb283ff63ba38c4bccf313c01430f85f520e32e5e10c06d178fa3dddf541c51",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-06": {
+      "fileTimeUTC": "2026-12-14T16:09:56.917639+00:00",
+      "post": "id=1&type=23&dateFrom=06.11.2026&start=1&lng=1",
+      "sha256": "7cb1c6d61ba23955305cfcf732af14a2e1abffb22e802a5bf45329435e898df9",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-09": {
+      "fileTimeUTC": "2026-12-14T16:09:56.845640+00:00",
+      "post": "id=1&type=23&dateFrom=09.11.2026&start=1&lng=1",
+      "sha256": "8b9960583b2444b394a0c70cdcf8aa2babc5c557a58fd9c6a89194e6712a077f",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-10": {
+      "fileTimeUTC": "2026-12-14T16:09:56.297647+00:00",
+      "post": "id=1&type=23&dateFrom=10.11.2026&start=1&lng=1",
+      "sha256": "59abc5f5c899406da2945b9d16cc7b0a0d40f284f5a573b74c4d4c202763a15a",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-11": {
+      "fileTimeUTC": "2026-12-14T16:09:55.685655+00:00",
+      "post": "id=1&type=23&dateFrom=11.11.2026&start=1&lng=1",
+      "sha256": "e11e7fe8aa2bf8c5b8f211ca05ce68c6ba00c20a3d838a48498a14b8defc75c1",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-12": {
+      "fileTimeUTC": "2026-12-14T16:09:55.441658+00:00",
+      "post": "id=1&type=23&dateFrom=12.11.2026&start=1&lng=1",
+      "sha256": "53230af2357ae00658705262efad15347454db7cef6be5f1080b25557c6f8514",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-13": {
+      "fileTimeUTC": "2026-12-14T16:09:54.201673+00:00",
+      "post": "id=1&type=23&dateFrom=13.11.2026&start=1&lng=1",
+      "sha256": "b4a2488ed266eed70be4fa89f100283d149c0db702fb317f1d9b8ffa36f22d9f",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-16": {
+      "fileTimeUTC": "2026-12-14T16:09:54.333671+00:00",
+      "post": "id=1&type=23&dateFrom=16.11.2026&start=1&lng=1",
+      "sha256": "377ed2709367c43172784d24b43155b67b2055f076cc3a15e2655d39163eed90",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-17": {
+      "fileTimeUTC": "2026-12-14T16:09:53.157686+00:00",
+      "post": "id=1&type=23&dateFrom=17.11.2026&start=1&lng=1",
+      "sha256": "7ec552f5f5dbf53392c0c6872f68960fd9df7f8a71df9383099c7f787713e81e",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-18": {
+      "fileTimeUTC": "2026-12-14T16:09:52.485694+00:00",
+      "post": "id=1&type=23&dateFrom=18.11.2026&start=1&lng=1",
+      "sha256": "ac2f505644c86ceb90623036aadd8942ed4426069d76df473bb38842fa5b948e",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-19": {
+      "fileTimeUTC": "2026-12-14T16:09:52.209697+00:00",
+      "post": "id=1&type=23&dateFrom=19.11.2026&start=1&lng=1",
+      "sha256": "6b3d6ad5e2de18e8beaf99797d25f29d3aaadd74d296e1fdcbd29c02e8192d53",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-20": {
+      "fileTimeUTC": "2026-12-14T16:09:52.345695+00:00",
+      "post": "id=1&type=23&dateFrom=20.11.2026&start=1&lng=1",
+      "sha256": "36db8f8c62ff0762f802365beedfab227a9725cf02a71676e3fb36534022e3d7",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-23": {
+      "fileTimeUTC": "2026-12-14T16:09:50.701716+00:00",
+      "post": "id=1&type=23&dateFrom=23.11.2026&start=1&lng=1",
+      "sha256": "d08a3e3369bccfd4fdf3fbbdac65e7d95878d699fc6e1baf8a703dc1a412f05d",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-24": {
+      "fileTimeUTC": "2026-12-14T16:09:49.529730+00:00",
+      "post": "id=1&type=23&dateFrom=24.11.2026&start=1&lng=1",
+      "sha256": "b2ae9f52c109abf6aa3df13074b0db55650e6e8af5c65d0fb1801daa7ae6fff6",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-25": {
+      "fileTimeUTC": "2026-12-14T16:09:49.769727+00:00",
+      "post": "id=1&type=23&dateFrom=25.11.2026&start=1&lng=1",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-26": {
+      "fileTimeUTC": "2026-12-14T16:09:48.861738+00:00",
+      "post": "id=1&type=23&dateFrom=26.11.2026&start=1&lng=1",
+      "sha256": "02143226f0f1edb6d77042f66b3897855bfa0682af80f79b280d6c6fee15d06d",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-27": {
+      "fileTimeUTC": "2026-12-14T16:09:48.289745+00:00",
+      "post": "id=1&type=23&dateFrom=27.11.2026&start=1&lng=1",
+      "sha256": "870663f0b984f57a12c0bca86c1fbce5b2dc5a09d9c01d62ca39aa3d8cf36770",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-11-30": {
+      "fileTimeUTC": "2026-12-14T16:09:48.193747+00:00",
+      "post": "id=1&type=23&dateFrom=30.11.2026&start=1&lng=1",
+      "sha256": "9d739f5bc7160a8453f22f7207013b1a446c8efc054e4868e8a8a471b9c45c87",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-12-01": {
+      "fileTimeUTC": "2026-12-14T16:09:47.465755+00:00",
+      "post": "id=1&type=23&dateFrom=01.12.2026&start=1&lng=1",
+      "sha256": "d359be4a124d8c11d496ae8928d749d543a462e9a62c35dde29b1a264c8f6631",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-12-02": {
+      "fileTimeUTC": "2026-12-14T16:09:46.869763+00:00",
+      "post": "id=1&type=23&dateFrom=02.12.2026&start=1&lng=1",
+      "sha256": "77c93cd3554d1def2703da03afbb165d97e9e02d620049140a1e188b280da53a",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-12-03": {
+      "fileTimeUTC": "2026-12-14T16:09:46.397768+00:00",
+      "post": "id=1&type=23&dateFrom=03.12.2026&start=1&lng=1",
+      "sha256": "47fc482dd0c8cdd4156ccd0186a1142d6bb071ea7fc5b83a26f73c63764291c0",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-12-04": {
+      "fileTimeUTC": "2026-12-14T16:09:45.221783+00:00",
+      "post": "id=1&type=23&dateFrom=04.12.2026&start=1&lng=1",
+      "sha256": "7c2a03b35e6e1b97e9b1ae0d744f92bb70b7b87f42a1af5a5abc341724fd9099",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-12-07": {
+      "fileTimeUTC": "2026-12-14T16:09:44.505792+00:00",
+      "post": "id=1&type=23&dateFrom=07.12.2026&start=1&lng=1",
+      "sha256": "3d7461ace755f300c561a2291b802f6d115c5f865956ba0ad521a659bbbf2833",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-12-08": {
+      "fileTimeUTC": "2026-12-14T16:09:44.301794+00:00",
+      "post": "id=1&type=23&dateFrom=08.12.2026&start=1&lng=1",
+      "sha256": "0bd05ba236cb0195af8408b9faeac2556d0b9086bf60de3712fd9ca279b60a79",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-12-09": {
+      "fileTimeUTC": "2026-12-14T16:09:43.469805+00:00",
+      "post": "id=1&type=23&dateFrom=09.12.2026&start=1&lng=1",
+      "sha256": "f0f3422bcb6c11228096819aa5cf2630ae922d199d944853b7d68b9a3663e732",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-12-10": {
+      "fileTimeUTC": "2026-12-14T16:09:42.781813+00:00",
+      "post": "id=1&type=23&dateFrom=10.12.2026&start=1&lng=1",
+      "sha256": "7c5fe988682130d05ee33606964788d148644b4eb1ceef3b9b0984492d0d3a62",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    },
+    "s2026-12-11": {
+      "fileTimeUTC": "2026-12-14T16:09:42.021822+00:00",
+      "post": "id=1&type=23&dateFrom=11.12.2026&start=1&lng=1",
+      "sha256": "c909fee30a0f7deced215f710319feb3892f2a42faad69bcafcde945575fd6ef",
+      "url": "https://www.sase.ba/FeedServices/HandlerChart.ashx"
+    }
+  }
+}
