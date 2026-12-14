@@ -1,5 +1,40 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, historische dekking en referenties
+
+Start 24d5b222, regressie 49176245488 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED. Alle vijf registers
+gearchiveerd en gepubliceerd t/m 11 december.
+
+[Historie](../research/admission/2026-12-14/two-year-review.json) voor zes
+Milanese en elf Oslo-noteringen uit de eerdere probleem- en referentieselectie.
+Euronext Live leverde 4.262 kalendergeldige sessies in 2025, waarvan 4.175
+positieve waarnemingen binnen de bandbreedte. Alle 4.098 sessies van 2026
+t/m 11 december komen op zeven velden overeen met de vorige opname van dezelfde
+bron. De catalogus bevestigt de huidige identiteit, geen doorlopende historische
+hoofdnotering. Geen koersimport. IDNTT op 3 december is met het gedateerde
+dagbewijs bevestigd zonder handel. Nog 87 nulregels in 2025 en 85 in 2026
+zonder afdoende bewijs. De ontbrekende openingen van 9 april en 10 december,
+de 13 volumetoetsen en late meldingen blijven open. Alleen originele
+transactiebestanden van 11 december aangetroffen in de beschikbare tapemap.
+
+[Referenties](../research/admission/2026-12-14/reference-coverage.json)
+voor zeven jonge noteringen en 13 bestaande BLS/Fed-publicaties. Van 405
+extra vergelijkingen binnen dezelfde markt zijn er 332 aan beide kanten
+beschikbaar. 73 uitsluitingen met dagstatus. Van de 58 vensters voldoen
+14 aan volledige beschikbaarheid inclusief sectorreferentie zonder overlappende
+publicatie. Dit is een achteraf geselecteerde steekproef, geen marktindex,
+rendementsmeting of modelinvoer. Commercieel gebruik en overdracht blijven open.
+
+Reproduceer met node scripts/research/two-year-review.mjs TWEEJAARMAP JAARMAP
+(originele antwoorden per symbool, post en bron-URL in rapport, controleer hashes).
+Bewaar stdout als two-year-review.json en draai node scripts/research/reference-coverage.mjs
+voor het tweede bestand. node scripts/research/test-two-year-review.mjs geslaagd.
+Controleer gezamenlijke regressies en READY op de exacte commit in Actions.
+Vervolg met gedateerd IDNTT-bewijs voor november en de originele transacties
+in Milaan en Oslo. Bij bronblokkade toets de historische identiteit van de
+referenties op wijzigingen van ISIN en handelsplaats en vervolg Athene.
+
 ## Actueel checkpoint — 13 december 2026, jaarcontrole en sectorvergelijkingen
 
 Start dc440a83, regressie 49164144623 en dagrun 48850898599 geslaagd.

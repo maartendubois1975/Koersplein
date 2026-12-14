@@ -1,0 +1,1517 @@
+{
+  "post": {
+    "adjusted": "N",
+    "startdate": "2025-01-01",
+    "enddate": "2026-12-11",
+    "nbSession": "100000"
+  },
+  "annualSha256": "b9b8a09fe264578009ef7f230e68d06f55b0d7213250367dc7744487d53b1052",
+  "modelInput": false,
+  "publicationApproved": false,
+  "retrospectiveOnly": true,
+  "listings": [
+    {
+      "symbol": "IDNTT",
+      "isin": "CH1118852594",
+      "mic": "EXGM",
+      "market": "XMIL",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/CH1118852594-EXGM",
+          "observedAt": "2026-12-13T22:55:48.644Z",
+          "sha256": "729cc3199214971e11d585f7803b535968d0ff912da942c03ca5c5f748c186b8"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/CH1118852594-EXGM",
+          "observedAt": "2026-12-14T01:02:56.066Z",
+          "sha256": "4eb0c15efac5771fa8aecb0b4ecc446a0ec7598c2fc26ed752862df0a22291de"
+        }
+      ],
+      "prior": {
+        "count": 252,
+        "positiveInRange": 165,
+        "missing": []
+      },
+      "overlap": {
+        "count": 243,
+        "positiveInRange": 155,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-08-15"
+      ],
+      "exceptions": [
+        {
+          "date": "2025-01-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-01-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-01-15",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-01-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-01-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-01-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-01-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-01-29",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-01-30",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-01-31",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-02-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-02-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-02-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-02-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-02-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-02-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-02-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-02-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-05",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-21",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-03-31",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-04-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-04-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-04-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-04-22",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-04-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-05-21",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-06-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-06-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-15",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-21",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-22",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-29",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-07-30",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-08-05",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-08-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-08-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-08-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-08-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-08-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-08-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-08-22",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-08-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-09-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-09-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-09-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-09-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-09-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-09-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-10-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-10-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-10-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-10-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-10-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-10-29",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-10-31",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-11-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-11-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-11-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-11-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-11-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-11-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-11-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-12-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-12-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-12-05",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-12-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-12-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2025-12-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-06",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-22",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-01-23",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-23",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-02-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-23",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-03-31",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-02",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-09",
+          "status": "INCOMPLETE_POSITIVE"
+        },
+        {
+          "date": "2026-04-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-04-30",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-22",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-05-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-06-29",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-07-15",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-06",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-12",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-26",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-08-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-01",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-03",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-10",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-11",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-14",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-18",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-25",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-09-29",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-07",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-08",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-09",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-19",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-27",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-10-28",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-04",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-13",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-16",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-17",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-20",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-23",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-24",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ZERO_REQUIRES_DATED_PROOF"
+        },
+        {
+          "date": "2026-12-03",
+          "status": "CONFIRMED_NO_TRADE",
+          "proof": {
+            "date": "2026-12-03",
+            "lastTradeDate": "2026-12-02",
+            "quoteSha256": "58279e7e49db4da396e429441a10dcf325e35891d28e30010f7ee34474b240e0",
+            "tapeCsvSha256": "eee04f103d141129c0a3a70362f310d31e9abdcec4438a262834fe311050a110",
+            "reviewSha256": "3a7981b18b56f3488b460a020d44e724d4cd09bf2d1f075f6d5bb0a9b07abdc7"
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "status": "INCOMPLETE_POSITIVE"
+        }
+      ],
+      "review": [
+        {
+          "date": "2026-12-10",
+          "status": "PRICE_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "BPE",
+      "isin": "IT0000066123",
+      "mic": "MTAA",
+      "market": "XMIL",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0000066123-MTAA",
+          "observedAt": "2026-12-13T22:55:49.840Z",
+          "sha256": "0635e7c344dc1e20e74cd670efa82fe02d56e201ba70106ef88ff1c91c14578b"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0000066123-MTAA",
+          "observedAt": "2026-12-14T01:02:57.102Z",
+          "sha256": "940efb00dcad199a2fd1110ae39be5981d0ce1d037505c19f04244e24c61c592"
+        }
+      ],
+      "prior": {
+        "count": 252,
+        "positiveInRange": 252,
+        "missing": []
+      },
+      "overlap": {
+        "count": 243,
+        "positiveInRange": 243,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-08-15"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-04",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "ENI",
+      "isin": "IT0003132476",
+      "mic": "MTAA",
+      "market": "XMIL",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0003132476-MTAA",
+          "observedAt": "2026-12-13T22:55:50.600Z",
+          "sha256": "a21197139caa8c68ce1c2ce62bb3bb63be54291122280827424c398b1b1f9e1f"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0003132476-MTAA",
+          "observedAt": "2026-12-14T01:02:57.934Z",
+          "sha256": "fedc01f11e9b4bc0dda2b9b79c1286527c1e13dbee5e5ecf647064a0816e86c4"
+        }
+      ],
+      "prior": {
+        "count": 252,
+        "positiveInRange": 252,
+        "missing": []
+      },
+      "overlap": {
+        "count": 243,
+        "positiveInRange": 243,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-08-15"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-04",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "KOG",
+      "isin": "NO0013536151",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0013536151-XOSL",
+          "observedAt": "2026-12-13T22:55:51.448Z",
+          "sha256": "93952ea5e465f3e9350a414e81876561f9c925364ffb65d92dc4a8651cef16b4"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0013536151-XOSL",
+          "observedAt": "2026-12-14T01:02:58.982Z",
+          "sha256": "b7b77fabbaa73f4e3dab46c7ecabde7dc0a5ec66080fe5eee2641444d83c7f3e"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-03",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "YAR",
+      "isin": "NO0010208051",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010208051-XOSL",
+          "observedAt": "2026-12-13T22:55:52.152Z",
+          "sha256": "1d2d8e7d33a091c6debb5cb3c4dc257a1ba64135be54bb54d52f4b27792d45a1"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010208051-XOSL",
+          "observedAt": "2026-12-14T01:03:00.154Z",
+          "sha256": "73a8321f5416b7cc204c81cf24a6f13f4cd46bda164b9fca2fdbd7202832e92c"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-03",
+          "status": "TRADED",
+          "laterNotice": true
+        },
+        {
+          "date": "2026-12-04",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "SALM",
+      "isin": "NO0010310956",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010310956-XOSL",
+          "observedAt": "2026-12-13T22:55:52.772Z",
+          "sha256": "f851d0f524d7595a81435be39c7f0a1bb9f41e7aa3b0703731bd00e354af12a0"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010310956-XOSL",
+          "observedAt": "2026-12-14T01:03:00.922Z",
+          "sha256": "8588ebdf124bd74b1fa111b640f4354f62c4aae7d9634d35702353fda252ef1b"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-03",
+          "status": "TRADED",
+          "laterNotice": true
+        },
+        {
+          "date": "2026-12-04",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "GJF",
+      "isin": "NO0010582521",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010582521-XOSL",
+          "observedAt": "2026-12-13T22:55:53.364Z",
+          "sha256": "21ccdf11311cc966b26b55935d2c24c578bc22e9eab809d528b2ce73ddaf6e4e"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010582521-XOSL",
+          "observedAt": "2026-12-14T01:03:01.466Z",
+          "sha256": "0ef532251c3a9a1a77e893473a18f603e412879fbde1c639b45887a6246c8acf"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-03",
+          "status": "TRADED",
+          "laterNotice": true
+        },
+        {
+          "date": "2026-12-04",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        },
+        {
+          "date": "2026-12-09",
+          "status": "TRADED",
+          "laterNotice": true
+        },
+        {
+          "date": "2026-12-10",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "KID",
+      "isin": "NO0010743545",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010743545-XOSL",
+          "observedAt": "2026-12-13T22:55:54.556Z",
+          "sha256": "8052fb440d13beeeca39377a6e16e8d30d871d5df7df492473bba3bd8373b741"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010743545-XOSL",
+          "observedAt": "2026-12-14T01:03:02.058Z",
+          "sha256": "a7ee60e40169c9362415f6e6c62c09ffe7772a915b9f41040a6104155d9d639a"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-04",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        },
+        {
+          "date": "2026-12-07",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        },
+        {
+          "date": "2026-12-10",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "ELK",
+      "isin": "NO0010816093",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010816093-XOSL",
+          "observedAt": "2026-12-13T22:55:55.100Z",
+          "sha256": "14d1dfc1d1cd5734505f05e59d9349f161232dbb1a9e4636515267ef1aa30191"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010816093-XOSL",
+          "observedAt": "2026-12-14T01:03:02.810Z",
+          "sha256": "08ad1b93802d2c056281e6d53b1ce0eaf55c97b1b4afa61fef11a57faa5d13e5"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-09",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "NHY",
+      "isin": "NO0005052605",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0005052605-XOSL",
+          "observedAt": "2026-12-13T22:55:55.732Z",
+          "sha256": "4ae3f5ee2b2667c78d9b2b539d37256e93a04203a482d74de23319874dd6ac45"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0005052605-XOSL",
+          "observedAt": "2026-12-14T01:03:03.442Z",
+          "sha256": "16265d65fa7274e2fcd36ef447c725c2fdb9a9728882af55612c2ae67d2e9b1e"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-09",
+          "status": "TRADED",
+          "laterNotice": true
+        },
+        {
+          "date": "2026-12-10",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "TEL",
+      "isin": "NO0010063308",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010063308-XOSL",
+          "observedAt": "2026-12-13T22:55:56.804Z",
+          "sha256": "c1e57633c14502547b31ada0a8dc9404b4cbc07a54489c67e1a7b72bd43c93b2"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010063308-XOSL",
+          "observedAt": "2026-12-14T01:03:04.606Z",
+          "sha256": "9fc2386066bd0eb7259faf4a2d7c633896d5cb56feed7916649092be67c6900d"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": [
+        {
+          "date": "2026-12-09",
+          "status": "TRADED",
+          "laterNotice": true
+        },
+        {
+          "date": "2026-12-10",
+          "status": "VOLUME_REVIEW",
+          "laterNotice": false
+        }
+      ]
+    },
+    {
+      "symbol": "PRY",
+      "isin": "IT0004176001",
+      "mic": "MTAA",
+      "market": "XMIL",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0004176001-MTAA",
+          "observedAt": "2026-12-13T22:57:16.827Z",
+          "sha256": "a6d47bfddf550d0fd413b79049b6787577311c29bbee03a109688c020219135a"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0004176001-MTAA",
+          "observedAt": "2026-12-14T01:03:05.226Z",
+          "sha256": "c017e248ce3d836843334e923a54c5f103ca50b44b8db417d8b8eff878b92d02"
+        }
+      ],
+      "prior": {
+        "count": 252,
+        "positiveInRange": 252,
+        "missing": []
+      },
+      "overlap": {
+        "count": 243,
+        "positiveInRange": 243,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-08-15"
+      ],
+      "exceptions": [],
+      "review": []
+    },
+    {
+      "symbol": "BZU",
+      "isin": "IT0001347308",
+      "mic": "MTAA",
+      "market": "XMIL",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0001347308-MTAA",
+          "observedAt": "2026-12-13T22:57:18.287Z",
+          "sha256": "85a56be433dcd5dae4b943c9d1bec13126931d34cd875fc614e4942777ba83ca"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0001347308-MTAA",
+          "observedAt": "2026-12-14T01:03:05.714Z",
+          "sha256": "5ffd0b3bd92da5a46d5242843940b83a447450054598722585cdea162193a581"
+        }
+      ],
+      "prior": {
+        "count": 252,
+        "positiveInRange": 252,
+        "missing": []
+      },
+      "overlap": {
+        "count": 243,
+        "positiveInRange": 243,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-08-15"
+      ],
+      "exceptions": [],
+      "review": []
+    },
+    {
+      "symbol": "MN",
+      "isin": "IT0001469383",
+      "mic": "MTAA",
+      "market": "XMIL",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0001469383-MTAA",
+          "observedAt": "2026-12-13T22:57:19.507Z",
+          "sha256": "a0de1e8014c702421f04c24c040eb6e499703ad2d57fb6eb0e431bb3a4d58617"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IT0001469383-MTAA",
+          "observedAt": "2026-12-14T01:03:06.142Z",
+          "sha256": "df27176377bf4c37abd14b72d36e5d75ede448c74e9ce91b0f06842305463f35"
+        }
+      ],
+      "prior": {
+        "count": 252,
+        "positiveInRange": 252,
+        "missing": []
+      },
+      "overlap": {
+        "count": 243,
+        "positiveInRange": 243,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-08-15"
+      ],
+      "exceptions": [],
+      "review": []
+    },
+    {
+      "symbol": "WAWI",
+      "isin": "NO0010571680",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010571680-XOSL",
+          "observedAt": "2026-12-13T22:57:20.619Z",
+          "sha256": "60cff1acb98e6d73a5461153dea638edc12380f50101a389796bf61e107a5d39"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010571680-XOSL",
+          "observedAt": "2026-12-14T01:03:08.446Z",
+          "sha256": "a86bedd03d8e60faaeab6881a49386107708b2fe43629d2bc51f0f92212be4ae"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": []
+    },
+    {
+      "symbol": "HAFNI",
+      "isin": "SGXZ53070850",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/SGXZ53070850-XOSL",
+          "observedAt": "2026-12-13T22:57:21.579Z",
+          "sha256": "5eae6796d26f340fb8c58b904ea011a6598d4d7ea830222f9ba8ebff619ac56f"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/SGXZ53070850-XOSL",
+          "observedAt": "2026-12-14T01:03:09.506Z",
+          "sha256": "d347aa42c2e48b2bfcedb10a65b3dcb8e3a21030f8e52eb8c3b3ea62468dab2e"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": []
+    },
+    {
+      "symbol": "DNB",
+      "isin": "NO0010161896",
+      "mic": "XOSL",
+      "market": "XOSL",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010161896-XOSL",
+          "observedAt": "2026-12-13T22:57:22.531Z",
+          "sha256": "f4fbf5ce414af71df1f0aaf1e3b0fe00c2d373d0aa4e922e84236d2c01f5f9b3"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0010161896-XOSL",
+          "observedAt": "2026-12-14T01:03:10.078Z",
+          "sha256": "73267fa48412a4765ab9a84b2b11d43665deec20048bf3b12f9c7bc45f006fe2"
+        }
+      ],
+      "prior": {
+        "count": 250,
+        "positiveInRange": 250,
+        "missing": []
+      },
+      "overlap": {
+        "count": 240,
+        "positiveInRange": 240,
+        "missing": []
+      },
+      "closed": [
+        "2025-12-31",
+        "2025-12-24",
+        "2025-06-09",
+        "2025-05-29",
+        "2025-04-17",
+        "2026-05-25",
+        "2026-05-14",
+        "2026-04-02"
+      ],
+      "exceptions": [],
+      "review": []
+    }
+  ]
+}
