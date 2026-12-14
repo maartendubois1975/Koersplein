@@ -1,5 +1,27 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, NewConnect en START
+
+Start b6f3e814, vorige regressie 49346512252 geslaagd. Dagrun 49364687321
+mislukt na archivering van vijf markten op 14 december. Oslo REVIEWED,
+Milaan BLOCKED wegens CANDIDATE_QUOTE_IDENTITY_MISMATCH. Niet vrijgeven.
+TEST d23c1abf HISTORY_TEST_PASSED bleef op 11 december. Geen uitrol.
+Schermregressie gereproduceerd en hersteld door actuele markten en het
+bewezen kandidaatvenster van 12 december afzonderlijk te renderen.
+Werklijst research/admission/2026-12-14/newconnect-start.json.
+XNCO 348 registerregels, 241 rapporten 2 januari t/m 14 december, XLS en XLSX.
+54396 koersregels bij 286 kandidaat-ISIN's, 2515 nulmeldingen, 9779 volumes
+onbevestigd. De gecombineerde aandelen- en rechtenrubriek vereist nog bewijs
+van aandelenklasse. STRT 6 vertraagde opening/laatste waarnemingen bij
+bestaande Praagse noteringen, 4 nulmeldingen en 1 registercontrole open.
+Geen nieuwe toelating of archivering. Controleer bedrijfsactiviteit,
+hoofdnotering, kalender, slotdefinitie en opslag-, handels- en overdrachtsrechten.
+Reproductie met python3 scripts/research/newconnect-start.py MAP (openpyxl,
+xlrd, sources-bestandsnamen en body met exacte POST uit reg.post).
+Gerichte tests en bytevergelijking geslaagd. Controleer volledige regressie
+en TEST_PUBLICATION_EVIDENCE per commit in Actions. Vervolg met de resterende
+groeimarkten in Spanje en Portugal na vergelijking met bestaande registers.
+
 ## Actueel checkpoint — 14 december 2026, Europese groeimarkten
 
 Bij de eindcontrole van 3c6b579a rond 17.15 UTC blokkeerde de TEST-publicatie

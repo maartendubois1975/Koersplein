@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { operationsReport } from './operations-report.mjs';
 // Exercise reviewed archives independently of the interval between close and collection.
-const report = await operationsReport({ now: new Date('2026-12-12T12:00:00Z') });
+const reviewed = await operationsReport({ now: new Date('2026-12-12T12:00:00Z') });
+const report = await operationsReport();
+assert.equal(report.markets.filter(market => market.forecastReadiness).length, 5);
 class Element {
   constructor(tag = '') { this.tagName = tag; this.children = []; this.hidden = false; this.events = {}; this.value = ''; this.ownText = ''; }
   set textContent(value) { this.ownText = String(value); this.children = []; }
@@ -45,9 +47,42 @@ assert.equal(report.europeAdmission.filter(row => row.automaticCollection).lengt
 assert.equal(rows('companies').length, 80);
 assert(nodes.get('market-info').textContent.includes('Unieke complete OHLCV-dagen'));
 assert(nodes.get('market-info').textContent.includes('herpublicatierechten nog niet vastgelegd'));
-assert(nodes.get('previews').textContent.includes(report.previews[0].sourceReview.lastTradeMatches + ' laatste prijzen bevestigd'));
+for (const preview of report.previews.filter(row => row.dailyArchive)) {
+  const {status, session, archiveValidated, reason} = preview.dailyArchive;
+  const labels = {REVIEWED:'versleuteld opgeslagen', MISSING:'ontbreekt', BLOCKED:'controle vereist'};
+  assert(Object.hasOwn(labels, status));
+  assert.equal(archiveValidated, status === 'REVIEWED');
+  assert(nodes.get('previews').textContent.includes('Dagarchief ' + session + ' · ' + labels[status]));
+  if (status === 'BLOCKED') {
+    assert(reason);
+    assert.equal(preview.sourceReview.admissionWindow.publicationApproved, false);
+  }
+  if (preview.recentSessionError) {
+    assert.equal(preview.recentSessions, null);
+    assert(nodes.get('previews').textContent.includes('Historiedekking vraagt broncontrole · ' + preview.recentSessionError));
+  }
+}
+
+assert(nodes.get('prediction-counts').textContent.includes(report.predictions.predictions + ' vooraf vastgelegde voorspellingen'));
+assert.equal(rows('forecast-readiness').length, report.markets.filter(market => market.forecastReadiness).length);
+assert.equal(rows('prediction-records').length, report.predictionRecords.length);
+for (const row of report.predictionRecords) assert(nodes.get('prediction-records').textContent.includes(row.recordHash));
+if (report.historyRecovery) assert(nodes.get('history-recovery').textContent.includes(String(report.historyRecovery.confirmedRestoredBars)));
+if (report.retainedHistoryReview) assert(nodes.get('retained-review').textContent.includes(report.retainedHistoryReview.restoredCompanies + ' ondernemingen'));
+if (report.sessionEvidenceReview) assert(nodes.get('session-review').textContent.includes(report.sessionEvidenceReview.reviewedSessions + ' bevestigd zonder handel'));
+nodes.get('exchange').value = 'XLIS'; nodes.get('exchange').events.change();
+assert.equal(rows('companies').length, 34);
+nodes.get('exchange').value = 'XPAR'; nodes.get('exchange').events.change();
+assert.equal(rows('companies').length, 664);
+if (report.retainedHistoryReview) assert(nodes.get('companies').textContent.includes('NO_COMPLETE_RETAINED_TRADES'));
+// Replay a complete candidate window without moving the current forecast cutoff back.
+nodes.clear();
+globalThis.fetch = async () => ({ ok: true, json: async () => reviewed });
+await import('../../status/operations-status.js?reviewed-candidate-view');
+for (let attempt = 0; attempt < 100 && !nodes.get('scores')?.children.length; attempt++) await new Promise(resolve => setTimeout(resolve, 10));
+assert(nodes.get('previews').textContent.includes(reviewed.previews[0].sourceReview.lastTradeMatches + ' laatste prijzen bevestigd'));
 assert(nodes.get('previews').textContent.includes('Herpublicatierechten niet bewezen'));
-for (const preview of report.previews) {
+for (const preview of reviewed.previews) {
   if (['XATH','XWBO','XMAD','XETR'].includes(preview.mic)) {
     assert.equal(preview.companies, {XATH:89,XWBO:51,XMAD:108,XETR:336}[preview.mic]);
     assert.equal(preview.dailyArchive, null);
@@ -82,16 +117,4 @@ for (const preview of report.previews) {
   assert(nodes.get('previews').textContent.includes('Toelatingsproef 2026-11-30 · ' + window.sessions[1].traded + ' verhandeld'));
 }
 
-assert(nodes.get('prediction-counts').textContent.includes(report.predictions.predictions + ' vooraf vastgelegde voorspellingen'));
-assert.equal(rows('forecast-readiness').length, report.markets.filter(market => market.forecastReadiness).length);
-assert.equal(rows('prediction-records').length, report.predictionRecords.length);
-for (const row of report.predictionRecords) assert(nodes.get('prediction-records').textContent.includes(row.recordHash));
-if (report.historyRecovery) assert(nodes.get('history-recovery').textContent.includes(String(report.historyRecovery.confirmedRestoredBars)));
-if (report.retainedHistoryReview) assert(nodes.get('retained-review').textContent.includes(report.retainedHistoryReview.restoredCompanies + ' ondernemingen'));
-if (report.sessionEvidenceReview) assert(nodes.get('session-review').textContent.includes(report.sessionEvidenceReview.reviewedSessions + ' bevestigd zonder handel'));
-nodes.get('exchange').value = 'XLIS'; nodes.get('exchange').events.change();
-assert.equal(rows('companies').length, 34);
-nodes.get('exchange').value = 'XPAR'; nodes.get('exchange').events.change();
-assert.equal(rows('companies').length, 664);
-if (report.retainedHistoryReview) assert(nodes.get('companies').textContent.includes('NO_COMPLETE_RETAINED_TRADES'));
 console.log('Actual status renderer: five markets, 80/34 company switch, source evidence, admission blockers and prediction tables PASS');
