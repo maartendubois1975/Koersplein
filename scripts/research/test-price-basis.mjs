@@ -20,7 +20,7 @@ const windows=report.screens.flatMap(p=>p.windows);
 assert.equal(windows.length,13);
 assert.ok(windows.every(w=>!w.blocked.length&&w.laterCapture));
 assert.equal(windows.filter(w=>w.laterFirdsPublication).length,7);
-assert.equal(windows.filter(w=>w.secondaryPair&&!w.peerExceptions.length&&!w.marketExceptions.length).length,11);
+assert.equal(windows.filter(w=>w.secondaryPair&&!w.peerExceptions.length&&!w.marketExceptions.length).length,8);
 const subject=report.identities.find(x=>x.symbol==='ADPS');
 const admission={date:subject.start,availableAt:report.screens[0].admissionAvailableAt};
 const w={available_at:windows[0].availableAt,before:{date:windows[0].before},after:{date:windows[0].after}};

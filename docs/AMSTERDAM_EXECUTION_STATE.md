@@ -1,5 +1,38 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, correctie Athene en gecombineerde sessietoets
+
+Start 51e3290d, regressie 49220105349 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED en vijf markten
+gearchiveerd en gepubliceerd t/m 11 december.
+
+Correctie op het vorige checkpoint. De sectorcontrole gebruikte alleen de
+eerstvolgende sessie. De [herberekening](../research/admission/2026-12-14/athens-reference-dates.json)
+toetst beide kanten. Acht van dertien vensters zijn secundair consistent.
+LANAC heeft onbevestigd nulvolume op 16 november en ook vóór publicaties
+op 3, 8 en 9 december (handelsdatums). Op 11 december betreft de afwijking
+VRLS zelf, met slot buiten de bandbreedte. EIS is daar consistent.
+[Dagcontroles](../research/admission/2026-12-14/athens-day-checks.json)
+onderscheiden 33 onbevestigde nulvolumes en 14 afwijkende slotwaarden.
+Vijf raken deze vensters. Geen officiële dagbestanden aangeleverd.
+Draai node scripts/research/athens-day-checks.mjs met optioneel een lokale
+map met toegestane YYYY-MM-DD-XATH.txt en YYYY-MM-DD-ENAX.txt. Alleen
+diagnostiek, controleer herkomst en rechten apart vóór gebruik.
+
+[Sessietoets](../research/admission/2026-12-14/reference-session-audit.json)
+voor 17 referenties en probleemgevallen. Milaan 2733/2970 en Oslo 3907/5390
+zonder geregistreerde uitzondering op identiteit, koers of meldingen.
+1720 sessies met aandachtspunten, waarvan 40 met meerdere redenen.
+Ook bevestigde dagen zonder handel blijven apart. Geen marktdekkingscijfer.
+Geen nieuwe tapes (alleen 11 december), import, modelinvoer of vrijgave.
+Commercieel gebruik en overdracht blijven open.
+
+Herhaal node scripts/research/athens-reference-dates.mjs FIRDSMAP en
+node scripts/research/reference-session-audit.mjs. Gerichte tests
+test-athens-day-checks en test-price-basis geslaagd. Volledige regressies
+en READY per commit in Actions controleren. Vervolg met gedateerde EXGM-
+en KOG-bronnen en de vijf genoemde sessies via toegestane dagbestanden.
+
 ## Actueel checkpoint — 14 december 2026, prijsbasis en Athene
 
 Start 7aa21cc5, regressie 49216715000 en dagrun 48850898599 geslaagd.

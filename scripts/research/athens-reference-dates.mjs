@@ -18,6 +18,21 @@ export function assess(w,admission,subject,references){
     laterFirdsPublication:all.some(r=>Date.parse(r.publication)>Date.parse(w.available_at)),
     secondaryPair:[w.before,w.after].every(x=>x.status==='POSITIVE_VOLUME_INDICATION')};
 }
+export function peerIssues(peers,w){
+  return peers.flatMap(p=>{
+    const issues=[];
+    for(const side of ['before','after']){
+      const date=w[side].date;
+      const row=p.exceptions.find(x=>x.date===date);
+      if(row&&row.peer!=='POSITIVE_VOLUME_INDICATION')
+        issues.push({symbol:p.symbol,side,date,status:row.peer});
+    }
+    const releases=p.releases.filter(e=>e.id===w.id&&e.nextSession===w.after.date);
+    const expected=w.after.status==='POSITIVE_VOLUME_INDICATION'&&!issues.some(i=>i.side==='after');
+    if(releases.length!==1||releases[0].consistentPair!==expected) throw Error('ATHENS_RELEASE_PAIR');
+    return issues;
+  });
+}
 export async function build(dir){
   const {rows}=await read('2026-12-12/firds-listings');
   const {members,panels,baselineHash}=await read('athens/market-context-2026-12-11');
@@ -43,8 +58,9 @@ export async function build(dir){
     const refs=[...members,...peers].map(lookup);
     const windows=p.windows.map(w=>{
       const check=assess(w,admission,lookup(admission),refs);
-      const peerExceptions=peers.filter(x=>!x.releases.some(e=>e.id===w.id&&e.nextSession===w.after.date&&e.consistentPair)).map(x=>x.symbol);
-      return {...check,peerExceptions,marketExceptions:w.excludedReferences};
+      const issues=peerIssues(peers,w);
+      const peerExceptions=[...new Set(issues.map(x=>x.symbol))];
+      return {...check,issues,peerExceptions,marketExceptions:w.excludedReferences};
     });
     return {symbol:p.symbol,admissionUrl:admission.pageUrl,admissionAvailableAt:admission.availableAt,
       market:members.map(x=>x.symbol),peers:peers.map(x=>x.symbol),windows};

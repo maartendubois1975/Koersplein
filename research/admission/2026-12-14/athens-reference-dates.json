@@ -452,6 +452,7 @@
           "laterCapture": true,
           "laterFirdsPublication": true,
           "secondaryPair": true,
+          "issues": [],
           "peerExceptions": [],
           "marketExceptions": []
         },
@@ -465,6 +466,14 @@
           "laterCapture": true,
           "laterFirdsPublication": true,
           "secondaryPair": true,
+          "issues": [
+            {
+              "symbol": "LANAC",
+              "side": "after",
+              "date": "2026-11-16",
+              "status": "ZERO_VOLUME_UNCONFIRMED"
+            }
+          ],
           "peerExceptions": [
             "LANAC"
           ],
@@ -480,7 +489,17 @@
           "laterCapture": true,
           "laterFirdsPublication": true,
           "secondaryPair": true,
-          "peerExceptions": [],
+          "issues": [
+            {
+              "symbol": "LANAC",
+              "side": "before",
+              "date": "2026-12-03",
+              "status": "ZERO_VOLUME_UNCONFIRMED"
+            }
+          ],
+          "peerExceptions": [
+            "LANAC"
+          ],
           "marketExceptions": []
         },
         {
@@ -493,7 +512,17 @@
           "laterCapture": true,
           "laterFirdsPublication": false,
           "secondaryPair": true,
-          "peerExceptions": [],
+          "issues": [
+            {
+              "symbol": "LANAC",
+              "side": "before",
+              "date": "2026-12-08",
+              "status": "ZERO_VOLUME_UNCONFIRMED"
+            }
+          ],
+          "peerExceptions": [
+            "LANAC"
+          ],
           "marketExceptions": []
         },
         {
@@ -506,7 +535,17 @@
           "laterCapture": true,
           "laterFirdsPublication": false,
           "secondaryPair": true,
-          "peerExceptions": [],
+          "issues": [
+            {
+              "symbol": "LANAC",
+              "side": "before",
+              "date": "2026-12-09",
+              "status": "ZERO_VOLUME_UNCONFIRMED"
+            }
+          ],
+          "peerExceptions": [
+            "LANAC"
+          ],
           "marketExceptions": []
         }
       ]
@@ -548,6 +587,7 @@
           "laterCapture": true,
           "laterFirdsPublication": true,
           "secondaryPair": true,
+          "issues": [],
           "peerExceptions": [],
           "marketExceptions": []
         },
@@ -561,6 +601,7 @@
           "laterCapture": true,
           "laterFirdsPublication": false,
           "secondaryPair": true,
+          "issues": [],
           "peerExceptions": [],
           "marketExceptions": []
         },
@@ -574,6 +615,7 @@
           "laterCapture": true,
           "laterFirdsPublication": false,
           "secondaryPair": true,
+          "issues": [],
           "peerExceptions": [],
           "marketExceptions": []
         }
@@ -611,6 +653,7 @@
           "laterCapture": true,
           "laterFirdsPublication": true,
           "secondaryPair": true,
+          "issues": [],
           "peerExceptions": [],
           "marketExceptions": []
         },
@@ -624,6 +667,7 @@
           "laterCapture": true,
           "laterFirdsPublication": true,
           "secondaryPair": true,
+          "issues": [],
           "peerExceptions": [],
           "marketExceptions": []
         },
@@ -637,6 +681,7 @@
           "laterCapture": true,
           "laterFirdsPublication": true,
           "secondaryPair": true,
+          "issues": [],
           "peerExceptions": [],
           "marketExceptions": []
         },
@@ -650,6 +695,7 @@
           "laterCapture": true,
           "laterFirdsPublication": false,
           "secondaryPair": true,
+          "issues": [],
           "peerExceptions": [],
           "marketExceptions": []
         },
@@ -663,9 +709,8 @@
           "laterCapture": true,
           "laterFirdsPublication": false,
           "secondaryPair": false,
-          "peerExceptions": [
-            "EIS"
-          ],
+          "issues": [],
+          "peerExceptions": [],
           "marketExceptions": []
         }
       ]
