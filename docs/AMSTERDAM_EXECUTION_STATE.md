@@ -1,5 +1,26 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, First North
+
+Start bb936946, regressie 49392355998 geslaagd. Dagrun 49364687321
+mislukt na vijf archieven met identiteitsconflict Milaan. TEST alleen
+gelezen, d23c1abf HISTORY_TEST_PASSED vijf markten. Geen uitrol.
+
+Vier gedeeltelijke koppelingen in research/admission/2026-12-14/first-north.json.
+Finland 41/50, Denemarken 23/27, Zweden 263/326 en IJsland 5/5 door
+voorselectie tegen Nasdaq hoofdmarkten en goedgekeurde ISIN's.
+76 naar repairs voor afzonderlijke beoordeling van identiteit en activiteit.
+Alle 408 zonder segment-MIC en handelsdatum. Doelcodes indicatief.
+19 onbekende volumes. Geen bewezen handelsloze dag. Geen toelating of
+koersopslag. Beurskalender moederbeurs indicatief, segmentuitzonderingen,
+hoofdnotering, bedrijfsactiviteit, EOD-historie en rechten voor opslag,
+commercieel gebruik en overdracht open. Xetra-bestand voor 15 december uitgesloten.
+Herhaal node scripts/research/first-north.mjs MAP met bestanden volgens
+nordic-main.json en vier snapshots genoemd naar code volgens sources.
+Bytevergelijking en test-first-north geslaagd. Volledige regressies en
+TEST_PUBLICATION_EVIDENCE per SHA in Actions. Vervolg met Europese
+groeimarkten in Polen en Oostenrijk na vergelijking met bestaande dekking.
+
 ## Actueel checkpoint — 14 december 2026, Spanje en Portugal
 
 Start 6234413e, regressie 49370476568 geslaagd. Dagrun 49364687321
