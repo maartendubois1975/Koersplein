@@ -2,6 +2,10 @@
 
 ## Actueel checkpoint — 14 december 2026, Europese groeimarkten
 
+Bij de eindcontrole van 3c6b579a na 17.15 UTC blokkeerde de TEST-publicatie
+wegens PUBLICATION_SESSION_STALE_OR_FUTURE op de vijf markten. Archieven
+t/m 11 december. Controleer na de normale dagrun het bewijs van de nieuwe
+archiefcommit afzonderlijk. Geen aanpassing aan planning of beveiliging.
 Start 271929f0, regressie 49339036056 en dagrun 48850898599 geslaagd.
 TEST d23c1abf live, HISTORY_TEST_PASSED op vijf markten, alleen gelezen.
 Werklijst en bronhashes research/admission/2026-12-14/growth-venues.json.
