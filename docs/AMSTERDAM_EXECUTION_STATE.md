@@ -1,5 +1,26 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Sofia en Bratislava
+
+Start b29c4460, regressie 49336160813 en dagrun 48850898599 geslaagd.
+TEST d23c1abf live, HISTORY_TEST_PASSED op vijf markten, alleen gelezen.
+Werklijst research/admission/2026-12-14/sofia-bratislava.json.
+Twee aanvullende XBUL-segmenten gedeeltelijk gekoppeld. ABUL 41 kandidaten
+met 721 gecontroleerde grafiekregels, GBUL 13 met 760, EUR in 2026 t/m
+11 december. Ontbrekende dagen onbekend. Geen extra zelfstandige beurzen.
+XBRA daglijst 14 december HTTP 400. Elf officiële maandrapporten januari
+t/m november geven 19 laatste prijsdatums voor Biotika en Prvá strategická.
+Maandvolume nooit als dagvolume gebruiken. Tatra banka met gescheiden
+duizendtallen apart controleren, net als mogelijke dubbele noteringen.
+Geen toelating, archivering of uitrol. Verifieer bedrijfsactiviteit,
+hoofdnotering, kalender, slotdefinitie, opslag, commercieel gebruik en overdracht.
+Herhaal node scripts/research/sofia-bratislava.mjs SOFIAMAP BRATISLAVAMAP
+met pdftotext en bronbestanden volgens sources, alle id-profielen uit
+southeast.json in SOFIAMAP. Gerichte tests en bytevergelijking geslaagd.
+Controleer regressies en TEST_PUBLICATION_EVIDENCE per SHA in Actions.
+Vervolg Europese breedte met nog ontbrekende groeisegmenten van Zagreb,
+Boedapest en Boekarest na vergelijking met bestaande registers.
+
 ## Actueel checkpoint — 14 december 2026, Moldavië en Albanië
 
 Start 4beacca9, regressie 49333904623 en dagrun 48850898599 geslaagd.
