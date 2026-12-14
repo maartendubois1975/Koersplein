@@ -1,5 +1,28 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Frankfurt en Zweedse markten
+
+Start 231319a2, regressie 49324835719 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED, vijf publicaties t/m 11 december.
+Aanvulling werklijst in research/admission/2026-12-14/venue-registers.json.
+XFRA gedeeltelijk. Alle 431 T7-verwijzingen inclusief tien nieuwe ISIN's
+matchen een actieve EUR-aandelenregel in de Frankfurtse lijst met dezelfde
+primaire MIC. 299 verwijzen naar Frankfurt of een segment daarvan. Zelfde
+bronfamilie, geen zelfstandig bewijs van hoofdnotering of bedrijfsactiviteit.
+XHAN lokaal geblokkeerd door HTTP 403, elf indirecte verwijzingen.
+
+XSAT en XNGM gedeeltelijk. Spotlight 136 regels waarvan 121 voor onderzoek,
+NGM 98 waarvan 86. Alleen directorygegevens. 28 Zweedse kalenderuitzonderingen
+NGM 2026–2027. NGM-maandstatistiek november betreft handelsleden, geen
+individuele dagkoersen. Geen nieuwe koersimport, toelating of uitrol.
+Controleer lokale ISIN, uitgever, activiteit, opslag- en overdrachtsrechten.
+Tien bronbestanden tijdelijk buiten Git. Bewaar mtime, comprimeer Frankfurt
+met gzip, hash over ongecomprimeerde bytes. python scripts/research/venue-registers.py
+MAP gaf bytegelijke uitvoer. node scripts/research/test-venue-registers.mjs
+geslaagd. Volledige regressie en TEST_PUBLICATION_EVIDENCE per commit via Actions.
+Vervolg met aanvullende Europese handelsplaatsen München, Düsseldorf, Stuttgart
+en Hamburg. Onderzoek gedeelde daglijsten en voorkom dubbele ondernemingen.
+
 ## Actueel checkpoint — 14 december 2026, aanvullende handelsplaatsen
 
 Start c86a1a79, regressie 49316532800 en dagrun 48850898599 geslaagd.
