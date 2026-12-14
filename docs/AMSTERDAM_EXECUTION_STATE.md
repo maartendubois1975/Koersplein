@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, referentie-identiteit en Kongsberg
+
+Start 044f80b5, regressie 49189535809 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED en alle vijf markten
+gearchiveerd en gepubliceerd t/m 11 december.
+
+[ESMA FIRDS](../research/admission/2026-12-14/reference-identity.json)
+voor 17 noteringen in Milaan en Oslo. 14 voldoen aan de bestaande strikte
+FIRDS-toets. Dit bewijst geen historische hoofdnotering of eerste transactie.
+Van 8.360 sessies liggen 103 KOG-regels vóór de start van NO0013536151
+op 3 juni 2025. Dezelfde LEI op XOSL met NO0003043309 eindigt op 2 juni.
+De oude Euronext Live-historie gaf geen parseerbare regels voor januari
+t/m 2 juni 2025. Geen omrekening of samenvoeging. Nog 1.367 sessies
+in beoordeling bij KOG en ELK (aanvraagvlag No), ELK en NHY (afwijkende CFI).
+Voor 95 IDNTT- en 432 PRY-sessies is een eerdere recordversie nodig.
+Deze indeling betreft identiteit en staat los van koerskwaliteit.
+
+[Venstercontrole](../research/admission/2026-12-14/identity-windows.json)
+voor zeven jonge bedrijven. Van 58 vensters hebben 14 volledige gegevens
+volgens de eerdere toets en blijven zeven retrospectief over na identiteitstoets.
+De gebruikte ESMA-publicaties dateren van na de gebeurtenissen. Exacte
+publicatietijden van de plaatsingsstukken ontbreken. Geen modelinvoer,
+koersimport of commerciële vrijgave. Hergebruik en overdracht blijven open.
+
+Reproduceer met node scripts/research/reference-identity.mjs MAP met de
+originele JSON per ISIN en KOG voor de LEI-query. URL, tijd en hash per bron
+in het rapport. Bewaar stdout als reference-identity.json en draai daarna
+node scripts/research/identity-windows.mjs voor het tweede bestand.
+node scripts/research/test-reference-identity.mjs geslaagd. Controleer regressies
+en READY voor de exacte commit in Actions. Vervolg met het officiële KOG-besluit
+en eerdere PRY/IDNTT-versies. Voor de eerdere koersgaten zijn alleen tapes
+van 11 december aangetroffen. Zoek gedateerd novemberbewijs voor IDNTT
+en vervolg bij bronblokkade de voorgangers in Athene.
+
 ## Actueel checkpoint — 14 december 2026, historische dekking en referenties
 
 Start 24d5b222, regressie 49176245488 en dagrun 48850898599 geslaagd.

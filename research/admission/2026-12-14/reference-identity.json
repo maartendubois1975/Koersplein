@@ -1,0 +1,488 @@
+{
+  "post": {
+    "adjusted": "N",
+    "startdate": "2025-01-01",
+    "enddate": "2026-12-11",
+    "nbSession": "100000"
+  },
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "rows": [
+    {
+      "symbol": "IDNTT",
+      "isin": "CH1118852594",
+      "mic": "EXGM",
+      "lei": "506700Z0QO1174H1NX91",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "start": "2021-07-06",
+      "validFrom": "2025-05-20",
+      "publishedFrom": "2025-05-20",
+      "recordId": "1453233555",
+      "publication": "2026-12-13T02:25:48.585Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ACH1118852594&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:43.470Z",
+          "sha256": "d0b79729aa7f820a19800b17a9bc46ab37f31a2bd665a5816082011dcf97f556"
+        }
+      ],
+      "counts": {
+        "EARLIER_VERSION_REQUIRED": 95,
+        "RETROSPECTIVE_MATCH": 400
+      }
+    },
+    {
+      "symbol": "BPE",
+      "isin": "IT0000066123",
+      "mic": "MTAA",
+      "lei": "N747OI7JINV7RUUH6190",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "start": "2008-11-10",
+      "validFrom": "2023-03-28",
+      "publishedFrom": "2023-03-28",
+      "recordId": "1140282406",
+      "publication": "2026-12-13T05:28:13.592Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0000066123&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:45.705Z",
+          "sha256": "921e48091a99a31211d02ded1330518544fc1335b9f547a569ecbac6c9265af7"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 495
+      }
+    },
+    {
+      "symbol": "ENI",
+      "isin": "IT0003132476",
+      "mic": "MTAA",
+      "lei": "BUCRF72VH5RBN7X3VL35",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "start": "2008-11-10",
+      "validFrom": "2023-03-28",
+      "publishedFrom": "2023-03-28",
+      "recordId": "1140282467",
+      "publication": "2026-12-13T05:28:13.592Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0003132476&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:46.757Z",
+          "sha256": "e8171b6192da6191e0f30ac388dfffb87af698dcfd4d53646d2e2b05e95940b6"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 495
+      }
+    },
+    {
+      "symbol": "KOG",
+      "isin": "NO0013536151",
+      "mic": "XOSL",
+      "lei": "5967007LIEEXZXJ9HK73",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2025-06-03",
+      "validFrom": "2025-12-24",
+      "publishedFrom": "2025-12-24",
+      "recordId": "1575480492",
+      "publication": "2026-12-13T09:23:21.430Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "No",
+      "strict": false,
+      "primaryVerified": false,
+      "predecessor": {
+        "isin": "NO0003043309",
+        "recordId": "1804487412",
+        "start": "1993-12-13",
+        "end": "2025-06-02",
+        "publication": "2026-12-13T00:52:31.874Z",
+        "conversionVerified": false
+      },
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0013536151&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:47.541Z",
+          "sha256": "9dfaaa8bd43cd49fd925b1d7878f4ba7eb097a45f1b61edebaa1ebff61f00d5a"
+        },
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=lei%3A5967007LIEEXZXJ9HK73%20AND%20mic%3AXOSL&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:03:06.107Z",
+          "sha256": "5c13122c3b3742e08ece073b9eb9d4c44580235abb450aa638e0acc04b048b8d"
+        }
+      ],
+      "counts": {
+        "BEFORE_ISIN": 103,
+        "IDENTITY_REVIEW": 387
+      }
+    },
+    {
+      "symbol": "YAR",
+      "isin": "NO0010208051",
+      "mic": "XOSL",
+      "lei": "213800WKOUWXWFJ5Z514",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2004-03-25",
+      "validFrom": "2021-01-30",
+      "publishedFrom": "2021-01-30",
+      "recordId": "729119690",
+      "publication": "2026-12-13T08:13:49.421Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0010208051&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:49.141Z",
+          "sha256": "80f6a099929a394a2b507f2b058d028dc62ae8f697f6c80244f7a7cdd3e42f7a"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 490
+      }
+    },
+    {
+      "symbol": "SALM",
+      "isin": "NO0010310956",
+      "mic": "XOSL",
+      "lei": "5967007LIEEXZXGDBK67",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2007-05-08",
+      "validFrom": "2021-11-17",
+      "publishedFrom": "2021-11-17",
+      "recordId": "922382661",
+      "publication": "2026-12-13T09:59:10.545Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0010310956&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:50.217Z",
+          "sha256": "bcadb1c755514fbe000756be9ec4dd6471ea2b6dfb8a4d7c1aefb7da2ca11908"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 490
+      }
+    },
+    {
+      "symbol": "GJF",
+      "isin": "NO0010582521",
+      "mic": "XOSL",
+      "lei": "5967007LIEEXZX6FAO47",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2010-12-10",
+      "validFrom": "2022-11-15",
+      "publishedFrom": "2022-11-15",
+      "recordId": "1092194851",
+      "publication": "2026-12-13T01:02:37.692Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0010582521&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:51.525Z",
+          "sha256": "6497ca0dc39a88e64f570ebf6e0f84b6fc9962db1a09ce7c8ce2aee4cf301989"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 490
+      }
+    },
+    {
+      "symbol": "KID",
+      "isin": "NO0010743545",
+      "mic": "XOSL",
+      "lei": "5967007LIEEXZXH53K17",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2015-11-02",
+      "validFrom": "2021-11-17",
+      "publishedFrom": "2021-11-17",
+      "recordId": "922145509",
+      "publication": "2026-12-13T09:37:15.322Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0010743545&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:52.397Z",
+          "sha256": "ab6591ddb911216b83cbf8bf7ad696530cbdad87e3b300830bf2be8cd0d0a84f"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 490
+      }
+    },
+    {
+      "symbol": "ELK",
+      "isin": "NO0010816093",
+      "mic": "XOSL",
+      "lei": "549300CVBE06T0SH6T76",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2018-03-22",
+      "validFrom": "2026-02-24",
+      "publishedFrom": "2026-02-24",
+      "recordId": "1605780383",
+      "publication": "2026-12-13T02:45:30.071Z",
+      "cfi": "ESRUFR",
+      "issuerRequest": "No",
+      "strict": false,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0010816093&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:52.809Z",
+          "sha256": "fb61f3f7157186421ab593f0882016a3908cf5eaf1974bd012f21c08ae6f3b6a"
+        }
+      ],
+      "counts": {
+        "IDENTITY_REVIEW": 490
+      }
+    },
+    {
+      "symbol": "NHY",
+      "isin": "NO0005052605",
+      "mic": "XOSL",
+      "lei": "549300N1SDN71ZZ8BO45",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "1909-04-16",
+      "validFrom": "2025-11-18",
+      "publishedFrom": "2025-11-18",
+      "recordId": "1553175104",
+      "publication": "2026-12-13T04:59:19.247Z",
+      "cfi": "ESVTFR",
+      "issuerRequest": "Yes",
+      "strict": false,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0005052605&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:53.697Z",
+          "sha256": "5f6edeb5cce04687a2b74ca8045d59e92b0f1b29dca88c292b561fb434158747"
+        }
+      ],
+      "counts": {
+        "IDENTITY_REVIEW": 490
+      }
+    },
+    {
+      "symbol": "TEL",
+      "isin": "NO0010063308",
+      "mic": "XOSL",
+      "lei": "549300IM1QSBY4SLPM26",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2000-12-04",
+      "validFrom": "2021-11-17",
+      "publishedFrom": "2021-11-17",
+      "recordId": "921859996",
+      "publication": "2026-12-13T09:15:50.579Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0010063308&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:54.689Z",
+          "sha256": "903ce6abdc24a587efda719025d7362744f67babaf6472ea17da53257a6c83fe"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 490
+      }
+    },
+    {
+      "symbol": "PRY",
+      "isin": "IT0004176001",
+      "mic": "MTAA",
+      "lei": "529900X0H1IO3RS1A464",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "start": "2008-11-10",
+      "validFrom": "2026-09-16",
+      "publishedFrom": "2026-09-16",
+      "recordId": "1748355616",
+      "publication": "2026-12-13T01:00:41.471Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0004176001&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:55.833Z",
+          "sha256": "496cfcada3541aeee07b6d312331d586814f2becc997a456a3c77c047be46850"
+        }
+      ],
+      "counts": {
+        "EARLIER_VERSION_REQUIRED": 432,
+        "RETROSPECTIVE_MATCH": 63
+      }
+    },
+    {
+      "symbol": "BZU",
+      "isin": "IT0001347308",
+      "mic": "MTAA",
+      "lei": "5299003DX5YLKSVJ6K59",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "start": "2008-11-10",
+      "validFrom": "2023-05-23",
+      "publishedFrom": "2023-05-23",
+      "recordId": "1157229113",
+      "publication": "2026-12-13T05:30:45.807Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0001347308&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:56.645Z",
+          "sha256": "2625b96c49fd66da689bfed3fd5be81f051bcb4b6dba6366b8e2faf7b583bb67"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 495
+      }
+    },
+    {
+      "symbol": "MN",
+      "isin": "IT0001469383",
+      "mic": "MTAA",
+      "lei": "815600049A1F9AFE6666",
+      "currency": "EUR",
+      "catalogSha256": "8296451a9f6705bd0066cf2729d4ceb3dd0e94b265dc5046daee9c4f36947e1b",
+      "start": "2008-11-10",
+      "validFrom": "2023-03-28",
+      "publishedFrom": "2023-03-28",
+      "recordId": "1140285509",
+      "publication": "2026-12-13T05:28:13.592Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AIT0001469383&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:57.273Z",
+          "sha256": "be9738858e4f748ee209fec69d99b78747aad8c8ed612a0f3cd509c9a18b1c55"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 495
+      }
+    },
+    {
+      "symbol": "WAWI",
+      "isin": "NO0010571680",
+      "mic": "XOSL",
+      "lei": "549300NBN0URT3RA3Y54",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2010-06-24",
+      "validFrom": "2022-11-15",
+      "publishedFrom": "2022-11-15",
+      "recordId": "1092192642",
+      "publication": "2026-12-13T09:34:05.718Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0010571680&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:58.593Z",
+          "sha256": "32b237d5e6b2489cdb81129a26ef3347d90db81bc82e32cb2eb7a5eaacf106de"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 490
+      }
+    },
+    {
+      "symbol": "HAFNI",
+      "isin": "SGXZ53070850",
+      "mic": "XOSL",
+      "lei": "5493001KCFT0SCGJ2647",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2024-10-07",
+      "validFrom": "2024-12-11",
+      "publishedFrom": "2024-12-11",
+      "recordId": "1386267493",
+      "publication": "2026-12-13T09:38:05.192Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ASGXZ53070850&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:02:59.545Z",
+          "sha256": "349086d88167509573f87f42ac5069c35cc7e537861ca468b935d896761d0fa7"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 490
+      }
+    },
+    {
+      "symbol": "DNB",
+      "isin": "NO0010161896",
+      "mic": "XOSL",
+      "lei": "549300GKFG0RYRRQ1414",
+      "currency": "NOK",
+      "catalogSha256": "1674a7f89b045079023b48c65d5f18e8b883b663b4e43a7a57a7c9d871078975",
+      "start": "2021-07-02",
+      "validFrom": "2022-11-15",
+      "publishedFrom": "2022-11-15",
+      "recordId": "1092193080",
+      "publication": "2026-12-13T09:34:05.718Z",
+      "cfi": "ESVUFR",
+      "issuerRequest": "Yes",
+      "strict": true,
+      "primaryVerified": false,
+      "sources": [
+        {
+          "url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3ANO0010161896&wt=json&rows=200",
+          "observedAt": "2026-12-14T03:03:00.565Z",
+          "sha256": "7b60dfa430ff6fd1dcdee3055fe3e91661b0ae964755dbf2e7847772dfd104f8"
+        }
+      ],
+      "counts": {
+        "RETROSPECTIVE_MATCH": 490
+      }
+    }
+  ]
+}
