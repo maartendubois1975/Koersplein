@@ -1,5 +1,28 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Spanje en Portugal
+
+Start 6234413e, regressie 49370476568 geslaagd. Dagrun 49364687321
+mislukt na opslag van vijf markten, identiteit Milaan geblokkeerd.
+TEST d23c1abf HISTORY_TEST_PASSED op 11 december, alleen gelezen.
+Werklijst research/admission/2026-12-14/iberian-segments.json.
+GROW 101 en SCLE 61 registerregels. Sector 07 conservatief uitgesloten.
+42 en 5 kandidaten met 32076 en 240 gedeeltelijke koersregels binnen
+14 december 2021 t/m 13 december 2026. Geen opening, geen bewijs van
+historisch segmentlidmaatschap. 282 onbevestigde volumes apart.
+Tien resterende ENXL-profielen met overeenkomstige naam en ISIN, zes
+vastgoedcontroles en vier activiteitscontroles open. ALXL reeds opgenomen.
+Vijf markten gecontroleerd op bestaande sessiebestanden t/m 14 december.
+15912 verhandelde regels gelijk aan historie. 3440 nulvolumebewijzen,
+147 andere bewijssoorten apart nalopen en 151 onbevestigde sessieregels.
+Geen toelating, prijsopslag of uitrol. Hoofdnotering, activiteit, kalender,
+slotdefinitie, opslag, commercieel gebruik en overdracht blijven open.
+Herhaal op deze commit met node scripts/research/iberian-segments.mjs MAP
+en de exacte bronbestanden volgens sources. Bytevergelijking en gerichte
+test geslaagd. Volledige regressie en TEST_PUBLICATION_EVIDENCE per SHA in Actions.
+Vervolg met ontbrekende Europese groeisegmenten in Finland en Denemarken
+na vergelijking met bestaande registers. Individueel herstel blijft apart.
+
 ## Actueel checkpoint — 14 december 2026, NewConnect en START
 
 Start b6f3e814, vorige regressie 49346512252 geslaagd. Dagrun 49364687321
