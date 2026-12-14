@@ -1,5 +1,29 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, aanvullende handelsplaatsen
+
+Start c86a1a79, regressie 49316532800 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED, vijf publicaties t/m 11 december.
+Aanvulling op europe-round.json in research/admission/2026-12-14/regional-venues.json.
+ISO 10383 koppelt XGAT aan TGAT. Tien actieve operatorcodes met 431 unieke
+T7-verwijzingen inclusief segmenten. 421 in de bestaande inventarissen,
+geen in de vijf operationele registers. Tien nieuwe aanwijzingen bij Frankfurt,
+Hannover, Spotlight en NGM. De acht plaatsen zonder lokale toets blijven
+uitsluitend referenties. Geen koersimport, nieuwe toelating of uitrol.
+
+TGAT gedeeltelijk, 36 aandelenpagina's met 6.476 unieke codes, alle elf
+T7-verwijzingen gevonden. 18 kalenderuitzonderingen in 2026 en 2027.
+BX Swiss gedeeltelijk, 13 lokaal genoteerde binnenlandse aandelenregels,
+twee van drie T7-verwijzingen bevestigd. Geen bewijs van unieke actieve
+ondernemingen of toegestane opslag, publicatie en overdracht van koersen.
+Herstelregels per ISIN apart houden. Eerst breed verder met lokale registers
+Frankfurt, Hannover, Spotlight en NGM, daarna overige Europese aandelenmarkten.
+
+Bronnen met URL en SHA256 in het bewijs. Ruwe bestanden tijdelijk buiten Git.
+Bewaar naam en mtime. python scripts/research/regional-venues.py MAP T7CSV
+leverde bytegelijke uitvoer. node scripts/research/test-regional-venues.mjs
+geslaagd. Volledige regressies en TEST_PUBLICATION_EVIDENCE per commit via Actions.
+
 ## Actueel checkpoint — 14 december 2026, vijf markten en Europese werklijst
 
 Start 3c7abbfe, regressie 49294124943 en dagrun 48850898599 geslaagd.
