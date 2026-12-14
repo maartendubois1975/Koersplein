@@ -1,5 +1,28 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Duitse regionale uitgevers
+
+Start 12a29a63, regressie 49327511433 en dagrun 48850898599 geslaagd.
+TEST d23c1abf alleen gelezen, HISTORY_TEST_PASSED en vijf publicaties t/m 11 december.
+Werklijst en herstelregels research/admission/2026-12-14/regional-issuers.json.
+105 afzonderlijke GLEIF-ISIN-filters geven 101 unieke actieve juridische entiteiten.
+Acht regels met gedeelde LEI apart gezet. Alleen bij overeenkomst van ISIN en
+LEI met het Frankfurtse kandidaatregister en bestaande activiteit, bron en
+documenthash door naar vervolgcontrole. XMUN 5/47, XDUS 7/34, XSTU 1/16,
+XHAM 0/8. Juridische status alleen bewijst geen operationeel bedrijf.
+Deze doorsnede telt geen nieuwe ondernemingen. Alle vier gedeeltelijk onderzocht.
+
+www.boerse-muenchen.de, www.boerse-duesseldorf.de en www.boerse-hamburg.de
+gaven HTTP 403. Stuttgart 36 kalenderuitzonderingen in 2026 en 2027 met
+onderscheid tussen Xitaro, TradeRebel en cats-Direct. Lokale hoofdnotering,
+dagbron, opslag- en overdrachtsrechten open. Geen koersimport of uitrol.
+107 tijdelijke bronbestanden buiten Git, URL, hash en mtime in sources.
+node scripts/research/regional-issuers.mjs MAP met pdftotext gaf bytegelijke
+uitvoer. node scripts/research/test-regional-issuers.mjs geslaagd. Controleer
+volledige regressie en TEST_PUBLICATION_EVIDENCE in Actions per commit.
+Vervolg de brede ronde met nog ontbrekende Europese aandelenmarkten
+Belgrado, Sarajevo, Banja Luka, Skopje en Montenegro. Houd segmenten apart.
+
 ## Actueel checkpoint — 14 december 2026, Frankfurt en Zweedse markten
 
 Start 231319a2, regressie 49324835719 en dagrun 48850898599 geslaagd.
