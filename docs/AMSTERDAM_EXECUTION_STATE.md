@@ -1,5 +1,38 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, Europese hoofdmarkten
+
+Start 46a70408, regressie 49246020434 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED, vijf markten met
+archief en publicatie t/m 11 december. Geen uitrol of wijziging aan de dagketen.
+
+research/admission/2026-12-14/europe-reference.json bevat de werklijst van 31
+markten met vijf operationele registers (899 bedrijven), 26 vergelijkingen en
+tien aanvullende MIC's als zoekrichting. Geen volledige Europese universumlijst.
+Deutsche Börse T7 van 14 december geeft 335 actieve Xetra-overeenkomsten
+op ISIN, symbool en valuta, waarvan 324 met onderbouwde bedrijfsactiviteit.
+Slechts één exacte primaire MIC. Madrid en Wenen elk 23 exacte verwijzingen.
+Geen gelijkstelling van segmenten of handelsplaatsen. De 495 herstelregels
+verwijzen naar de bron bovenin en het catalogusbestand per MIC. Pas na de
+brede ronde uitzoeken. Commerciële rechten en overdracht blijven open.
+Reproductie met de oorspronkelijke CSV buiten Git en de vastgelegde UTC-tijd
+via node scripts/research/europe-reference.mjs CSV 2026-12-14T09:01:47Z
+was bytegelijk. Bewaar bij nieuwe metingen de eigen ophaaltijd en bronhash.
+
+Voor XETR, XMAD en XWBO elk zeven gesloten sessies vanaf 3 december.
+reviewDay controleert offline identiteit, dag, OHLC, volume en nulhandel.
+Gerichte tests met synthetische dagregels via node scripts/research/test-europe-reference.mjs
+geslaagd. Geen historische toelating op basis van actuele T7-data.
+https://mfs.deutsche-boerse.com/DETR-posttrade gaf HTML zonder dagbestand,
+https://www.bolsasymercados.es/bme-exchange/docs/boletin/2026/12/11/1_01_0_20261211.PDF
+een verhuispagina en https://www.wienerborse.at/en/market-data/shares-others/prime-market/
+HTTP 403. Lokale dagbronnen, primaire identiteit en rechten eerst bevestigen.
+Geen nieuwe dagkoersen of operationele toelatingen. Controleer regressies en
+TEST_PUBLICATION_EVIDENCE bij deze commit in Actions.
+Vervolg breed met de gedeelde Nasdaq Nordic-bron voor Stockholm, Kopenhagen,
+Helsinki en Reykjavik. T7 geeft voor de eerste drie 35, 28 en 15 aanwijzingen.
+Neem direct toegestane historie mee en parkeer losse gevallen.
+
 ## Actueel checkpoint — 14 december 2026, breedte Europa
 
 Start 4a1cdb7e, regressie 49234356822 en dagrun 48850898599 geslaagd.

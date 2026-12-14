@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {reference,compare,reviewDay,windowFor} from './europe-reference.mjs';
+const load=async f=>JSON.parse(await readFile(f));
+const proof=await load('research/admission/2026-12-14/europe-reference.json');
+assert.equal(new Set(proof.worklist.map(m=>m.mic)).size,31);
+assert.equal(proof.worklist.filter(m=>m.status==='OPERATIONAL').length,5);
+assert.equal(proof.leads.length,10);
+assert.equal(proof.repairs.length,495);
+for (const m of proof.worklist.filter(m=>m.counts))
+  assert.equal(Object.values(m.counts).reduce((a,b)=>a+b,0),m.rows);
+const date='2026-12-11', now=new Date(proof.observedAt);
+const header='Market:;XETR\nDate Last Update:;11.12.2026\nISIN;Mnemonic;MIC Code;Primary Market MIC Code;Currency;Product Status;Instrument Status;Instrument Type;First Trading Date;Last Trading Date;DisableOnBookTrading\n';
+const line='DE0001262152;DTD2;XETR;XFRA;EUR;Active;Active;CS;2021-01-01;;N';
+const share={isin:'DE0001262152',symbol:'DTD2',currency:'EUR'};
+assert.throws(()=>reference(header+line,'2026-12-10'));
+assert.throws(()=>reference(header+line.replace('2021','2027'),date));
+assert.throws(()=>reference(header+line.replace('Active','Inactive'),date));
+assert.equal(compare('XETR',share,reference(header+line,date)),'VENUE_ONLY');
+assert.equal(compare('XETR',share,reference(header+line+'\n'+line,date)),'AMBIGUOUS');
+assert.equal(compare('XETR',{...share,currency:'USD'},reference(header+line,date)),'IDENTITY_CONFLICT');
+for (const mic of ['XETR','XMAD','XWBO']) {
+  const m=proof.worklist.find(x=>x.mic===mic);
+  assert.equal(m.exact.length,mic==='XETR'?1:23);
+  assert.deepEqual(windowFor(mic,'2026-12-03',now),proof.windows[mic]);
+  const catalog=await load(m.file);
+  const row={...catalog.shares[0],date,open:2,low:1,high:3,close:2,volume:5,trades:1,basis:'OFFICIAL_CLOSE'};
+  const check=changes=>reviewDay(catalog,date,now,[{...row,...changes}]).rows[0].status;
+  assert.equal(check({}),'RANGE_CHECKED');
+  assert.equal(check({volume:null}),'VOLUME_UNVERIFIED');
+  assert.equal(check({high:1}),'UNVERIFIED');
+  assert.equal(check({basis:'LAST'}),'UNVERIFIED');
+  assert.equal(check({open:null,high:null,low:null,close:null,trades:0,volume:0,noTradeConfirmed:true}),'NO_TRADES_REPORTED');
+  assert.throws(()=>check({symbol:'WRONG'}));
+  assert.throws(()=>reviewDay(catalog,date,now,[row,row]));
+  assert.throws(()=>reviewDay(catalog,'2026-12-12',now,[]));
+  assert.throws(()=>reviewDay(catalog,'2026-12-14',now,[]));
+  const empty=reviewDay(catalog,date,now,[]);
+  assert.equal(empty.archiveAllowed,false);
+  assert.ok(empty.rows.every(r=>r.status==='MISSING'));
+}
+console.log('Europe reference and three-market session checks passed');
