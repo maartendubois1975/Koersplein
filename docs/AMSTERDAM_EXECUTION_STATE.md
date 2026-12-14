@@ -1,5 +1,40 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, publicatiebewijs Oslo en balans Milaan
+
+Start 0b0b0ef2, regressie 49232278109 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED en vijf markten
+gearchiveerd en gepubliceerd t/m 11 december. Alleen transactiebestanden
+11 december in de tapemap. IDNTT, de oudere KOG-lijn en negen Atheense
+dagvragen blijven open.
+
+[Broncontrole](../research/admission/2026-12-14/issuer-releases.json)
+koppelt Euronext-melding 686769 via ISIN en identieke SHA-256 aan het
+CTUS-toelatingsdocument. Aantoonbaar beschikbaar op 18 november om
+07.30 CET. Drie van 58 eerdere vensters hebben nu publicatiebewijs.
+Binnen de [rentetoets](../research/admission/2026-12-14/financing-windows.json)
+betreft dit de Fed-vergelijking, die overlap en referentieproblemen behoudt.
+Voor zes andere documenten blijft het tijdstip open. OUTLT publiceerde
+Q3 op 12 november 07.00 CET, na beide Noorse besluiten. Bankschuld
+487.932.000 NOK per 30 september en circa 11 miljoen NOK kredietrente in Q3
+zijn daarom uitgesloten van beide eerdere vensters.
+
+Telmes rapporteert per 30 juni 2026 een bankschuld van EUR 2.102.818,
+waarvan 1.923.301 kortlopend. Toename 295.686 volgens de balans. De
+toelichting geeft voor eind 2025 één euro meer. Afzonderlijke herfinanciering
+en publicatietijd onbewezen. Geen modelinvoer of import. Commerciële
+herpublicatie en overdracht van bronmateriaal blijven te toetsen.
+
+Herhaal node scripts/research/issuer-releases.mjs MAP met pdftotext en de
+bronbestanden per URL en hash. Gebruik de Euronext-nodenummers als naam
+en dezelfde nummers met .pdf voor de bijlagen, plus telmes-live.euronext.com,
+ir en half.pdf. Bewaar stdout als issuer-releases.json. Herhaal identity-windows,
+policy-windows en financing-windows in scripts/research. Gerichte tests
+disclosure-timing, financing, reference-identity en european-policy geslaagd.
+Volledige regressie en READY per commit in Actions controleren. Vervolg met
+de ontbrekende transactiebestanden en zoek bij blokkade gedateerde
+prospectusbijlagen voor HEDER en OUTLT in het gereglementeerde nieuwsarchief.
+
 ## Actueel checkpoint — 14 december 2026, financiering eerste beursjaar
 
 Start 7c059666, regressie 49230104352 en dagrun 48850898599 geslaagd.

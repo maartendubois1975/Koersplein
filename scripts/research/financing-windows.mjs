@@ -1,3 +1,4 @@
+import {datedListings,balanceStatus} from './disclosure-timing.mjs';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {build as pairs} from './peer-windows.mjs';
@@ -36,7 +37,8 @@ export async function build(){
     const v=versions.find(x=>same(x,r)&&x.current===r.recordId&&x.lei===r.lei);
     return v?.prior?{...r,validFrom:v.prior.start,publishedFrom:v.prior.start}:r;
   });
-  const {records}=await read('2026-12-13/placement-register');
+  const records=await datedListings();
+  const {results:disclosures}=await read('2026-12-14/issuer-releases');
   const results=rows.map(r=>{
     const listing=records.find(x=>same(x,r));
     const p=comparisons.find(x=>same(x,r));
@@ -51,7 +53,10 @@ export async function build(){
         continue;
       }
       const review=screen(p,panel(p,w,source),expanded,listing,event);
-      observations.push(classify(r,event,w,review));
+      const balance=disclosures.find(x=>same(x,r)&&x.type!=="PLACEMENT");
+      const checked=classify({...r,publishedAt:listing.publishedAt},event,w,review);
+      observations.push({...checked,placementKnown:review.placementKnown,
+        balanceStatus:balance?balanceStatus(balance,event):"NO_FOLLOWUP"});
     }
     return {symbol:r.symbol,isin:r.isin,mic:r.mic,index:r.index,peer:p.reference.peer,
       status:!r.index?'NO_VERIFIED_INDEX':observations.length?'RETROSPECTIVE_ONLY':'NO_DECISION_IN_PERIOD',observations};

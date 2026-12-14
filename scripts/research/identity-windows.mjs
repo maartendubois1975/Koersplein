@@ -1,3 +1,4 @@
+import {datedListings} from './disclosure-timing.mjs';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {boundary} from './reference-identity.mjs';
@@ -25,7 +26,7 @@ export function screen(p,w,rows,listing,event){
 export async function build(){
   const {rows}=await read('2026-12-14/reference-identity');
   const {panels,events}=await read('2026-12-14/reference-coverage');
-  const {records}=await read('2026-12-13/placement-register');
+  const records=await datedListings();
   const results=panels.map(p=>{
     const listing=records.find(r=>r.isin===p.isin&&r.mic===p.mic);
     return {symbol:p.symbol,isin:p.isin,mic:p.mic,windows:p.windows.map(w=>

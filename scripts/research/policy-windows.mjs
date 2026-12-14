@@ -1,3 +1,4 @@
+import {datedListings} from './disclosure-timing.mjs';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {build as peerWindows} from './peer-windows.mjs';
@@ -20,7 +21,7 @@ export async function build(){
   const {events:policy}=await read('2026-12-14/european-policy');
   const {events,pairs}=await peerWindows(policy);
   const source=await read('2026-12-14/two-year-review');
-  const {records}=await read('2026-12-13/placement-register');
+  const records=await datedListings();
   const {rows}=await read('2026-12-14/reference-identity');
   const {versions}=await read('2026-12-14/milan-versions');
   const identities=rows.map(r=>{
