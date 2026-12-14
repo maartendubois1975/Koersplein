@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, prijsbasis en Athene
+
+Start 7aa21cc5, regressie 49216715000 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED en vijf markten
+gearchiveerd en gepubliceerd t/m 11 december.
+
+[Prijsbasis](../research/admission/2026-12-14/price-basis-review.json)
+vergelijkt adjusted=N en Y van Euronext Live van januari 2025 t/m 11 december
+2026. Per lijn 498 bronregels inclusief gesloten dagen. KOG verschilt op 333
+regels. De verhouding van de slotwaarden verandert op 3 juni 2025 conform
+de splitsing 1 op 5 en op de aangekondigde ex-dagen voor dividend en
+afsplitsing van Kongsberg Maritime (14 en 23 april 2026). Tijdzone van
+de publicatietijden niet bevestigd. Geen bewijs voor het samenvoegen
+van de 103 oudere sessies, geen koersaanpassing. IDNTT is in beide varianten
+gelijk. De ontbrekende openingen en 95 oudere EXGM-registratiedagen blijven
+open. Alleen de transactiebestanden van 11 december beschikbaar.
+
+[Athene](../research/admission/2026-12-14/athens-reference-dates.json)
+toetst drie nieuwe lijnen, acht sectorgenoten en twaalf marktreferenties
+aan FIRDS. Alle 13 vensters binnen de gecontroleerde registratiegrenzen,
+11 met consistente secundaire indicaties. Uitzonderingen bij LANAC en EIS.
+Zeven vensters met latere FIRDS-publicatie, alle dossiers later opgehaald.
+Geen bewijs van hoofdnotering, eerste uitvoering of destijds gearchiveerde
+marktdata. Geen modelinvoer of import. Commerciële rechten en overdracht open.
+
+Herhaal node scripts/research/price-basis-review.mjs MAP_Y MAP_N met de
+aankondigingen plan en dividend en Y-bestanden ISIN-MIC in MAP_Y, N per
+symbool in MAP_N. Daarna node scripts/research/athens-reference-dates.mjs
+FIRDSMAP met de originele antwoorden per ISIN. URL en hashes in de rapporten.
+node scripts/research/test-price-basis.mjs geslaagd. Controleer volledige
+regressies en READY per commit in Actions. Vervolg met gedateerd EXGM-bewijs,
+de historische KOG-lijn en onafhankelijke dagbestanden voor de LANAC- en
+EIS-vensters in Athene.
+
 ## Actueel checkpoint — 14 december 2026, Kongsberg en registratieversies Milaan
 
 Start 655d76c3, regressie 49203092903 en dagrun 48850898599 geslaagd.

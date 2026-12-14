@@ -1,0 +1,123 @@
+{
+  "post": {
+    "adjusted": "N",
+    "startdate": "2025-01-01",
+    "enddate": "2026-12-11",
+    "nbSession": "100000"
+  },
+  "comparisonPost": {
+    "adjusted": "Y",
+    "startdate": "2025-01-01",
+    "enddate": "2026-12-11",
+    "nbSession": "100000"
+  },
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "mergeAllowed": false,
+  "announcements": [
+    {
+      "name": "dividend",
+      "source": {
+        "url": "https://www.kongsberg.com/news/news-archive/2026/key-information-relating-to-the-cash-dividend-to-be-paid-by-kongsberg/",
+        "observedAt": "2026-12-14T05:27:09.208Z",
+        "sha256": "bdec2238687d5782e8fb9d429fcd7a509fa2cc791db6f373bc5baae1ff258413"
+      },
+      "publishedAsShown": "2/6/2026 6:17:21 AM",
+      "timezone": null,
+      "announcedExDate": "2026-04-14",
+      "terms": {
+        "nok": [
+          2.2,
+          3.5
+        ]
+      }
+    },
+    {
+      "name": "plan",
+      "source": {
+        "url": "https://www.kongsberg.com/news/news-archive/2025/key-information-regarding-the-demerger-of-kongsberg-gruppen-asa/",
+        "observedAt": "2026-12-14T05:26:58.573Z",
+        "sha256": "b40fcc1f1061f74ceafd5ec2ddb762b449406f5f52970e2c317d4f1aebb33904"
+      },
+      "publishedAsShown": "12/17/2025 7:21:00 PM",
+      "timezone": null,
+      "announcedExDate": "2026-04-23",
+      "terms": {
+        "entitlement": "1:1 KM ASA"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "symbol": "KOG",
+      "isin": "NO0013536151",
+      "mic": "XOSL",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0013536151-XOSL",
+          "observedAt": "2026-12-14T01:02:58.982Z",
+          "sha256": "b7b77fabbaa73f4e3dab46c7ecabde7dc0a5ec66080fe5eee2641444d83c7f3e"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NO0013536151-XOSL",
+          "observedAt": "2026-12-14T05:26:34.649Z",
+          "sha256": "9ce67108fcd36dab52082c74c331f61f7370686c71ea9e88a8c5c919d769c1a2"
+        }
+      ],
+      "changed": 333,
+      "intervals": [
+        {
+          "from": "2025-01-02",
+          "ratio": 6.1433,
+          "rows": 105,
+          "through": "2025-06-02"
+        },
+        {
+          "from": "2025-06-03",
+          "ratio": 1.2287,
+          "rows": 220,
+          "through": "2026-04-13"
+        },
+        {
+          "from": "2026-04-14",
+          "ratio": 1.2181,
+          "rows": 7,
+          "through": "2026-04-22"
+        },
+        {
+          "from": "2026-04-23",
+          "ratio": 1,
+          "rows": 166,
+          "through": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "symbol": "IDNTT",
+      "isin": "CH1118852594",
+      "mic": "EXGM",
+      "sources": [
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/CH1118852594-EXGM",
+          "observedAt": "2026-12-14T01:02:56.066Z",
+          "sha256": "4eb0c15efac5771fa8aecb0b4ecc446a0ec7598c2fc26ed752862df0a22291de"
+        },
+        {
+          "url": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/CH1118852594-EXGM",
+          "observedAt": "2026-12-14T05:26:35.337Z",
+          "sha256": "c92f6fad6160be0279601e6150c38d59358e82145b1611da828e04afc8461e70"
+        }
+      ],
+      "changed": 0,
+      "intervals": [
+        {
+          "from": "2025-01-02",
+          "ratio": 1,
+          "rows": 498,
+          "through": "2026-12-11"
+        }
+      ]
+    }
+  ]
+}
