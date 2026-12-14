@@ -2,6 +2,9 @@
 
 
 ## Actueel checkpoint — 14 december 2026, Balkan
+Run 49332694396 op 3b85b253 miste na sluiting een nog niet verwerkt dagarchief.
+Schermtest voor REVIEWED nu reproduceerbaar per 12 december, gericht geslaagd.
+Actuele bron- en archiefcontroles blijven ongewijzigd.
 
 Start 18928512, regressie 49329746637 en dagrun 48850898599 geslaagd.
 TEST d23c1abf alleen gelezen, HISTORY_TEST_PASSED, vijf markten met 899 bedrijven t/m 11 december.

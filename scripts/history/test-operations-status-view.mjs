@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { operationsReport } from './operations-report.mjs';
-const report = await operationsReport();
+// Exercise reviewed archives independently of the interval between close and collection.
+const report = await operationsReport({ now: new Date('2026-12-12T12:00:00Z') });
 class Element {
   constructor(tag = '') { this.tagName = tag; this.children = []; this.hidden = false; this.events = {}; this.value = ''; this.ownText = ''; }
   set textContent(value) { this.ownText = String(value); this.children = []; }
