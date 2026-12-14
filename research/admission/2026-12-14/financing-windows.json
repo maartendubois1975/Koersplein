@@ -1,0 +1,461 @@
+{
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "results": [
+    {
+      "symbol": "TLM",
+      "isin": "IT0005683401",
+      "mic": "EXGM",
+      "index": "EURIBOR",
+      "peer": "PRY",
+      "status": "RETROSPECTIVE_ONLY",
+      "observations": [
+        {
+          "id": "ecb-policy-2026-02-05",
+          "bank": "ECB",
+          "availableAt": "2026-02-05T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260205~001d26959b.en.html",
+          "sha256": "0164c5c1ffb85c3f12230ce974583fcdadb01a53d54f3b10d1150da40d133077",
+          "before": {
+            "date": "2026-02-04",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-02-06",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "RECHECK_TERMS",
+            "PAIR_INCOMPLETE",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        },
+        {
+          "id": "ecb-policy-2026-03-19",
+          "bank": "ECB",
+          "availableAt": "2026-03-19T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260319~3057739775.en.html",
+          "sha256": "ba04b6c08be7133aa58464beebc452ab041a0203d57d588d7f065bc1a4794d21",
+          "before": {
+            "date": "2026-03-18",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-03-20",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "RECHECK_TERMS",
+            "PAIR_INCOMPLETE",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        },
+        {
+          "id": "ecb-policy-2026-04-30",
+          "bank": "ECB",
+          "availableAt": "2026-04-30T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260430~81b7179e6f.en.html",
+          "sha256": "cc3b40e7c6b6993b4e2603afb74664e0f4575a5be73c3b6b7b0001103a979967",
+          "before": {
+            "date": "2026-04-29",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-05-04",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "referenceScreen": true,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "RECHECK_TERMS"
+          ],
+          "benchmarkMoveVerified": false
+        },
+        {
+          "id": "ecb-policy-2026-06-11",
+          "bank": "ECB",
+          "availableAt": "2026-06-11T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html",
+          "sha256": "e1340898497e106029ecc8413ce9e440350d0ff62fe6ddd53be96d3764f2d9e6",
+          "before": {
+            "date": "2026-06-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-06-12",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "RECHECK_TERMS",
+            "PAIR_INCOMPLETE",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        },
+        {
+          "id": "ecb-policy-2026-07-23",
+          "bank": "ECB",
+          "availableAt": "2026-07-23T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html",
+          "sha256": "942fef17850ccd8831c233f1059becd1a7ca23c197f4caa1a62607b288102a8b",
+          "before": {
+            "date": "2026-07-22",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-07-24",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "RECHECK_TERMS",
+            "PAIR_INCOMPLETE",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        },
+        {
+          "id": "ecb-policy-2026-09-10",
+          "bank": "ECB",
+          "availableAt": "2026-09-10T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+          "sha256": "01a1221b441565bf00314c717e4981ed23059b653862be3655b1172fc2106a9e",
+          "before": {
+            "date": "2026-09-09",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release",
+            "bls-cpi-2026-08-first-release"
+          ],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "RECHECK_TERMS",
+            "PAIR_INCOMPLETE",
+            "OVERLAP",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        },
+        {
+          "id": "ecb-policy-2026-10-29",
+          "bank": "ECB",
+          "availableAt": "2026-10-29T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+          "sha256": "dc21a2987e213fec70ea38dd17d3c8efd5f27b41385101a1af73dc2650ca2285",
+          "before": {
+            "date": "2026-10-28",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-10-30",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "RECHECK_TERMS",
+            "PAIR_INCOMPLETE",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        }
+      ]
+    },
+    {
+      "symbol": "ALMS",
+      "isin": "IT0005717241",
+      "mic": "EXGM",
+      "index": "EURIBOR",
+      "peer": "BZU",
+      "status": "RETROSPECTIVE_ONLY",
+      "observations": [
+        {
+          "id": "ecb-policy-2026-07-23",
+          "bank": "ECB",
+          "availableAt": "2026-07-23T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html",
+          "sha256": "942fef17850ccd8831c233f1059becd1a7ca23c197f4caa1a62607b288102a8b",
+          "before": {
+            "date": "2026-07-22",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-07-24",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "referenceScreen": true,
+          "blockers": [
+            "PUBLICATION_UNPROVEN"
+          ],
+          "benchmarkMoveVerified": false
+        },
+        {
+          "id": "ecb-policy-2026-09-10",
+          "bank": "ECB",
+          "availableAt": "2026-09-10T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+          "sha256": "01a1221b441565bf00314c717e4981ed23059b653862be3655b1172fc2106a9e",
+          "before": {
+            "date": "2026-09-09",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-09-11",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-ppi-2026-08-first-release",
+            "bls-cpi-2026-08-first-release"
+          ],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "OVERLAP",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        },
+        {
+          "id": "ecb-policy-2026-10-29",
+          "bank": "ECB",
+          "availableAt": "2026-10-29T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+          "sha256": "dc21a2987e213fec70ea38dd17d3c8efd5f27b41385101a1af73dc2650ca2285",
+          "before": {
+            "date": "2026-10-28",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-10-30",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        }
+      ]
+    },
+    {
+      "symbol": "OMG",
+      "isin": "IT0005733040",
+      "mic": "EXGM",
+      "index": "EURIBOR",
+      "peer": "MN",
+      "status": "RETROSPECTIVE_ONLY",
+      "observations": [
+        {
+          "id": "ecb-policy-2026-10-29",
+          "bank": "ECB",
+          "availableAt": "2026-10-29T13:15:00Z",
+          "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+          "sha256": "dc21a2987e213fec70ea38dd17d3c8efd5f27b41385101a1af73dc2650ca2285",
+          "before": {
+            "date": "2026-10-28",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "after": {
+            "date": "2026-10-30",
+            "status": "ZERO_REQUIRES_DATED_PROOF",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": false
+          },
+          "overlapping": [],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "PAIR_INCOMPLETE",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        }
+      ]
+    },
+    {
+      "symbol": "CTUS",
+      "isin": "KYG203121077",
+      "mic": "MERK",
+      "index": "SOFR",
+      "peer": "WAWI",
+      "status": "RETROSPECTIVE_ONLY",
+      "observations": [
+        {
+          "id": "fed-fomc-2026-12-09",
+          "bank": "FED",
+          "availableAt": "2026-12-09T19:00:00Z",
+          "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "sha256": "66b6994f525f4b47f10984b8988874be92ad15de68c9b68b94e14d2f84ad430e",
+          "before": {
+            "date": "2026-12-08",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-12-10",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-cpi-2026-11-first-release"
+          ],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "OVERLAP",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        }
+      ]
+    },
+    {
+      "symbol": "OUTLT",
+      "isin": "NO0013757500",
+      "mic": "XOSL",
+      "index": "NIBOR",
+      "peer": "KID",
+      "status": "RETROSPECTIVE_ONLY",
+      "observations": [
+        {
+          "id": "nb-policy-2026-09-24",
+          "bank": "NB",
+          "availableAt": "2026-09-24T08:00:00Z",
+          "sourceUrl": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-09-24-rate/",
+          "sha256": "e7ecbf03e188dc71b8b1d1d33f0085163afe04d7bbb933a1b132d0b60c1dd7f6",
+          "before": null,
+          "after": {
+            "date": "2026-09-25",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "SESSION_MISSING",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        },
+        {
+          "id": "nb-policy-2026-11-05",
+          "bank": "NB",
+          "availableAt": "2026-11-05T09:00:00Z",
+          "sourceUrl": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-11-05-rate/",
+          "sha256": "57e1f6ba05ac3f7880f8d4911c96befa4013ba8a67396cfe2805228f6936013d",
+          "before": {
+            "date": "2026-11-04",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "after": {
+            "date": "2026-11-06",
+            "status": "POSITIVE_IN_RANGE",
+            "reference": "POSITIVE_IN_RANGE",
+            "paired": true
+          },
+          "overlapping": [
+            "bls-payrolls-2026-10-first-release"
+          ],
+          "referenceScreen": false,
+          "blockers": [
+            "PUBLICATION_UNPROVEN",
+            "OVERLAP",
+            "REFERENCE_SCREEN"
+          ],
+          "benchmarkMoveVerified": false
+        }
+      ]
+    },
+    {
+      "symbol": "VLCC",
+      "isin": "SGXZ33616145",
+      "mic": "MERK",
+      "index": null,
+      "peer": "HAFNI",
+      "status": "NO_VERIFIED_INDEX",
+      "observations": []
+    },
+    {
+      "symbol": "HEDER",
+      "isin": "NO0013774166",
+      "mic": "XOSL",
+      "index": "NIBOR",
+      "peer": "DNB",
+      "status": "NO_DECISION_IN_PERIOD",
+      "observations": []
+    }
+  ]
+}

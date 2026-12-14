@@ -1,0 +1,225 @@
+{
+  "retrospectiveOnly": true,
+  "modelInput": false,
+  "publicationApproved": false,
+  "rows": [
+    {
+      "symbol": "TLM",
+      "mic": "EXGM",
+      "isin": "IT0005683401",
+      "start": "2025-12-18",
+      "source": {
+        "url": "https://live.euronext.com/sites/default/files/2025-12/Telmes%20S.p.A.%20-%20Documento%20di%20Ammissione_definitivo.pdf",
+        "observedAt": "2026-12-13T16:57:10.323Z",
+        "sha256": "93006f3c5e7f94b20955efa490e76cec061e41e602a26be2d9a5cf038e5bc830"
+      },
+      "documentDate": "2025-12-16",
+      "publishedAt": null,
+      "reference": {
+        "peer": "PRY",
+        "name": "PRYSMIAN",
+        "isin": "IT0004176001",
+        "primaryMic": "MTAA"
+      },
+      "index": "EURIBOR",
+      "bank": "ECB",
+      "scope": "HISTORICAL_TERMS_RECHECK",
+      "asOf": "2025-06-30",
+      "hypothesis": "Controleer aflossing en herfinanciering van de kortlopende leningen voordat rentelasten aan Euribor worden gekoppeld.",
+      "pages": [
+        46,
+        164
+      ],
+      "hedgingVerified": false,
+      "currentBalanceVerified": false
+    },
+    {
+      "symbol": "ALMS",
+      "mic": "EXGM",
+      "isin": "IT0005717241",
+      "start": "2026-06-29",
+      "source": {
+        "url": "https://live.euronext.com/sites/default/files/2026-06/Alia%20Mentis%20-%20Documento%20di%20Ammissione.pdf",
+        "observedAt": "2026-12-13T16:57:12.395Z",
+        "sha256": "a9b78f2cdaa6457980a2a1d73ff1cd2ac535094bfe5ada8327be5adeff535952"
+      },
+      "documentDate": "2026-06-25",
+      "publishedAt": null,
+      "reference": {
+        "peer": "BZU",
+        "name": "BUZZI",
+        "isin": "IT0001347308",
+        "primaryMic": "MTAA"
+      },
+      "index": "EURIBOR",
+      "bank": "ECB",
+      "scope": "FACILITY",
+      "tenor": "3M",
+      "spreadBps": 195,
+      "maturity": "2029-10-26",
+      "hypothesis": "Toets of de rentelast van de faciliteit tot oktober 2029 na herziening meebeweegt met driemaands Euribor, gecorrigeerd voor aflossingen.",
+      "pages": [
+        189
+      ],
+      "hedgingVerified": false,
+      "currentBalanceVerified": false
+    },
+    {
+      "symbol": "OMG",
+      "mic": "EXGM",
+      "isin": "IT0005733040",
+      "start": "2026-09-30",
+      "source": {
+        "url": "https://live.euronext.com/sites/default/files/2026-09/OMG%20-%20Documento%20di%20Ammissione%20-%2027.09.2026%20FINALE%20%281%29.pdf",
+        "observedAt": "2026-12-13T16:57:14.187Z",
+        "sha256": "896cd7dc2601513011b1078de4f0936d49b08ccc80c6479efd57d03f9e48af0f"
+      },
+      "documentDate": "2026-09-28",
+      "publishedAt": null,
+      "reference": {
+        "peer": "MN",
+        "name": "MONDADORI EDIT",
+        "isin": "IT0001469383",
+        "primaryMic": "MTAA"
+      },
+      "index": "EURIBOR",
+      "bank": "ECB",
+      "scope": "GROUP_SNAPSHOT",
+      "asOf": "2025-12-31",
+      "approxFloatingPct": 70,
+      "hypothesis": "Toets of de rentelast ten opzichte van de gemiddelde bankschuld stijgt na hogere Euribor. Controleer de actuele schuldsamenstelling.",
+      "pages": [
+        34,
+        57
+      ],
+      "hedgingVerified": false,
+      "currentBalanceVerified": false
+    },
+    {
+      "symbol": "CTUS",
+      "mic": "MERK",
+      "isin": "KYG203121077",
+      "start": "2026-11-18",
+      "source": {
+        "url": "https://live.euronext.com/sites/default/files/2026-11/Cetus%20Maritime%20Holdings%20Limited%20-%20Information%20Document%20-%20Final%20with%20appendices.pdf",
+        "observedAt": "2026-12-13T16:57:16.235Z",
+        "sha256": "d51279dae94100c8d4e58f957fa53e33cf7d29e31b2cd4b1869dce1560b0cab7"
+      },
+      "documentDate": "2026-11-18",
+      "publishedAt": null,
+      "reference": {
+        "peer": "WAWI",
+        "name": "Wallenius Wilhelmsen ASA",
+        "isin": "NO0010571680",
+        "primaryMic": "XOSL"
+      },
+      "index": "SOFR",
+      "bank": "FED",
+      "scope": "CREDIT_FACILITIES",
+      "fixedPct": 39,
+      "floatingPct": 61,
+      "hypothesis": "Vergelijk de USD-rentelasten op variabele faciliteiten met SOFR na correctie voor looptijd en afdekking.",
+      "pages": [
+        24
+      ],
+      "hedgingVerified": false,
+      "currentBalanceVerified": false
+    },
+    {
+      "symbol": "OUTLT",
+      "mic": "XOSL",
+      "isin": "NO0013757500",
+      "start": "2026-09-24",
+      "source": {
+        "url": "https://live.euronext.com/sites/default/files/2026-09/Outlet%20Group%20Holding%20ASA%20-%20Prospectus%20-%20final.pdf",
+        "observedAt": "2026-12-13T16:57:18.503Z",
+        "sha256": "c3d7301c3366d1921270ebb809956882d712e29bb45ae86975a4ee5ef23f9b7a"
+      },
+      "documentDate": "2026-09-23",
+      "publishedAt": null,
+      "reference": {
+        "peer": "KID",
+        "name": "KID ASA",
+        "isin": "NO0010743545",
+        "primaryMic": "XOSL"
+      },
+      "index": "NIBOR",
+      "bank": "NB",
+      "scope": "CREDIT_FACILITY",
+      "tenor": "1W",
+      "sensitivity": {
+        "asOf": "2025-12-31",
+        "shockBps": 100,
+        "annualExpenseNokApprox": 5800000
+      },
+      "hypothesis": "Toets bij gelijkblijvende kredietopname of de rentelast met eenweeks NIBOR stijgt. Behandel de historische gevoeligheid als scenario.",
+      "pages": [
+        83,
+        95
+      ],
+      "hedgingVerified": false,
+      "currentBalanceVerified": false
+    },
+    {
+      "symbol": "VLCC",
+      "mic": "MERK",
+      "isin": "SGXZ33616145",
+      "start": "2026-10-05",
+      "source": {
+        "url": "https://live.euronext.com/sites/default/files/2026-10/Information%20Document%20-%20Volare%20Shipping%20Ltd.pdf",
+        "observedAt": "2026-12-13T16:57:20.879Z",
+        "sha256": "00ced8df73d9c3afa3a0a4a26bc58cab5488fa53259d795773844a452f599f1a"
+      },
+      "documentDate": "2026-10-05",
+      "publishedAt": null,
+      "reference": {
+        "peer": "HAFNI",
+        "name": "Hafnia Limited",
+        "isin": "SGXZ53070850",
+        "primaryMic": "XOSL"
+      },
+      "index": null,
+      "bank": null,
+      "scope": "INTEREST_FREE_SNAPSHOT",
+      "asOf": "2026-03-09",
+      "hypothesis": "Onderzoek nieuwe externe financieringsvoorwaarden afzonderlijk. De onderzochte TML-leningen droegen op de balansdatum geen rente.",
+      "pages": [
+        112,
+        113,
+        7
+      ],
+      "hedgingVerified": false,
+      "currentBalanceVerified": false
+    },
+    {
+      "symbol": "HEDER",
+      "mic": "XOSL",
+      "isin": "NO0013774166",
+      "start": "2026-11-26",
+      "source": {
+        "url": "https://live.euronext.com/sites/default/files/2026-11/Heder%20Bank%20ASA%20-%20Prospectus%20%28Final%29.pdf",
+        "observedAt": "2026-12-13T16:57:22.791Z",
+        "sha256": "06926b7bd75ebc34b117e5850396c1717aedc47c926900b6ecde28deccee7244"
+      },
+      "documentDate": "2026-11-25",
+      "publishedAt": null,
+      "reference": {
+        "peer": "DNB",
+        "name": "DNB Bank ASA",
+        "isin": "NO0010161896",
+        "primaryMic": "XOSL"
+      },
+      "index": "NIBOR",
+      "bank": "NB",
+      "scope": "BANK_MARGIN",
+      "mortgageNoticeWeeks": 6,
+      "hypothesis": "Toets of stijgende financieringskosten tijdelijk de netto rentemarge drukken voordat hypotheekrentes worden aangepast.",
+      "pages": [
+        31,
+        71
+      ],
+      "hedgingVerified": false,
+      "currentBalanceVerified": false
+    }
+  ]
+}

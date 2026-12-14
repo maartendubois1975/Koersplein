@@ -1,0 +1,34 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {extract} from './financing-evidence.mjs';
+import {build,classify} from './financing-windows.mjs';
+const read=async n=>JSON.parse(await readFile('research/admission/'+n+'.json'));
+const {rows}=await read('2026-12-14/financing-evidence');
+const {results:docs}=await read('2026-12-13/placement-documents');
+assert.equal(rows.length,7);
+for(const r of rows){
+  const d=docs.find(x=>x.isin===r.isin&&x.symbol===r.symbol&&x.mic===r.mic);
+  assert.deepEqual(r.source,d.source);
+  assert.equal(r.publishedAt,null);
+  assert.ok(r.pages.every(p=>p>0));
+  assert.throws(()=>extract(r.symbol,[]),/FINANCING_TERMS/);
+}
+const report=await build();
+assert.deepEqual(report,await read('2026-12-14/financing-windows'));
+const all=report.results.flatMap(x=>x.observations);
+assert.equal(all.length,14);
+assert.ok(all.every(x=>x.blockers.includes('PUBLICATION_UNPROVEN')&&!x.benchmarkMoveVerified));
+const get=s=>report.results.find(r=>r.symbol===s);
+assert.equal(get('VLCC').status,'NO_VERIFIED_INDEX');
+assert.equal(get('HEDER').status,'NO_DECISION_IN_PERIOD');
+assert.ok(get('TLM').observations.every(x=>x.blockers.includes('RECHECK_TERMS')));
+assert.ok(get('OUTLT').observations[0].blockers.includes('SESSION_MISSING'));
+const ctus=rows.find(x=>x.symbol==='CTUS');
+assert.equal(ctus.fixedPct+ctus.floatingPct,100);
+const [fed]=get('CTUS').observations;
+assert.equal(fed.bank,'FED');
+assert.ok(fed.blockers.includes('OVERLAP'));
+assert.throws(()=>classify(ctus,{bank:'NB'}),/CHANNEL_MISMATCH/);
+assert.throws(()=>classify(ctus,{bank:'FED',available_at:'2026-10-01T14:00:00Z'},fed),/EVENT_SCOPE/);
+assert.equal(all.filter(x=>x.referenceScreen).length,2);
+console.log('Financing review PASS');

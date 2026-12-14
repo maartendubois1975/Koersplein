@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 14 december 2026, financiering eerste beursjaar
+
+Start 7c059666, regressie 49230104352 en dagrun 48850898599 geslaagd.
+TEST alleen gelezen op d23c1abf, HISTORY_TEST_PASSED en vijf markten
+gearchiveerd en gepubliceerd t/m 11 december. Alleen tapes van 11 december
+beschikbaar. IDNTT, de oudere KOG-lijn en negen Atheense dagvragen blijven open.
+
+[Financieringsbewijs](../research/admission/2026-12-14/financing-evidence.json)
+op basis van zeven via hashes gecontroleerde toelatingsdocumenten.
+Milaan heeft drie Euribor-verwijzingen. TLM vereist controle op aflossing
+en tegenstrijdige vaste en variabele voorwaarden. ALMS noemt voor één
+faciliteit driemaands Euribor plus 195 basispunten. OMG meldt circa 70%
+variabele schuld eind 2025. Oslo heeft twee NIBOR-verwijzingen (OUTLT en
+HEDER), SOFR bij CTUS (61% variabel) en een renteloze leningpositie bij
+VLCC op 9 maart. Geen actuele saldi of afdekking verondersteld.
+
+[Rentetoets](../research/admission/2026-12-14/financing-windows.json)
+behoudt de geografische analyse en toetst daarnaast het rentekanaal.
+Veertien vergelijkingen. VLCC valt af, CTUS krijgt de Fed-publicatie
+van 9 december met overlappende CPI. Voor HEDER valt geen volgend
+Norges Bank-besluit binnen de reeks. Twee vergelijkingen voldoen aan de
+referentietoets, waarvan één TLM met onzekere voorwaarden. Geen exacte
+publicatietijden van de documenten bewezen. Beleidsbesluiten zijn geen
+gemeten benchmarkbeweging. Geen modelinvoer, import of commerciële vrijgave.
+Rechten op hergebruik en overdracht van documenten afzonderlijk toetsen.
+
+Herhaal node scripts/research/financing-evidence.mjs MAP met pdftotext en
+originele SYMBOL.pdf per URL. Bewaar stdout als financing-evidence.json.
+Daarna node scripts/research/financing-windows.mjs. Gerichte tests
+test-financing en test-european-policy geslaagd. Volledige regressies
+en READY per commit in Actions controleren. Vervolg met gedateerde
+transactiebestanden en de negen Atheense dagvragen. Zoek bij blokkade
+officiële publicatietijden en herfinancieringsbewijs voor TLM.
+
 ## Actueel checkpoint — 14 december 2026, Europese rentebesluiten
 
 Start 1d296b22, regressie 49228748010 en dagrun 48850898599 geslaagd.
