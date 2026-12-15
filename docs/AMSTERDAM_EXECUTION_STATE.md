@@ -1,5 +1,40 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, zes sessies en twee kalenders
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+Basis 06816991 na dagrun 49619547872. Vijf dagarchieven aanwezig,
+kandidaatcontrole Milaan mislukt op identiteit. Regressie 49598784602
+geslaagd. TEST d23c1abf HISTORY_TEST_PASSED gelezen, geen uitrol.
+
+XSWX en XWAR gedeeltelijk aangesloten. Officiële SIX- en GPW-kalenders
+2026/27 met URL en SHA256 per jaar in data/trading-calendars.json.
+Onderzoeksgrens 23 uur lokaal. Geen koersrechten uit kalenderpublicatie.
+19/26 uitbreidingsmarkten met kalender (+2), 18/26 voor 2026 (+2),
+11 dagadapters (+0). Geen extra technisch volledige of operationele markt,
+bedrijfsopname of duurzame koersopslag. Geen nieuwe archiefgrenzen.
+
+Voor 15 december tweemaal identieke six-current.json via
+node scripts/research/seven-tapes.mjs MAP 2026-12-15 XAMS XBRU XDUB XLIS XMIL XPAR
+met EQUITIES/CURRENT_TRADING_DAY van de hieronder genoemde trades-file-route.
+Alleen diagnostiek en hashes. Geen bewijs voor verdere automatische opbouw,
+duurzame zakelijke opslag, modelgebruik, publicatie, diensten of overdracht.
+Geen uitbreiding naar Live. De overige bronbeoordelingen blijven open.
+
+node scripts/research/test-seven-session-coverage.mjs controleert 14 en 15
+december. Bestaande openings- en slotparen per dag in die volgorde
+XAMS 77/76, XBRU 100/95, XDUB 14/14, XLIS 29/25, XPAR 517/509.
+Daarvan op 15 december 671 overeenkomsten. XMIL 270/257 en XOSL 226/219
+uitsluitend transactieparen zonder dagreferentie. Geen nieuwe paren per markt.
+Herstellijst in research/admission/2026-12-15 bij de drie tape-rapporten.
+Controleer later de Parijse afwijking van 14 december tegen de officiële
+veiling en verifieer de Milanese noteringsidentiteit vóór toelating.
+Geen geschikte transactie bewijst geen handelsloze dag.
+
+Vervolg met nieuwe afgesloten sessies, ontbrekende Europese kalenders
+en een gedateerde Noordse dagbron met aantoonbare opslagrechten.
+
 ## Actueel checkpoint — 15 december 2026, Oslo, Noordse orderboeken, Praag en Londen
 
 Basis 8a936d66, regressie 49572092419 geslaagd. Dagrun 49364687321

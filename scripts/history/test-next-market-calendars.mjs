@@ -51,3 +51,11 @@ assert.throws(()=>sessionCalendar('XLON','2026-12-14'),/YEAR_NOT_APPROVED/);
 assert.equal(latestClosedSession('XPRA',new Date('2026-12-15T17:00Z')),'2026-12-14');
 assert.equal(latestClosedSession('XLON',new Date('2027-12-28T23:15Z')),'2027-12-24');
 assert.ok(report.find(r=>r.mic==='XLON').blockers.includes('REVIEW_YEAR_CALENDAR_REQUIRED'));
+for (const mic of ['XSWX','XWAR']) {
+  assert.equal(latestClosedSession(mic,new Date('2026-12-15T21:59Z')),'2026-12-14');
+  assert.equal(latestClosedSession(mic,new Date('2026-12-15T22:01Z')),'2026-12-15');
+  assert.equal(latestClosedSession(mic,new Date('2027-01-03T12:00Z')),'2026-12-30');
+  assert.throws(()=>sessionCalendar(mic,'2028-01-04'),/YEAR_NOT_APPROVED/);
+  for (const date of ['2026-05-14','2027-05-17']) assert.equal(sessionCalendar(mic,date).open,mic==='XWAR');
+  for (const date of ['2026-06-04','2027-05-03']) assert.equal(sessionCalendar(mic,date).open,mic==='XSWX');
+}

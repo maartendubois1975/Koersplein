@@ -1,0 +1,439 @@
+{
+  "session": "2026-12-15",
+  "scope": "INTERNAL_DIAGNOSTIC",
+  "publicationApproved": false,
+  "modelInput": false,
+  "storedPairs": 0,
+  "markets": [
+    {
+      "market": "XAMS",
+      "candidateOnly": false,
+      "segment": "AMS",
+      "zipSha256": "371c11d93ff73110d0c71079c1e19e6c3507937ca074dd97760f9b1c3ac77afe",
+      "csvSha256": "e75d081af2506c68b253ba5883adc5221d50831337bf39b5d3f6b25cbcfb81b1",
+      "listings": 80,
+      "earlier": 0,
+      "matched": 171131,
+      "exceptions": [
+        {
+          "listing": "XAMS:NL0011540547",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XAMS:NL0000334118",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XAMS:NL0000345577",
+          "reason": "REVIEW_PRINTS"
+        }
+      ],
+      "pairs": 73,
+      "review": 3,
+      "noEligiblePrint": 4,
+      "agree": 73,
+      "differ": 0,
+      "noReference": 0
+    },
+    {
+      "market": "XBRU",
+      "candidateOnly": false,
+      "segment": "BRU",
+      "zipSha256": "93cb0ee7fff2e22ccb759469fa67245cb33823fef5413bff4e2a06f3b2e9c8a2",
+      "csvSha256": "68bb169e0d919bbb9499ab1119a94d1aa6631e9abe665159d9569af3f0e97869",
+      "listings": 105,
+      "earlier": 0,
+      "matched": 40318,
+      "exceptions": [
+        {
+          "listing": "XBRU:BE0974400328",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XBRU:BE0003816338",
+          "reason": "REVIEW_PRINTS"
+        }
+      ],
+      "pairs": 93,
+      "review": 2,
+      "noEligiblePrint": 10,
+      "agree": 93,
+      "differ": 0,
+      "noReference": 0
+    },
+    {
+      "market": "XDUB",
+      "candidateOnly": false,
+      "segment": "DUB",
+      "zipSha256": "a15b5a0f879fa1a158c68b81a9f25143873554a6e2ea2b817a0733321ed7d8d7",
+      "csvSha256": "9c667bf62806a14350b888a208132eb78063551d2085cbb569b3dc711cba7add",
+      "listings": 16,
+      "earlier": 0,
+      "matched": 16116,
+      "exceptions": [],
+      "pairs": 14,
+      "review": 0,
+      "noEligiblePrint": 2,
+      "agree": 14,
+      "differ": 0,
+      "noReference": 0
+    },
+    {
+      "market": "XLIS",
+      "candidateOnly": false,
+      "segment": "LIS",
+      "zipSha256": "410a806a12b0f60628c8bd552e5edff10a7c1364157425da4b003ba954b32569",
+      "csvSha256": "238a46833bbf7b034ee82e66a300822c0695b169a00e94f2a0d43ccb404f781c",
+      "listings": 34,
+      "earlier": 0,
+      "matched": 13452,
+      "exceptions": [],
+      "pairs": 25,
+      "review": 0,
+      "noEligiblePrint": 9,
+      "agree": 25,
+      "differ": 0,
+      "noReference": 0
+    },
+    {
+      "market": "XPAR",
+      "candidateOnly": false,
+      "segment": "PAR",
+      "zipSha256": "4e023a1858d9048f1f767a36c25666f558b666834db113f75eccb69dbbfe7cef",
+      "csvSha256": "c41f4c406e2a8597d4506424ca743619abd0dc56ac70d2c3797d5d804baebef3",
+      "listings": 664,
+      "earlier": 0,
+      "matched": 358305,
+      "exceptions": [
+        {
+          "listing": "XPAR:FR001400J770",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:NL0000235190",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0014003V77",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR001400JWR8",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000074148",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000120628",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0013345493",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000125338",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0011071570",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000062234",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0000185423",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000120644",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR001400SVN0",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:NL0006294274",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000035784",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0004053510",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0012821916",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0000072597",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0010298620",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0011217710",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0013053535",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000044448",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0014003711",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0010263202",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0004038263",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000130395",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0013344173",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000121972",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0014005I80",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000130809",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0013227113",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:NL0014559478",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000121329",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "ALXP:FR0000033003",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0013506730",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR0000125486",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XPAR:FR001400PVN6",
+          "reason": "REVIEW_PRINTS"
+        }
+      ],
+      "pairs": 466,
+      "review": 37,
+      "noEligiblePrint": 161,
+      "agree": 466,
+      "differ": 0,
+      "noReference": 0
+    },
+    {
+      "market": "XMIL",
+      "candidateOnly": true,
+      "segment": "MIL",
+      "zipSha256": "28c70a65cb2daff986f6b7a1dab8637de6caf382e6046d517f96943440798473",
+      "csvSha256": "eefae52779c0e2b5345a5af7e9f4f7b7eff0e61c47c55e16119a1919653914cc",
+      "listings": 360,
+      "earlier": 0,
+      "matched": 189782,
+      "exceptions": [
+        {
+          "listing": "EXGM:IT0005244030",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "MTAA:IT0004412497",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "MTAA:IT0000066123",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "MTAA:IT0003023980",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "MTAA:IT0005117848",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005632945",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "MTAA:IT0001127874",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005089476",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005561466",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005521247",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005573818",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005430936",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005487670",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "MTAA:IT0000060886",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005335754",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005451213",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:CH1118852594",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "MTAA:IT0001077780",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005554784",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0004973696",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005469272",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005525347",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "MTAA:IT0001447785",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005453110",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005353815",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005611071",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005379737",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005521551",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005337172",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005556581",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005353484",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005469264",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "MTAA:IT0005496473",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005531238",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005717571",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005562514",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005556110",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005573966",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "EXGM:IT0005495871",
+          "reason": "REVIEW_PRINTS"
+        }
+      ],
+      "pairs": 257,
+      "review": 39,
+      "noEligiblePrint": 64,
+      "agree": 0,
+      "differ": 0,
+      "noReference": 257
+    }
+  ]
+}
