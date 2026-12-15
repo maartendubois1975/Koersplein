@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, Zagreb en Ljubljana
+
+Basis 34c688f8, regressie 49524962546 groen. Dagrun 49364687321 mislukt
+(Milaan, identiteit). TEST alleen gelezen, d23c1abf HISTORY_TEST_PASSED.
+Euronext 14 december reeds getoetst, 15 december nog open. Geen uitrol.
+
+Van 26 uitbreidingsmarkten nu 15 met kalender (+2), 10 met dagadapter (+2).
+Beide gedeeltelijk. Geen nieuwe technisch volledige of operationele markten,
+toelatingen of opgeslagen reeksen. Per markt nul opgeslagen paren, geen
+eerste of laatste archiefdatum. Kalenders 2026 en 2027 volgens beurslijsten
+met URL en hash in trading-calendars.json. 23 uur lokaal als onderzoeksgrens.
+18 november 2026 officieel gesloten in Zagreb.
+
+node scripts/history/regional-day-review.mjs MAP 2026-12-11 2026-12-14
+op toegestane invoer MIC-JJJJ-MM-DD.csv. Twee keer bytegelijk met
+research/admission/2026-12-15/regional-day.json, inclusief bronhash en
+herstellijst per ISIN. Gerichte tests regional-day, southeast en
+next-market-calendars geslaagd. Cloudregressies npm test, audit:codebase,
+history:test, researchtests, archiefreplay en Parijs-export geslaagd. Zagreb 55 kandidaten, 29 en 31 paren
+bij 39 unieke noteringen, 25 en 23 nulmeldingen, tweemaal ontbrekend.
+Ljubljana 15 kandidaten, 11 en 10 paren bij 11 unieke noteringen,
+4 en 5 nulmeldingen. Nul is geen bewezen handelsloze dag. Vergelijk
+ontbrekende regels later met het officiële handelsrapport. Verifieer
+bedrijfsactiviteit, hoofdnotering en slotdefinitie vóór toelating.
+
+Bronvoorwaarden gecontroleerd op 15 december na technische steekproef
+https://zse.hr/en/terms-of-use/1732 en https://ljse.si/en/terms-of-use/1048.
+Beide websites beperken kopiëren tot persoonlijk niet-commercieel gebruik.
+Geen afzonderlijke REST-licentie aangetoond. Geen verdere zakelijke
+onderzoeksinvoer, structurele opslag, openbare weergave, commerciële
+verwerking of overdracht onder deze voorwaarden. Tijdelijke CSV's verwijderd.
+Zoek toegestane alternatieve bron. Vervolg met Wenen en Frankfurt/Xetra
+op basis van hun bestaande kalenders. TEST_PUBLICATION_EVIDENCE via Actions.
+
 ## Actueel checkpoint — 15 december 2026, Madrid en Sofia
 
 Basis c5c507e3, regressie 49474697997 geslaagd. Dagrun 49364687321

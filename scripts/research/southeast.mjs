@@ -21,12 +21,15 @@ const startDate='2026-01-01',endDate='2026-12-11';
 const csv=line=>line.split(',').map(x=>x.replace(/^"|"$/g,''));
 export function zagreb(raw,date) { return regionalList(raw,date,'XZAG'); }
 
-export function regionalList(raw,date,mic) {
+export function regionalList(raw,date,mic,{strict=false}={}) {
   if (!['XZAG','XLJU','XZAP','XLJM'].includes(mic)) throw Error('UNKNOWN_MARKET');
   const models=mic==='XLJM'?['AUCT']:mic==='XLJU'?['CT','AUCT']:['CT','CTLL'];
   const segments=mic==='XLJM'?['N','O']:mic==='XZAP'?['SS']:mic==='XLJU'?['A','B']:['RP','RO','RR'];
   const [head,...lines]=raw.trim().split(/\r?\n/);
   const keys=csv(head);
+  if (strict && (new Set(keys).size!==keys.length ||
+      !'date mic segment symbol isin model open_price high_price low_price close_price trade_date num_trades volume turnover security_class security_type price_currency turnover_currency'.split(' ').every(k=>keys.includes(k))))
+    throw Error('REGIONAL_SCHEMA');
   if (!lines.length || new Date(date).toISOString().slice(0,10)!==date) throw Error('EMPTY_OR_INVALID');
   const result=new Map();
   for (const line of lines) {
@@ -43,6 +46,14 @@ export function regionalList(raw,date,mic) {
     else if (r.num_trades==='0' && v===0) status='ZERO_REPORTED';
     else if (r.trade_date!==date || !Number.isSafeInteger(n)||n<=0||v===0) status='TRADE_UNVERIFIED';
     else if ([o,h,l,c].every(x=>Number.isFinite(x)&&x>=l&&x<=h)&&l>0) status='CHECKED';
+    if (strict && status==='CHECKED') {
+      const decimal=x=>/^\d+(\.\d+)?$/.test(x);
+      if (![r.open_price,r.high_price,r.low_price,r.close_price,r.volume,r.num_trades,r.turnover].every(decimal) ||
+          r.turnover_currency!=='EUR'||Number(r.turnover)<l*v-.01||Number(r.turnover)>h*v+.01)
+        status='TURNOVER_REVIEW';
+    }
+    if (strict && status==='ZERO_REPORTED' && (!r.turnover?.trim()||Number(r.turnover)!==0))
+      status='TURNOVER_REVIEW';
     result.set(r.isin,{symbol:r.symbol,currency:r.price_currency,status,...(['XZAP','XLJM'].includes(mic)?{segment:r.segment,model:r.model}:{})});
   }
   if (!result.size) throw Error('NO_EQUITIES');

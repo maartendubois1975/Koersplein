@@ -201,10 +201,10 @@
       "code": "zagreb",
       "inventoryFile": "data/euronext-zagreb.json",
       "catalogFile": null,
-      "adapter": null,
+      "adapter": "regional-equities",
       "collectEnabled": false,
-      "catalogSource": null,
-      "daySource": null
+      "catalogSource": "https://zse.hr/en/securities/26",
+      "daySource": "https://rest.zse.hr/web/Bvt9fe2peQ7pwpyYqODM/price-list/XZAG/{date}/csv?language=EN"
     },
     {
       "mic": "XLJU",
@@ -212,10 +212,10 @@
       "code": "ljubljana",
       "inventoryFile": "data/euronext-ljubljana.json",
       "catalogFile": null,
-      "adapter": null,
+      "adapter": "regional-equities",
       "collectEnabled": false,
-      "catalogSource": null,
-      "daySource": null
+      "catalogSource": "https://ljse.si/en/instruments/26",
+      "daySource": "https://rest.ljse.si/web/Bvt9fe2peQ7pwpyYqODM/price-list/XLJU/{date}/csv?language=EN"
     },
     {
       "mic": "XBRA",

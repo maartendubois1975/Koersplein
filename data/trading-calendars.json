@@ -20,7 +20,9 @@
     "XICE": "xice-cash",
     "XTAL": "xtal-cash",
     "XRIS": "xris-cash",
-    "XLIT": "xlit-cash"
+    "XLIT": "xlit-cash",
+    "XZAG": "zagreb-cash",
+    "XLJU": "ljubljana-cash"
   },
   "segments": {
     "ALXB": "XBRU",
@@ -1013,6 +1015,90 @@
           ],
           "halfDays": [],
           "sourceUrl": "https://nasdaqbaltic.com/statistics/en/calendar?holidays=1&from=2026-01-01&to=2026-12-31"
+        }
+      }
+    },
+    "zagreb-cash": {
+      "timezone": "Europe/Zagreb",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://zse.hr/en/non-trading-days/110",
+      "sourceSha256": "59fff404f3a4e4727d4b89ef7ae0c90a4772679c111ebc042306d78ec8dee83b",
+      "publicationBufferNote": "Research cutoff only. Automatic collection disabled.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-01-06",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-06-04",
+            "2026-06-22",
+            "2026-08-05",
+            "2026-11-18",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://zse.hr/en/non-trading-days/110"
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-01-06",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-27",
+            "2027-06-22",
+            "2027-08-05",
+            "2027-11-01",
+            "2027-11-18",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://zse.hr/en/non-trading-days/110"
+        }
+      }
+    },
+    "ljubljana-cash": {
+      "timezone": "Europe/Ljubljana",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://ljse.si/en/non-trading-days/110",
+      "sourceSha256": "186e41d6dd7282c7554466a6f04faac613b93e08b741dd7cffedc9b41d0de135",
+      "publicationBufferNote": "Research cutoff only. Automatic collection disabled.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-01-02",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-04-27",
+            "2026-05-01",
+            "2026-06-25",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://ljse.si/en/non-trading-days/110"
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-02-08",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-04-27",
+            "2027-06-25",
+            "2027-11-01",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://ljse.si/en/non-trading-days/110"
         }
       }
     }

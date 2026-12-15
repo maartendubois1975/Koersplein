@@ -6,7 +6,7 @@ import { tradingCalendars, marketSources, operationalMarketIssues } from './mark
 
 export const europeAdmissionPlan = JSON.parse(await fs.readFile(new URL('../../data/europe-admission-plan.json', import.meta.url)));
 const contracts = JSON.parse(await fs.readFile(new URL('../../data/company-register-contracts.json', import.meta.url)));
-const adapters = new Set(['euronext-tape', 'athens-day-file','baltic-session','bme-close','bse-chart-session']);
+const adapters = new Set(['euronext-tape', 'athens-day-file','baltic-session','bme-close','bse-chart-session','regional-equities']);
 const paths = /^(data|research)\/[a-zA-Z0-9_./-]+\.json$/;
 
 export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
@@ -28,6 +28,13 @@ export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
     if (row.adapter==='bse-chart-session' && (row.mic!=='XBUL' ||
         row.catalogSource!=='https://www.bse-sofia.bg/en/listed-instruments/by-sector' ||
         row.daySource!=='https://www.bse-sofia.bg/en/Content/trading-data/trading-on-a-regulated-market/{date}')) throw Error('DAY_SOURCE_MISMATCH');
+    if (row.adapter==='regional-equities') {
+      const host={XZAG:'zse.hr',XLJU:'ljse.si'}[row.mic];
+      const page=row.mic==='XZAG'?'securities':'instruments';
+      if (!host || row.catalogSource!=='https://'+host+'/en/'+page+'/26' ||
+          row.daySource!=='https://rest.'+host+'/web/Bvt9fe2peQ7pwpyYqODM/price-list/'+row.mic+'/{date}/csv?language=EN')
+        throw Error('REGIONAL_SOURCE_MISMATCH');
+    }
     if (!row.collectEnabled) continue;
     if (row.adapter !== 'euronext-tape' || !row.catalogFile || !/^[A-Z]{3}$/.test(row.segment) ||
         !contracts.catalogPreviews[row.mic]) throw Error('EUROPE_COLLECTION_ROUTE_NOT_READY');
