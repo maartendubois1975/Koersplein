@@ -58,10 +58,10 @@
       "code": "madrid",
       "inventoryFile": "data/euronext-madrid.json",
       "catalogFile": "research/admission/madrid/candidate-companies.json",
-      "adapter": null,
+      "adapter": "bme-close",
       "collectEnabled": false,
       "catalogSource": "https://www.bolsasymercados.es/en/bme-exchange/prices-and-markets/shares/listed-companies.html",
-      "daySource": "https://www.bolsasymercados.es/en/bme-exchange/prices-and-markets/market-data-services/end-of-day-and-historical-services.html"
+      "daySource": "https://apiweb.bolsasymercados.es/Market/v1/EQ/HistoricalSharesPrices?isin={isin}&from={yyyymmdd}&to={yyyymmdd}&page=0&pageSize=0"
     },
     {
       "mic": "XWBO",
@@ -190,10 +190,10 @@
       "code": "sofia",
       "inventoryFile": "data/euronext-sofia.json",
       "catalogFile": null,
-      "adapter": null,
+      "adapter": "bse-chart-session",
       "collectEnabled": false,
-      "catalogSource": null,
-      "daySource": null
+      "catalogSource": "https://www.bse-sofia.bg/en/listed-instruments/by-sector",
+      "daySource": "https://www.bse-sofia.bg/en/Content/trading-data/trading-on-a-regulated-market/{date}"
     },
     {
       "mic": "XZAG",

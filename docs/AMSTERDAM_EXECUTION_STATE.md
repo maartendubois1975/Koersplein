@@ -1,5 +1,39 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, Madrid en Sofia
+
+Basis c5c507e3, regressie 49474697997 geslaagd. Dagrun 49364687321
+mislukt door identiteitsconflict Milaan. TEST alleen gelezen op d23c1abf,
+HISTORY_TEST_PASSED. Geen uitrol, planning of dagelijkse verwerking gewijzigd.
+
+Van 26 uitbreidingsmarkten nu 8 met dagadapter (was 6), 13 met kalender
+(ongewijzigd). XMAD en XBUL gedeeltelijk, nul extra technisch complete of
+operationele markten, toelatingen, opgeslagen reeksen of gearchiveerde
+koersparen. Voor beide geen nieuwe eerste of laatste archiefdag.
+
+Herhaal per datum 2026-12-11 en 2026-12-14 met
+node scripts/history/southern-day-review.mjs --plan DATUM voor de exacte
+190 verzoeken en bestandsnamen (post als formulier). Gebruik alleen
+toegestane bronbestanden buiten Git in een eigen map per datum.
+node scripts/history/southern-day-review.mjs MAP DATUM geeft controles
+en SHA256 per bestand. Beide herhalingen bytegelijk. Zie per ISIN
+research/admission/2026-12-15/southern-{11,14}.json. Gerichte tests
+test-southern-day, test-europe-admission en test-next-market-calendars geslaagd.
+
+Madrid BME HistoricalSharesPrices op 108 operationeel beoordeelde kandidaten.
+103 en 106 slotcontroles. Opening ontbreekt. Controleer later bij REFERENCE_REVIEW
+de slotdefinitie en bij TURNOVER_REVIEW de omzetbasis. Twee ontbrekende regels.
+Sofia BSE 40 kandidaten, profiel met gewone aandelen Premium/Standard in EUR.
+21 en 23 grafiekparen met gelijke laatste prijs, bereik en volume in sessietabel.
+19 en 17 ontbrekend, geen bewezen handelsloze dagen. Openingsprijs niet
+onafhankelijk bevestigd. Laatste prijs bewijst geen officiële slotdefinitie.
+Toets nog kalender, hoofdnotering en bedrijfsactiviteit voor Sofia.
+Beide bronnen beperkt tot technische toets. Geen vrijgave van automatische
+verzameling, duurzame zakelijke opslag, weergave, modelgebruik, verkoop
+of overdracht. Vervolg gedeelde dagbestanden Zagreb en Ljubljana.
+Cloud geslaagd: npm test, audit:codebase, history:test, researchtests,
+grafiekreplay en Parijse export. TEST_PUBLICATION_EVIDENCE via Actions.
+
 ## Actueel checkpoint — 15 december 2026, zeven vertraagde aandelenbestanden
 
 Basis 6a854ad7, regressie 49470890150 geslaagd. Dagrun 49364687321

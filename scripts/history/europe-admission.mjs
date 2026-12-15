@@ -6,7 +6,7 @@ import { tradingCalendars, marketSources, operationalMarketIssues } from './mark
 
 export const europeAdmissionPlan = JSON.parse(await fs.readFile(new URL('../../data/europe-admission-plan.json', import.meta.url)));
 const contracts = JSON.parse(await fs.readFile(new URL('../../data/company-register-contracts.json', import.meta.url)));
-const adapters = new Set(['euronext-tape', 'athens-day-file','baltic-session']);
+const adapters = new Set(['euronext-tape', 'athens-day-file','baltic-session','bme-close','bse-chart-session']);
 const paths = /^(data|research)\/[a-zA-Z0-9_./-]+\.json$/;
 
 export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
@@ -22,6 +22,12 @@ export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
         row.catalogSource!=='https://nasdaqbaltic.com/statistics/en/shares' ||
         row.daySource!=='https://nasdaqbaltic.com/statistics/en/instrument/{isin}/trading?date={date}'))
       throw Error('BALTIC_SOURCE_MISMATCH');
+    if (row.adapter==='bme-close' && (row.mic!=='XMAD' ||
+        row.catalogSource!=='https://www.bolsasymercados.es/en/bme-exchange/prices-and-markets/shares/listed-companies.html' ||
+        row.daySource!=='https://apiweb.bolsasymercados.es/Market/v1/EQ/HistoricalSharesPrices?isin={isin}&from={yyyymmdd}&to={yyyymmdd}&page=0&pageSize=0')) throw Error('DAY_SOURCE_MISMATCH');
+    if (row.adapter==='bse-chart-session' && (row.mic!=='XBUL' ||
+        row.catalogSource!=='https://www.bse-sofia.bg/en/listed-instruments/by-sector' ||
+        row.daySource!=='https://www.bse-sofia.bg/en/Content/trading-data/trading-on-a-regulated-market/{date}')) throw Error('DAY_SOURCE_MISMATCH');
     if (!row.collectEnabled) continue;
     if (row.adapter !== 'euronext-tape' || !row.catalogFile || !/^[A-Z]{3}$/.test(row.segment) ||
         !contracts.catalogPreviews[row.mic]) throw Error('EUROPE_COLLECTION_ROUTE_NOT_READY');
@@ -72,6 +78,8 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
     if (!reviewedCompanies || reviewedIdentityIssues || reviewedPrimaryIssues || reviewedBusinessIssues || reviewedListingIssues || reviewedCurrencyIssues || reviewedSymbolIssues || reviewedOverlap) blockers.push('COMPANY_REVIEW_REQUIRED');
     if (!calendar) blockers.push('SESSION_CALENDAR_REQUIRED');
     if (!row.adapter) blockers.push('DAY_SOURCE_ADAPTER_REQUIRED');
+    if (row.adapter==='bme-close') blockers.push('OPEN_SOURCE_REQUIRED');
+    if (row.adapter==='bse-chart-session') blockers.push('OFFICIAL_CLOSE_REVIEW_REQUIRED');
     if (!active[row.mic]) blockers.push('AUTOMATIC_COLLECTION_PENDING');
     // Legacy source preflights do not establish public display or archive rights.
     const permissions = Object.values(marketSources.markets[row.mic]?.publication ?? {});
