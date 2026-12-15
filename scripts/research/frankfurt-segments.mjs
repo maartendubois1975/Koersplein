@@ -13,7 +13,7 @@ const date='2026-12-15';
 const valid=d=>/^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
 const url='https://www.cashmarket.deutsche-boerse.com/resource/blob/2289108/22e9c620ee0128ee6243d78bf9b7f67d/data/t7-xfra-BF-allTradableInstruments.csv';
 
-export function parse(text) {
+export function parse(text,selected=targets) {
   const [venue,stamp,head,...lines]=text.trimEnd().split(/\r?\n/);
   if(venue!=='Market:;XFRA'||stamp!=='Date Last Update:;15.12.2026') throw Error('WRONG_REFERENCE');
   const fields=head.split(';');
@@ -29,7 +29,7 @@ export function parse(text) {
     if(mic!=='XFRA'||type!=='CS'||ccy!=='EUR'||product!=='Active'||status!=='Active'||off!=='N') continue;
     if(!valid(start)||start>date||(end&&(!valid(end)||end<date))) continue;
     counts.set(isin,(counts.get(isin)??0)+1);
-    if(targets.includes(primary)) rows.push({primary,isin,symbol,segment,start});
+    if(selected.includes(primary)) rows.push({primary,isin,symbol,segment,start});
   }
   if(!rows.length) throw Error('NO_SHARES');
   return rows.map(r=>({...r,flags:counts.get(r.isin)!==1||!validIsin(r.isin)||!r.symbol.trim()?['IDENTITY_REVIEW']:[]}));

@@ -1,5 +1,29 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, Growth, Access, AIM en Frankfurt
+
+Start 82104398, regressie 49452528807 geslaagd. Dagrun 49364687321
+mislukt na vijf archieven door Milaan. TEST alleen gelezen op d23c1abf
+HISTORY_TEST_PASSED vijf markten. Geen uitrol of nieuwe toelating.
+
+research/admission/2026-12-15/growth-archive.json vergelijkt acht bestaande
+segmenten onder Parijs, Brussel, Dublin en Lissabon, 1 t/m 14 december.
+390 noteringen, 2449 gelijke OHLCV-regels, 1409 nulvolumebewijzen,
+34 onopgelost en acht retrospectieve beoordelingen apart. Bij 31 XMLI
+ontbreekt een historiebestand. Bewijs per dag blijft afzonderlijk toetsbaar.
+Reproductie node scripts/research/growth-archive.mjs op dit checkpoint.
+
+venue-crosscheck.json gedeeltelijk. XFRA 563 actieve EUR-aandelen waarvan
+375 LEI-koppelingen en 55 voor verdere controle met bedrijfsbewijs.
+AIMX 74 indirecte verwijzingen, 66 LEI en 65 unieke Londense registermatches.
+ALXB 44 indirect, 35 LEI. Geen ALXP of ENXL in deze Frankfurtse selectie.
+Geen lokale notering afleiden. Herhaal node scripts/research/venue-crosscheck.mjs
+MAP met fra.gz en GLEIF-bestanden per ISIN met mtime en hashes volgens rapport.
+Gerichte tests en bytevergelijkingen geslaagd. Volledige regressie en
+TEST_PUBLICATION_EVIDENCE per SHA in Actions. Vervolg met de lokale
+AIM-lijst en Euronext Growth Brussel, officiële slotbron, kalender,
+hoofdnotering en rechten voor opslag, commercieel gebruik en overdracht.
+
 ## Actueel checkpoint — 15 december 2026, Frankfurt en NewConnect
 
 Start 82b90b45, regressie 49435378513 geslaagd. Dagrun 49364687321
