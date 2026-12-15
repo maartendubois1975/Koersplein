@@ -1,5 +1,36 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, zeven vertraagde aandelenbestanden
+
+Basis 6a854ad7, regressie 49470890150 geslaagd. Dagrun 49364687321
+mislukt, Milaan identiteitsconflict. TEST alleen gelezen, d23c1abf
+HISTORY_TEST_PASSED. Geen uitrol of verandering aan dagelijkse verwerking.
+
+Bron https://marketdata.euronext.com/data-reporting-service/trades-file
+met per segment /download/EQUITIES/PREVIOUS_TRADING_DAY/{segment}.
+Gebruik de zeven originele ZIP's buiten Git met de segmentcode als naam.
+Herhaal met node scripts/research/seven-tapes.mjs MAP 2026-12-14 en
+vergelijk research/admission/2026-12-15/seven-tapes.json inclusief beide
+hashes per bestand. De URL schuift door. Zonder dezelfde bytes is alleen
+een nieuwe steekproef mogelijk. Gerichte test via node scripts/research/test-seven-tapes.mjs.
+
+1.503 registerregels inclusief 604 kandidaten. 1.179 eerste en laatste
+orderboekprijzen, 84 gevallen voor controle en 240 zonder geschikte print.
+Geen conclusie over handelsloosheid of dagvolume. 23 oudere transacties
+uitgesloten. 682/683 paren gelijk aan bestaande dagbestanden.
+ALXP FR0013345493 later op veiling en officiële slotdefinitie toetsen.
+Bij REVIEW_PRINTS controleer correcties, valuta, aantallen en gelijke tijden.
+Milaan 270 en Oslo 226 zonder vergelijking, geen nieuwe toelating.
+Geen koersen opgeslagen of gepubliceerd. Geen modelinvoer.
+
+Art. 1 en 5–8 vertraagde transactiebestanden ondersteunen interne analyse.
+Controleer vóór structurele opslag automatische toegang, bewaartermijn
+en een goedgekeurde besloten archiefbestemming. Toets commerciële afgeleiden,
+verspreiding en overdracht apart. Geen rechten overgenomen voor Live.
+Vervolg met Madrid en Sofia terwijl de besloten opslagroute openstaat.
+Cloud geslaagd: npm test, audit:codebase, history:test, alle researchtests,
+grafiekreplay en Parijse exportcontrole. TEST_PUBLICATION_EVIDENCE via Actions.
+
 ## Actueel checkpoint — 15 december 2026, technische uitbreiding Noord-Europa
 
 Start dd495734, regressie 49468336442 geslaagd. Dagrun 49364687321

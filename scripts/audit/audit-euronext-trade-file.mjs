@@ -14,7 +14,7 @@ const fields = ['TradingDateTime', 'MifidInstrumentID', 'MifidPrice', 'MifidQuan
   'MmtNegotiationIndicator', 'MmtModificationIndicator', 'MmtBenchMarkIndicator',
   'MmtContributionToPrice', 'MmtContingentTransactionIndicator', 'PublicationDateTime', 'TradeUniqueIdentifier'];
 
-function csvRow(line) {
+export function csvRow(line) {
   const pattern = /(?:"((?:[^"]|"")*)"|([^",]*))(,|$)/y;
   const cells = [];
   do {
@@ -171,7 +171,7 @@ export async function auditEuronextFile(lines, shares, session, parentMic, { lis
     })).sort((a, b) => (a.mic + a.isin).localeCompare(b.mic + b.isin)) } : {}) };
 }
 
-async function readTapeZip(filename) {
+export async function readTapeZip(filename) {
   const { stdout: csv } = await run('unzip', ['-p', filename, 'Trades_Equities.csv'], {
     encoding: 'buffer', maxBuffer: 128 * 1024 * 1024, timeout: 35000,
   });
