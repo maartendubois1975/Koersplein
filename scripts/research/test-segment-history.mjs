@@ -25,7 +25,7 @@ assert(test([entry,entry]).repairs.every(r=>r.flags.includes('AMBIGUOUS')));
 assert.equal(test([{...entry,currency:'USD'}]).review.length,0);
 assert.equal(test([{...entry,primary:'XWBO'}]).review.length,0);
 
-for (const year of [2024,2025]) {
+for (const year of [2022,2023,2024,2025]) {
   const data=await read('2026-12-15/xnco-'+year+'.json');
   assert.equal(data.admitted+data.archived+data.confirmedNoTrade,0);
   const dates=new Set(data.missingWeekdays);

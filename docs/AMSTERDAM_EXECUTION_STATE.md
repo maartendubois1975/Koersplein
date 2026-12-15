@@ -1,5 +1,32 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, Frankfurt en NewConnect
+
+Start 82b90b45, regressie 49435378513 geslaagd. Dagrun 49364687321
+mislukt na vijf archieven door identiteitsconflict Milaan. TEST alleen
+gelezen, d23c1abf HISTORY_TEST_PASSED vijf markten. Geen uitrol.
+
+Werklijst research/admission/2026-12-15/frankfurt-segments.json.
+XFRA gedeeltelijk. Directe selectie T7 op 15 december, daarna GLEIF en
+bestaande bedrijfsbewijzen. Per primaire MIC aantal / LEI / activiteit
+FRAS 19/17/5, FRAB 242/57/3, FRAA 40/39/9, HANA 1/1/0, XHAN 11/11/2.
+122 unieke LEI's. Hannover lokaal HTTP 403 op www.boerse-hannover.de/aktien/.
+Alleen Frankfurtse instrumenten, geen bewijs lokale hoofdnotering.
+Herhaal node scripts/research/frankfurt-segments.mjs MAP met fra.gz
+(hash ongecomprimeerd) en GLEIF per ISIN als bestandsnaam met mtime.
+
+XNCO gedeeltelijk. 2022 en 2023 samen 501 rapporten met 89822 gecontroleerde
+regels, 25799 volumebeoordelingen open. Herhaal zoals vorig checkpoint.
+node scripts/research/newconnect-coverage.mjs verbindt de vijf jaargangen
+t/m 14 december 2026. 247427 regels voor 326 ISIN's, 201 in alle jaren.
+Geen continuïteitsclaim. Geen toelating of prijsopslag. Controleer klasse,
+activiteit, primaire notering, kalender, slot en opslag-, gebruiks- en
+overdrachtsrechten. Afwijkingen apart per status en ISIN.
+Gerichte tests en bytevergelijkingen geslaagd. Volledige regressie en
+TEST_PUBLICATION_EVIDENCE per SHA in Actions. Vervolg met de nog niet
+vergeleken Frankfurtse XFRA-regels en Europese segmenten AIM en Access
+na controle van de bestaande dekking.
+
 ## Actueel checkpoint — 15 december 2026, NewConnect en Europese segmenten
 
 Start 15e1b939, regressie 49415020102 geslaagd. Dagrun 49364687321
