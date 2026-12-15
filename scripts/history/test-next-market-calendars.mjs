@@ -72,3 +72,22 @@ for (const mic of ['XBUD','XBRA']) {
 }
 assert.throws(()=>sessionCalendar('XBUD','2027-01-04'),/YEAR_NOT_APPROVED/);
 assert.equal(latestClosedSession('XBRA',new Date('2027-09-16T12:00Z')),'2027-09-14');
+for (const mic of ['XCYS','XLUX']) {
+  const row = report.find(r=>r.mic===mic);
+  assert.equal(row.automaticCollection,false);
+  assert.equal(row.publicRights,false);
+  assert.equal(sessionCalendar(mic,'2027-03-26').open,false);
+  assert.equal(sessionCalendar(mic,'2027-12-24').open,mic==='XLUX');
+  assert.equal(sessionCalendar(mic,'2027-12-31').halfDay,mic==='XLUX');
+}
+assert.equal(latestClosedSession('XCYS',new Date('2026-04-15T19:59Z')),'2026-04-09');
+assert.equal(latestClosedSession('XCYS',new Date('2026-04-15T20:00Z')),'2026-04-15');
+assert.equal(latestClosedSession('XCYS',new Date('2027-05-05T19:59Z')),'2027-04-29');
+assert.throws(()=>sessionCalendar('XLUX','2026-12-15'),/YEAR_NOT_APPROVED/);
+for (const day of ['05-06','05-17','06-23','11-01']) assert.equal(sessionCalendar('XLUX','2027-'+day).open,true);
+assert.equal(report.find(r=>r.mic==='XMAL').automaticCollection,false);
+assert.equal(sessionCalendar('XMAL','2026-05-04').open,true);
+assert.equal(sessionCalendar('XMAL','2026-06-29').open,false);
+assert.equal(latestClosedSession('XMAL',new Date('2026-12-28T12:00Z')),'2026-12-23');
+assert.equal(latestClosedSession('XMAL',new Date('2026-12-31T22:30Z')),'2026-12-30');
+assert.throws(()=>sessionCalendar('XMAL','2027-01-04'),/YEAR_NOT_APPROVED/);

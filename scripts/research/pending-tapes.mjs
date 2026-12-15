@@ -1,3 +1,4 @@
+import {closedWindow} from './europe-session-window.mjs';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {latestClosedSession,sessionCalendar} from '../history/trading-calendar.mjs';
@@ -26,14 +27,7 @@ export function pendingTapes(now, reports) {
     }
   }
   return Object.keys(segments).map(market=>{
-    const latest = latestClosedSession(market,now);
-    const cursor = new Date(latest+'T12:00Z');
-    let previous;
-    do {
-      cursor.setUTCDate(cursor.getUTCDate()-1);
-      previous = cursor.toISOString().slice(0,10);
-    } while (!sessionCalendar(market,previous).open);
-    const dates = [previous,latest];
+    const dates = closedWindow(market,now);
     return {market,dates,pending:dates.filter(date=>!evidence.has(market+':'+date))};
   });
 }

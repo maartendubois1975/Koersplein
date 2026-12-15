@@ -28,7 +28,10 @@
     "XSWX": "zurich-cash",
     "XWAR": "warsaw-cash",
     "XBUD": "budapest-cash",
-    "XBRA": "bratislava-cash"
+    "XBRA": "bratislava-cash",
+    "XCYS": "cyprus-cash",
+    "XLUX": "luxembourg-cash",
+    "XMAL": "malta-cash"
   },
   "segments": {
     "ALXB": "XBRU",
@@ -1325,6 +1328,113 @@
           "halfDays": [],
           "sourceUrl": "https://www.bsse.sk/bcpb/o-trhu/obchodne-dni/",
           "sourceSha256": "6ceebca4aa075a4f49d26f1b6432cede6c7254e3d320f64d0fff084a0ec889cd"
+        }
+      }
+    },
+    "cyprus-cash": {
+      "timezone": "Asia/Nicosia",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://www.cse.com.cy/CMSPages/GetFile.aspx?guid=aea8ae7c-667e-4ed4-abca-b600f0a6ad94",
+      "sourceSha256": "c20b70d03bcee10ff49da6a986567dcabebc96dc3b980c70b27eab16bd2bd9de",
+      "publicationBufferNote": "Research only. No automatic collection.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-01-06",
+            "2026-02-23",
+            "2026-03-25",
+            "2026-04-01",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-04-10",
+            "2026-04-13",
+            "2026-04-14",
+            "2026-05-01",
+            "2026-06-01",
+            "2026-10-01",
+            "2026-10-28",
+            "2026-12-24",
+            "2026-12-25"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://www.cse.com.cy/CMSPages/GetFile.aspx?guid=aea8ae7c-667e-4ed4-abca-b600f0a6ad94",
+          "sourceSha256": "c20b70d03bcee10ff49da6a986567dcabebc96dc3b980c70b27eab16bd2bd9de"
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-01-06",
+            "2027-03-15",
+            "2027-03-25",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-04-01",
+            "2027-04-30",
+            "2027-05-03",
+            "2027-05-04",
+            "2027-06-21",
+            "2027-10-01",
+            "2027-10-28",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://www.cse.com.cy/CMSPages/GetFile.aspx?guid=281769fe-4fab-4ee1-ab50-9aad4343371f",
+          "sourceSha256": "52b192039d75d647545b93ee513af3d8aacdfeed4eccf9f12cb20a013bc1c1e8"
+        }
+      }
+    },
+    "luxembourg-cash": {
+      "timezone": "Europe/Luxembourg",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://www.luxse.com/trading/opening-hours-and-closing-days",
+      "sourceSha256": "973c6fda74979a9bed615aeaba1acf13847e0f0bca98bd2f126193ff981e60ba",
+      "publicationBufferNote": "Research only. No automatic collection.",
+      "years": {
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-26",
+            "2027-03-29"
+          ],
+          "halfDays": [
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "sourceUrl": "https://www.luxse.com/trading/opening-hours-and-closing-days",
+          "sourceSha256": "973c6fda74979a9bed615aeaba1acf13847e0f0bca98bd2f126193ff981e60ba"
+        }
+      }
+    },
+    "malta-cash": {
+      "timezone": "Europe/Malta",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://cdn.borzamalta.com.mt/download/2026%20Trading%20Calendar%20EUR_GBP_USD%20Final.pdf",
+      "sourceSha256": "19903469b57c867a70c1c1a19cdf781c598c68830e9d44c837c33e24def9d83b",
+      "publicationBufferNote": "Research only. No automatic collection.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-01-02",
+            "2026-02-10",
+            "2026-03-19",
+            "2026-03-31",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-06-29",
+            "2026-09-08",
+            "2026-09-21",
+            "2026-12-08",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://cdn.borzamalta.com.mt/download/2026%20Trading%20Calendar%20EUR_GBP_USD%20Final.pdf",
+          "sourceSha256": "19903469b57c867a70c1c1a19cdf781c598c68830e9d44c837c33e24def9d83b"
         }
       }
     }

@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {loadCompanyCatalog} from '../history/company-register.mjs';
+import {closedWindow,europeWindow,inspectDay} from './europe-session-window.mjs';
+
+const rows = await europeWindow(new Date('2026-12-15T23:00Z'));
+assert.equal(new Set(rows.map(r=>r.mic)).size,rows.length);
+assert.ok(rows.length>=31);
+assert.deepEqual(rows.find(r=>r.mic==='XCYS').dates,['2026-12-14','2026-12-15']);
+assert.deepEqual(closedWindow('XLUX',new Date('2027-03-30T21:30Z')),['2027-03-25','2027-03-30']);
+assert.throws(()=>closedWindow('XXXX',new Date()),/NOT_APPROVED/);
+const days = rows.filter(r=>r.days).flatMap(r=>r.days);
+assert.equal(days.length,10);
+assert.equal(days.reduce((n,r)=>n+r.pairs,0),1456);
+const catalog = await loadCompanyCatalog('XAMS');
+const date = '2026-12-15';
+const snapshot = JSON.parse(readFileSync('data/daily-sessions/XAMS/'+date+'.json'));
+const check = ()=>inspectDay(catalog,date,snapshot);
+assert.equal(check().noTrades,3);
+assert.throws(()=>inspectDay(catalog,'2026-12-14',snapshot),/SCOPE/);
+snapshot.results.find(r=>r.status==='TRADED').bar.volume=null;
+assert.equal(check().volumeUnconfirmed,1);
+snapshot.results.splice(snapshot.results.findIndex(r=>r.status==='NO_TRADES'),1);
+assert.equal(check().noTrades,2);
+assert.ok(check().missing>=1);
+snapshot.results.push(snapshot.results[0]);
+assert.throws(check,/DUPLICATE/);

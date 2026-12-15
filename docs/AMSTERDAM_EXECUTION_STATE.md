@@ -1,5 +1,57 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Cyprus, Malta en Luxemburg
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+Basis c76b242c, Actions 49646911483 geslaagd, dagrun 49619547872
+mislukt bij Milanese identiteit. TEST d23c1abf HISTORY_TEST_PASSED
+alleen gelezen. Geen uitrol of verandering van de dagelijkse keten.
+
+XCYS 2026/27, XMAL 2026 en XLUX 2027 gedeeltelijk aangesloten.
+URL en SHA256 per jaar in data/trading-calendars.json. Malta 15 identieke
+sluitingsdagen in EUR, GBP en USD inclusief 24 en 31 december ondanks
+afwikkeling. Luxemburg noemt voor 2026 alleen resterende dagen, voor 2027
+verkorte handel op 24 en 31 december. Lokale onderzoeksgrens 23 uur.
+24/26 met kalender (+3), 22/26 voor 2026 (+2), 11 dagadapters (+0).
+Vijf operationele markten, geen extra technisch complete markt, toelating
+of nieuwe opslag. Nul nieuwe koersparen per markt.
+
+node scripts/research/europe-session-window.mjs controleert alle 31 markten
+zonder koersen te tonen of te schrijven. 27 vensters voor 14 en 15 december.
+Eerste en laatste dag met geldige paren binnen data/daily-sessions,
+met aantallen op 14 en 15 december
+- XAMS 13 november tot 15 december 2026, 77 en 76.
+- XBRU 13 november tot 15 december 2026, 100 en 95.
+- XPAR 13 november tot 15 december 2026, 517 en 509.
+- XDUB 17 november tot 15 december 2026, 14 en 14.
+- XLIS 17 november tot 15 december 2026, 29 en 25.
+
+De 26 overige markten hebben geen goedgekeurd operationeel dagregister
+in deze route. Kandidaatarchieven staan daar los van. pending-tapes met
+de drie rapporten uit het vorige checkpoint vindt geen openstaande sessie
+op de zeven markten. Geen dubbele downloads of nieuwe archiefgrenzen.
+
+Bronnen en vervolgstappen
+- https://www.luxse.com/market-data-services/ways-to-use-data noemt een
+  overeenkomst voor non-display inclusief vertraagde en daggegevens en
+  een aparte voor weergave en verspreiding. Geen toestemming afgeleid.
+- https://www.borzamalta.com.mt/website-terms-of-use staat bestanden
+  bewaren en reproductie met bronvermelding en ongewijzigde inhoud toe.
+  Controleer specifiek het dagproduct en geautomatiseerde zakelijke
+  verwerking vóór opname. Geen algemene vrijgave voor model of publicatie.
+- https://www.cse.com.cy/en-GB/disclaimer/ biedt onvoldoende bewijs voor
+  geautomatiseerde koersopbouw. Voor alle drie blijven zakelijke interne
+  analyse, systematische opslag, commerciële dienstverlening, openbare
+  koersweergave en overdracht afzonderlijk onbevestigd.
+- De Maltese Daily Trading Summary op
+  https://www.borzamalta.com.mt/publications-and-statistics noemt als laatste
+  jaararchief 2025. Toets de aparte Trading Statistics 2026 op
+  datum, ISIN en echte opening. Sofia heeft een dynamische kalender,
+  Boekarest blokkeerde de kalenderpagina. Zoek officiële alternatieven.
+  Voor Londen en Luxemburg ontbreekt nog het volledige jaar 2026.
+  De herbeoordeling van de overige bronnen loopt door.
+
 ## Actueel checkpoint — 15 december 2026, Boedapest en Bratislava
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
