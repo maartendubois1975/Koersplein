@@ -1,5 +1,44 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, Xetra en Wenen
+
+Basis 00bf635e, regressie 49546913866 geslaagd. Dagrun 49364687321 mislukt
+op identiteit Milaan. TEST d23c1abf HISTORY_TEST_PASSED alleen gelezen.
+Geen uitrol. Euronext 14 december eerder gecontroleerd, 15 december nog open.
+
+Van 26 uitbreidingsmarkten nu 11 dagadapters (+1) en 15 kalenders (+0).
+Xetra gedeeltelijk, Wenen geblokkeerd voor dagprijzen. Geen nieuwe technisch
+complete of operationele markt, geen toelating. Voor beide nul opgeslagen
+paren, geen eerste of laatste archiefdag. Geen wijziging in dagelijkse keten.
+
+node scripts/history/central-tape-review.mjs T7 DAGBESTAND.gz 2026-12-14
+met T7 uit research/admission/2026-12-14/europe-reference.json en de
+DETR-download uit research/admission/2026-12-15/central-tape.json.
+Beide hashes en werklijst per ISIN opgenomen. Bytegelijke herhaling.
+11 december HTTP 404 voor DETR-posttrade-daily-2026-12-11.json.gz.
+Geen latere T7-identiteiten terugprojecteren. Xetra 336 kandidaten, 335
+registermatches, 324 met activiteit en identiteit voor technische controle.
+165993 orderboekregels XETA/XETB. Retail en andere mechanismen uitgesloten.
+131 eerste/laatste prijsparen, 150 voor controle van transactiekenmerken
+en gelijke tijdstippen, 43 zonder passende regel. Geen bewijs van handelsloze
+dagen, volledig volume, officiële veilingen of primaire toelating.
+
+Wenen 51 kandidaten, 23 externe verwijzingen naar XWBO waarvan alleen
+Erste Group ook eerder als primaire notering bevestigd. Geen Weense koers
+afgeleid. https://www.wienerborse.at/en/market-data/market-data-sales/
+gaf HTTP 403, beide sessies 11 en 14 december onbevestigd. Geen vrijgave
+voor geautomatiseerde toegang, opslag, weergave, commercie of overdracht.
+
+https://mfs.deutsche-boerse.com/DETR-posttrade voorwaarden onderdeel I.2
+beperken gratis gebruik tot niet-gecommercialiseerde data. Ook betaalde
+diensten met toegevoegde waarde licentieplichtig. Alleen technische toets,
+tijdelijke koersbron verwijderd. Geen structurele opslag, openbare weergave,
+modelgebruik of overdracht vrijgegeven. Zoek apart gelicentieerde bronnen.
+Gerichte tests central-tape en europe-admission geslaagd. Vervolg met
+de gedeelde Noordse dagroute voor Stockholm, Helsinki, Kopenhagen en Reykjavik.
+Cloud geslaagd: npm test, audit:codebase, history:test, researchtests,
+archiefreplay en Parijs-export. TEST_PUBLICATION_EVIDENCE via Actions.
+
 ## Actueel checkpoint — 15 december 2026, Zagreb en Ljubljana
 
 Basis 34c688f8, regressie 49524962546 groen. Dagrun 49364687321 mislukt

@@ -43,7 +43,7 @@
       "code": "frankfurt",
       "inventoryFile": "data/euronext-frankfurt.json",
       "catalogFile": "research/admission/frankfurt/candidate-companies.json",
-      "adapter": null,
+      "adapter": "detr-posttrade",
       "collectEnabled": false,
       "catalogSource": "https://www.cashmarket.deutsche-boerse.com/cash-en/Data-Tech/statistics/listed-companies",
       "daySource": "https://mfs.deutsche-boerse.com/DETR-posttrade",

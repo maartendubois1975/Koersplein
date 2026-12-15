@@ -6,7 +6,7 @@ import { tradingCalendars, marketSources, operationalMarketIssues } from './mark
 
 export const europeAdmissionPlan = JSON.parse(await fs.readFile(new URL('../../data/europe-admission-plan.json', import.meta.url)));
 const contracts = JSON.parse(await fs.readFile(new URL('../../data/company-register-contracts.json', import.meta.url)));
-const adapters = new Set(['euronext-tape', 'athens-day-file','baltic-session','bme-close','bse-chart-session','regional-equities']);
+const adapters = new Set(['euronext-tape', 'athens-day-file','baltic-session','bme-close','bse-chart-session','regional-equities','detr-posttrade']);
 const paths = /^(data|research)\/[a-zA-Z0-9_./-]+\.json$/;
 
 export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
@@ -35,6 +35,9 @@ export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
           row.daySource!=='https://rest.'+host+'/web/Bvt9fe2peQ7pwpyYqODM/price-list/'+row.mic+'/{date}/csv?language=EN')
         throw Error('REGIONAL_SOURCE_MISMATCH');
     }
+    if (row.adapter==='detr-posttrade' && (row.mic!=='XETR' ||
+        row.catalogSource!=='https://www.cashmarket.deutsche-boerse.com/cash-en/Data-Tech/statistics/listed-companies' ||
+        row.daySource!=='https://mfs.deutsche-boerse.com/DETR-posttrade')) throw Error('DETR_SOURCE_MISMATCH');
     if (!row.collectEnabled) continue;
     if (row.adapter !== 'euronext-tape' || !row.catalogFile || !/^[A-Z]{3}$/.test(row.segment) ||
         !contracts.catalogPreviews[row.mic]) throw Error('EUROPE_COLLECTION_ROUTE_NOT_READY');
@@ -87,6 +90,7 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
     if (!row.adapter) blockers.push('DAY_SOURCE_ADAPTER_REQUIRED');
     if (row.adapter==='bme-close') blockers.push('OPEN_SOURCE_REQUIRED');
     if (row.adapter==='bse-chart-session') blockers.push('OFFICIAL_CLOSE_REVIEW_REQUIRED');
+    if (row.adapter==='detr-posttrade') blockers.push('OFFICIAL_AUCTION_REQUIRED');
     if (!active[row.mic]) blockers.push('AUTOMATIC_COLLECTION_PENDING');
     // Legacy source preflights do not establish public display or archive rights.
     const permissions = Object.values(marketSources.markets[row.mic]?.publication ?? {});
