@@ -22,7 +22,9 @@
     "XRIS": "xris-cash",
     "XLIT": "xlit-cash",
     "XZAG": "zagreb-cash",
-    "XLJU": "ljubljana-cash"
+    "XLJU": "ljubljana-cash",
+    "XPRA": "prague-cash",
+    "XLON": "london-cash"
   },
   "segments": {
     "ALXB": "XBRU",
@@ -1099,6 +1101,75 @@
           ],
           "halfDays": [],
           "sourceUrl": "https://ljse.si/en/non-trading-days/110"
+        }
+      }
+    },
+    "prague-cash": {
+      "timezone": "Europe/Prague",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://www.pse.cz/en/trading/trading-information/trading-calendar",
+      "sourceSha256": "0966bde6f4959fc038e9af0a021a2a195ddd2db7e6f60009896a1672f0bf1b23",
+      "publicationBufferNote": "Research only. No automatic collection. Complete years only.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-05-08",
+            "2026-07-06",
+            "2026-09-28",
+            "2026-10-28",
+            "2026-11-17",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://www.pse.cz/en/trading/trading-information/trading-calendar"
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-07-05",
+            "2027-07-06",
+            "2027-09-28",
+            "2027-10-28",
+            "2027-11-17",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://www.pse.cz/en/trading/trading-information/trading-calendar"
+        }
+      }
+    },
+    "london-cash": {
+      "timezone": "Europe/London",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://www.londonstockexchange.com/equities-trading/business-days",
+      "sourceSha256": "c270c618c8f87a3491dced959e8692fc511591228444bd5d87ad7c052ccd0fe3",
+      "publicationBufferNote": "Research only. No automatic collection. Complete years only.",
+      "years": {
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-03",
+            "2027-05-31",
+            "2027-08-30",
+            "2027-12-27",
+            "2027-12-28"
+          ],
+          "halfDays": [
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "sourceUrl": "https://www.londonstockexchange.com/equities-trading/business-days"
         }
       }
     }

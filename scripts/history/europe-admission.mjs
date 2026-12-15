@@ -85,8 +85,23 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
     }
     const calendar = tradingCalendars.calendars[tradingCalendars.markets[row.mic]];
     const blockers = [];
+    let bookReview;
+    if (row.bookReview) {
+      const {file,sha256}=row.bookReview;
+      if (!paths.test(file)||file.includes('..')) throw Error('BOOK_REVIEW_PATH');
+      const raw=await fs.readFile(resolve(root,file));
+      if (createHash('sha256').update(raw).digest('hex')!==sha256) throw Error('BOOK_REVIEW_CHANGED');
+      const report=JSON.parse(raw), market=report.markets[row.mic];
+      if (!market||report.scope!=='PINNED_SCREEN_REPLAY'||report.publicationApproved!==false||
+          report.modelInput!==false||report.storedPairs!==0||report.admitted!==0||
+          market.listings.filter(r=>r.status==='BOUND').length!==market.bound)
+        throw Error('BOOK_REVIEW_SCOPE');
+      bookReview={bound:market.bound,screened:market.listings.length,sessions:market.sessions};
+      blockers.push('DATED_OFFICIAL_PRICES_REQUIRED');
+    }
     if (!reviewedCompanies || reviewedIdentityIssues || reviewedPrimaryIssues || reviewedBusinessIssues || reviewedListingIssues || reviewedCurrencyIssues || reviewedSymbolIssues || reviewedOverlap) blockers.push('COMPANY_REVIEW_REQUIRED');
     if (!calendar) blockers.push('SESSION_CALENDAR_REQUIRED');
+    else if (!calendar.years[plan.reviewedOn.slice(0,4)]) blockers.push('REVIEW_YEAR_CALENDAR_REQUIRED');
     if (!row.adapter) blockers.push('DAY_SOURCE_ADAPTER_REQUIRED');
     if (row.adapter==='bme-close') blockers.push('OPEN_SOURCE_REQUIRED');
     if (row.adapter==='bse-chart-session') blockers.push('OFFICIAL_CLOSE_REVIEW_REQUIRED');
@@ -100,7 +115,7 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
       overlapsWithApproved: inventory.filter(share => admittedIsins.has(share.isin)).length,
       duplicateInventoryIsins: inventory.length - new Set(inventory.map(share => share.isin)).size,
       calendarYears: Object.keys(calendar?.years ?? {}), adapter: row.adapter, automaticCollection: Boolean(active[row.mic]),
-      publicRights, blockers, referenceResearch, catalogSource: row.catalogSource, daySource: row.daySource });
+      publicRights, blockers, referenceResearch, ...(bookReview?{bookReview}:{}), catalogSource: row.catalogSource, daySource: row.daySource });
   }
   return rows;
 }

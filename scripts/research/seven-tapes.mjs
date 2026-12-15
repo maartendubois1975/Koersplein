@@ -71,9 +71,12 @@ export function compare(lines, market, session, shares, results = []) {
   return { listings:listings.size, earlier, matched, ...counts };
 }
 
-export async function review(dir,session) {
+export async function review(dir,session,selection=Object.keys(markets)) {
+  if (!selection.length || selection.some(m=>!Object.hasOwn(markets,m)) ||
+      new Set(selection).size!==selection.length) throw Error('INVALID_MARKET_SELECTION');
   const report = { session, scope:'INTERNAL_DIAGNOSTIC', publicationApproved:false, modelInput:false, storedPairs:0, markets:[] };
   for (const [market,segment] of Object.entries(markets)) {
+    if (!selection.includes(market)) continue;
     const candidate = candidateSessionMarkets[market];
     const row = { market, candidateOnly:!!candidate, segment };
     report.markets.push(row);
@@ -97,7 +100,7 @@ export async function review(dir,session) {
   return report;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const report = await review(process.argv[2],process.argv[3]);
+  const report = await review(process.argv[2],process.argv[3],process.argv.length>4?process.argv.slice(4):undefined);
   console.log(JSON.stringify(report,null,2));
   if (report.markets.some(m => m.blocked)) process.exitCode = 1;
 }

@@ -24,3 +24,6 @@ assert.equal(empty.markets.filter(m=>m.blocked).length,7);
 assert.equal(empty.storedPairs,0);
 assert.equal(empty.publicationApproved,false);
 assert.equal(empty.modelInput,false);
+await assert.rejects(review('.',day,['XOSL','XOSL']),/INVALID_MARKET/);
+await assert.rejects(review('.',day,['NONE']),/INVALID_MARKET/);
+assert.deepEqual((await review('/missing-kp-tapes',day,['XOSL'])).markets.map(m=>m.market),['XOSL']);

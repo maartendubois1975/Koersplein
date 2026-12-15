@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {matchBooks,checkSession} from '../history/nordic-book-review.mjs';
+import {europeAdmissionReport,europeAdmissionPlan} from '../history/europe-admission.mjs';
+const day='2026-12-14', now=new Date('2026-12-15T10:00Z');
+const row={mic:'XSTO',currency:'SEK',isin:'SE0011337708',symbol:'AAK',orderbookId:'TX209114',
+  observedAt:day+'T20:00Z',lastTradedDate:day,volume:'1,020',lastSalePrice:'2',binding:'BOUND'};
+const known=new Set(['XSTO|SE0011337708|AAK']);
+assert.equal(matchBooks([row],known)[0].status,'BOUND');
+assert.equal(matchBooks([row,row],known)[0].status,'BOOK_CONFLICT');
+assert.equal(matchBooks([{...row,currency:'EUR'}],known)[0].status,'IDENTITY_REVIEW');
+assert.equal(matchBooks([{...row,isin:'XICE:AAK'}],known)[0].status,'IDENTITY_REVIEW');
+const check=patch=>checkSession('XSTO',day,[{...row,...patch}],now);
+assert.deepEqual(check({}),{LAST_ONLY:1});
+assert.deepEqual(check({binding:'BOOK_CONFLICT'}),{NOT_BOUND:1});
+assert.deepEqual(check({lastTradedDate:''}),{UNDATED:1});
+assert.deepEqual(check({volume:'0'}),{ZERO_REPORTED:1});
+assert.deepEqual(check({volume:'1,2'}),{VOLUME_UNCONFIRMED:1});
+assert.deepEqual(check({lastTradedDate:'2026-12-11'}),{OTHER_DATE:1});
+assert.throws(()=>checkSession('XSTO',day,[row],new Date(day+'T11:00Z')),/SESSION/);
+const markets=(await europeAdmissionReport()).filter(r=>r.bookReview);
+assert.equal(markets.length,4);
+assert.equal(markets.reduce((n,r)=>n+r.bookReview.bound,0),470);
+assert.ok(markets.every(r=>!r.automaticCollection&&!r.publicRights&&!r.adapter));
+const plan=structuredClone(europeAdmissionPlan);
+plan.markets.find(r=>r.mic==='XICE').bookReview.sha256='0';
+await assert.rejects(europeAdmissionReport({plan}),/BOOK_REVIEW_CHANGED/);

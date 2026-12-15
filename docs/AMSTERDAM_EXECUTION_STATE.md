@@ -1,5 +1,47 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, Oslo, Noordse orderboeken, Praag en Londen
+
+Basis 8a936d66, regressie 49572092419 geslaagd. Dagrun 49364687321
+mislukt op identiteit Milaan. TEST d23c1abf HISTORY_TEST_PASSED alleen
+gelezen. Geen uitrol of wijziging van de dagelijkse verwerking.
+
+Van 26 uitbreidingsmarkten nu 17 met minstens een kalenderjaar (+2),
+16 met 2026 (+1), 11 dagadapters (+0). XPRA officiële kalender 2026/27,
+XLON alleen 2027 inclusief twee halve dagen. De Londense bron vermeldt
+voor 2026 slechts resterende uitzonderingen. Ontbrekend jaar blijft
+geblokkeerd. URL en SHA256 in trading-calendars.json. Lokale grens 23 uur
+alleen voor onderzoek. Geen nieuwe technisch volledige of operationele
+markten, toelatingen of opgeslagen reeksen. Per onderzochte markt nul
+nieuwe archiefparen, geen nieuwe eerste of laatste archiefdag.
+
+Euronext 14 december eerder gecontroleerd. Alleen Oslo voorbij de grens
+bij start. node scripts/research/seven-tapes.mjs MAP 2026-12-15 XOSL
+met OSL.zip van https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/CURRENT_TRADING_DAY/OSL
+gaf tweemaal research/admission/2026-12-15/oslo-current.json.
+244 kandidaten, 219 voorlopige orderboekparen, 10 controles en 15 zonder
+geschikte transactie. Geen bewijs van officiële veilingen of handelsloosheid.
+Controleer correcties na afronding van de publicatiedag. Tijdelijke ZIP
+verwijderd. Interne toets volgens art. 1, geen vrijgave voor automatische
+bewaring, modelgebruik, distributie, commerciële diensten of overdracht.
+
+node scripts/history/nordic-book-review.mjs MAP 2026-12-11 2026-12-14
+herhaalt met de 16 bestaande Nasdaq-bestanden volgens de namen, URL's en
+hashes in research/admission/2026-12-15/nordic-books.json. Eén momentopname
+per segment, geen twee dagbestanden. Van 1114 regels zijn 470 gekoppeld aan
+de voorselectie. Stockholm 275/738, Helsinki 119/199, Kopenhagen 76/144,
+IJsland 0/33. Geen toelating op symbool alleen. First North apart.
+Geen handelsdatum, dus geen prijs voor beide sessies. Controleer per ISIN
+de gemarkeerde identiteit en activiteit later. Nasdaq EOD vereist afzonderlijk
+bewijs van toegang. Geen toestemming afgeleid voor zakelijk onderzoek buiten
+bestaande controles, opslag, weergave, commerciële verwerking of overdracht.
+
+Gerichte tests seven-tapes, nordic-book-review, europe-admission en
+next-market-calendars geslaagd. Vervolg de nog ontbrekende Euronext-sessies
+na afsluiting en werk aan de kalenders van Zürich en Warschau en een
+gedateerde alternatieve Noordse bron. Cloud geslaagd: npm test, audit:codebase,
+history:test, researchtests, archiefreplay en Parijs-export. TEST_PUBLICATION_EVIDENCE via Actions.
+
 ## Actueel checkpoint — 15 december 2026, Xetra en Wenen
 
 Basis 00bf635e, regressie 49546913866 geslaagd. Dagrun 49364687321 mislukt
