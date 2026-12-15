@@ -1,5 +1,30 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, NewConnect en Europese segmenten
+
+Start 15e1b939, regressie 49415020102 geslaagd. Dagrun 49364687321
+mislukt na vijf archieven, identiteitsconflict Milaan. TEST alleen gelezen
+op d23c1abf, HISTORY_TEST_PASSED voor vijf markten. Geen uitrol.
+
+Werklijst research/admission/2026-12-15. XNCO gedeeltelijk, 249 rapporten
+per jaar. 2024 49023 gecontroleerde regels bij 272 ISIN's, 2025 54186
+bij 287, samen 297 unieke ISIN's. 30356 volumebeoordelingen open.
+25 weekdagen zonder rapport blijven onbekend. Herstel per status, ISIN
+en sessie in xnco-YYYY.json. Geen historische lidmaatschapsclaim.
+Herhaal python3 scripts/research/newconnect-history.py MAP JAAR met xlrd,
+reg uit het checkpoint van 14 december en YYYYMMDD.xls volgens url.
+Klasse versus rechten, activiteit, hoofdnotering, kalender, slotdefinitie,
+opslag, commercieel gebruik en overdracht blijven open.
+
+Wenen direct-market-plus HTTP 403. segments.json vergelijkt 11 segmenten
+met T7 van 15 december en bestaande registers. Vier Weense overlappingen,
+acht nieuwe onderzoekskandidaten in Duitsland. Geen lokale toelating
+of koersarchivering. Herhaal node scripts/research/segment-reference.mjs T7.
+Bronhashes, bytevergelijkingen en test-segment-history geslaagd.
+Volledige regressies en TEST_PUBLICATION_EVIDENCE per SHA in Actions.
+Vervolg met de lokale registers voor Frankfurt Scale, Freiverkehr en
+Hannover en toets daarna overige Europese groeimarkten op dekking.
+
 ## Actueel checkpoint — 14 december 2026, First North
 
 Start bb936946, regressie 49392355998 geslaagd. Dagrun 49364687321
