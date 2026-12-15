@@ -6,7 +6,7 @@ import { tradingCalendars, marketSources, operationalMarketIssues } from './mark
 
 export const europeAdmissionPlan = JSON.parse(await fs.readFile(new URL('../../data/europe-admission-plan.json', import.meta.url)));
 const contracts = JSON.parse(await fs.readFile(new URL('../../data/company-register-contracts.json', import.meta.url)));
-const adapters = new Set(['euronext-tape', 'athens-day-file']);
+const adapters = new Set(['euronext-tape', 'athens-day-file','baltic-session']);
 const paths = /^(data|research)\/[a-zA-Z0-9_./-]+\.json$/;
 
 export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
@@ -18,6 +18,10 @@ export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
         !paths.test(row.inventoryFile) || row.inventoryFile.includes('..') ||
         row.catalogFile && (!paths.test(row.catalogFile) || row.catalogFile.includes('..')) ||
         row.adapter !== null && !adapters.has(row.adapter)) throw Error('EUROPE_ADMISSION_MARKET_INVALID');
+    if (row.adapter==='baltic-session' && (!['XTAL','XRIS','XLIT'].includes(row.mic) ||
+        row.catalogSource!=='https://nasdaqbaltic.com/statistics/en/shares' ||
+        row.daySource!=='https://nasdaqbaltic.com/statistics/en/instrument/{isin}/trading?date={date}'))
+      throw Error('BALTIC_SOURCE_MISMATCH');
     if (!row.collectEnabled) continue;
     if (row.adapter !== 'euronext-tape' || !row.catalogFile || !/^[A-Z]{3}$/.test(row.segment) ||
         !contracts.catalogPreviews[row.mic]) throw Error('EUROPE_COLLECTION_ROUTE_NOT_READY');

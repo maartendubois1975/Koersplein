@@ -17,3 +17,22 @@ assert.deepEqual(Object.keys(candidateCollectionMarkets()).sort(),['XMIL','XOSL'
 const report=await europeAdmissionReport();for(const mic of ['XETR','XWBO','XMAD']){const row=report.find(r=>r.mic===mic);assert.deepEqual(row.calendarYears,['2026','2027']);assert.equal(row.automaticCollection,false);assert.equal(row.publicRights,false);}
 assert.throws(()=>sessionCalendar('XMAD','2028-01-03'),/YEAR_NOT_APPROVED/);
 console.log('Xetra/Vienna/Madrid: 2026/27 official holidays, traded public holidays, half sessions, timezone cutoff and unchanged collector matrix PASS');
+
+for(const mic of ['XSTO','XCSE','XHEL','XICE','XTAL','XRIS','XLIT']){
+ const row=report.find(r=>r.mic===mic);
+ assert.equal(row.automaticCollection,false);
+ assert.equal(row.publicRights,false);
+ assert.equal(sessionCalendar(mic,'2026-12-25').open,false);
+ assert.equal(sessionCalendar(mic,'2026-12-14').open,true);
+ assert.equal(latestClosedSession(mic,new Date('2026-12-14T19:00:00Z')),'2026-12-11');
+ assert.equal(latestClosedSession(mic,new Date('2026-12-14T23:15:00Z')),'2026-12-14');
+ if(['XTAL','XRIS','XLIT'].includes(mic)){
+  assert.equal(row.adapter,'baltic-session');
+  assert.throws(()=>sessionCalendar(mic,'2027-01-04'),/YEAR_NOT_APPROVED/);
+ }else assert.equal(sessionCalendar(mic,'2027-03-26').open,false);
+}
+assert(sessionCalendar('XSTO','2026-10-30').halfDay);
+assert(!sessionCalendar('XTAL','2026-02-24').open);
+assert(sessionCalendar('XRIS','2026-02-24').open);
+assert(!sessionCalendar('XRIS','2026-01-02').open);
+assert(!sessionCalendar('XLIT','2026-03-11').open);

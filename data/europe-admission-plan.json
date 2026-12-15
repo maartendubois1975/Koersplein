@@ -267,10 +267,10 @@
       "code": "tallinn",
       "inventoryFile": "data/euronext-tallinn.json",
       "catalogFile": null,
-      "adapter": null,
+      "adapter": "baltic-session",
       "collectEnabled": false,
-      "catalogSource": null,
-      "daySource": null
+      "catalogSource": "https://nasdaqbaltic.com/statistics/en/shares",
+      "daySource": "https://nasdaqbaltic.com/statistics/en/instrument/{isin}/trading?date={date}"
     },
     {
       "mic": "XRIS",
@@ -278,10 +278,10 @@
       "code": "riga",
       "inventoryFile": "data/euronext-riga.json",
       "catalogFile": null,
-      "adapter": null,
+      "adapter": "baltic-session",
       "collectEnabled": false,
-      "catalogSource": null,
-      "daySource": null
+      "catalogSource": "https://nasdaqbaltic.com/statistics/en/shares",
+      "daySource": "https://nasdaqbaltic.com/statistics/en/instrument/{isin}/trading?date={date}"
     },
     {
       "mic": "XLIT",
@@ -289,10 +289,10 @@
       "code": "vilnius",
       "inventoryFile": "data/euronext-vilnius.json",
       "catalogFile": null,
-      "adapter": null,
+      "adapter": "baltic-session",
       "collectEnabled": false,
-      "catalogSource": null,
-      "daySource": null
+      "catalogSource": "https://nasdaqbaltic.com/statistics/en/shares",
+      "daySource": "https://nasdaqbaltic.com/statistics/en/instrument/{isin}/trading?date={date}"
     }
   ]
 }

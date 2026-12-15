@@ -34,3 +34,17 @@ for (const [mic,total,zero,selected] of [['XTAL',29,5,15],['XRIS',13,2,6],['XLIT
   for (const r of rows) assert.equal(r.candidate,r.matched && r.issuer==='OPERATING_INDICATION' && r.trading==='LAST_AND_RANGE_CHECKED');
 }
 console.log('Baltic session checks passed');
+
+const {fallback,check}=await import('../history/baltic-day-review.mjs');
+const stat={...row,date,snapshotDate:date,lastTradeDate:date,status:'TRADED',
+  bar:{date,open:2,close:2,high:3,low:1,volume:1200}};
+assert.equal(fallback(row,stat,date),'STATS_RANGE_CHECKED');
+for(const patch of [{date:'2026-12-10'},{mic:'XLIT'},{isin:'LT0000128092'},{volume:null},
+  {bar:{...stat.bar,high:1}},{bar:{...stat.bar,volume:0}}])
+  assert.notEqual(fallback(row,{...stat,...patch},date),'STATS_RANGE_CHECKED');
+assert.equal(check(row,[],page,date),'IDENTITY_REVIEW');
+assert.equal(check(row,[{...row,currency:'EUR'}],null,date),'MISSING_INSTRUMENT_PAGE');
+const evidence=JSON.parse(await readFile('research/admission/2026-12-15/baltic-day.json'));
+assert.deepEqual(evidence.markets.map(m=>m.checks.length),[25,10,23]);
+assert.equal(evidence.archived+evidence.admitted,0);
+assert.equal(evidence.publication,false);

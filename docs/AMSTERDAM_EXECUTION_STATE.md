@@ -1,5 +1,32 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, technische uitbreiding Noord-Europa
+
+Start dd495734, regressie 49468336442 geslaagd. Dagrun 49364687321
+mislukt na vijf archieven met identiteitsconflict Milaan. TEST alleen
+gelezen op d23c1abf HISTORY_TEST_PASSED vijf markten. Geen uitrol.
+
+Van 26 uitbreidingsmarkten nu 13 met kalender (was 6), 6 met dagadapter
+(was 3). XSTO XCSE XHEL XICE 2026–27 uit nordic-main.json, XTAL XRIS
+XLIT 2026 uit officiële HTML-handelskalender. De 2027-opvraag gaf 2026,
+ICS kende onjuiste markttoewijzing. Geen extrapolatie. Lokale grens
+23 uur conservatief voor controles. Geen activering dagelijkse verwerking.
+
+node scripts/history/baltic-day-review.mjs MAP 2026-12-14 met shares
+en ISIN-bestanden volgens plan plus stats volgens baltic-day.json in
+research/admission/2026-12-15. Primaire pagina zonder bewezen datum.
+Alternatieve Nasdaq-dagstatistiek exact één dag, 25/10/23 bereikcontroles.
+Zes nulmeldingen zonder definitief handelsbewijs, zeven overige uitzonderingen.
+11 december gaf 56 controles via primaire route. Gerichte tests en
+bytevergelijking geslaagd. Volledige regressie en TEST_PUBLICATION_EVIDENCE
+per SHA in Actions. Geen toelating of koersopslag. Nasdaq Baltic disclaimer
+beperkt hergebruik. Interne verwerking buiten technische toets, permanente
+opslag, openbare weergave, commercieel gebruik en overdracht niet vrijgegeven.
+Controleer bedrijfsactiviteit, hoofdnotering en officiële slotdefinitie.
+
+Vervolg de herbeoordeling van alternatieven voor alle 26 markten.
+Prioriteit concrete dagadapters voor Madrid en Sofia met bestaande providers,
+daarna gedeelde kalender- en dagkoppelingen. Registreer rechten per doel.
 ## Actueel checkpoint — 15 december 2026, Growth, Access, AIM en Frankfurt
 
 Start 82104398, regressie 49452528807 geslaagd. Dagrun 49364687321
