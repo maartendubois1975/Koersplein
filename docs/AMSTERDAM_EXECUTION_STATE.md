@@ -1,5 +1,48 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 15 december 2026, Boedapest en Bratislava
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+Basis 4d407d4c, regressie 49623562162 geslaagd. Dagrun 49619547872
+mislukt bij Milanese identiteit. TEST alleen gelezen, d23c1abf
+HISTORY_TEST_PASSED. Geen uitrol of aanpassing van de dagelijkse keten.
+
+Gedeeltelijk aangesloten XBUD (2026) en XBRA (2026/27). URL en SHA256
+per jaar in trading-calendars.json. Onderzoeksgrens 23 uur lokaal.
+Hongaarse pagina met 2025 in het pad vermeldt expliciet 2026.
+De gekoppelde PDF voor 2027 betreft derivaten, dus geen basis voor aandelen.
+21/26 uitbreidingsmarkten met kalender (+2), 20/26 voor 2026 (+2).
+11 dagadapters (+0), vijf operationele markten. Geen extra technisch
+complete markten, toelatingen, reeksen of nieuwe koersparen per markt.
+Voor XBUD en XBRA zijn 11 en 14 december bij start de laatste afgesloten
+onderzoekssessies, zonder toegelaten bron of eerste/laatste archiefdag.
+
+Herhaal in Bash voor de zeven markten met de relevante actuele rapporten
+`node scripts/research/pending-tapes.mjs research/admission/2026-12-15/{seven-tapes,six-current,oslo-current}.json`.
+Alle 14 combinaties voor 14 en 15 december aanwezig. Geen nieuwe download.
+Alleen diagnostiek, geen archiefbewijs. Bestaande dekking en afwijkingen
+staan hieronder. Tests controleren ook datumwisseling, ontbrekend Oslo,
+hergebruik van dezelfde inhoud, weekend en afwijzing van toekomstige data.
+
+Bronbeoordeling per website op 15 december
+- [XBUD](https://www.bse.hu/site/Angol/Contents/About-Us/Information-Center/terms-of-use)
+  SHA256 90374234cbe50ef2d326f9ec7a0c968912588b80674038f1105d47aa43015d82.
+  Kopiëren of hergebruik voor directe of indirecte inkomsten vereist toestemming.
+  Beperkte uitzondering voor kleine delen bewijst geen recht op structurele inzameling.
+- [XBRA](https://www.bsse.sk/bcpb/pravne-informacie/)
+  SHA256 c37d8f904605d9cd871d8b4576d9ac41fcf52d41cb236097af321b1aca674a52.
+  Artikel 2 beperkt tot eigen gebruik, anders voorafgaande toestemming.
+  De aandelenlijst bevat ook fondsen. Selecteer later alleen bewezen bedrijven.
+- Voor beide sites zijn geautomatiseerde toegang, zakelijk intern onderzoek,
+  duurzame opslag en modelgebruik onvoldoende onderbouwd. Openbare weergave,
+  commerciële diensten en overdracht afzonderlijk niet vrijgegeven.
+  Onderzoek afzonderlijke licenties op dagbestanden buiten deze websites.
+
+Vervolg met Sofia (dynamische kalender), Boekarest (geblokkeerde pagina),
+Luxemburg, Malta (verbindingsfout) en Cyprus. Alternatieve bronnen voor
+de overige markten blijven open. Controleer alleen nieuwe of ontbrekende sessies.
+
 ## Actueel checkpoint — 15 december 2026, zes sessies en twee kalenders
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.

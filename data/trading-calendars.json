@@ -26,7 +26,9 @@
     "XPRA": "prague-cash",
     "XLON": "london-cash",
     "XSWX": "zurich-cash",
-    "XWAR": "warsaw-cash"
+    "XWAR": "warsaw-cash",
+    "XBUD": "budapest-cash",
+    "XBRA": "bratislava-cash"
   },
   "segments": {
     "ALXB": "XBRU",
@@ -1255,6 +1257,74 @@
           "halfDays": [],
           "sourceUrl": "https://www.gpw.pl/szczegoly-sesji",
           "sourceSha256": "d1037aa4fba144ddf23b0ca87de156216b22be7563e20d01ff9c2007c20dc67e"
+        }
+      }
+    },
+    "budapest-cash": {
+      "timezone": "Europe/Budapest",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://www.bse.hu/Products-and-Services/Trading-information/trading-calendar-2025",
+      "sourceSha256": "4153eb9207decef5f8dd4a2a6afce14148e2c7f3b8f97aead6721b267f025d70",
+      "publicationBufferNote": "Research only. No automatic collection.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-01-02",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-05-25",
+            "2026-08-20",
+            "2026-08-21",
+            "2026-10-23",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://www.bse.hu/Products-and-Services/Trading-information/trading-calendar-2025",
+          "sourceSha256": "4153eb9207decef5f8dd4a2a6afce14148e2c7f3b8f97aead6721b267f025d70"
+        }
+      }
+    },
+    "bratislava-cash": {
+      "timezone": "Europe/Bratislava",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://www.bsse.sk/bcpb/o-trhu/obchodne-dni/",
+      "sourceSha256": "6ceebca4aa075a4f49d26f1b6432cede6c7254e3d320f64d0fff084a0ec889cd",
+      "publicationBufferNote": "Research only. No automatic collection.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-01-06",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://www.bsse.sk/bcpb/o-trhu/obchodne-dni/",
+          "sourceSha256": "6ceebca4aa075a4f49d26f1b6432cede6c7254e3d320f64d0fff084a0ec889cd"
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-01-06",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-07-05",
+            "2027-09-15",
+            "2027-11-01",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://www.bsse.sk/bcpb/o-trhu/obchodne-dni/",
+          "sourceSha256": "6ceebca4aa075a4f49d26f1b6432cede6c7254e3d320f64d0fff084a0ec889cd"
         }
       }
     }

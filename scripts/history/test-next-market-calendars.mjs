@@ -59,3 +59,16 @@ for (const mic of ['XSWX','XWAR']) {
   for (const date of ['2026-05-14','2027-05-17']) assert.equal(sessionCalendar(mic,date).open,mic==='XWAR');
   for (const date of ['2026-06-04','2027-05-03']) assert.equal(sessionCalendar(mic,date).open,mic==='XSWX');
 }
+for (const mic of ['XBUD','XBRA']) {
+  const row = report.find(r=>r.mic===mic);
+  assert.equal(row.automaticCollection,false);
+  assert.equal(row.publicRights,false);
+  assert.equal(latestClosedSession(mic,new Date('2026-12-15T21:59Z')),'2026-12-14');
+  assert.equal(latestClosedSession(mic,new Date('2026-12-15T22:00Z')),'2026-12-15');
+  assert.equal(sessionCalendar(mic,'2026-01-10').open,false);
+  assert.equal(sessionCalendar(mic,'2026-01-06').open,mic==='XBUD');
+  assert.equal(sessionCalendar(mic,'2026-05-08').open,true);
+  assert.equal(latestClosedSession(mic,new Date('2026-08-24T18:00Z')),mic==='XBUD'?'2026-08-19':'2026-08-21');
+}
+assert.throws(()=>sessionCalendar('XBUD','2027-01-04'),/YEAR_NOT_APPROVED/);
+assert.equal(latestClosedSession('XBRA',new Date('2027-09-16T12:00Z')),'2027-09-14');
