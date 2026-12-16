@@ -1,5 +1,45 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, RES en beurssegmenten
+
+Basis 7a4a8195, Actions 49877654071 geslaagd en READY. Dagrun
+49875565465 mislukt in kandidaatcontrole Milaan. TEST d23c1abf alleen
+gelezen. Geen openstaande transactiedagen voor 15 en 16 december.
+
+Controle van 1503 noteringen op zeven markten met elf ESMA FIRDS DLTINS
+bestanden van 13 t/m 16 december, na de volledige opname van 12 december.
+Index https://registers.esma.europa.eu/solr/esma_registers_firds_files/select
+met q=file_name%3ADLTINS_202612*, sort=publication_date%20desc, rows=25 en wt=json.
+Bestanden https://firds.esma.europa.eu/firds/ plus bestandsnaam uit
+research/admission/2026-12-16/firds-deltas.json. MD5 volgens ESMA en SHA256.
+Publicatiedag op bestandsniveau. Geen aanname over eerdere beschikbaarheid.
+
+node scripts/research/venue-changes.mjs MAP Listing-20261216.json
+met ZIP's en MIL.zip uit de vertraagde Euronext-aandelenbestanden
+CURRENT_TRADING_DAY/MIL. Interne proef, artikel 1. ZIP verwijderd.
+ZIP-hash gewijzigd, uitgepakte CSV identiek aan six-current.json.
+Herhaling vereist dezelfde CSV. Samenvatting venue-changes.json bij herhaling afgezien van ZIP-hash
+gelijk. --details alleen besloten, Venue-changes-20261216.json naast invoer.
+
+RES IT0005543613, EXGM beëindiging 11 december en MTAA start 14 december,
+zelfde LEI, ook gecontroleerd tegen het Milanese register. Vergelijking op dezelfde CSV met alleen deze MIC aangepast in
+geheugen gaf 256 naar 257 voorlopige transactieparen. Alle 359 overige
+classificaties gelijk. Geen officiële dagprijs of bewezen oorzaak van
+de dagrunfout. Het GitHub-artifact was niet toegankelijk (HTTP 403).
+Vervolg met onafhankelijke bron voor ticker, segment, handelsvaluta en
+ingangsdatum en de oorspronkelijke fout per notering zodra beschikbaar.
+Geen mutatie van dagketen, register, archief, rechten of planning.
+
+Afzonderlijke controles op einddatums bij ALBOU en ALLEX (Parijs,
+dagstatus NO_TRADES), AKVA en NORSE (Oslo, CANDIDATE_REVIEW).
+Controleer beursberichten voor eventuele opvolgers, geen automatische
+beëindiging. Alle zeven markten nul nieuwe officiële paren, archiefgrenzen
+ongewijzigd volgens vorige checkpoint. Geen nieuwe toelating, kalender,
+dagadapter, technisch complete of operationele markt.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export.
+
 ## Actueel checkpoint — 16 december 2026, dagrun en historische controle
 
 Dagrun 49875565465 afgewacht. Eindstatus mislukt bij kandidaatcontrole
