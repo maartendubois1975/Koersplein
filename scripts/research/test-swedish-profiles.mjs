@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {directory,inspect} from './swedish-profiles.mjs';
+const card='<article class="post--company"><h2 class="h5"><a href="https://example.org/path"> A &amp; B </a></h2></article>';
+const links=directory(card);
+const row={market:'XNGM',local:{name:'a & b'}};
+assert.equal(inspect(row,links).site,'https://example.org');
+assert.equal(inspect(row,directory(card+card)).state,'NAME_REVIEW');
+assert.equal(inspect(row,directory(card.replace('https://','javascript:'))).state,'NAME_REVIEW');
+assert.throws(()=>directory(card.slice(0,-5)),/INCOMPLETE/);
+assert.throws(()=>inspect({market:'XSAT',local:{url:'?InstrumentId=../bad'}},[]),/INSTRUMENT/);
+assert.equal(inspect({market:'XSAT',local:{url:'?InstrumentId=XSAT123'}},[],'/missing').state,'PENDING');

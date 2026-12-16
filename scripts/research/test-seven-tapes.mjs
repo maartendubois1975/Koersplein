@@ -27,3 +27,11 @@ assert.equal(empty.modelInput,false);
 await assert.rejects(review('.',day,['XOSL','XOSL']),/INVALID_MARKET/);
 await assert.rejects(review('.',day,['NONE']),/INVALID_MARKET/);
 assert.deepEqual((await review('/missing-kp-tapes',day,['XOSL'])).markets.map(m=>m.market),['XOSL']);
+
+const detail=compare(['',header,first],'XAMS',day,[share,{...share,isin:'NL0000000000'}],[],true);
+assert.deepEqual(detail.coverage,[
+  {listing:'XAMS:'+share.isin,status:'NO_REFERENCE'},
+  {listing:'XAMS:NL0000000000',status:'NO_ELIGIBLE_PRINT'}
+]);
+assert.equal(run(first).coverage,undefined);
+assert.equal(compare(['',header,first,first],'XAMS',day,[share],[],true).coverage[0].status,'REVIEW_PRINTS');

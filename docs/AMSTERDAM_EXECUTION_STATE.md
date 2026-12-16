@@ -1,5 +1,36 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Oslo en Zweedse profielen
+
+Basis 6991eca6, Actions 49827509443 geslaagd. Dagrun 49619547872
+mislukt, TEST d23c1abf alleen gelezen. Geen uitrol of dagketenwijziging.
+
+Oslo 16 december als enige nieuw bij start. OSL.zip tijdelijk van
+https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/CURRENT_TRADING_DAY/OSL
+via node scripts/research/seven-tapes.mjs MAP 2026-12-16 XOSL
+en met --details. Beide tellingen identiek, ZIP verwijderd.
+244 afzonderlijke beoordelingen zonder prijzen in besloten Oslo-20261216.json.
+222 voorlopige transactieparen zonder officiële referentie, 9 nader te
+controleren, 13 zonder geschikte transactie. Geen bewijs van handelsloosheid.
+Art. 1 uitsluitend interne controle. Geen officiële paren toegevoegd.
+Gebruik pending-tapes.mjs met de drie bestanden van 15 december plus
+research/admission/2026-12-16/oslo-current.json voor de volgende zes markten.
+
+node scripts/research/swedish-profiles.mjs Sweden-20261216.json MAP
+met MAP/ngm1 t/m ngm7 van https://www.ngm.se/en/our-companies-eng?page=1
+t/m 7 en MAP/about/ID volgens vorig checkpoint. Opnamen in /tmp/k212.
+--details alleen besloten, Sweden-profiles-20261216.json naast selectie.
+NGM 75 unieke naamkoppelingen naar bedrijfswebsites, 4 naamcontroles open.
+Spotlight 17 nieuwe profielmatches, nu 21 van 68. Profiel 5 blijft apart
+na 503 (leeg bestand), vervolg 23 t/m 68 met minimaal 10 seconden pauze.
+Bronverwijzingen bewijzen geen primaire notering, activiteit of valuta.
+Voor alle 147 kandidaten nul nieuwe paren. Per markt archiefgrenzen
+ongewijzigd, nul nieuwe toelatingen, kalenders, dagadapters, technisch
+complete of operationele markten. Vervolg ook met NGM-bedrijfsactiviteiten.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export.
+
 ## Actueel checkpoint — 16 december 2026, Zweedse uitgevende instellingen
 
 Basis 4bb55b65, Actions 49822049880 geslaagd. Dagrun 49619547872 mislukt.

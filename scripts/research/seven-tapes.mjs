@@ -13,7 +13,7 @@ const decimal = x => /^\d+(\.\d+)?$/.test(x) && Number.isFinite(+x) && +x > 0;
 const key = (mic, isin) => mic + ':' + isin;
 
 // Keep prices in memory only. First and last eligible book prints are diagnostics.
-export function compare(lines, market, session, shares, results = []) {
+export function compare(lines, market, session, shares, results = [], details = false) {
   if (!Object.hasOwn(markets,market) || !sessionCalendar(market,session).open ||
       session > latestClosedSession(market)) throw Error('NOT_CLOSED');
   const listings = new Map(shares.map(s => [key(s.primaryMic || s.mic || market,s.isin),
@@ -57,21 +57,26 @@ export function compare(lines, market, session, shares, results = []) {
   if (!matched) throw Error('NO_MATCH');
   const reference = new Map(results.map(r => [key(r.mic,r.isin),r]));
   const counts = { exceptions:[], pairs:0, review:0, noEligiblePrint:0, agree:0, differ:0, noReference:0 };
+  const coverage=[];
   for (const [k,item] of listings) {
-    if (item.review || item.first?.ambiguous || item.last?.ambiguous) { counts.review++; counts.exceptions.push({listing:k,reason:'REVIEW_PRINTS'}); }
+    let status='NO_ELIGIBLE_PRINT';
+    if (item.review || item.first?.ambiguous || item.last?.ambiguous) { status='REVIEW_PRINTS'; counts.review++; counts.exceptions.push({listing:k,reason:'REVIEW_PRINTS'}); }
     else if (!item.prints) counts.noEligiblePrint++;
     else {
+      status='NO_REFERENCE';
       counts.pairs++;
       const r = reference.get(k);
       if (r?.status !== 'TRADED' || r.bar?.date !== session) counts.noReference++;
-      else if (item.first.price === r.bar.open && item.last.price === r.bar.close) counts.agree++;
-      else { counts.differ++; counts.exceptions.push({listing:k,reason:'CHECK_OFFICIAL_AUCTION'}); }
+      else if (item.first.price === r.bar.open && item.last.price === r.bar.close) { status='MATCH_REFERENCE'; counts.agree++; }
+      else { status='CHECK_OFFICIAL_AUCTION'; counts.differ++; counts.exceptions.push({listing:k,reason:'CHECK_OFFICIAL_AUCTION'}); }
     }
+    if (details) coverage.push({listing:k,status});
   }
+  if (details) counts.coverage=coverage;
   return { listings:listings.size, earlier, matched, ...counts };
 }
 
-export async function review(dir,session,selection=Object.keys(markets)) {
+export async function review(dir,session,selection=Object.keys(markets),details=false) {
   if (!selection.length || selection.some(m=>!Object.hasOwn(markets,m)) ||
       new Set(selection).size!==selection.length) throw Error('INVALID_MARKET_SELECTION');
   const report = { session, scope:'INTERNAL_DIAGNOSTIC', publicationApproved:false, modelInput:false, storedPairs:0, markets:[] };
@@ -92,7 +97,7 @@ export async function review(dir,session,selection=Object.keys(markets)) {
         });
         if (snapshot?.market === market && snapshot.session === session) results = snapshot.results;
       }
-      Object.assign(row,compare(lines,market,session,catalog.shares,results));
+      Object.assign(row,compare(lines,market,session,catalog.shares,results,details));
     } catch (e) {
       row.blocked = /^[A-Z_]+$/.test(e.message) ? e.message : 'INPUT_UNAVAILABLE';
     }
@@ -100,7 +105,9 @@ export async function review(dir,session,selection=Object.keys(markets)) {
   return report;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const report = await review(process.argv[2],process.argv[3],process.argv.length>4?process.argv.slice(4):undefined);
+  const args=process.argv.slice(4);
+  const selected=args.filter(arg=>arg!=='--details');
+  const report = await review(process.argv[2],process.argv[3],selected.length?selected:undefined,args.includes('--details'));
   console.log(JSON.stringify(report,null,2));
   if (report.markets.some(m => m.blocked)) process.exitCode = 1;
 }
