@@ -1,5 +1,27 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, besloten tussentoets
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+Basis a2561298, Actions 49735564712 groen. Dagrun 49619547872 mislukt.
+TEST d23c1abf alleen gelezen. Geen uitrol of wijziging aan dagrun of register.
+
+node scripts/research/frozen-progress.mjs 2026-12-15 controleert twee
+verzegelde Amsterdamse selecties tot en met de opgegeven dag (UTC).
+Alleen tussentijds vóór de einddatum, eerste sessie na vastlegging
+met conservatieve grens 06 UTC. Vergelijk met de oorspronkelijke groep
+inclusief de selectie, alleen bij volledige eindwaarneming. Geen correctie
+voor dividenden of splitsingen. Geen handelsprestatie of nieuw signaal.
+13 en 12 slotwaarnemingen zonder gaten. Twee oude oncontroleerbare
+regels uitgesloten. Geen nieuwe voorspellingen of wijzigingen aan grootboek.
+Bij nieuwe afgesloten sessie herhalen en een afzonderlijke eindtoets
+voorbereiden met controle op kapitaalgebeurtenissen en ontbrekende dagen.
+
+pending-tapes bevestigt voor alle zeven Euronext-markten geen open
+bestandscontrole voor 14 en 15 december. Geen nieuwe opslag, toelating
+of markt. Vervolg de besloten Europese invoer voor Praag, Boedapest
+en Bratislava. Interne en openbare rechten blijven afzonderlijk beoordeeld.
+
 ## Actueel checkpoint — 16 december 2026, decembervensters en koersinvoer
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
