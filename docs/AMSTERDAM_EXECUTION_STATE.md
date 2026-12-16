@@ -1,5 +1,45 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, dagrun en historische controle
+
+Dagrun 49875565465 afgewacht. Eindstatus mislukt bij kandidaatcontrole
+Milaan, onafhankelijke resultaten bewaard in f2862819 en 0f6e65db.
+Fast-forward vanaf 271afc9d. TEST d23c1abf alleen gelezen, geen uitrol.
+Vorige regressie 49873289094 geslaagd met verouderde publicatiesessies.
+
+Nieuwe controle per notering via node scripts/research/verify-session-history.mjs 2026-12-16
+en node scripts/research/closed-session-review.mjs 2026-12-16 Listing-20261216.json.
+Gebruik de besloten invoer van vorig checkpoint met de vastgelegde hash.
+Resultaat tweemaal gelijk aan research/admission/2026-12-16/closed-session-review.json.
+--details uitsluitend besloten, Closed-20261216.json naast de invoer.
+Bronnen data/daily-sessions, data/history en research/admission/daily.
+Geen aanvullende koersopslag, nieuwe rechten, overdracht of publicatie.
+
+729 nieuwe paren door de bestaande dagrun. De 729 noteringen komen exact
+overeen met git diff --name-only 271afc9d 0f6e65db -- data/history/.
+Per dag gedateerde noteringsidentiteit en controle van opening, slot en volume.
+899 bedrijven, 822 met historie. 17358 van 17360 dagparen bevestigd tot
+en met 16 december. Nieuwe paren en bevestigd totaal per markt
+- Amsterdam +75, 1845 vanaf 13 november
+- Brussel +95, 2324 vanaf 13 november
+- Parijs +521, 12299 vanaf 13 november
+- Dublin +14, 311 vanaf 17 november
+- Lissabon +24, 579 vanaf 17 november
+
+Parijs 13 november OLG en ALPRG afwijkende dag- en archiefwaarden.
+Bron en eventuele correctie vergelijken vóór herstel. Niets overschreven.
+16 december FCMC, MLGL, MLHA2, MLIME en MLSJA onbevestigd, afzonderlijk
+bronbewijs nodig. Over vijf markten 163 zonder handel en twee niet genoteerd.
+Oslo 228 kandidaattransactiedossiers, 10 zonder handel, 6 onzeker.
+Milaan partij van 360 geblokkeerd op CANDIDATE_QUOTE_IDENTITY_MISMATCH.
+Beide nul nieuwe toegelaten paren, geen toegelaten periode in deze controle.
+Geen nieuwe toelatingen, kalenders, dagadapters of operationele markten.
+Vervolg met onafhankelijke noteringscontrole Milaan op basis van beschikbare
+bronmetadata en verdere bedrijfscontrole NGM en Spotlight. Dagketen ongemoeid.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export.
+
 ## Actueel checkpoint — 16 december 2026, zeven beurzen per notering
 
 Basis bbc9a367, Actions 49853712630 geslaagd. Dagrun 49619547872
