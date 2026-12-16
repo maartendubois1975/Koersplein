@@ -1,5 +1,37 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, decembervensters en koersinvoer
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+Basis 9804b459, Actions 49729398633 geslaagd. Dagrun 49619547872 mislukt.
+TEST d23c1abf HISTORY_TEST_PASSED alleen gelezen, vijf archieven tot 11 december.
+Geen uitrol of aanpassing aan dagelijkse verwerking.
+
+node scripts/research/europe-session-window.mjs bepaalt nu voor 30/31
+de laatste twee sessies (14 en 15 december). XLON en XLUX +2 tijdelijke
+onderzoeksvensters vanaf 14 december met resterende uitzonderingen op
+de officiële kalenderpagina's. Zie partial.sourceUrl en decemberSha256.
+Beide 24 en 31 december kort, 25 gesloten, Londen ook 28 gesloten.
+Volledige 2026-kalenders blijven 28/31. Geen vrijgave voor automatische invoer.
+
+node scripts/research/danube-chart.mjs MIC ISIN LOKAAL_JSON leest offline
+een Yahoo Chart 1d-respons binnen beide sessies. XWBO 33/51 kandidaten
+met gelijke ISIN en ticker in de aparte inventaris. Test met synthetische
+EBS.VI inclusief tijdzone, valuta, volumestatus en ontbrekende sessie.
+XBSE 79/89 na voorselectie, bedrijfsactiviteit en hoofdnotering nog open.
+BVB TradingAndStatistics/TradingCalendar gaf opnieuw een blokkadepagina.
+XBSE stopt vóór het parseren. Geen echte data opgehaald. Yahoo Finance
+is een secundaire bron, geen bewijs voor officiële dagprijzen. Rechten
+voor automatisch ophalen, zakelijke bewaring, onderzoek, modelgebruik,
+weergave en overdracht niet aangetoond. Geen koerswaarden in uitvoer.
+
+Alle vier markten elk nul nieuwe koersparen, geen nieuwe eerste of laatste
+archiefdag. Eén offline lezer, geen extra vrijgegeven bronadapter, toelating
+of technisch complete markt. Vijf operationele markten. Vervolg met een
+onafhankelijke beurskalender voor XBSE bij nieuw bewijs en gedeelde
+dagbestanden voor Praag, Boedapest en Bratislava. Geen wijziging in TEST.
+
 ## Actueel checkpoint — 16 december 2026, Noordse dagcontrole
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.

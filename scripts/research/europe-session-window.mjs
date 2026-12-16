@@ -1,3 +1,4 @@
+import {remainingSessions} from './december-window.mjs';
 import {readFileSync,readdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {dailyState, validSessionDate} from '../../daily-session-view.mjs';
@@ -44,6 +45,8 @@ export async function europeWindow(now) {
     try { dates = closedWindow(mic,now); }
     catch (error) {
       if (!/^MARKET_CALENDAR_(YEAR_)?NOT_APPROVED /.test(error.message)) throw error;
+      const partial=remainingSessions(mic,now);
+      if(partial) return {mic,dates:partial.sessions.map(s=>s.day),partial,blocked:error.message};
       return {mic,blocked:error.message};
     }
     if (!Object.hasOwn(contracts,mic)) return {mic,dates,blocked:'NO_OPERATIONAL_REGISTER'};
