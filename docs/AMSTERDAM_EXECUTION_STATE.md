@@ -1,5 +1,24 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Noordse dagcontrole
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+Basis e30b94c5, Actions 49723403780 groen, dagrun 49619547872 mislukt.
+TEST alleen gelezen, d23c1abf HISTORY_TEST_PASSED, vijf archieven tot 11 december.
+
+node scripts/research/nordic-day-review.mjs MIC LOKALE_JSON controleert
+uitsluitend genormaliseerde onderzoeksinvoer. Zie test-nordic-day-review.mjs
+voor het rijformaat. Twee gesloten sessies (14 en 15 december), vaste hash
+van nordic-books.json, identiteit, prijsbasis, volume en dubbele regels.
+Synthetische tests en selectiecontrole XSTO 275, XCSE 76, XHEL 119,
+XICE 0 gekoppelde orderboeken. Geen toelatingsbewijs. Geen echte dagbestanden
+verwerkt. Per markt nul nieuwe koersparen, geen nieuwe eerste of laatste dag.
+Geen nieuwe kalender, bronadapter, complete markt of operationele wijziging.
+Automatisering, zakelijk bewaren, modelgebruik, publicatie en overdracht
+blijven onbewezen. Vervolg met bronformaat voor officiële dagkoersen voor
+de drie gekoppelde markten zodra beschikbaar, voor XICE eerst identiteit.
+Bij blokkade direct verder met Wenen en Boekarest.
+
 ## Actueel checkpoint — 16 december 2026, Nasdaq en Praag
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
