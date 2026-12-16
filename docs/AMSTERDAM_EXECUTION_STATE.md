@@ -1,5 +1,37 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, ESMA-aandelen en regionale identiteit
+
+Basis 61ab027b, Actions 49782098147 groen. Dagrun 49619547872 mislukt.
+TEST d23c1abf alleen gelezen. Geen uitrol, planning of dagketen aangepast.
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+ESMA FIRDS https://firds.esma.europa.eu/firds/FULINS_E_20261212_01of02.zip
+en FULINS_E_20261212_02of02.zip. Beide MD5 gelijk aan de ESMA-bestandslijst
+(121777 en 121778), SHA256 in scripts/research/firds-equities.py.
+Bewaar tijdelijk buiten Git als 1.zip en 2.zip in dezelfde map.
+node scripts/research/firds-selection.mjs MAP reproduceert met de registers
+van deze commit research/admission/2026-12-16/firds-selection.json.
+--details uitsluitend besloten. Geen rechten afgeleid voor koersopslag,
+modelgebruik, herpublicatie, commerciële diensten of overdracht.
+
+187642 regels gewone aandelen na datumfilter. Issuer request, unieke
+segmentmatch, ISIN en LEI gecontroleerd. 2927 referentiematches op 6947
+regels uit de 31 markten, inclusief 872 van 899 registerregels. Een afwijking
+is geen bewijs voor schrapping. Regionaal 256 extra matches waaronder
+XSAT 81/121 en XNGM 81/86 via exacte naam en markt, 162 verschillende LEI.
+Binnen 13 Duitse activiteitskandidaten XMUN 2 eenduidig en 3 meersegment,
+XDUS 6 meersegment en 1 open, XSTU 1 open. Geen hoofdnotering afleiden
+uit IssrReq. Nominale valuta is geen bevestiging van handelsvaluta.
+Vervolg met officiële lokale ticker, ISIN en handelsvaluta voor de 162
+Zweedse kandidaten en controle op operationele activiteit en hoofdnotering.
+Controleer wijzigingen na 12 december vóór gebruik voor een volgende sessie.
+
+pending-tapes 14 en 15 december voor alle zeven markten zonder open bestand.
+Geen nieuwe afgesloten sessie. Voor alle markten nul nieuwe archiefparen,
+geen gewijzigde eerste of laatste archiefdag sinds vorig checkpoint.
+Geen nieuwe toelating, kalender, dagadapter, technisch complete of actieve markt.
+
 ## Actueel checkpoint — 16 december 2026, Europese bedrijfsselectie en eigen daghistorie
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
