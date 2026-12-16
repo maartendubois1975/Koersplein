@@ -1,5 +1,49 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Malta, Sofia en Bratislava
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+Basis bf8fb92a, regressie 49670542371 geslaagd. Dagrun 49619547872
+mislukt op Milanese identiteit. TEST d23c1abf HISTORY_TEST_PASSED
+alleen gelezen. Geen uitrol, automatische verzameling of planning gewijzigd.
+pending-tapes met de drie bestanden van 15 december meldt zeven lege
+werklijsten. Geen nieuwe afgesloten Euronext-sessies.
+
+Gedeeltelijk aangesloten XBUL 2026, 14 sluitingsdagen inclusief 31 december
+(alleen afwikkeling). Bron en SHA256 in trading-calendars.json, ontwerp
+2027 uitgesloten. Sofia en Bratislava toetsen onderzoeksregels aan de
+kalenders. Alle 721 ABUL-, 760 GBUL- en 19 XBRA-waarnemingen uit het bewijs
+van 14 december vallen op geldige dagen. Dit bevestigt geen officiële slotkoers.
+25/26 uitbreidingsmarkten met kalender (+1), 23/26 voor 2026 (+1).
+28/31 vensters voor 14 en 15 december. Boekarest blokkeert de kalender,
+Londen en Luxemburg hebben geen volledig 2026.
+
+XMAL gedeeltelijk aangesloten via de twaalfde onderzoeksadapter (+1).
+Bronnen en SHA256 in research/admission/2026-12-16/malta.json.
+Herhaal met Python olefile 0.47 en xlrd 2.0.1 buiten de dagketen via
+`node scripts/research/malta-statistics.mjs PAD_NAAR_LOKALE_XLS`.
+Decoder uitsluitend via de JS-wrapper gebruiken. De interne gegevensstroom
+bevat koersen. Alleen de geaggregeerde uitvoer bewaren. Op 16 december
+tweemaal identieke uitvoer. Voor marktcode 510 geven 31 EUR-symbolen
+na uitsluiting van preferent aandeel en USD over 237 waargenomen dagen
+2535 kandidaatparen en 4812 ontbrekende observaties. Op 14 december 15
+paren en 16 ontbrekend, op 15 december 7 en 24. Afwezigheid bevestigt
+geen handelsloze dag. Het werkblad mist ISIN en valuta per regel.
+Geen bedrijfstoelating op basis van ticker of voorlopige selectie.
+
+Rechten zoals hieronder voor Malta. Handmatige bestandsanalyse geeft geen
+vrijgave voor periodieke automatische verzameling, duurzame zakelijke
+opslag, modelgebruik, commerciële dienstverlening, publicatie of overdracht.
+Geen ruwe koersen in Git. Nul nieuwe paren per markt, geen nieuwe eerste
+of laatste archiefdag. Bestaande vijf dagarchieven en grenzen hieronder
+ongewijzigd. Geen nieuwe technisch complete of operationele markt.
+
+Vervolg met een officiële alternatieve kalender voor Boekarest, en
+herbruikbare daginvoer voor Warschau en Zürich uit central-europe.py.
+Voor Malta is gedateerde onafhankelijke identificatie per ISIN en valuta
+nodig. De overige alternatieve bronnen zijn nog niet volledig herbeoordeeld.
+
 ## Actueel checkpoint — 16 december 2026, Cyprus, Malta en Luxemburg
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.

@@ -1,3 +1,4 @@
+import {sessionCalendar} from '../history/trading-calendar.mjs';
 import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -35,7 +36,7 @@ export function sessions(payload, first) {
     throw Error('Invalid first trade');
   const dates = chart(payload);
   for (const date of Object.keys(dates)) {
-    if (date < start || [0,6].includes(new Date(date).getUTCDay())) dates[date]='CALENDAR_REVIEW';
+    if (date < start || !sessionCalendar('XBUL',date).open) dates[date]='CALENDAR_REVIEW';
   }
   return dates;
 }
@@ -61,7 +62,7 @@ export function monthly(text, period) {
       status='ISSUER_REVIEW';
     else if (!date || !date.startsWith(period+'-') || !(Number(match[1].replace(',','.'))>0) ||
              !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10)!==date ||
-             [0,6].includes(new Date(date).getUTCDay())) status='DATE_OR_PRICE_REVIEW';
+             !sessionCalendar('XBRA',date).open) status='DATE_OR_PRICE_REVIEW';
     if (seen.has(isin)) throw Error('Duplicate monthly identity');
     seen.add(isin);
     rows.push({isin,status,...(status==='LAST_PRICE_ONLY'?{date}:{})});

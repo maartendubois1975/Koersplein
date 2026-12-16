@@ -91,3 +91,12 @@ assert.equal(sessionCalendar('XMAL','2026-06-29').open,false);
 assert.equal(latestClosedSession('XMAL',new Date('2026-12-28T12:00Z')),'2026-12-23');
 assert.equal(latestClosedSession('XMAL',new Date('2026-12-31T22:30Z')),'2026-12-30');
 assert.throws(()=>sessionCalendar('XMAL','2027-01-04'),/YEAR_NOT_APPROVED/);
+const sofia = report.find(r=>r.mic==='XBUL');
+assert.equal(sofia.automaticCollection,false);
+assert.ok(sofia.blockers.includes('OFFICIAL_CLOSE_REVIEW_REQUIRED'));
+for (const date of ['01-02','05-25','09-07','12-28','12-31'])
+  assert.equal(sessionCalendar('XBUL','2026-'+date).open,false);
+assert.equal(sessionCalendar('XBUL','2026-04-03').open,true);
+assert.equal(latestClosedSession('XBUL',new Date('2026-04-14T19:59Z')),'2026-04-09');
+assert.equal(latestClosedSession('XBUL',new Date('2026-12-29T20:59Z')),'2026-12-23');
+assert.throws(()=>sessionCalendar('XBUL','2027-01-04'),/YEAR_NOT_APPROVED/);

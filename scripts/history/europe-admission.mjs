@@ -6,7 +6,7 @@ import { tradingCalendars, marketSources, operationalMarketIssues } from './mark
 
 export const europeAdmissionPlan = JSON.parse(await fs.readFile(new URL('../../data/europe-admission-plan.json', import.meta.url)));
 const contracts = JSON.parse(await fs.readFile(new URL('../../data/company-register-contracts.json', import.meta.url)));
-const adapters = new Set(['euronext-tape', 'athens-day-file','baltic-session','bme-close','bse-chart-session','regional-equities','detr-posttrade']);
+const adapters = new Set(['euronext-tape', 'athens-day-file','baltic-session','bme-close','bse-chart-session','regional-equities','detr-posttrade','mse-statistics']);
 const paths = /^(data|research)\/[a-zA-Z0-9_./-]+\.json$/;
 
 export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
@@ -38,6 +38,9 @@ export function candidateCollectionMarkets(plan = europeAdmissionPlan) {
     if (row.adapter==='detr-posttrade' && (row.mic!=='XETR' ||
         row.catalogSource!=='https://www.cashmarket.deutsche-boerse.com/cash-en/Data-Tech/statistics/listed-companies' ||
         row.daySource!=='https://mfs.deutsche-boerse.com/DETR-posttrade')) throw Error('DETR_SOURCE_MISMATCH');
+    if (row.adapter==='mse-statistics' && (row.mic!=='XMAL' ||
+        row.catalogSource!=='https://cdn.borzamalta.com.mt/download/Official_list/official_list.pdf' ||
+        row.daySource!=='https://cdn.borzamalta.com.mt/download/statistics/trading%20statistics%202026.xls')) throw Error('MSE_SOURCE_MISMATCH');
     if (!row.collectEnabled) continue;
     if (row.adapter !== 'euronext-tape' || !row.catalogFile || !/^[A-Z]{3}$/.test(row.segment) ||
         !contracts.catalogPreviews[row.mic]) throw Error('EUROPE_COLLECTION_ROUTE_NOT_READY');
@@ -102,6 +105,7 @@ export async function europeAdmissionReport({ root = '.', plan = europeAdmission
     if (!reviewedCompanies || reviewedIdentityIssues || reviewedPrimaryIssues || reviewedBusinessIssues || reviewedListingIssues || reviewedCurrencyIssues || reviewedSymbolIssues || reviewedOverlap) blockers.push('COMPANY_REVIEW_REQUIRED');
     if (!calendar) blockers.push('SESSION_CALENDAR_REQUIRED');
     else if (!calendar.years[plan.reviewedOn.slice(0,4)]) blockers.push('REVIEW_YEAR_CALENDAR_REQUIRED');
+    if (row.adapter==='mse-statistics') blockers.push('DATED_ISIN_CURRENCY_REQUIRED');
     if (!row.adapter) blockers.push('DAY_SOURCE_ADAPTER_REQUIRED');
     if (row.adapter==='bme-close') blockers.push('OPEN_SOURCE_REQUIRED');
     if (row.adapter==='bse-chart-session') blockers.push('OFFICIAL_CLOSE_REVIEW_REQUIRED');

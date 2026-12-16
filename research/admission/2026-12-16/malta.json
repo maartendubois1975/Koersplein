@@ -1,0 +1,34 @@
+{
+  "market": "XMAL",
+  "scope": "SYMBOL_SCREEN_ONLY",
+  "daySource": "https://cdn.borzamalta.com.mt/download/statistics/trading%20statistics%202026.xls",
+  "catalogSource": "https://cdn.borzamalta.com.mt/download/Official_list/official_list.pdf",
+  "catalogSha256": "e256567209cc9eff4124d12639ff01c9211ca588c303e26a3e0920968f7440de",
+  "datesObserved": 237,
+  "candidates": 31,
+  "counts": {
+    "PAIR_REQUIRES_IDENTITY": 2535,
+    "MISSING": 4812
+  },
+  "recent": {
+    "2026-12-14": {
+      "filePresent": true,
+      "counts": {
+        "PAIR_REQUIRES_IDENTITY": 15,
+        "MISSING": 16
+      }
+    },
+    "2026-12-15": {
+      "filePresent": true,
+      "counts": {
+        "PAIR_REQUIRES_IDENTITY": 7,
+        "MISSING": 24
+      }
+    }
+  },
+  "storedPairs": 0,
+  "admitted": 0,
+  "modelInput": false,
+  "publicationApproved": false,
+  "sha256": "dd622c78a2c5a054abc8d461e580042fde0c52fa1c0e198c2554c36b89361e81"
+}

@@ -31,7 +31,8 @@
     "XBRA": "bratislava-cash",
     "XCYS": "cyprus-cash",
     "XLUX": "luxembourg-cash",
-    "XMAL": "malta-cash"
+    "XMAL": "malta-cash",
+    "XBUL": "sofia-cash"
   },
   "segments": {
     "ALXB": "XBRU",
@@ -1435,6 +1436,36 @@
           "halfDays": [],
           "sourceUrl": "https://cdn.borzamalta.com.mt/download/2026%20Trading%20Calendar%20EUR_GBP_USD%20Final.pdf",
           "sourceSha256": "19903469b57c867a70c1c1a19cdf781c598c68830e9d44c837c33e24def9d83b"
+        }
+      }
+    },
+    "sofia-cash": {
+      "timezone": "Europe/Sofia",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://download.bse-sofia.bg/others/Calendar_BSE_EN_2026.pdf?v_21112025",
+      "sourceSha256": "ab1f53cd381ef188d8f4ed7589d90a3351181e1b2836c9c4ad2aa732607e0697",
+      "publicationBufferNote": "Research only. No automatic collection.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-01-02",
+            "2026-03-03",
+            "2026-04-10",
+            "2026-04-13",
+            "2026-05-01",
+            "2026-05-06",
+            "2026-05-25",
+            "2026-09-07",
+            "2026-09-22",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-28",
+            "2026-12-31"
+          ],
+          "halfDays": [],
+          "sourceUrl": "https://download.bse-sofia.bg/others/Calendar_BSE_EN_2026.pdf?v_21112025",
+          "sourceSha256": "ab1f53cd381ef188d8f4ed7589d90a3351181e1b2836c9c4ad2aa732607e0697"
         }
       }
     }

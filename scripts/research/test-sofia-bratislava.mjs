@@ -1,3 +1,4 @@
+import {sessionCalendar} from '../history/trading-calendar.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {segment,sessions,monthly} from './sofia-bratislava.mjs';
@@ -40,3 +41,8 @@ assert.throws(()=>monthly(sample,'2026-02'));
 assert.equal(monthly(sample.replace('29.1','31.1'),'2026-01')[0].status,'DATE_OR_PRICE_REVIEW');
 assert.equal(monthly(sample.replace('Biotika','Other'),'2026-01')[0].status,'ISSUER_REVIEW');
 console.log('Sofia segments and Bratislava monthly observations PASS');
+assert.equal(sessions({...bars,t:[Date.UTC(2026,2,3)/1000]},'01.01.2026')['2026-03-03'],'CALENDAR_REVIEW');
+assert.equal(monthly(sample.replace('29.1','6.1'),'2026-01')[0].status,'DATE_OR_PRICE_REVIEW');
+for (const row of [...ABUL,...GBUL])
+  for (const date of row.checked) assert.ok(sessionCalendar('XBUL',date).open);
+for (const row of XBRA) assert.ok(sessionCalendar('XBRA',row.date).open);

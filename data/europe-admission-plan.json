@@ -261,10 +261,10 @@
       "code": "malta",
       "inventoryFile": "data/euronext-malta.json",
       "catalogFile": null,
-      "adapter": null,
+      "adapter": "mse-statistics",
       "collectEnabled": false,
-      "catalogSource": null,
-      "daySource": null
+      "catalogSource": "https://cdn.borzamalta.com.mt/download/Official_list/official_list.pdf",
+      "daySource": "https://cdn.borzamalta.com.mt/download/statistics/trading%20statistics%202026.xls"
     },
     {
       "mic": "XCYS",
