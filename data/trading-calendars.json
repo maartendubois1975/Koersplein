@@ -3,6 +3,9 @@
   "source": "https://www.euronext.com/en/trading/trading-hours-holidays",
   "verifiedAt": "2026-11-17",
   "markets": {
+    "SPNO": "spotlight-spno",
+    "SPDK": "spotlight-spdk",
+    "XSAT": "spotlight-xsat",
     "XAMS": "euronext-cash",
     "XBRU": "euronext-cash",
     "XPAR": "euronext-cash",
@@ -32,9 +35,11 @@
     "XCYS": "cyprus-cash",
     "XLUX": "luxembourg-cash",
     "XMAL": "malta-cash",
-    "XBUL": "sofia-cash"
+    "XBUL": "sofia-cash",
+    "XNGM": "ngm-sweden"
   },
   "segments": {
+    "NSME": "XNGM",
     "ALXB": "XBRU",
     "MLXB": "XBRU",
     "ALXP": "XPAR",
@@ -54,6 +59,184 @@
     "ENAX": "XATH"
   },
   "calendars": {
+    "spotlight-spno": {
+      "timezone": "Europe/Oslo",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://spotlightstockmarket.com/en/about-spotlight/opening-hours/",
+      "sourceSha256": "0dbaab1d5d9143fea336047f100faaec800b1aa446a5d7cd8d1e61423724ea17",
+      "publicationBufferNote": "Spotlight equity research only. No automatic collection.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-04-02",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-05-14",
+            "2026-05-25",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [
+            "2026-04-01"
+          ]
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-25",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-06",
+            "2027-05-17",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": [
+            "2027-03-24"
+          ]
+        }
+      }
+    },
+    "spotlight-spdk": {
+      "timezone": "Europe/Copenhagen",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://spotlightstockmarket.com/en/about-spotlight/opening-hours/",
+      "sourceSha256": "0dbaab1d5d9143fea336047f100faaec800b1aa446a5d7cd8d1e61423724ea17",
+      "publicationBufferNote": "Spotlight equity research only. No automatic collection.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-04-02",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-14",
+            "2026-05-15",
+            "2026-05-25",
+            "2026-06-05",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": []
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-03-25",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-06",
+            "2027-05-07",
+            "2027-05-17",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": []
+        }
+      }
+    },
+    "spotlight-xsat": {
+      "timezone": "Europe/Stockholm",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://spotlightstockmarket.com/en/about-spotlight/opening-hours/",
+      "sourceSha256": "0dbaab1d5d9143fea336047f100faaec800b1aa446a5d7cd8d1e61423724ea17",
+      "publicationBufferNote": "Spotlight equity research only. No automatic collection.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-01-06",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-05-14",
+            "2026-06-19",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [
+            "2026-01-05",
+            "2026-04-02",
+            "2026-04-30",
+            "2026-05-13",
+            "2026-10-30"
+          ]
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-01-06",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-06",
+            "2027-06-25",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": [
+            "2027-01-05",
+            "2027-03-25",
+            "2027-04-30",
+            "2027-05-05",
+            "2027-11-05"
+          ]
+        }
+      }
+    },
+    "ngm-sweden": {
+      "timezone": "Europe/Stockholm",
+      "finalizedAfter": "23:00",
+      "sourceUrl": "https://www.ngm.se/borsen/oppettider",
+      "sourceSha256": "bdec316e9da20561c1703b32ca376a5f3a4cb0222dd2c7cf5defa375833df30c",
+      "publicationBufferNote": "Swedish NGM equities only. Research cutoff, no collection.",
+      "years": {
+        "2026": {
+          "closed": [
+            "2026-01-01",
+            "2026-01-06",
+            "2026-04-03",
+            "2026-04-06",
+            "2026-05-01",
+            "2026-05-14",
+            "2026-06-19",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-31"
+          ],
+          "halfDays": [
+            "2026-01-05",
+            "2026-04-02",
+            "2026-04-30",
+            "2026-05-13",
+            "2026-10-30"
+          ]
+        },
+        "2027": {
+          "closed": [
+            "2027-01-01",
+            "2027-01-06",
+            "2027-03-26",
+            "2027-03-29",
+            "2027-05-06",
+            "2027-06-25",
+            "2027-12-24",
+            "2027-12-31"
+          ],
+          "halfDays": [
+            "2027-01-05",
+            "2027-03-25",
+            "2027-04-30",
+            "2027-05-05",
+            "2027-11-05"
+          ]
+        }
+      }
+    },
     "euronext-milan-cash": {
       "timezone": "Europe/Rome",
       "finalizedAfter": "18:15",

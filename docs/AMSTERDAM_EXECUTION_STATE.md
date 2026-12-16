@@ -1,5 +1,41 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Spotlight en NGM
+
+Basis 9a43f5a9, Actions 49804262735 geslaagd. Dagrun 49619547872 mislukt.
+TEST d23c1abf alleen gelezen, geen uitrol of wijzigingen in dagketen en planning.
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+Twee nieuwe beurskalenders plus twee afzonderlijke Spotlight-segmentkalenders
+voor 2026/27. Voor NGM Zweden XNGM en NSME, voor Spotlight XSAT, SPDK, SPNO.
+URLs en hashes in trading-calendars.json. Lokale onderzoeksgrens 23 uur.
+Deze uitbreiding buiten de oorspronkelijke 31 telt niet als dagadapter.
+
+Besloten broncontrole met scripts/research/ngm-directory.py naar MAP/ngm.json
+en node scripts/research/swedish-listings.mjs MAP FIRDS_DETAILS FIRDS_ZIP_MAP.
+FIRDS-details en de twee archieven volgen het vorige checkpoint. In MAP de
+datumindex https://mdapi.ngm.se/delayed/post-trade als dates, Spotlight-pagina's
+https://spotlightstockmarket.com/en/companies/irtrade?InstrumentId=ID als ID
+(81 geselecteerde instrumenten, minimaal 10 seconden tussen aanvragen),
+https://api.gleif.org/api/v1/lei-records/LEI als lei/LEI. Gebruik de opnamen van
+16 december voor replay, live bronnen kunnen wijzigen. --details alleen besloten.
+Hash van details gecontroleerd tegen research/admission/2026-12-16/swedish-listings.json.
+
+NGM 112 instrumenten, 97 aandelen, 15 rechten uitgesloten. 81 eerdere en
+3 extra ticker/ISIN/segmentmatches, 79 daarvan met GLEIF ACTIVE GENERAL
+en ISSUED. 8 ondernemingsvormen en 5 preferente aandelen apart.
+Spotlight 75 Zweedse matches, 68 met dezelfde GLEIF-controle, 7 afwijkende
+begindatums. 5 SPDK en 1 SPNO niet overnemen als XSAT. Juridische status
+bewijst geen bedrijfsactiviteit of hoofdnotering. Controleer die en de
+handelsvaluta apart, inclusief wijzigingen na 12 december.
+
+Euronext zeven lege pending-lijsten. NGM vermeldt 14 en 15 december in
+de index. https://www.ngm.se/borsen/marknadsdata/fordrojd noemt 72 uur en
+kosteloos niet-commercieel gebruik. Geen bewijs voor zakelijke opslag.
+Geen koersbestand opgehaald. Voor alle onderzochte markten nul nieuwe
+paren, eerste en laatste archiefdag ongewijzigd. Geen nieuwe toelating,
+technisch complete of operationele markt. Vervolg met officiële valutaspecificaties
+en activiteit van de 147 kandidaten en afzonderlijke bron voor Spotlight-dagprijzen.
 ## Actueel checkpoint — 16 december 2026, ESMA-aandelen en regionale identiteit
 
 Basis 61ab027b, Actions 49782098147 groen. Dagrun 49619547872 mislukt.
