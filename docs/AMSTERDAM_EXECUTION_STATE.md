@@ -1,5 +1,49 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Warschau en Zürich
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+Basis de852bf3, regressie 49690240959 geslaagd. Dagrun 49619547872
+mislukt bij identiteit Milaan. TEST d23c1abf HISTORY_TEST_PASSED alleen
+gelezen. Geen uitrol of wijziging aan automatische verzameling of planning.
+De drie bestaande Euronext-rapporten geven zeven lege lijsten in pending-tapes.
+Laatste twee afgesloten sessies 14 en 15 december, geen dubbele verwerking.
+
+Gedeelde onderzoeksadapter central-day voor GPW XLS en SIX maand-CSV.
+14/26 uitbreidingsmarkten met adapter (+2), 25/26 met kalender (+0).
+Beide markten gedeeltelijk aangesloten. Geen nieuwe technisch complete
+of operationele markt, geen toelatingen of opslag. Per markt nul nieuwe
+archiefparen. Eerste en laatste dag van de vijf bestaande registers
+ongewijzigd zoals hieronder. Voor deze twee routes geen archiefgrenzen.
+
+Controle bij beschikbaar en toegestaan bestand buiten Git via
+`node scripts/research/central-day.mjs MIC JJJJ-MM-DD BESTAND`
+met Python 3 en xlrd 2.0.1 voor GPW. Alleen diagnostiek zonder koersuitvoer.
+Bron- en selectiehash en herstellijst per ISIN in research/admission/2026-12-16.
+- XWAR, 402 regels per dag. Van 347 voorgeselecteerde noteringen op
+  14 december 339 gecontroleerde kandidaatparen en 8 nulmeldingen,
+  op 15 december 337 en 10. Geen conclusies over handelsloze dagen.
+- XSWX december HTTP 404. Geen beoordeling van beide recente dagen.
+  Technische replay van 30 november met dezelfde bronhash als central-europe
+  gaf 140 gecontroleerde kandidaatparen en drie ontbrekende regels op 143.
+- Pas na de brede ronde de uitzonderingen vergelijken met officiële
+  handelsrapporten. Primaire notering, bedrijfsactiviteit en slotdefinitie
+  blijven afzonderlijke voorwaarden. Tijdelijke bronbestanden verwijderd.
+
+https://www.gpw.pl/zastrzezenia-prawne geeft geen positieve grondslag voor
+zakelijke verwerking. https://www.six-group.com/en/services/legal/terms-and-conditions/terms-of-use.html
+beperkt gebruik tot persoonlijke informatie. De market-data-disclaimer.html
+in dezelfde map vereist voorafgaande schriftelijke toestemming voor openbaar
+of commercieel gebruik. Geen nieuwe SIX-opvraging zonder toepasselijke
+toestemming. Voor beide bronnen blijven geautomatiseerde inzameling, intern
+zakelijk onderzoek, duurzame opslag, modelgebruik, weergave, dienstverlening
+en overdracht gesloten zonder specifiek bewijs. Geen rechten overgenomen.
+
+Vervolg met een gedateerde Noordse bron en de beurssegmenten van Praag.
+Boekarest TradingCalendar gaf HTTP 500 met blokkademelding. Zoek een
+afzonderlijke officiële publicatie. De 26 bronbeoordelingen zijn nog niet af.
+
 ## Actueel checkpoint — 16 december 2026, Malta, Sofia en Bratislava
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.

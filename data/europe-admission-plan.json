@@ -136,10 +136,10 @@
       "code": "zurich",
       "inventoryFile": "data/euronext-zurich.json",
       "catalogFile": null,
-      "adapter": null,
+      "adapter": "central-day",
       "collectEnabled": false,
       "catalogSource": "https://www.six-group.com/dam/download/market-data/statistics/monthly-report/mtd/2026/monthly-trade-data-202608.csv",
-      "daySource": null
+      "daySource": "https://www.six-group.com/dam/download/market-data/statistics/monthly-report/mtd/{year}/monthly-trade-data-{yyyymm}.csv"
     },
     {
       "mic": "XICE",
@@ -162,10 +162,10 @@
       "code": "warsaw",
       "inventoryFile": "data/euronext-warsaw.json",
       "catalogFile": null,
-      "adapter": null,
+      "adapter": "central-day",
       "collectEnabled": false,
-      "catalogSource": null,
-      "daySource": null
+      "catalogSource": "https://www.gpw.pl/spolki",
+      "daySource": "https://www.gpw.pl/archiwum-notowan?fetch=1&type=10&instrument=&date={dd-mm-yyyy}"
     },
     {
       "mic": "XPRA",
