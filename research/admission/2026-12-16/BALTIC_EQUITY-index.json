@@ -1,0 +1,49 @@
+{
+  "group": "BALTIC_EQUITY",
+  "url": "https://tradereports.nasdaq.com/api/regulatory/trade-reports?type=POST_TRADE&assetClass=BALTIC_EQUITY",
+  "sha256": "a44442a0719aa2cd66ad62ea73e1b28566a05b3533e77e8581b43435e5ce62aa",
+  "files": 924,
+  "sessions": {
+    "XTAL": [
+      {
+        "date": "2026-12-14",
+        "status": "NOT_IN_INDEX"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "CHECK_DATED_FILE_FIRST",
+        "minutes": 923,
+        "interiorGaps": 0
+      }
+    ],
+    "XRIS": [
+      {
+        "date": "2026-12-14",
+        "status": "NOT_IN_INDEX"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "CHECK_DATED_FILE_FIRST",
+        "minutes": 923,
+        "interiorGaps": 0
+      }
+    ],
+    "XLIT": [
+      {
+        "date": "2026-12-14",
+        "status": "NOT_IN_INDEX"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "CHECK_DATED_FILE_FIRST",
+        "minutes": 923,
+        "interiorGaps": 0
+      }
+    ]
+  },
+  "scope": "INDEX_ONLY",
+  "downloadedTrades": 0,
+  "storedPairs": 0,
+  "publicationApproved": false,
+  "modelInput": false
+}

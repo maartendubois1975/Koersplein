@@ -1,6 +1,6 @@
 # Kosteloze datatoestemming voor Koersplein
 
-Vier onverzonden concepten. Kies per organisatie de bijbehorende aanhef en
+Zes onverzonden concepten. Kies per organisatie de bijbehorende aanhef en
 voeg de gezamenlijke vragen en afsluiting toe. Vul eerst de juridische
 naam van de aanvrager en contactgegevens in. Stuur geen koersbestanden mee.
 
@@ -56,6 +56,33 @@ permission for commercial use. We request written confirmation of any
 available fee-free permission covering the monthly trade data CSV files
 for CHF registered and bearer shares. Is there also a fee-free daily
 alternative with official opening and closing values?
+
+## Nasdaq European Data
+
+**Subject — Nordic and Baltic delayed equity post-trade files**
+
+Dear Nasdaq European Data team,
+
+We are reviewing the EQUITY and BALTIC_EQUITY post-trade file lists at
+tradereports.nasdaq.com for Stockholm, Helsinki, Copenhagen, Iceland,
+Tallinn, Riga and Vilnius. The product pages mention possible fees for
+commercial use. Is there a fee-free option for private business research?
+Please confirm the scope of each product separately. Does the date-only
+file replace the minute files, including cancellations and corrections?
+What timezone and retention window apply? Which identifiers distinguish
+primary-market auction trades from other prints?
+
+## Prague Stock Exchange
+
+**Subject — Licensed daily equity data for Prime, Standard and Start**
+
+Dear Prague Stock Exchange team,
+
+We understand that your website limits use beyond personal needs.
+Is there a separately licensed, fee-free daily equity file for Prime,
+Standard and Start Market with ISIN, local symbol, trading currency,
+date, official opening and closing prices, and volume? Please indicate
+how primary listings and days without trades are identified.
 
 ## Shared questions and closing
 

@@ -1,0 +1,52 @@
+{
+  "mic": "XPRA",
+  "inventorySha256": "0702787470d87edee58ce010f9ad4b097b5562c02cb9699c267204e73cdd2809",
+  "segments": [
+    {
+      "segment": "Prime Market",
+      "url": "https://www.pse.cz/en/market-data/shares/prime-market",
+      "sha256": "5422ba919a2b58130476fdbfe0c38404884ec364c0c420c1924776fe44483d95",
+      "total": 12,
+      "forReview": 7,
+      "held": 5,
+      "reasons": {
+        "PRIMARY_AND_TICKER_REQUIRED": 7,
+        "MULTIPLE_LISTINGS": 5,
+        "POSSIBLE_CLASSES": 5
+      }
+    },
+    {
+      "segment": "Standard Market",
+      "url": "https://www.pse.cz/en/market-data/shares/standard-market",
+      "sha256": "601f783753f3c79f28dad48be78fe8f9b59113922633e977eb948efd9de5e7e7",
+      "total": 8,
+      "forReview": 7,
+      "held": 1,
+      "reasons": {
+        "PRIMARY_AND_TICKER_REQUIRED": 7,
+        "MULTIPLE_LISTINGS": 1,
+        "POSSIBLE_CLASSES": 1
+      }
+    },
+    {
+      "segment": "Start Market",
+      "url": "https://www.pse.cz/en/market-data/shares/start-market",
+      "sha256": "6123d2198a410300295821cc25b51ac58ccb1eb00fd6ada4edb4472624871d53",
+      "total": 10,
+      "forReview": 9,
+      "held": 1,
+      "reasons": {
+        "PRIMARY_AND_TICKER_REQUIRED": 9,
+        "VEHICLE_REVIEW": 1
+      }
+    }
+  ],
+  "unverifiedSessions": [
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "admitted": 0,
+  "storedPairs": 0,
+  "publicationApproved": false,
+  "modelInput": false
+}

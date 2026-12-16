@@ -1,0 +1,61 @@
+{
+  "group": "EQUITY",
+  "url": "https://tradereports.nasdaq.com/api/regulatory/trade-reports?type=POST_TRADE&assetClass=EQUITY",
+  "sha256": "22f7ea2cb6f84694f97fd4c84b73620ff1f90106fabc7606aa5e2f6fef30de02",
+  "files": 924,
+  "sessions": {
+    "XSTO": [
+      {
+        "date": "2026-12-14",
+        "status": "NOT_IN_INDEX"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "CHECK_DATED_FILE_FIRST",
+        "minutes": 923,
+        "interiorGaps": 0
+      }
+    ],
+    "XHEL": [
+      {
+        "date": "2026-12-14",
+        "status": "NOT_IN_INDEX"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "CHECK_DATED_FILE_FIRST",
+        "minutes": 923,
+        "interiorGaps": 0
+      }
+    ],
+    "XCSE": [
+      {
+        "date": "2026-12-14",
+        "status": "NOT_IN_INDEX"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "CHECK_DATED_FILE_FIRST",
+        "minutes": 923,
+        "interiorGaps": 0
+      }
+    ],
+    "XICE": [
+      {
+        "date": "2026-12-14",
+        "status": "NOT_IN_INDEX"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "CHECK_DATED_FILE_FIRST",
+        "minutes": 923,
+        "interiorGaps": 0
+      }
+    ]
+  },
+  "scope": "INDEX_ONLY",
+  "downloadedTrades": 0,
+  "storedPairs": 0,
+  "publicationApproved": false,
+  "modelInput": false
+}

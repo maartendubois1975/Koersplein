@@ -1,5 +1,48 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Nasdaq en Praag
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+Basis caefc913, Actions 49717607520 geslaagd. Dagrun 49619547872
+mislukt op Milanese identiteit. TEST d23c1abf HISTORY_TEST_PASSED
+alleen gelezen. Geen uitrol of aanpassing van planning of dagketen.
+pending-tapes met de drie bewijsbestanden van 15 december bevestigt
+zeven lege werklijsten voor 14 en 15 december.
+
+Twee nieuwe lezers van bestandslijsten via dezelfde code, geen koersadapter.
+node scripts/research/nasdaq-report-index.mjs GROEP LOKALE_JSON
+voor EQUITY en BALTIC_EQUITY. URL, hash en vensters in
+research/admission/2026-12-16/*-index.json. Stockholm, Helsinki, Kopenhagen,
+Reykjavik delen één lijst. Tallinn, Riga en Vilnius delen de andere.
+Beide op 15 december 923 minuutnamen zonder tussenliggende hiaten plus
+één datumnaam. Geen bewijs van volledige sessies of handel per beurs.
+14 december niet in de lijsten. Geen ontbrekende koersen of handelsloze
+dagen hieruit afleiden. Controleer de datumversie eerst op correcties en
+overlap voordat minuten worden gebruikt. Geen transactieprijzen opgehaald.
+
+Nasdaq noemt 24 uur op https://www.nasdaq.com/market-regulation/nordic/mifid-ii
+en 48 uur op de twee specifieke productpagina's. Niet-commercieel gratis,
+zakelijk gebruik mogelijk betaald. Afzonderlijk bewijs voor automatisering,
+opslag, onderzoek, modelgebruik, publicatie, verkoop en overdracht ontbreekt.
+Praag beperkt gebruik buiten eigen behoefte. Geen hergebruik van de website
+voor koersopslag. Vraag naar een afzonderlijk product voor aandelen.
+Twee extra concepten in docs/BUSINESS_DATA_REQUESTS.md, niets verstuurd.
+127 markt/productvermeldingen, 18 met bronbeoordeling, geen nieuwe rechten.
+
+node scripts/research/prague-segments.mjs hergebruikt het bestaande
+segmentbewijs. Prime 7/12, Standard 7/8 en Start 9/10 verder te beoordelen.
+Zeven aangehouden vanwege overlap, aandelenklassen of ondernemingsvorm.
+Lokale ticker, hoofdnotering en bedrijfsactiviteit blijven open. Voor
+14 en 15 december geen bevestigde dagparen voor Praag via deze bron.
+
+Stand ongewijzigd 25/26 kalenders, 14/26 onderzoeksadapters, vijf operationele
+markten. Geen nieuwe technisch complete markt, onderneming of archiefreeks.
+Voor alle acht onderzochte markten nul nieuwe paren en geen nieuwe eerste
+of laatste archiefdag. De alternatieven voor de overige markten blijven open.
+Vervolg met een onafhankelijke kosteloze bron voor Boekarest en de
+bronkoppeling voor Wenen. Controleer alleen nieuwe of ontbrekende sessies.
+
 ## Actueel checkpoint — 16 december 2026, zakelijke gebruiksrechten
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
