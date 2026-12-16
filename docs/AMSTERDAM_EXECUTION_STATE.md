@@ -1,5 +1,30 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, zakelijke gebruiksrechten
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+
+Basis 5d0eb98a, regressie 49707394626 geslaagd, dagrun 49619547872
+mislukt bij identiteit Milaan. TEST d23c1abf HISTORY_TEST_PASSED alleen
+gelezen. Geen uitrol of wijziging aan bestaande gegevensverwerking.
+
+Op verzoek van de eigenaar aparte controle voor besloten zakelijke opslag,
+onderzoek, modellen, verkoop van voorspellingen, koersweergave en overdracht.
+Zie docs/BUSINESS_DATA_REVIEW.md en docs/BUSINESS_DATA_REQUESTS.md.
+Vier concepten, niets verzonden. node scripts/research/business-rights.mjs
+2026-12-15 gaf 119 markt/productvermeldingen voor 31 markten, inclusief
+kandidaten en zoekdiensten. Vier bronbeoordelingen, geen verleende rechten
+ingevoerd. Euronext vertraagde aandelen afzonderlijk getoetst aan artikelen
+1–2 en 5–8. Geen uitbreiding naar Live. De inspectie van een bestaande
+versleutelde envelop vereist expliciet onderzoek en opslag en een exacte
+productbinding. Geen nieuwe database, decryptie of opslag geactiveerd.
+Geen wijziging aan beursdekking, toelatingen of archiefgrenzen.
+
+Vervolg eerst met de kosteloze Euronext-route. Controleer toepasselijkheid
+op structurele toegang en interne bewaring, en of de bestaande versleutelde
+route de exacte productidentiteit kan vastleggen. Geen verzending zonder
+expliciete toestemming. Hervat daarnaast de Noordse bronnen en Praag.
+
 ## Actueel checkpoint — 16 december 2026, Warschau en Zürich
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
