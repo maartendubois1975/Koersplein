@@ -1,5 +1,31 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Europese bedrijfsselectie en eigen daghistorie
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
+Basis 7fa040ab, Actions 49738881487 geslaagd. Dagrun 49619547872 mislukt.
+TEST d23c1abf alleen gelezen. Geen uitrol of wijzigingen aan dagelijkse keten.
+Bedrijfsselectie en besloten historie eerst. Voorspellingen wachten.
+
+node scripts/research/europe-follow.mjs levert intern CSV zonder bedragen.
+31 markten, 6947 regels inclusief kandidaten, dubbele marktnoteringen en
+onopgeloste identiteiten. Alleen REGISTER telt mee. Per bedrijf gekoppeld
+op sessie-identiteit, met eerste en laatste paar, volumecontrole, ontbrekende
+dagen, geen handel en twee laatste sessies. Periode tot 15 december.
+XAMS 80/80 met paren vanaf 13 november (1770), XBRU 105/105 (2229)
+en XPAR 591/664 (11780) vanaf dezelfde dag. XDUB 15/16 (297) en
+XLIS 31/34 (555) vanaf 17 november. Alle vijf laatst 15 december.
+Geen uitspraak over eerdere historie of besloten kandidaatarchieven.
+pending-tapes geeft geen nieuwe te verwerken sessies voor de zeven markten.
+Geen nieuwe bedrijven, kalender, koersadapter, markt of archiefparen.
+
+Met --regional aparte lijst voor tien extra handelsplaatsen. 431 verwijzingen
+waaronder 13 met bewijs voor nader hoofdnoteringsonderzoek en 207 afzonderlijke
+Zweedse naamregels zonder bevestigde ISIN. Geen automatische toelating.
+Vervolg met officiële hoofdnoteringen voor XMUN, XDUS en XSTU en identiteit
+van XSAT en XNGM. Bewaar via goedgekeurde routes nieuwe toegestane
+dagparen zodra beschikbaar. Geen externe verspreiding van werklijsten.
+
 ## Actueel checkpoint — 16 december 2026, besloten tussentoets
 
 Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests, archiefreplay en Parijs-export.
