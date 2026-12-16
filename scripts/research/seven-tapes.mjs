@@ -1,3 +1,4 @@
+import { listingIdentity } from '../../daily-session-view.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -16,7 +17,7 @@ const key = (mic, isin) => mic + ':' + isin;
 export function compare(lines, market, session, shares, results = [], details = false) {
   if (!Object.hasOwn(markets,market) || !sessionCalendar(market,session).open ||
       session > latestClosedSession(market)) throw Error('NOT_CLOSED');
-  const listings = new Map(shares.map(s => [key(s.primaryMic || s.mic || market,s.isin),
+  const listings = new Map(shares.map(s => [listingIdentity(s,market,session).storageKey,
     { currency:s.currency || 'EUR', prints:0 }]));
   if (!shares.length || listings.size !== shares.length) throw Error('REGISTER');
   const header = csvRow((lines[1] || '').trim());

@@ -35,3 +35,10 @@ assert.deepEqual(detail.coverage,[
 ]);
 assert.equal(run(first).coverage,undefined);
 assert.equal(compare(['',header,first,first],'XAMS',day,[share],[],true).coverage[0].status,'REVIEW_PRINTS');
+
+const predecessor={...share,isin:'NL0000000000',currentListing:{
+  status:'VERIFIED_SUCCESSOR',activeFromSession:day,mic:share.mic,isin:share.isin}};
+assert.equal(compare(['',header,first],'XAMS',day,[predecessor]).pairs,1);
+for(const change of [{activeFromSession:'2026-12-14'},{status:'REVIEW'}])
+  assert.throws(()=>compare(['',header,first],'XAMS',day,[{...predecessor,
+    currentListing:{...predecessor.currentListing,...change}}]),/NO_MATCH/);

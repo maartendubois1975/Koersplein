@@ -1,5 +1,58 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, zeven beurzen per notering
+
+Basis bbc9a367, Actions 49853712630 geslaagd. Dagrun 49619547872
+mislukt, TEST d23c1abf alleen gelezen. Geen wijziging aan dagketen,
+planning, uitrol, archief, toelating of voorspelmachine.
+
+Zes nieuwe gesloten sessies. Euronext
+https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/CURRENT_TRADING_DAY/
+met AMS, BRU, DUB, LIS, MIL en PAR als segment. Alleen interne controle
+volgens art. 1. Tijdelijke ZIP's verwijderd. Geen afgeleide toestemming
+voor duurzame koersopslag, modelgebruik, commerciële diensten of verspreiding.
+node scripts/research/seven-tapes.mjs MAP 2026-12-16 XAMS XBRU XDUB XLIS XMIL XPAR
+met en zonder --details. Dezelfde totalen. Parijs herhaald met identieke
+CSV-hash na correctie van vier opvolgende noteringen via listingIdentity
+op handelsdatum. Drie extra voorlopige paren en één extra controle.
+Gebruik voor pending-tapes.mjs de twee bestanden six-current.json en
+oslo-current.json van zowel 15 als 16 december in research/admission.
+
+Besloten bestanden naast Sweden-20261216.json. Gebruik Six-20261216.json
+en Oslo-20261216.json als SIX en OSLO en kopieer de twee samenvattingen
+van 16 december als SIX.summary.json en OSLO.summary.json in de werkmap.
+node scripts/research/listing-reconciliation.mjs 2026-12-16T18:25Z FIRDS-20261212.json SIX OSLO
+met --details alleen besloten. Vergelijk met listing-reconciliation.json
+op deze commit. Bij nieuwe dagbestanden opnieuw vergelijken en verschillen
+bewaren. Listing-20261216.json bevat 1503 regels zonder prijzen met bron,
+CSV-hash, status en vervolgstap. 1385 exacte FIRDS-referentiematches.
+842 wachten op officiële daggegevens, 57 transactiecontroles, 604
+kandidaten buiten het toegelaten register. Valuta uit geldige transacties
+apart van registervaluta. Ontbrekende transactie bewijst geen handelsloze dag.
+
+Per markt 16 december nul nieuwe officiële paren. Voorlopige paren en
+bestaande gecontroleerde historie tot en met 15 december
+- Amsterdam 72, 1770 vanaf 13 november
+- Brussel 92, 2229 vanaf 13 november
+- Parijs 471, 11780 vanaf 13 november
+- Dublin 12, 297 vanaf 17 november
+- Lissabon 24, 555 vanaf 17 november
+- Milaan 256 en Oslo 222, geen toegelaten archiefperiode in deze vergelijking.
+
+Spotlight 46 resterende aanvragen, minimaal 10 seconden tussen aanvragen.
+45 nieuwe profielmatches, nu 66 van 68. XSAT01001623 en eerder XSAT01000351
+HTTP 503. NGM 75 bedrijfslinks en vier open naamcontroles ongewijzigd.
+Replay swedish-profiles.mjs zoals vorig checkpoint met MAP /tmp/k2009.
+Besloten Sweden-profiles-final-20261216.json, samenvatting swedish-profiles-final.json.
+Geen nieuwe toelatingen, kalenders, dagadapters, technisch complete of
+operationele markten. Beide Zweedse markten nul nieuwe officiële paren.
+Vervolg na de dagrun met hercontrole van de officiële sessies tegen de
+besloten rapporten en afzonderlijke bedrijfs- en valutabronnen voor NGM
+en Spotlight. Geen nieuwe transactiedownload nodig voor deze vergelijking.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export. Zweedse tests na laatste profiel herhaald.
+
 ## Actueel checkpoint — 16 december 2026, Oslo en Zweedse profielen
 
 Basis 6991eca6, Actions 49827509443 geslaagd. Dagrun 49619547872
