@@ -1,5 +1,41 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, bevestiging RES en LEI-controle
+
+Basis b3eaa758, Actions 49880400476 geslaagd en READY. Dagrun 49875565465
+mislukt, TEST d23c1abf alleen gelezen. Zeven markten geen nieuwe openstaande
+transactiecontrole voor 15 en 16 december. Geen wijzigingen in dagketen,
+register, uitrol, archief, voorspellingen of planning.
+
+Borsa Italiana https://www.borsaitaliana.it/borsa/azioni/scheda/IT0005543613.html?lang=en
+bevestigt ISIN, ticker RES, MTAA en Euronext STAR Milan. Start 14 december
+uit ESMA, niet afgeleid uit de actuele pagina. GLEIF koppelt de ISIN aan
+dezelfde LEI als het register. Geen nieuwe toestemming voor koersopslag.
+Handelsvaluta en oorzaak van de mislukte dagrun blijven afzonderlijk open.
+
+Replay met node scripts/research/issuer-changes.mjs MAP ARCHIEF ZIPS.
+ARCHIEF bevat FIRDS-20261212.json en Venue-changes-20261216.json, ZIPS
+de elf gecontroleerde DLTINS-bestanden uit het vorige checkpoint. MAP
+bevat per LEI https://api.gleif.org/api/v1/lei-records/LEI/isins als LEI
+en uitvoer python3 scripts/research/borsa-listing.py IT0005543613 als
+metadata met alleen referentievelden en paginahash. Gebruik opnamen van
+16 december in /tmp/k20b. Live hashes kunnen veranderen. --details alleen
+besloten. Issuer-changes-20261216.json gecontroleerd tegen detailsSha256
+in research/admission/2026-12-16/issuer-changes.json.
+
+3127 unieke LEI's, 21 wijzigingsregels met IssrReq=true, 12 regels voor
+9 exacte noteringen. ALBOU, ALLEX, AKVA en NORSE geen bevestigde opvolger
+in deze delta's. GLEIF bevestigt alle vijf onderzochte ISIN-koppelingen,
+geen bewijs voor actieve handel. Twee Zweedse effecten met andere ISIN
+blijven buiten de bestaande historie. Controleer vervolgens de officiële
+berichten voor Zagreb (Croatia Airlines), Warschau (IZOBLOK en Captor)
+en Helsinki (Dovre), inclusief eventuele opvolgers en ingangsdata.
+Per onderzochte beurs nul nieuwe officiële paren, archiefgrenzen ongewijzigd.
+Geen nieuwe toelating, kalender, dagadapter of complete markt.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export.
+
 ## Actueel checkpoint — 16 december 2026, RES en beurssegmenten
 
 Basis 7a4a8195, Actions 49877654071 geslaagd en READY. Dagrun

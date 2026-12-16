@@ -8,7 +8,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 
-def changes(stream, day, wanted):
+def changes(stream, day, wanted, issuers=None):
     pending = b''
     while chunk := stream.read(1024 * 1024):
         *parts, pending = (pending + chunk).split(b'</FinInstrm>')
@@ -20,7 +20,11 @@ def changes(stream, day, wanted):
             if not identifier:
                 raise ValueError('ISIN')
             isin = identifier[1].decode()
-            if isin not in wanted:
+            if issuers is not None:
+                issuer = re.search(rb'<Issr>([A-Z0-9]{20})</Issr>', body)
+                if not issuer or issuer[1].decode() not in issuers or b'<ClssfctnTp>ES' not in body:
+                    continue
+            elif isin not in wanted:
                 continue
             row = ET.fromstring(body)
             venue = row.find('TradgVnRltdAttrbts')
@@ -35,7 +39,7 @@ def changes(stream, day, wanted):
         raise ValueError('INCOMPLETE')
 
 
-def collect(folder, wanted):
+def collect(folder, wanted, issuers=None):
     manifest = json.loads(Path('research/admission/2026-12-16/firds-deltas.json').read_text())
     expected = [f'DLTINS_202612{day}_{i:02}of{n:02}.zip'
                 for day, n in [(13, 1), (14, 1), (15, 5), (16, 4)] for i in range(1, n+1)]
@@ -48,8 +52,16 @@ def collect(folder, wanted):
             raise ValueError('HASH')
         with ZipFile(path) as archive:
             with archive.open(path.stem+'.xml') as stream:
-                yield from changes(stream, item['published'][:10], wanted)
+                yield from changes(stream, item['published'][:10], wanted, issuers)
 
 
 if __name__ == '__main__':
-    print(json.dumps(list(collect(sys.argv[1], set(json.load(sys.stdin))))))
+    keys = set(json.load(sys.stdin))
+    if sys.argv[2:] == ['--issuers']:
+        if not keys or not all(re.fullmatch('[A-Z0-9]{18}[0-9]{2}', k) for k in keys):
+            raise ValueError('ISSUER')
+        print(json.dumps(list(collect(sys.argv[1], set(), keys))))
+    elif len(sys.argv) == 2:
+        print(json.dumps(list(collect(sys.argv[1], keys))))
+    else:
+        raise ValueError('MODE')
