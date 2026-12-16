@@ -1,5 +1,51 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Europese ISIN-LEI-controle
+
+Basis d788e7e1, Actions 49882487103 geslaagd en READY, dagrun 49875565465
+mislukt op Milaan. TEST d23c1abf alleen gelezen. Alle zeven Euronext-
+transactiecontroles voor 15 en 16 december al aanwezig. Dagketen,
+planning, voorspellingen, register, archief en uitrol ongemoeid.
+
+node scripts/research/europe-issuer-map.mjs FIRDS-20261212.json MAP
+met MAP/previous.zip voor 15 december en MAP/mapping.zip voor 16 december.
+Bron GLEIF/ANNA https://www.gleif.org/en/lei-data/lei-mapping/download-isin-to-lei-relationship-files
+https://mapping.gleif.org/api/v2/isin-lei/8024a90c-35de-4bbd-8e6e-a1854d79ca9b/download
+https://mapping.gleif.org/api/v2/isin-lei/4fc2532e-61de-4b18-ac09-0ae634cb4434/download
+SHA256 en CSV-namen in isin-map.py. Kosteloze identificatiecontrole.
+https://www.gleif.org/en/meta/lei-data-terms-of-use noemt CC0 voor de
+Access Service. Controleer apart ANNA-rechten voor eventuele verspreiding
+en overdracht. Geen gebruiksrechten voor koersen afgeleid.
+
+7585 werkregels over 41 markten inclusief extra segmenten. 2852 unieke
+ISIN's bevestigd, 2855 nieuwe unieke koppelingen, geen toelating. 7
+afwijkingen apart in XLIS, XAMS, XPAR, XOSL, XCSE, XRIS, XSAT. Vergelijk
+FIRDS, beide koppelingen en corporate actions voordat identiteit wijzigt.
+905 regels zonder koppeling, 72 ISIN-controles open. Per markt in
+europe-issuer-map.json. --details uitsluitend besloten, Europe-map-20261216.json.
+Geen historische terugprojectie van deze koppelingen.
+
+node scripts/research/issuer-event-review.mjs ARCHIEF MAP
+met ARCHIEF naast de eerdere Issuer-changes-20261216.json en MAP /tmp/k01f.
+Vier actieve entiteiten via https://api.gleif.org/api/v1/lei-records/LEI
+als MAP/LEI. Geen bewijs van hoofdnotering of operationele activiteit.
+--details als besloten Issuer-review-20261216.json. Beide hashes gecontroleerd.
+Warschau 353 bevestigde regels, 15 nieuwe, 7 elders bekend, 19 zonder
+koppeling. MAP/izo.pdf https://izoblok.pl/wp-content/uploads/2020/05/Raport-ESPI_27_2026.pdf
+RB 27 van 8 december noemt termijn 17 december voor intrekking. ESMA
+einddatum 16 december. Laat laatste handelsdag open. MAP/captor
+https://captortherapeutics.com/investor-relations/shares-and-related-information/shares
+bevestigt PLCPTRT00014 met CAPTORTX tegenover CTX in register.
+Controleer korte naam en handelscode afzonderlijk. Zagreb 73 en Helsinki
+144 zonder koppeling in deze bestanden. Croatia Airlines en Dovre Group
+blijven open voor gedateerde beursberichten. Geen nieuwe koersparen per
+bedrijf of markt, bestaande grenzen ongewijzigd. Geen nieuwe kalender,
+dagadapter, technisch complete of operationele markt. Vervolg breed met
+bedrijfsstatus voor de 2855 extra koppelingen en ontbrekende bronbewijzen.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export.
+
 ## Actueel checkpoint — 16 december 2026, bevestiging RES en LEI-controle
 
 Basis b3eaa758, Actions 49880400476 geslaagd en READY. Dagrun 49875565465
