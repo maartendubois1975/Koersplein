@@ -1,5 +1,47 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 16 december 2026, Zweedse uitgevende instellingen
+
+Basis 4bb55b65, Actions 49822049880 geslaagd. Dagrun 49619547872 mislukt.
+TEST d23c1abf alleen uitgelezen. Dagketen, planning en uitrol ongemoeid.
+Zeven Euronext-markten zonder nieuwe openstaande transactiesessies.
+Voor elke onderzochte markt nul nieuwe officiële paren, geen wijziging
+in eerste of laatste archiefdag. Geen nieuwe kalender, dagadapter,
+technisch complete of operationele markt en geen nieuwe toelating.
+
+Besloten replay vanuit de vorige Sweden-20261216.json en beide FIRDS-zips.
+Gebruik node scripts/research/swedish-issuers.mjs SELECTIE MAP ZIPS.
+MAP bevat per ISIN het GLEIF-antwoord van 16 december met originele mtime
+van https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=ISIN.
+Vergelijk met research/admission/2026-12-16/swedish-issuers.json.
+De extra handelsplaatsen omvatten ook handel zonder aanvraag van de
+uitgever. Een enkele aanvraag bewijst geen hoofdnotering. Nominale
+valuta blijft buiten de handelsvaluta. --details uitsluitend besloten.
+
+Gebruik node scripts/research/spotlight-activity.mjs SELECTIE MAP/about 4
+met per ID de pagina https://spotlightstockmarket.com/en/companies/irabout?InstrumentId=ID.
+Titel, exacte ticker en actieve instrumentlink gekoppeld. Profielcontrole
+in selectievolgorde met hash in spotlight-activity.json. Igrene beschrijft
+gaswinning in ontwikkeling, Abera Bioscience vaccinontwikkeling,
+Absolicon industriële zonnewarmte en AcuCort geneesmiddelenontwikkeling.
+Elk van deze vier heeft nul nieuwe paren en geen bewezen archiefperiode
+in deze selectie. Dit zijn activiteiten volgens het beursprofiel.
+Hoofdnotering, handelsvaluta en actuele bedrijfsvoering afzonderlijk bevestigen.
+Bij profiel vijf HTTP 503, 64 resterend. Vervolg met de overige profielen
+vanaf nummer zes (minimaal 10 seconden tussen verzoeken) en NGM-bedrijfsbronnen.
+
+XSAT 67 van 68 ISIN/LEI bevestigd, 66 Zweedse registraties gecontroleerd.
+XNGM 78 van 79 bevestigd, 77 Zweedse registraties gecontroleerd.
+Herstellijst GLEIF tegen FIRDS — SPGR afwijkende LEI, SEHED B geen
+eenduidige bevestiging, ANGL en QBRICK registercontrole open.
+Vergelijk bij nieuwe gegevens de officiële registratie en eventuele
+uitgeverswijzigingen. issuerConflicts telt uitsluitend onderlinge FIRDS-
+verschillen. SOSI ook aangevraagd op DHEL, MHEL en XHEL, controleer Helsinki.
+Geen van de 147 toegelaten. Besloten regels in Sweden-issuers-20261216.json
+naast de selectie, bronantwoorden tijdelijk in /tmp/k579.
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay, Parijs-export en onafhankelijke herberekening van de samenvatting.
+
 ## Actueel checkpoint — 16 december 2026, Spotlight en NGM
 
 Basis 9a43f5a9, Actions 49804262735 geslaagd. Dagrun 49619547872 mislukt.
