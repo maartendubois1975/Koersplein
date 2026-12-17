@@ -1,0 +1,139 @@
+{
+  "prior": "2026-12-16",
+  "day": "2026-12-17",
+  "archive": {
+    "markets": {
+      "XLIS": {
+        "companies": 34,
+        "withHistory": 31,
+        "first": "2026-11-17",
+        "last": "2026-12-17",
+        "verified": 605,
+        "latest": {
+          "NO_TRADES": 8,
+          "VERIFIED": 26
+        },
+        "repairs": {
+          "MISSING": 4
+        }
+      },
+      "XDUB": {
+        "companies": 16,
+        "withHistory": 15,
+        "first": "2026-11-17",
+        "last": "2026-12-17",
+        "verified": 325,
+        "latest": {
+          "VERIFIED": 14,
+          "NOT_LISTED": 1,
+          "NO_TRADES": 1
+        },
+        "repairs": {
+          "MISSING": 1
+        }
+      },
+      "XAMS": {
+        "companies": 80,
+        "withHistory": 80,
+        "first": "2026-11-13",
+        "last": "2026-12-17",
+        "verified": 1920,
+        "latest": {
+          "VERIFIED": 75,
+          "NO_TRADES": 4,
+          "NOT_LISTED": 1
+        },
+        "repairs": {
+          "MISSING": 3
+        }
+      },
+      "XBRU": {
+        "companies": 105,
+        "withHistory": 105,
+        "first": "2026-11-13",
+        "last": "2026-12-17",
+        "verified": 2422,
+        "latest": {
+          "VERIFIED": 98,
+          "NO_TRADES": 7
+        },
+        "repairs": {
+          "MISSING": 21
+        }
+      },
+      "XPAR": {
+        "companies": 664,
+        "withHistory": 592,
+        "first": "2026-11-13",
+        "last": "2026-12-17",
+        "verified": 12820,
+        "latest": {
+          "VERIFIED": 521,
+          "NO_TRADES": 136,
+          "MISSING": 7
+        },
+        "repairs": {
+          "MISSING": 139,
+          "PRICE_CONFLICT": 2
+        }
+      }
+    },
+    "rowsSha256": "270cc9168c2a2e3f1060cec2658b036162ac44e396b472852f7b488c554f9655"
+  },
+  "counts": {
+    "XAMS": {
+      "newPairs": 75,
+      "states": {
+        "VERIFIED": 75,
+        "NO_TRADES": 4,
+        "NOT_LISTED": 1
+      }
+    },
+    "XBRU": {
+      "newPairs": 98,
+      "states": {
+        "VERIFIED": 98,
+        "NO_TRADES": 7
+      }
+    },
+    "XDUB": {
+      "newPairs": 14,
+      "states": {
+        "VERIFIED": 14,
+        "NOT_LISTED": 1,
+        "NO_TRADES": 1
+      }
+    },
+    "XLIS": {
+      "newPairs": 26,
+      "states": {
+        "NO_TRADES": 8,
+        "VERIFIED": 26
+      }
+    },
+    "XPAR": {
+      "newPairs": 521,
+      "states": {
+        "VERIFIED": 521,
+        "NO_TRADES": 136,
+        "MISSING": 7
+      }
+    },
+    "XMIL": {
+      "newPairs": 0,
+      "states": {
+        "BATCH_IDENTITY_BLOCK": 360
+      }
+    },
+    "XOSL": {
+      "newPairs": 0,
+      "states": {
+        "CANDIDATE_ONLY": 230,
+        "CANDIDATE_REVIEW": 5,
+        "CANDIDATE_NO_TRADES": 9
+      }
+    }
+  },
+  "rowsSha256": "e4f03a61d8a7e55fa063c89f5f066505c099e5b7f3b2bf073abe5da5b83fc532",
+  "writes": 0
+}

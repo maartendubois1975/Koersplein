@@ -1,5 +1,58 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 17 december 2026 na sluiting
+
+Basis 1330f9ce (regressie 49979828121 READY), fast-forward naar b8a15620.
+Dagrun 50129581251 archiveerde vijf markten en faalde op XMIL
+CANDIDATE_QUOTE_IDENTITY_MISMATCH. TEST alleen gelezen d23c1abf.
+Geen uitrol, wijziging van verwerking, kalender, voorspellingen of register.
+
+### Selectie
+node scripts/research/entity-venues.mjs Tasks-20261216.json
+met --details als Xetra-20261217.json in de besloten map naast Tasks.
+T7 op 5 december opgehaald voor 7 december en Frankfurt per 1 november.
+854 Xetra-regels voor handelsplaatscontrole, 844 matches op ISIN en symbool,
+9 ontbrekend, IS7 apart op symbool. Van de 844 sluiten 205 ook aan op
+uitgever, valuta en Frankfurtse IPO-regio (139 Prime, 25 General, 22 Basic,
+19 Scale). Controleer actuele hoofdnotering en activiteit via de uitgevende
+ondernemingen. Andere 639 vereisen afzonderlijke hoofdnoteringscontrole.
+577 andere beursregels met hetzelfde effect apart gehouden, inclusief 51
+van 928 Londen en 201 van 291 Zürich. Hervat met de officiële LSE- en
+SIX-segmentlijsten. Geen nieuwe toelating, dagadapter of complete markt.
+
+### Archief
+Alleen nieuwe sessie 17 december. Zelfde Euronext EQUITIES-route en intern
+controledoel als 16 december, nu inclusief OSL. ZIP's verwijderd. Geen
+transactieprijzen overgenomen. Beide dagen volledig gecontroleerd via
+pending-tapes.mjs met six-current en oslo-current van 16 en seven-current
+van 17 december. Bewijs onder research/admission/2026-12-17.
+Gebruik scripts/research/seven-tapes.mjs MAP 2026-12-17 met en zonder
+--details (Seven-20261217.json en bijbehorende .summary.json).
+listing-reconciliation.mjs 2026-12-17T20:56Z FIRDS-20261212.json Seven-20261217.json
+en post-refresh-review.mjs 2026-12-16 2026-12-17 Closed-20261216.json Listing-20261217.json
+met --details alleen besloten als Listing-20261217.json en Closed-20261217.json.
+De eerdere closed-session-review vereist een lijst van vóór de dagrun.
+Nieuwe vergelijking na de dagrun controleert 1503 regels en schrijft geen koersen.
+
+Dagrun +734, eigen opslag +0 per markt. Totaal 18092 bevestigde paren
+bij 823 bedrijven tot 17 december. Sinds 13 november XAMS 1920 (+75),
+XBRU 2422 (+98), XPAR 12820 (+521). Sinds 17 november XLIS 605 (+26),
+XDUB 325 (+14). 156 zonder handel, 2 niet genoteerd, Parijs 7 ontbrekend
+(ALBOU FCMC MLGL MLHA2 MLIME ALLEX MLSJA). Controleer officiële veilingen
+ODET ALESA MMB afzonderlijk, behoud archief. Twee oudere prijsconflicten
+uitgesloten. XMIL 360 geblokkeerd, XOSL 230 kandidaten, 5 te controleren,
+9 zonder handel. Beide +0. Hervat alleen nieuwe of ontbrekende sessies.
+
+Koppel issuerSegment-regels op ISIN aan frankfurt/candidate-companies.json.
+201 van 205 VERIFIED_OPERATING, 4 REVIEW_PENDING (VAD SVE IPOK MA10).
+SAP VERIFIED_PRIMARY, DBK MIC controleren, overige 203 RESEARCH_CANDIDATE.
+Herbruik bestaand bewijs en controleer voor SAP eerst actuele geldigheid
+en officiële dagbron. Geen automatische overdracht van gebruiksrechten.
+
+Na fast-forward en herstel lege tussenuitvoer alle Cloud-regressies geslaagd
+(npm test, audit:codebase met bestaande Oslo-waarschuwing, history:test,
+alle researchtests, archiefreplay, Parijs-export). Drie detailhashes bevestigd.
+
 ## Actueel checkpoint — 17 december 2026 lokale tijd, register en handelsplaats
 
 Basis b60022a4, Actions 49906060124 geslaagd en READY. Dagrun
