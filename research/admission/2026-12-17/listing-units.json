@@ -1,0 +1,76 @@
+{
+  "scope": "DATED_SELECTION_ONLY",
+  "publicationApproved": false,
+  "storedPairs": 0,
+  "sources": [
+    {
+      "mic": "XLON",
+      "asOf": "2026-10-05T17:07:38.516Z",
+      "sha256": "339d4b4ff4d973cef91f58c619c3765dd55dc1998c3a34f4a3527bfd32860a0c"
+    },
+    {
+      "mic": "XSWX",
+      "asOf": "2026-09-29T04:49:50.232Z",
+      "sha256": "343006529376a207314050eec38897e218e4e15d13a5a21b21ea590e63bf3795"
+    }
+  ],
+  "swissReferenceOnly": {
+    "listings": 204,
+    "checked": 45451,
+    "withLabel": 201,
+    "first": "2026-01-05",
+    "last": "2026-11-30"
+  },
+  "centralDigest": "5e35942a792c46c0371d563e462399afb1b037757d64d3094d373591dd201e0d",
+  "markets": {
+    "XLON": {
+      "listings": 1498,
+      "units": {
+        "GBX": 1436,
+        "USD": 36,
+        "EUR": 17,
+        "GBP": 5,
+        "JPY": 4
+      },
+      "checks": {
+        "NO_ENTITY_IN_BATCH": 142,
+        "CHECK_COMPANY_TYPE": 315,
+        "CHECK_REGISTRY": 145,
+        "END_REVIEW": 1
+      },
+      "next": {
+        "CHECK_SEGMENT_AND_PRIMARY": 928,
+        "REVIEW": 570
+      }
+    },
+    "XSWX": {
+      "listings": 445,
+      "units": {
+        "CHF": 354,
+        "EUR": 1,
+        "USD": 90
+      },
+      "checks": {
+        "CHECK_SIX_SYMBOL": 232,
+        "CHECK_COMPANY_TYPE": 81,
+        "NO_ENTITY_IN_BATCH": 59,
+        "CHECK_REGISTRY": 23
+      },
+      "next": {
+        "REVIEW": 321,
+        "CHECK_SEGMENT_AND_PRIMARY": 124
+      }
+    },
+    "XETR": {
+      "listings": 205,
+      "units": {},
+      "checks": {},
+      "next": {
+        "CHECK_PRIMARY": 200,
+        "REVALIDATE_LISTING_AND_DAILY_SOURCE": 1,
+        "CHECK_ACTIVITY": 4
+      }
+    }
+  },
+  "detailsSha256": "4df92603c7214e1ca662e9752f0287fc423cba6138efed0405097ffa6ad939b2"
+}

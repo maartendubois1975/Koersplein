@@ -1,5 +1,38 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026 lokale tijd, noteringseenheden
+
+Basis 0ac873fd, Actions 50156483907 geslaagd en READY. TEST d23c1abf
+alleen gelezen. Dagrun 50129581251 strandde op de identiteit in Milaan.
+pending-tapes.mjs met de drie eerdere rapporten geeft voor alle zeven
+markten nul open sessies op 16 en 17 december. Geen dubbele verwerking.
+
+node scripts/research/listing-units.mjs Entities-20261216.json Tasks-20261216.json Xetra-20261217.json
+met --details als besloten Units-20261217.json naast de invoer.
+2148 regels, hash gecontroleerd tegen research/admission/2026-12-17/listing-units.json.
+De LSE-lijst van 5 oktober en de SIX-catalogus van 29 september
+zijn gedateerde referenties. Geen nieuwe actuele beurslijst bevestigd.
+Londen 1498 regels waarvan 1436 GBX (100 per GBP), 5 GBP, 36 USD,
+17 EUR en 4 JPY. 928 door naar segment- en hoofdnoteringscontrole,
+570 afzonderlijk nakijken. Geen koers omgerekend.
+Zürich 445 regels, 124 door naar die controle, 321 apart, waaronder
+232 numerieke symbolen. Redenen kunnen overlappen. Voor 204 CHF-regels
+45451 bestaande SIX-controles gekoppeld op ISIN, markt en valuta uit
+central-europe.json van 14 december (5 januari t/m 30 november 2026).
+201 met uitgeverslabel, 192 met LEI uit de onderzochte groep. Begin
+met de 113 met historische referentie die door kunnen naar controle
+van de actuele SIX-segmentlijst. Houd de numerieke codes buiten tickerinvoer.
+Voor Londen gebruik een LSE-lijst met expliciete Main Market/AIM-verdeling.
+Xetra 205 eerdere kandidaten gekoppeld aan dossiers, 200 hoofdnotering
+open, 4 activiteit open. SAP heeft bewijs van beide, verifieer de
+actuele notering en bruikbare officiële dagbron vóór toelating.
+Geen nieuwe toelating, kalender, adapter, complete of operationele markt.
+Per notering en beurs 0 nieuwe paren. De grenzen en aantallen hieronder
+blijven gelijk. Dagketen, archief, uitrol en voorspellingen ongewijzigd.
+
+Cloud geslaagd — npm test, audit:codebase (één waarschuwing Oslo), history:test,
+alle researchtests, archiefreplay en Parijs-export.
+
 ## Actueel checkpoint — 17 december 2026 na sluiting
 
 Basis 1330f9ce (regressie 49979828121 READY), fast-forward naar b8a15620.
