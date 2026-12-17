@@ -1,5 +1,57 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 17 december 2026 lokale tijd, register en handelsplaats
+
+Basis b60022a4, Actions 49906060124 geslaagd en READY. Dagrun
+49875565465 mislukt op Milaan. TEST d23c1abf alleen gelezen.
+Geen open transactiesessies voor de zeven markten op 15 en 16 december.
+Geen wijzigingen aan dagketen, register, archief, planning of uitrol.
+
+node scripts/research/europe-entity-review.mjs Europe-map-20261216.json data.zip FULL DELTA
+met de twee FIRDS-bestanden van 12 december en elf wijzigingsbestanden
+van 13–16 december uit eerdere checkpoints. GLEIF Golden Copy 16 december
+16 UTC via https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/16/1314020/20261216-1600-gleif-goldencopy-lei2-golden-copy.csv.zip
+SHA256 en 3530253 regels gecontroleerd, tijdelijke ZIP verwijderd.
+GLEIF https://www.gleif.org/en/meta/lei-data-terms-of-use CC0 voor
+Access Service. Geen extra rechten afgeleid voor andere bronnen.
+--details alleen besloten als Entities-20261216.json.
+node scripts/research/entity-worklist.mjs Entities-20261216.json Europe-map-20261216.json Closed-20261216.json
+met --details als Tasks-20261216.json naast de eerdere bestanden.
+Beide hashes gecontroleerd tegen de samenvattingen in research/admission/2026-12-16.
+
+3445 werkregels, 2855 ISIN's, 2767 rechtspersonen, 75 met meerdere effecten.
+2448 voldoen aan de registercontrole. 270 registratie of datum controleren,
+41 aanvullend bewijs nodig, 8 categorie controleren. Geen bewijs van
+bedrijfsactiviteit of hoofdnotering. FIRDS 151 regels met aanvraag van
+uitgever, 52 zonder, 3239 zonder lokale match, 3 einddatums controleren
+(RES, NORSE en TIME). Geen automatische verwijdering of toelating.
+26 bestaande noteringen met 416 reeds bevestigde paren behouden, waaronder
+EBUS, MLAAH en ALKLH met afzonderlijke registercontrole.
+Geen nieuwe officiële paren per bedrijf of markt, archiefgrenzen ongewijzigd.
+Geen nieuwe kalender, dagadapter, technische of operationele markt.
+Vervolg met segment- en primaire noteringscontrole voor Londen, Xetra en
+Zürich via officiële referentielijsten. Controleer 44 valutagevallen
+afzonderlijk zonder de nominale valuta als handelsvaluta over te nemen.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export.
+
+Vervolg onder hetzelfde slot na onderbreking. Opnieuw fetch en controles
+op 17 december 04:54 UTC. Geen nieuwe Euronext-sessies. Volledige
+regressies herhaald. De 44 valutagevallen zijn nu vergeleken via
+node scripts/research/entity-currency.mjs NORDIC ARCHIEF met de zes
+STO/CPH-pagina's uit /tmp/n3f en de vastgelegde bronhashes van
+14 december. ARCHIEF bevat ook Listing-20261216.json van de controle
+van 16 december. --details alleen besloten als Currency-20261216.json.
+Stockholm 11 en Kopenhagen 4 overeenkomsten met de beurslijst.
+VSURE Stockholm EUR volgens Nasdaq tegenover SEK in de werklijst.
+Controleer de segmentvaluta voordat gegevens aan deze notering worden
+gekoppeld. Geen automatische conversie of aanpassing. Oslo 6 overeenkomsten
+met waargenomen transactievaluta. Geen bruikbare waarneming voor 1
+Oslo en 1 Milaan. Deze bronnen dekken 3 Athene, 3 Praag, 2 Boekarest,
+11 Warschau en 1 Madrid niet. Geen nieuwe rechten afgeleid.
+De overige 2533 handelsplaatscontroles apart voortzetten.
+
 ## Actueel checkpoint — 16 december 2026, Europese ISIN-LEI-controle
 
 Basis d788e7e1, Actions 49882487103 geslaagd en READY, dagrun 49875565465

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {checkCurrency} from './entity-currency.mjs';
+const share={market:'XSTO',mic:'XSTO',isin:'SE0006091476',symbol:'A',currency:'SEK'};
+const page={...share,kind:'DIRECTORY'};
+assert.equal(checkCurrency(share,[page]),'DIRECTORY_MATCH');
+assert.equal(checkCurrency(share,[{...page,kind:'TAPE'}]),'TRADE_MATCH');
+assert.equal(checkCurrency(share,[page,page]),'IDENTITY_REVIEW');
+assert.equal(checkCurrency(share,[{...page,symbol:'B'}]),'IDENTITY_REVIEW');
+assert.equal(checkCurrency(share,[{...page,mic:'XSAT'}]),'NO_SOURCE');
+assert.equal(checkCurrency(share,[{...page,currency:null}]),'NO_OBSERVATION');
+assert.equal(checkCurrency(share,[{...page,currency:'EUR'}]),'CURRENCY_REVIEW');
+assert.throws(()=>checkCurrency(share,[share]),/SOURCE/);
