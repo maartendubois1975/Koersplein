@@ -6,6 +6,25 @@ import {digest,replay,summary} from './verify-session-history.mjs';
 
 const key=r=>r.market+'/'+r.listing;
 const read=p=>JSON.parse(readFileSync(p));
+// A new session must not rewrite earlier gaps or move the history boundaries.
+export function continuity(old,h,day){
+  const traded=h.latest==='VERIFIED';
+  if(old.symbol!==h.symbol||h.first!==(old.first??(traded?day:null))||
+     h.last!==(traded?day:old.last)||
+     h.noTrades!==old.noTrades+Number(h.latest==='NO_TRADES')||
+     h.notListed!==old.notListed+Number(h.latest==='NOT_LISTED')||
+     digest(h.repairs.filter(x=>x.date<day))!==digest(old.repairs)||
+     h.repairs.some(x=>x.date>day)) throw Error('HISTORY_DRIFT');
+  const repairs=h.repairs.filter(x=>x.date===day);
+  if(['NO_TRADES','NOT_LISTED','VERIFIED'].includes(h.latest)){
+    if(repairs.length) throw Error('SPURIOUS_REPAIR');
+    return null;
+  }
+  if(repairs.length!==1||repairs[0].listing!==h.listing||repairs[0].status!==h.latest)
+    throw Error('REPAIR_MISMATCH');
+  return old.latest===h.latest?'REPEATED':old.repairs.some(x=>x.status===h.latest)?'REOPENED':'FIRST';
+}
+
 export function delta(old,row,h,day){
   if(!old||!h||key(old)!==key(row)||key(h)!==key(row)||row.symbol!==h.symbol||
     row.selection!=='REGISTER'||row.session!==day||old.session>=day||
@@ -38,7 +57,16 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
       const id=key(row);
       const item=flags?{...row,review:flags.get(id)??'CANDIDATE_ONLY',newPairs:0}:
         delta(old.get(id),row,current.get(id),day);
-      if(!flags) current.delete(id);
+      if(!flags){
+        const recurrence=continuity(old.get(id),item,day);
+        if(recurrence){
+          c.repairs??={};
+          const group=c.repairs[item.latest]??={};
+          group[recurrence]=(group[recurrence]??0)+1;
+          item.recurrence=recurrence;
+        }
+        current.delete(id);
+      }
       result.push(item);
       c.newPairs+=item.newPairs;
       c.states[item.review]=(c.states[item.review]??0)+1;

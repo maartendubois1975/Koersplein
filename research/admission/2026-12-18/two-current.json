@@ -1,0 +1,65 @@
+{
+  "session": "2026-12-18",
+  "scope": "INTERNAL_DIAGNOSTIC",
+  "publicationApproved": false,
+  "modelInput": false,
+  "storedPairs": 0,
+  "markets": [
+    {
+      "market": "XDUB",
+      "candidateOnly": false,
+      "segment": "DUB",
+      "zipSha256": "6b76623f177643ae0571818fcfe8235c4194ad150410b69e23f2fc687f02a249",
+      "csvSha256": "7ba730a79712d0b500f2b682b60941c9a77773b21ec4bc0055ef65ad06910e5b",
+      "listings": 16,
+      "earlier": 0,
+      "matched": 19003,
+      "exceptions": [
+        {
+          "listing": "XMSM:IE00BF0L3536",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XMSM:IE00BD1RP616",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XMSM:IE00BWY4ZF18",
+          "reason": "REVIEW_PRINTS"
+        }
+      ],
+      "pairs": 11,
+      "review": 3,
+      "noEligiblePrint": 2,
+      "agree": 11,
+      "differ": 0,
+      "noReference": 0
+    },
+    {
+      "market": "XLIS",
+      "candidateOnly": false,
+      "segment": "LIS",
+      "zipSha256": "3e8c493f5363b527ffaa8c6d65c90c09aa8efa40e60aa3a495b0431d2ab57cc7",
+      "csvSha256": "7853b5123283c20380c4a20c0727dfd8ab34b400bb1024fa004f1ef2b0a2b156",
+      "listings": 34,
+      "earlier": 0,
+      "matched": 19842,
+      "exceptions": [
+        {
+          "listing": "XLIS:PTFRV0AE0004",
+          "reason": "REVIEW_PRINTS"
+        },
+        {
+          "listing": "XLIS:PTTD10AM0000",
+          "reason": "REVIEW_PRINTS"
+        }
+      ],
+      "pairs": 25,
+      "review": 2,
+      "noEligiblePrint": 7,
+      "agree": 25,
+      "differ": 0,
+      "noReference": 0
+    }
+  ]
+}

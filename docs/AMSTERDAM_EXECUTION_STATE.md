@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026 na dagrun, zeven markten
+
+Fast-forward naar 13d8e0a1. Vorige regressie 50347351223 geslaagd, publicatiebewijs toen BLOCKED wegens verouderde sessies. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 archiveerde vijf markten en faalde daarna bij kandidaatcontrole. XMIL 360 en XOSL 244 blijven geblokkeerd met CANDIDATE_QUOTE_IDENTITY_MISMATCH. Geen officiële paren voor deze kandidaten. Geen nieuwe toelating, kalender, adapter of complete markt. Geen wijziging aan dagketen, planning, voorspellingen of uitrol.
+
+727 nieuwe paren uit de bestaande dagrun, 0 extra schrijfacties. 823 bedrijven met 18.819 bevestigde paren t/m 18 december. Vanaf 13 november XAMS 1.996 (+76), XBRU 2.519 (+97), XPAR 13.333 (+513). Vanaf 17 november XDUB 339 (+14), XLIS 632 (+27). Op 18 december 162 zonder handel, twee niet genoteerd, acht ontbrekend en geen onbevestigd volume bij de geverifieerde paren. Parijs ALBOU FCMC MLGL MLHA2 MLIME ALLEX MLSJA opnieuw ontbrekend. ALPG opnieuw open na NO_TRADES op 17 december en een eerder gat op 11 december. Herstel uitsluitend met passend officieel dagbewijs, behoud twee oudere prijsconflicten. De nieuwe continuïteitscontrole toetst historische grenzen, aantallen en eerdere herstelregels en onderscheidt eerste, herhaalde en terugkerende problemen.
+
+Voor DUB en LIS dezelfde interne EQUITIES/CURRENT_TRADING_DAY-controle als hieronder. ZIP's verwijderd. seven-tapes.mjs MAP 2026-12-18 XDUB XLIS met en zonder --details als Two-20261218.json en .summary.json. 11 en 25 vergelijkbare transactieparen stemmen overeen met officiële waarden, drie en twee vragen controle, twee en zeven zonder geschikte transactie. Geen prijzen daaruit overgenomen. tape-transitions.mjs per MIC met 2026-12-18T19:02Z, Seven-20261217.json en Two-20261218.json. pending-tapes.mjs met Seven van 17 en Four, Oslo en Two van 18 geeft zeven lege wachtrijen.
+
+Besloten onder /workspace/Koersplein-overzicht-361b. listing-reconciliation.mjs 2026-12-18T19:02Z FIRDS-20261212.json Four-20261218.json Oslo-20261218.json Two-20261218.json en post-refresh-review.mjs 2026-12-17 2026-12-18 Closed-20261217.json Listing-20261218.json. --details als Listing-20261218.json en Closed-20261218.json, beide hashes gecontroleerd tegen research/admission/2026-12-18. Coverage-20261218h.csv bevat 1.503 regels zonder prijzen. Gebruik Closed-20261218.json als volgende basis. Hervat de 26 Zwitserse en 18 recente Londense activiteitscontroles en gebruik voor kandidaatidentiteiten alleen onafhankelijk bewijs. Geen herhaling van deze transactiebestanden.
+
+Geslaagd: npm test, history:test, alle researchtests, archiefverificatie, Parijse exportcontrole en audit:codebase.
+
 ## Actueel checkpoint — 18 december 2026, Oslo en Zwitserse selectie
 
 Basis 41534aae, Actions 50321609353 geslaagd en READY. TEST alleen uitgelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50129581251 stopte op XMIL-identiteit na vijf markten. Geen nieuwe kalender, dagadapter, toelating, technisch complete of operationele markt. Geen aanpassing aan planning, dagketen, voorspellingen of uitrol.
