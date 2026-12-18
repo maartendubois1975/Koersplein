@@ -1,8 +1,8 @@
 {
   "market": "XLIS",
-  "session": "2026-12-17",
+  "session": "2026-12-18",
   "calendar": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "market": "XLIS",
     "timezone": "Europe/Lisbon",
     "finalizedAfter": "18:15",
@@ -11,11 +11,11 @@
     "sourceUrl": "https://www.euronext.com/en/trading/trading-hours-holidays"
   },
   "counts": {
-    "TRADED": 26,
-    "NO_TRADES": 8
+    "TRADED": 27,
+    "NO_TRADES": 7
   },
   "readOnly": true,
-  "generatedAt": "2026-12-17T18:44:37.370Z",
+  "generatedAt": "2026-12-18T18:44:54.246Z",
   "results": [
     {
       "isin": "ES0127797019",
@@ -24,13 +24,13 @@
       "name": "EDP Renováveis",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 13.44,
-        "high": 13.75,
-        "low": 13.42,
-        "close": 13.65,
+        "date": "2026-12-18",
+        "open": 13.65,
+        "high": 13.94,
+        "low": 13.61,
+        "close": 13.81,
         "adjustedClose": null,
-        "volume": 1332507
+        "volume": 1413663
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/ES0127797019-XLIS"
@@ -42,13 +42,13 @@
       "name": "Altri",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 3.97,
-        "high": 3.97,
+        "date": "2026-12-18",
+        "open": 3.95,
+        "high": 3.985,
         "low": 3.935,
-        "close": 3.95,
+        "close": 3.96,
         "adjustedClose": null,
-        "volume": 224884
+        "volume": 403202
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTALT0AE0002-XLIS"
@@ -60,13 +60,13 @@
       "name": "Banco Comercial Português",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 1.033,
-        "high": 1.0415,
-        "low": 1.03,
-        "close": 1.0365,
+        "date": "2026-12-18",
+        "open": 1.035,
+        "high": 1.051,
+        "low": 1.0295,
+        "close": 1.0505,
         "adjustedClose": null,
-        "volume": 24423709
+        "volume": 62137531
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTBCP0AM0015-XLIS"
@@ -81,20 +81,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTCDU0AE0003-ENXL",
       "evidence": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "mic": "ENXL",
         "isin": "PTCDU0AE0003",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTCDU0AE0003-ENXL",
-        "retrievedAt": "2026-12-17T18:44:38.126Z",
+        "retrievedAt": "2026-12-18T18:44:54.727Z",
         "lastTradeDate": "2026-12-01",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 12,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTCDU0AE0003-ENXL",
-        "quoteSha256": "af2bc32e863fdd951b1ca564812b5489ebecdd5186377a235f2a21145c254bfd",
-        "stateObservedAt": "2026-12-17T18:44:38.437Z",
+        "quoteSha256": "773d130089f9920d4559353acc97d672e44787b2e41a5632a2354c93990f6648",
+        "stateObservedAt": "2026-12-18T18:44:55.044Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -115,13 +115,13 @@
       "name": "Corticeira Amorim",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 6.7,
-        "high": 6.7,
+        "date": "2026-12-18",
+        "open": 6.55,
+        "high": 6.56,
         "low": 6.51,
-        "close": 6.55,
+        "close": 6.54,
         "adjustedClose": null,
-        "volume": 79598
+        "volume": 75792
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTCOR0AE0006-XLIS"
@@ -133,13 +133,13 @@
       "name": "CTT Correios de Portugal",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 5.13,
-        "high": 5.24,
-        "low": 5.11,
-        "close": 5.21,
+        "date": "2026-12-18",
+        "open": 5.235,
+        "high": 5.33,
+        "low": 5.21,
+        "close": 5.29,
         "adjustedClose": null,
-        "volume": 329324
+        "volume": 508157
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTCTT0AM0001-XLIS"
@@ -154,20 +154,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTDGL0AM0003-ALXL",
       "evidence": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "mic": "ALXL",
         "isin": "PTDGL0AM0003",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTDGL0AM0003-ALXL",
-        "retrievedAt": "2026-12-17T18:44:38.136Z",
+        "retrievedAt": "2026-12-18T18:44:54.854Z",
         "lastTradeDate": "2026-09-29",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 14.8,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTDGL0AM0003-ALXL",
-        "quoteSha256": "551b77064ae97300455f9a5daf659de0a8c7b9832ed62b7d0e40f4f26b02f7ce",
-        "stateObservedAt": "2026-12-17T18:44:38.475Z",
+        "quoteSha256": "2e664b385fd79e156c257b8e876a5e69af72d3f2a65e18bddd21124e14f32e1b",
+        "stateObservedAt": "2026-12-18T18:44:55.404Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -188,13 +188,13 @@
       "name": "EDP",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 4.925,
-        "high": 4.971,
-        "low": 4.922,
-        "close": 4.945,
+        "date": "2026-12-18",
+        "open": 4.945,
+        "high": 5.006,
+        "low": 4.944,
+        "close": 4.972,
         "adjustedClose": null,
-        "volume": 5612155
+        "volume": 17875773
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTEDP0AM0009-XLIS"
@@ -206,13 +206,13 @@
       "name": "Estoril Sol",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 2.74,
-        "high": 2.74,
-        "low": 2.74,
-        "close": 2.74,
+        "date": "2026-12-18",
+        "open": 2.64,
+        "high": 2.64,
+        "low": 2.64,
+        "close": 2.64,
         "adjustedClose": null,
-        "volume": 25
+        "volume": 85
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTESO0AM0000-XLIS"
@@ -224,13 +224,13 @@
       "name": "Futebol Clube do Porto SAD",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 2.7,
-        "high": 2.7,
-        "low": 2.7,
-        "close": 2.7,
+        "date": "2026-12-18",
+        "open": 2.52,
+        "high": 2.64,
+        "low": 2.52,
+        "close": 2.64,
         "adjustedClose": null,
-        "volume": 37
+        "volume": 62
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTFCP0AM0008-XLIS"
@@ -245,20 +245,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTFNV1AM0002-ENXL",
       "evidence": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "mic": "ENXL",
         "isin": "PTFNV1AM0002",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTFNV1AM0002-ENXL",
-        "retrievedAt": "2026-12-17T18:44:38.162Z",
+        "retrievedAt": "2026-12-18T18:44:54.805Z",
         "lastTradeDate": "2026-12-14",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 5,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTFNV1AM0002-ENXL",
-        "quoteSha256": "81e5f62e2ad406cc2fd02eee8e5abc70e20dc05e8fa940cb736d0b60050bd10a",
-        "stateObservedAt": "2026-12-17T18:44:38.531Z",
+        "quoteSha256": "df144e9f836340e155d5abe26f75af80c033137f724867c3d6d96d6e1cce6e9f",
+        "stateObservedAt": "2026-12-18T18:44:55.083Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -279,13 +279,13 @@
       "name": "Ramada Investimentos",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 6.46,
-        "high": 6.46,
-        "low": 6.34,
-        "close": 6.34,
+        "date": "2026-12-18",
+        "open": 6.34,
+        "high": 6.36,
+        "low": 6.32,
+        "close": 6.32,
         "adjustedClose": null,
-        "volume": 224
+        "volume": 1053
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTFRV0AE0004-XLIS"
@@ -297,13 +297,13 @@
       "name": "Galp Energia",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 17.73,
-        "high": 18.1,
-        "low": 17.685,
-        "close": 18.1,
+        "date": "2026-12-18",
+        "open": 18.07,
+        "high": 18.435,
+        "low": 18.07,
+        "close": 18.37,
         "adjustedClose": null,
-        "volume": 1114063
+        "volume": 1759136
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTGAL0AM0009-XLIS"
@@ -318,20 +318,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTGMC0AM0003-XLIS",
       "evidence": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "mic": "XLIS",
         "isin": "PTGMC0AM0003",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTGMC0AM0003-XLIS",
-        "retrievedAt": "2026-12-17T18:44:40.356Z",
+        "retrievedAt": "2026-12-18T18:44:57.080Z",
         "lastTradeDate": "2026-07-03",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 1.9,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTGMC0AM0003-XLIS",
-        "quoteSha256": "82d806a4b926d89825100cde0b58e12c439c50dff84cf10dcd8f6e9dc0617d26",
-        "stateObservedAt": "2026-12-17T18:44:40.659Z",
+        "quoteSha256": "dd187538c26d500183a3cbc7ede160ceff0c7cc94a61fe8eafee534156484d3e",
+        "stateObservedAt": "2026-12-18T18:44:57.381Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -352,13 +352,13 @@
       "name": "Ibersol",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 9.08,
-        "high": 9.08,
-        "low": 8.86,
-        "close": 8.92,
+        "date": "2026-12-18",
+        "open": 8.91,
+        "high": 9.04,
+        "low": 8.91,
+        "close": 9.02,
         "adjustedClose": null,
-        "volume": 37104
+        "volume": 8229
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTIBS0AM0008-XLIS"
@@ -370,13 +370,13 @@
       "name": "Impresa",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 0.1896,
-        "high": 0.1896,
+        "date": "2026-12-18",
+        "open": 0.1894,
+        "high": 0.1894,
         "low": 0.1866,
-        "close": 0.1888,
+        "close": 0.1866,
         "adjustedClose": null,
-        "volume": 52446
+        "volume": 66907
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTIPR0AM0000-XLIS"
@@ -388,13 +388,13 @@
       "name": "Jerónimo Martins",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 18.64,
-        "high": 18.72,
-        "low": 18.4,
-        "close": 18.4,
+        "date": "2026-12-18",
+        "open": 18.4,
+        "high": 18.42,
+        "low": 18.3,
+        "close": 18.37,
         "adjustedClose": null,
-        "volume": 1162729
+        "volume": 2371456
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTJMT0AE0001-XLIS"
@@ -406,13 +406,13 @@
       "name": "Mota-Engil",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 4.848,
-        "high": 4.87,
-        "low": 4.798,
-        "close": 4.856,
+        "date": "2026-12-18",
+        "open": 4.864,
+        "high": 4.986,
+        "low": 4.83,
+        "close": 4.986,
         "adjustedClose": null,
-        "volume": 363415
+        "volume": 1417523
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTMEN0AE0005-XLIS"
@@ -424,13 +424,13 @@
       "name": "Martifer",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 2.21,
+        "date": "2026-12-18",
+        "open": 2.18,
         "high": 2.21,
-        "low": 2.2,
-        "close": 2.2,
+        "low": 2.16,
+        "close": 2.17,
         "adjustedClose": null,
-        "volume": 5048
+        "volume": 13324
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTMFR0AM0003-XLIS"
@@ -442,13 +442,13 @@
       "name": "Novabase",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 6.82,
-        "high": 6.82,
+        "date": "2026-12-18",
+        "open": 6.68,
+        "high": 6.92,
         "low": 6.64,
-        "close": 6.8,
+        "close": 6.76,
         "adjustedClose": null,
-        "volume": 1162
+        "volume": 111
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTNBA0AM0006-XLIS"
@@ -460,13 +460,13 @@
       "name": "Glintt Global",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 1.18,
-        "high": 1.18,
+        "date": "2026-12-18",
+        "open": 1.185,
+        "high": 1.195,
         "low": 1.18,
         "close": 1.18,
         "adjustedClose": null,
-        "volume": 8528
+        "volume": 14346
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTPAD0AM0007-XLIS"
@@ -478,13 +478,13 @@
       "name": "The Navigator Company",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 2.852,
-        "high": 2.876,
-        "low": 2.81,
-        "close": 2.822,
+        "date": "2026-12-18",
+        "open": 2.82,
+        "high": 2.866,
+        "low": 2.814,
+        "close": 2.852,
         "adjustedClose": null,
-        "volume": 1497655
+        "volume": 1433917
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTPTI0AM0006-XLIS"
@@ -496,13 +496,13 @@
       "name": "REN",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 3.955,
-        "high": 3.955,
-        "low": 3.92,
-        "close": 3.92,
+        "date": "2026-12-18",
+        "open": 3.88,
+        "high": 3.88,
+        "low": 3.83,
+        "close": 3.875,
         "adjustedClose": null,
-        "volume": 1062062
+        "volume": 1045579
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTREL0AM0008-XLIS"
@@ -517,20 +517,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTRIZ0AM0009-ENXL",
       "evidence": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "mic": "ENXL",
         "isin": "PTRIZ0AM0009",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTRIZ0AM0009-ENXL",
-        "retrievedAt": "2026-12-17T18:44:38.115Z",
+        "retrievedAt": "2026-12-18T18:44:54.899Z",
         "lastTradeDate": "2026-12-14",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 1.51,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTRIZ0AM0009-ENXL",
-        "quoteSha256": "719729129984be00a6a7617683e0467266804413706e88049c23dd8dcd61d7d3",
-        "stateObservedAt": "2026-12-17T18:44:38.420Z",
+        "quoteSha256": "faa93fb70c881c6e439c93058ee3f41ff762d4f14204e0190324d76927565ae3",
+        "stateObservedAt": "2026-12-18T18:44:55.188Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -554,20 +554,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSCB0AM0001-ENXL",
       "evidence": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "mic": "ENXL",
         "isin": "PTSCB0AM0001",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSCB0AM0001-ENXL",
-        "retrievedAt": "2026-12-17T18:44:38.743Z",
+        "retrievedAt": "2026-12-18T18:44:55.291Z",
         "lastTradeDate": "2026-12-14",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 18.2,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSCB0AM0001-ENXL",
-        "quoteSha256": "dcb396bd5c5d81d71504c5ac4628515ab05726e0dfe6ebc56162c0618fc78d4e",
-        "stateObservedAt": "2026-12-17T18:44:39.027Z",
+        "quoteSha256": "8fd65be95611b833b05dd5c61ecc90f27b5eeb49b3e741f65a18cc5bd5d6faa9",
+        "stateObservedAt": "2026-12-18T18:44:55.552Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -586,37 +586,18 @@
       "mic": "XLIS",
       "symbol": "SCP",
       "name": "Sporting Clube de Portugal SAD",
-      "status": "NO_TRADES",
-      "bar": null,
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSCP0AM0001-XLIS",
-      "evidence": {
-        "date": "2026-12-17",
-        "mic": "XLIS",
-        "isin": "PTSCP0AM0001",
-        "provider": "euronext-live",
-        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSCP0AM0001-XLIS",
-        "retrievedAt": "2026-12-17T18:44:40.929Z",
-        "lastTradeDate": "2026-12-14",
-        "status": "NO_TRADES",
-        "volume": 0,
-        "referenceClose": 0.95,
-        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
-        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSCP0AM0001-XLIS",
-        "quoteSha256": "91b8bbf728a0962678e75305dbfac0bf6d21c78ce58f5a33b3d6e77e6ea6f29f",
-        "stateObservedAt": "2026-12-17T18:44:41.224Z",
-        "currentTradingState": "CLO",
-        "currentHaltReason": null
-      },
-      "lastConfirmedBar": {
-        "date": "2026-12-14",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-12-18",
         "open": 0.915,
-        "high": 0.95,
+        "high": 0.915,
         "low": 0.915,
-        "close": 0.95,
+        "close": 0.915,
         "adjustedClose": null,
-        "volume": 697
-      }
+        "volume": 50
+      },
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSCP0AM0001-XLIS"
     },
     {
       "isin": "PTSCT0AP0018",
@@ -625,13 +606,13 @@
       "name": "Toyota Caetano Portugal",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "open": 7.55,
         "high": 7.55,
         "low": 7.55,
         "close": 7.55,
         "adjustedClose": null,
-        "volume": 29
+        "volume": 8
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSCT0AP0018-XLIS"
@@ -643,13 +624,13 @@
       "name": "Semapa",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 19.06,
-        "high": 19.14,
-        "low": 18.9,
-        "close": 18.9,
+        "date": "2026-12-18",
+        "open": 18.9,
+        "high": 18.98,
+        "low": 18.8,
+        "close": 18.94,
         "adjustedClose": null,
-        "volume": 22847
+        "volume": 25315
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSEM0AM0004-XLIS"
@@ -661,13 +642,13 @@
       "name": "Sport Lisboa e Benfica SAD",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 6.24,
-        "high": 6.36,
-        "low": 6.24,
+        "date": "2026-12-18",
+        "open": 6.36,
+        "high": 6.4,
+        "low": 6.3,
         "close": 6.3,
         "adjustedClose": null,
-        "volume": 219
+        "volume": 429
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSLB0AM0010-XLIS"
@@ -679,13 +660,13 @@
       "name": "Sonaecom",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 2.84,
+        "date": "2026-12-18",
+        "open": 2.86,
         "high": 2.86,
         "low": 2.82,
         "close": 2.86,
         "adjustedClose": null,
-        "volume": 4818
+        "volume": 1489
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSNC0AM0006-XLIS"
@@ -700,20 +681,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSNG0AM0007-ENXL",
       "evidence": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "mic": "ENXL",
         "isin": "PTSNG0AM0007",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSNG0AM0007-ENXL",
-        "retrievedAt": "2026-12-17T18:44:38.742Z",
+        "retrievedAt": "2026-12-18T18:44:55.485Z",
         "lastTradeDate": "2026-10-06",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 1.7,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/PTSNG0AM0007-ENXL",
-        "quoteSha256": "c90ac5e1450267b1adc8ce795c07c2ee8f01488af7eec5f1d86e8398d51a59ce",
-        "stateObservedAt": "2026-12-17T18:44:39.028Z",
+        "quoteSha256": "b2d46413c6e63b213d7ff8abb1079253eb13408ce8d822096e15c0b2d5fac911",
+        "stateObservedAt": "2026-12-18T18:44:55.791Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -734,13 +715,13 @@
       "name": "Sonae",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 2.38,
-        "high": 2.385,
-        "low": 2.345,
-        "close": 2.36,
+        "date": "2026-12-18",
+        "open": 2.355,
+        "high": 2.355,
+        "low": 2.305,
+        "close": 2.31,
         "adjustedClose": null,
-        "volume": 825231
+        "volume": 3228253
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTSON0AM0001-XLIS"
@@ -752,13 +733,13 @@
       "name": "Teixeira Duarte",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 0.4025,
-        "high": 0.41,
-        "low": 0.401,
-        "close": 0.41,
+        "date": "2026-12-18",
+        "open": 0.4095,
+        "high": 0.4115,
+        "low": 0.4065,
+        "close": 0.4105,
         "adjustedClose": null,
-        "volume": 2884108
+        "volume": 1138754
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTTD10AM0000-XLIS"
@@ -770,13 +751,13 @@
       "name": "NOS",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-17",
-        "open": 6.045,
-        "high": 6.1,
-        "low": 6.01,
-        "close": 6.035,
+        "date": "2026-12-18",
+        "open": 6.05,
+        "high": 6.13,
+        "low": 6.025,
+        "close": 6.095,
         "adjustedClose": null,
-        "volume": 169560
+        "volume": 707393
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/PTZON0AM0006-XLIS"
@@ -785,7 +766,7 @@
   "recovery": {
     "schemaVersion": 1,
     "policy": "ONE_TARGETED_TRANSIENT_RETRY",
-    "performedAt": "2026-12-17T18:44:37.370Z",
+    "performedAt": "2026-12-18T18:44:54.246Z",
     "reusedConfirmed": 0,
     "initialUnverified": 0,
     "retried": 0,
