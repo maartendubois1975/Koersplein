@@ -1,0 +1,24 @@
+{
+  "market": "XPAR",
+  "dates": [
+    "2026-12-17",
+    "2026-12-18"
+  ],
+  "counts": {
+    "MATCH_REFERENCE -> NO_REFERENCE": 424,
+    "MATCH_REFERENCE -> REVIEW_PRINTS": 26,
+    "NO_ELIGIBLE_PRINT -> NO_ELIGIBLE_PRINT": 126,
+    "REVIEW_PRINTS -> NO_REFERENCE": 36,
+    "NO_ELIGIBLE_PRINT -> NO_REFERENCE": 17,
+    "MATCH_REFERENCE -> NO_ELIGIBLE_PRINT": 25,
+    "REVIEW_PRINTS -> REVIEW_PRINTS": 5,
+    "REVIEW_PRINTS -> NO_ELIGIBLE_PRINT": 1,
+    "CHECK_OFFICIAL_AUCTION -> REVIEW_PRINTS": 1,
+    "NO_ELIGIBLE_PRINT -> REVIEW_PRINTS": 1,
+    "CHECK_OFFICIAL_AUCTION -> NO_REFERENCE": 2
+  },
+  "detailsSha256": "4edb1f495a32c84e3408e0b9d922239df921d1584a164b201f86d6e6b848a76e",
+  "storedPairs": 0,
+  "publicationApproved": false,
+  "modelInput": false
+}

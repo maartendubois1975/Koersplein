@@ -1,5 +1,19 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, Oslo en Zwitserse selectie
+
+Basis 41534aae, Actions 50321609353 geslaagd en READY. TEST alleen uitgelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50129581251 stopte op XMIL-identiteit na vijf markten. Geen nieuwe kalender, dagadapter, toelating, technisch complete of operationele markt. Geen aanpassing aan planning, dagketen, voorspellingen of uitrol.
+
+Euronext https://marketdata.euronext.com/data-reporting-service/trades-file/download/EQUITIES/CURRENT_TRADING_DAY/OSL voor dezelfde interne controle onder artikel 1 als op 17 december. seven-tapes.mjs MAP 2026-12-18 XOSL met en zonder --details. ZIP verwijderd. Oslo-20261218.json en .summary.json besloten naast Seven-20261217.json. 244 regels, 220 met transacties zonder officiële referentie, 12 te controleren en 12 zonder geschikte transactie. Geen bewijs van handelsloosheid of officiële dagprijzen. Per beurs en bedrijf +0 officiële paren. Coverage-20261218d.csv blijft geldig, 823 bedrijven en 18.092 bevestigde paren t/m 17 december.
+
+node scripts/research/tape-transitions.mjs XOSL 2026-12-18T17:04Z Seven-20261217.json Oslo-20261218.json vergelijkt twee gesloten sessies per MIC en ISIN. Geen koppeling tussen handelsplaatsen. Zeven noteringen missen beide dagen een geschikte transactie, drie vragen beide dagen controle. Zie oslo-current.json en oslo-transitions.json onder research/admission/2026-12-18. --details uitsluitend besloten in Transitions-20261218g.json. Hash gecontroleerd.
+
+SIX Mid & Small Cap +7 activiteiten (Warteck, Tradition, Bellevue, SF Urban Properties, Arbonia, Meier Tobler en Plazza). Castle Private Equity en Xlife Sciences apart als investeringsmaatschappijen. Controleer bij vastgoed ook eigen bedrijfsvoering. 56 hoofdnoteringen open, 26 regels voor activiteit en hoofdnotering, 67 voor notering en 29 voor uitgever, drie investeringsregels. Zelfde LSE-invoer en opdrachten als eerder. Hashes van Activities-20261218g.json en Lines-20261218g.json gecontroleerd. Londen ongewijzigd. Hervat bij de resterende 26 Zwitserse en 18 recente Londense activiteitscontroles, met alternatieve bronnen voor Novavest (403), Leonteq, AEVIS en Cham (onvoldoende inhoud).
+
+Na kalendervrijgave 17:15 UTC dezelfde EQUITIES-route voor AMS BRU MIL PAR. ZIP’s verwijderd. Four-20261218.json en .summary.json via seven-tapes.mjs MAP 2026-12-18 XAMS XBRU XMIL XPAR. Als hierboven met Four in plaats van Oslo en 17:16Z per MIC de vergelijking herhalen. Besloten MIC-Transitions-20261218g.json. Aantallen bruikbare transactieregels per notering / hercontrole / geen geschikte transactie: XAMS 71/5/4, XBRU 91/6/8, XMIL 266/38/56, XPAR 479/33/152. Geen officiële koersparen afgeleid. pending-tapes.mjs met Six en Oslo van 16, Seven van 17, Oslo en Four van 18 geeft zeven lege wachtrijen. Eerstvolgende stap na 18:15 UTC alleen XDUB en XLIS toevoegen, daarna dagrun uitlezen en per bedrijf reconciliëren.
+
+Geslaagd: npm test, history:test, alle researchtests, archiefverificatie, Parijse exportcontrole en audit:codebase (nul fouten, bestaande waarschuwing XOSL).
+
 ## Actueel checkpoint — 18 december 2026, bankactiviteiten en resterende selectie per segment
 
 Basis a2caad0b, Actions 50301085357 geslaagd en READY. TEST alleen uitgelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50129581251 strandde op XMIL-identiteit na vijf markten. pending-tapes.mjs met Six-20261216, Oslo-20261216 en Seven-20261217 vindt zeven lege wachtrijen voor 16 en 17 december. Sessie 18 december nog open. Per bedrijf en beurs +0 paren, geen nieuwe kalender, adapter, toegelaten onderneming, technisch complete of operationele markt. Besloten Coverage-20261218d.csv blijft geldig (823 bedrijven, 18.092 paren t/m 17 december).

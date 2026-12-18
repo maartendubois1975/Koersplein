@@ -1,0 +1,20 @@
+{
+  "market": "XAMS",
+  "dates": [
+    "2026-12-17",
+    "2026-12-18"
+  ],
+  "counts": {
+    "MATCH_REFERENCE -> NO_REFERENCE": 62,
+    "NO_ELIGIBLE_PRINT -> NO_REFERENCE": 2,
+    "REVIEW_PRINTS -> NO_REFERENCE": 7,
+    "MATCH_REFERENCE -> REVIEW_PRINTS": 4,
+    "NO_ELIGIBLE_PRINT -> NO_ELIGIBLE_PRINT": 3,
+    "REVIEW_PRINTS -> REVIEW_PRINTS": 1,
+    "MATCH_REFERENCE -> NO_ELIGIBLE_PRINT": 1
+  },
+  "detailsSha256": "e4eaada7ac8942b0d5bb25bd1c23c41d65804eed7ce00b9101aa7e171545a085",
+  "storedPairs": 0,
+  "publicationApproved": false,
+  "modelInput": false
+}

@@ -115,18 +115,18 @@
         {
           "segment": "Mid & Small Cap Shares",
           "tasks": {
-            "CHECK_PRIMARY": 49,
+            "CHECK_PRIMARY": 56,
             "REVIEW_LISTING": 67,
-            "VERIFY_ACTIVITY_AND_PRIMARY": 35,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 26,
             "VERIFY_ISSUER": 29,
-            "INVESTMENT": 1
+            "INVESTMENT": 3
           },
           "lines": 181,
-          "activityLines": 49,
-          "activityIssuers": 48,
-          "investmentLines": 1,
-          "awaitingActivityAndPrimary": 35,
-          "awaitingPrimary": 49,
+          "activityLines": 56,
+          "activityIssuers": 55,
+          "investmentLines": 3,
+          "awaitingActivityAndPrimary": 26,
+          "awaitingPrimary": 56,
           "awaitingDailySource": 0
         },
         {
@@ -201,16 +201,16 @@
         }
       ],
       "all": {
-        "CHECK_PRIMARY": 50,
+        "CHECK_PRIMARY": 57,
         "REVIEW_LISTING": 310,
         "VERIFY_ISSUER": 59,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 44,
-        "INVESTMENT": 2
+        "VERIFY_ACTIVITY_AND_PRIMARY": 35,
+        "INVESTMENT": 4
       },
       "previousCandidates": {
-        "CHECK_PRIMARY": 50,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 44,
-        "INVESTMENT": 2
+        "CHECK_PRIMARY": 57,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 35,
+        "INVESTMENT": 4
       },
       "focus": {
         "CHECK_PRIMARY": 1,
@@ -218,5 +218,5 @@
       }
     }
   },
-  "detailsSha256": "589250ddff9f149a593e499d80162d8e6f3411315674f50b29aef20d0b2e4953"
+  "detailsSha256": "68ce812ec3d5d82545a5486428fa502daac7af058b790b3da06c82ee140f2c14"
 }
