@@ -1,5 +1,44 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, AIM-verklaringen en Zwitserse activiteiten
+
+Basis 9fb74b32 (50229103171 geslaagd en READY). TEST d23c1abf alleen
+gelezen. Dagrun 50129581251 strandde op Milaan na vijf archieven.
+pending-tapes.mjs met de drie eerdere rapporten gaf zeven lege
+wachtrijen voor 16 en 17 december. Geen nieuwe gesloten sessie.
+Per bedrijf en beurs 0 nieuwe paren. Archiefgrenzen gelijk aan
+checkpoint 17 december na sluiting. Geen nieuwe kalender, dagadapter,
+toelating, complete of operationele markt. Dagverwerking, planning,
+voorspellingen, uitrol en archief bleven ongewijzigd.
+
+Zelfde issuer-activities.mjs-opdracht en gehashte LSE-invoer als hieronder.
+--details besloten als Activities-20261218b.json, hash gecontroleerd tegen
+research/admission/2026-12-18/issuer-activities.json. Voor de eerdere
+Activities-20261218.json hoort het bewijs uit 9fb74b32. De bedrijfswebsites
+zijn handmatig beoordeeld, bezoekdatum, URL en HTML-hash in issuer-pages.json.
+De controle vergelijkt de geselecteerde AIM-verklaringen met een aparte
+lijst op ISIN, LEI, eenheid, markt, symbool, URL, hash en strekking.
+Geen automatische herbevestiging van de inhoud na een websitewijziging.
+
+Londen 8 extra activiteiten. Johnson Matthey, Baltic Classifieds, Helical
+en Meridian Mining vragen hoofdnoteringsbewijs. Coro Energy, Sound Energy,
+Sunda Energy en EDX Medical sluiten aan op de AIM-lijst van 30 november.
+EDX vermeldt een aanvraag, de LSE-lijst ondersteunt de feitelijke toelating.
+Samen met Anglesey Mining 5 GBX-regels voor dagbroncontrole. Controleer
+de actuele identiteit en officiële opening en sluiting inclusief bewijs
+voor toegestane interne opslag vóór toelating. De verklaringen geven
+geen koersrechten. Binnen de 47 recente regels blijven 25 voor beide
+controles en 9 voor hoofdnotering, 8 apart en 5 voor dagbroncontrole.
+
+Zürich 11 extra bedrijfsprofielen voor Mid & Small Cap (Basilea, BioVersys,
+Molecular Partners, Idorsia, Kuros, Temenos, PolyPeptide, Newron, Sulzer,
+medmix en Implenia). Voor deze 11 blijft de hoofdnotering open. Vervolg
+met de 74 andere Mid & Small Cap-regels en de 25 recente Londense regels.
+Een projectbeschrijving bewijst geen productie of omzet.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export.
+
 ## Actueel checkpoint — 18 december 2026, bedrijfsactiviteiten en FCA-categorieën
 
 Basis 06c31150 (50214162555 geslaagd en READY). TEST d23c1abf alleen

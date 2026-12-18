@@ -3,6 +3,18 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {digest} from './verify-session-history.mjs';
 
+// Only reviewed issuer declarations can supplement a matching LSE admission.
+const declarations=JSON.parse(readFileSync(new URL(
+  '../../research/admission/2026-12-18/aim-declarations.json',import.meta.url)));
+export function confirmedAim(row,proof){
+  const p=proof?.primary;
+  if(!p||row.market!=='XLON'||row.segment!=='AIM'||row.symbol!==p.symbol||
+    p.market!=='AIM'||!/^https:\/\//.test(p.url)||!/^[a-f0-9]{64}$/.test(p.sha256)) return false;
+  const matches=declarations.filter(d=>d.isin===row.isin&&d.lei===row.after[0]&&
+    d.unit===row.unit&&d.market===p.market&&d.symbol===p.symbol);
+  return matches.length===1&&['url','sha256','basis'].every(k=>matches[0][k]===p[k]);
+}
+
 const exclusions=new Map([
   ['Closed-ended investment funds','FUND'],
   ['Equity shares (shell companies)','SHELL'],
@@ -35,10 +47,7 @@ export function review(rows,shares,proofs){
       if(proof.kind==='INVESTMENT') hold='INVESTMENT';
     }
     const operating=proof?.kind==='ACTIVITY';
-    const exclusive=operating&&proof.primary?.market===r.segment&&proof.primary.symbol===r.symbol&&
-      r.market==='XLON'&&r.segment==='AIM'&&r.symbol==='AYM'&&r.isin==='GB00BVMZHW05'&&
-      proof.primary.url==='https://www.angleseymining.co.uk/aim-rule-26-checklist/'&&/^https:\/\//.test(proof.primary.url)&&
-      /^[a-f0-9]{64}$/.test(proof.primary.sha256);
+    const exclusive=operating&&confirmedAim(r,proof);
     const next=hold??(r.next!=='VERIFY_ACTIVITY_AND_PRIMARY'?r.next:
       !operating?'VERIFY_ACTIVITY_AND_PRIMARY':exclusive?'CHECK_DAILY_SOURCE':'CHECK_PRIMARY');
     return {...r,previous:r.next,category,proof:proof??null,next,admitted:false,storedPairs:0};

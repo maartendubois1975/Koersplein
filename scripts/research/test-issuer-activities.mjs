@@ -26,3 +26,15 @@ for(const [category,state] of [
   assert.equal(check([p],[{...line,'FCA Listing Category':category}]).next,state);
 const fund=proofs.find(r=>r.kind==='INVESTMENT');
 assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]}).next,'INVESTMENT');
+const declarations=proofs.filter(x=>x.primary);
+assert.equal(declarations.length,5);
+for(const item of declarations){
+  const candidate={...row,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
+    legalName:item.legalName,name:item.legalName};
+  const listing={...line,ISIN:item.isin,TIDM:item.symbol,'Trading Currency':item.unit,'Issuer Name':item.legalName};
+  assert.equal(check([item],[listing],candidate).next,'CHECK_DAILY_SOURCE');
+  for(const change of [{sha256:'a'.repeat(64)},{basis:'different'},{market:'MAIN MARKET'}])
+    assert.equal(check([{...item,primary:{...item.primary,...change}}],[listing],candidate).next,'CHECK_PRIMARY');
+  assert.equal(check([item],[],candidate).next,'LINE_REVIEW');
+  assert.equal(check([item],[listing],{...candidate,next:'VERIFY_ISSUER'}).next,'VERIFY_ISSUER');
+}

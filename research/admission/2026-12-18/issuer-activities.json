@@ -5,7 +5,7 @@
   "markets": {
     "XLON": {
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 788,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 780,
         "FUND": 286,
         "VERIFY_ISSUER": 204,
         "OTHER_RIGHTS": 38,
@@ -13,25 +13,25 @@
         "CATEGORY_REVIEW": 38,
         "SHELL": 30,
         "SECONDARY": 40,
-        "CHECK_DAILY_SOURCE": 1,
-        "DEBT": 12,
-        "CHECK_PRIMARY": 5
+        "CHECK_DAILY_SOURCE": 5,
+        "CHECK_PRIMARY": 9,
+        "DEBT": 12
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 788,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 780,
         "FUND": 60,
         "OTHER_RIGHTS": 24,
         "SHELL": 12,
-        "CHECK_DAILY_SOURCE": 1,
+        "CHECK_DAILY_SOURCE": 5,
+        "CHECK_PRIMARY": 9,
         "SECONDARY": 13,
-        "CHECK_PRIMARY": 5,
         "CATEGORY_REVIEW": 1,
         "DEBT": 11
       },
       "focus": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 33,
-        "CHECK_DAILY_SOURCE": 1,
-        "CHECK_PRIMARY": 5,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 25,
+        "CHECK_DAILY_SOURCE": 5,
+        "CHECK_PRIMARY": 9,
         "SECONDARY": 1,
         "FUND": 3,
         "CATEGORY_REVIEW": 1,
@@ -41,15 +41,15 @@
     },
     "XSWX": {
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 94,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 83,
         "REVIEW_LISTING": 310,
         "VERIFY_ISSUER": 59,
-        "CHECK_PRIMARY": 1,
+        "CHECK_PRIMARY": 12,
         "INVESTMENT": 1
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 94,
-        "CHECK_PRIMARY": 1,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 83,
+        "CHECK_PRIMARY": 12,
         "INVESTMENT": 1
       },
       "focus": {
@@ -58,5 +58,5 @@
       }
     }
   },
-  "detailsSha256": "bcac211f0a3d809aeabeb994ac3c4e9310748c1b1783c72e66d973e3c76863aa"
+  "detailsSha256": "713b4ee40b1dd0279088fa2b4481f7801d5f53f2b560592eb10af62f253dc13f"
 }
