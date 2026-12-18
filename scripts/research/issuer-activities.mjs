@@ -1,0 +1,67 @@
+import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {digest} from './verify-session-history.mjs';
+
+const exclusions=new Map([
+  ['Closed-ended investment funds','FUND'],
+  ['Equity shares (shell companies)','SHELL'],
+  ['Equity shares (international commercial companies secondary listing)','SECONDARY'],
+  ['Debt and debt-like securities','DEBT'],
+  ['Non-equity shares and non-voting equity shares','OTHER_RIGHTS']
+]);
+const allowed=new Set(['Equity shares (commercial companies)','Equity shares (transition)']);
+const key=(isin,symbol,unit,market)=>JSON.stringify([isin,symbol,unit,market]);
+export function review(rows,shares,proofs){
+  const index=Object.groupBy(shares,r=>key(r.ISIN,r.TIDM.trim(),r['Trading Currency'],r['LSE Market'].trim()));
+  const seen=new Set();
+  const result=rows.map(r=>{
+    let category=null,hold=null;
+    if(r.market==='XLON'){
+      const lines=index[key(r.isin,r.symbol,r.unit,r.segment)]??[];
+      if(lines.length!==1||lines[0]['Issuer Name'].trim()!==r.name) hold='LINE_REVIEW';
+      else {
+        category=lines[0]['FCA Listing Category'];
+        hold=exclusions.get(category)??(allowed.has(category)||category===null&&r.segment==='AIM'?null:'CATEGORY_REVIEW');
+      }
+    }
+    const proof=proofs.find(p=>p.isin===r.isin&&p.market===r.market&&p.unit===r.unit);
+    if(proof){
+      if(!['ACTIVITY','INVESTMENT'].includes(proof.kind)||!proof.activity?.trim()||seen.has(proof)||!r.legalName||proof.legalName!==r.legalName||
+        proof.lei!==r.after[0]||r.registry!=='REGISTRY_MATCH'||proof.symbol!==r.symbol||
+        !/^https:\/\//.test(proof.url)||!(/^[a-f0-9]{64}$/).test(proof.sha256))
+        throw Error('PROOF_MISMATCH');
+      seen.add(proof);
+      if(proof.kind==='INVESTMENT') hold='INVESTMENT';
+    }
+    const operating=proof?.kind==='ACTIVITY';
+    const exclusive=operating&&proof.primary?.market===r.segment&&proof.primary.symbol===r.symbol&&
+      r.market==='XLON'&&r.segment==='AIM'&&r.symbol==='AYM'&&r.isin==='GB00BVMZHW05'&&
+      proof.primary.url==='https://www.angleseymining.co.uk/aim-rule-26-checklist/'&&/^https:\/\//.test(proof.primary.url)&&
+      /^[a-f0-9]{64}$/.test(proof.primary.sha256);
+    const next=hold??(r.next!=='VERIFY_ACTIVITY_AND_PRIMARY'?r.next:
+      !operating?'VERIFY_ACTIVITY_AND_PRIMARY':exclusive?'CHECK_DAILY_SOURCE':'CHECK_PRIMARY');
+    return {...r,previous:r.next,category,proof:proof??null,next,admitted:false,storedPairs:0};
+  });
+  if(seen.size!==proofs.length) throw Error('UNBOUND_EVIDENCE');
+  return result;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  const read=p=>JSON.parse(readFileSync(p));
+  const root='research/admission/2026-12-18/';
+  const rows=read(process.argv[2]);
+  if(digest(rows)!==read(root+'segment-issuers.json').detailsSha256) throw Error('SOURCE_CHANGED');
+  const {shares}=JSON.parse(execFileSync('python3',['scripts/research/lse-reports.py',...process.argv.slice(3,5)],
+    {maxBuffer:8000000}));
+  const result=review(rows,shares,read(root+'issuer-pages.json'));
+  const counts=list=>Object.fromEntries(Object.entries(Object.groupBy(list,r=>r.next)).map(([k,v])=>[k,v.length]));
+  const markets={};
+  for(const [m,list] of Object.entries(Object.groupBy(result,r=>r.market))){
+    const batch=list.filter(r=>r.previous==='VERIFY_ACTIVITY_AND_PRIMARY');
+    markets[m]={all:counts(list),previousCandidates:counts(batch),
+      focus:counts(batch.filter(r=>r.recent||r.segment==='Sparks Shares'))};
+  }
+  console.log(JSON.stringify(process.argv.includes('--details')?result:{
+    scope:'RESEARCH_ONLY',publicationApproved:false,storedPairs:0,markets,detailsSha256:digest(result)
+  },null,2));
+}

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {review} from './issuer-activities.mjs';
+const proofs=JSON.parse(readFileSync('research/admission/2026-12-18/issuer-pages.json'));
+const p=proofs.find(r=>r.symbol==='AYM');
+const row={market:p.market,isin:p.isin,symbol:p.symbol,unit:p.unit,segment:'AIM',name:p.legalName,
+  legalName:p.legalName,after:[p.lei],registry:'REGISTRY_MATCH',next:'VERIFY_ACTIVITY_AND_PRIMARY'};
+const line={ISIN:p.isin,TIDM:p.symbol,'Trading Currency':p.unit,'LSE Market':'AIM',
+  'Issuer Name':p.legalName,'FCA Listing Category':null};
+const check=(evidence=[p],lines=[line],r=row)=>review([r],lines,evidence)[0];
+assert.equal(check().next,'CHECK_DAILY_SOURCE');
+assert.equal(check().admitted,false);
+assert.equal(check().storedPairs,0);
+assert.equal(check([]).next,row.next);
+assert.equal(check([{...p,primary:null}]).next,'CHECK_PRIMARY');
+assert.equal(check([{...p,primary:{...p.primary,url:'https://example.org'}}]).next,'CHECK_PRIMARY');
+assert.equal(check([p],[line,line]).next,'LINE_REVIEW');
+assert.equal(check([p],[{...line,'Trading Currency':'GBP'}]).next,'LINE_REVIEW');
+assert.throws(()=>check([{...p,lei:'other'}]));
+assert.throws(()=>check([{...p,sha256:''}]));
+assert.throws(()=>check([p,p]));
+for(const [category,state] of [
+  ['Closed-ended investment funds','FUND'],['Equity shares (shell companies)','SHELL'],
+  ['Equity shares (international commercial companies secondary listing)','SECONDARY'],
+  ['Debt and debt-like securities','DEBT'],['new category','CATEGORY_REVIEW']])
+  assert.equal(check([p],[{...line,'FCA Listing Category':category}]).next,state);
+const fund=proofs.find(r=>r.kind==='INVESTMENT');
+assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]}).next,'INVESTMENT');

@@ -1,5 +1,44 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, bedrijfsactiviteiten en FCA-categorieën
+
+Basis 06c31150 (50214162555 geslaagd en READY). TEST d23c1abf alleen
+gelezen. Dagrun 50129581251 stopte op Milaan na vijf archieven.
+pending-tapes.mjs over 16 en 17 december gaf zeven lege wachtrijen.
+Per beurs en bedrijf 0 nieuwe paren, archiefgrenzen gelijk aan het
+checkpoint 17 december na sluiting. Geen nieuwe kalender, adapter,
+toelating of complete markt. Geen verandering in planning, dagketen,
+archief, uitrol, grootboek of voorspelmachine.
+
+node scripts/research/issuer-activities.mjs Segment-issuers-20261218.json Issuer.xlsx Instrument.xlsx
+met dezelfde twee officiële rapporten en bestandscontroles als bij
+lse-segments.mjs. --details besloten als Activities-20261218.json naast
+de invoer. Hash gecontroleerd tegen research/admission/2026-12-18/issuer-activities.json.
+issuer-pages.json bevat bezoekdatum, URL en SHA256 van de bedrijfsbronnen.
+Handmatige duiding van de bedrijfsbeschrijving, geen bewijs van omzet
+of productie. Websitehashes betreffen de HTML op de controledag.
+
+Londen, 915 eerder doorgestuurde regels. 60 fondsen, 12 shells,
+13 secundaire noteringen, 24 afwijkende rechten, 11 schuldinstrumenten
+en 1 categoriecontrole apart. Resterend 788 voor beide controles, 5
+voor hoofdnotering en 1 voor dagbron. Van de 47 met startdatum 2026
+blijven 33 voor beide controles. First Tin heeft projectactiviteit,
+maar mist in deze lijst een FCA-categorie voor de Main Market.
+Compass, Reckitt, IHG, IntelliAM en Redcentric hebben activiteitssignalen.
+Anglesey Mining (AYM, GB00BVMZHW05, GBX) bevestigt de exclusieve
+AIM-notering in de Rule 26-verklaring. Controleer actualiteit, ISIN en
+een officiële dagbron met bewijs voor besloten opslag. De bestaande
+Yahoo-preflight bewijst geen officiële koersdefinitie of bewaarbevoegdheid.
+
+Zürich, beide Sparks-kandidaten bekeken. Orell Füssli drukt bankbiljetten,
+hoofdnotering controleren. Alpine Select noemt zich beleggingsmaatschappij,
+apart gehouden. 94 andere kandidaten voor beide controles. Vervolg met de
+33 recente Londense regels en 85 Mid & Small Cap-regels via bedrijfsbronnen.
+Geen rechten op publicatie of gebruik van koersen afgeleid.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export.
+
 ## Actueel checkpoint — 18 december 2026, uitgevende instellingen Londen en Zürich
 
 Basis 37d6a182 (50198519499 geslaagd en READY). TEST d23c1abf alleen
