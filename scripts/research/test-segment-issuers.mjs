@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {inputs,join} from './segment-issuers.mjs';
+import {registration} from './europe-entity-review.mjs';
+const lei='259400JHH1S2I2S4O735',isin='PLCPTRT00014';
+const entity={lei,name:'Example',status:'ACTIVE',category:'GENERAL',registration:'ISSUED',
+  updated:'2026-12-17',renewal:'2027-12-15',authority:'RA000001',number:'123',jurisdiction:'PL',validation:'FULLY_CORROBORATED'};
+assert.equal(registration(entity,lei),'REGISTRATION_REVIEW');
+const map=new Map([[isin,new Set([lei])]]);
+const london={rows:[{isin,checks:['NEW_TO_CATALOG'],start:'10/12/2026',quoteUnit:'GBX'}]};
+const six=[{isin,mic:'XSWX',unit:'CHF',history:[],checks:['ISSUER_ID','OUTSIDE_CATALOG_OR_UNIT']}];
+const list=inputs(london,six);
+assert.equal(list.length,2);
+assert(list.every(r=>r.additional));
+const entities={[lei]:entity};
+const [l,s]=join(list,map,map,entities);
+assert.equal(l.registry,'REGISTRY_MATCH');
+assert.equal(l.next,'VERIFY_ACTIVITY_AND_PRIMARY');
+assert.equal(s.next,'REVIEW_LISTING');
+assert(!l.admitted&&!s.admitted);
+assert.equal(l.storedPairs+s.storedPairs,0);
+assert.equal(join(list,new Map(),map,entities)[0].status,'MAPPING_CHANGED');
+assert.equal(join(list,map,map,{})[0].next,'VERIFY_ISSUER');
+assert(join([{...list[0],lei:'other'},list[1]],map,map,entities).every(r=>r.status==='CONFLICT'));
+assert.equal(join(list,map,map,{[lei]:{...entity,renewal:'2026-12-18'}})[0].registry,'REGISTRATION_REVIEW');

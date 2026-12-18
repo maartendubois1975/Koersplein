@@ -1,5 +1,45 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, uitgevende instellingen Londen en Zürich
+
+Basis 37d6a182 (50198519499 geslaagd en READY). TEST d23c1abf alleen
+gelezen. Dagrun 50129581251 faalde op Milaan na opslag vijf markten.
+pending-tapes.mjs met de drie eerdere rapporten gaf voor alle zeven
+markten geen open controles op 16 en 17 december. Geen nieuwe afgesloten
+sessie. Per markt en bedrijf 0 nieuwe koersparen, archiefgrenzen gelijk
+aan checkpoint 17 december na sluiting. Geen nieuwe technische of
+operationele markt, adapter, kalender of toelating. Geen wijziging in
+dagketen, archief, planning, uitrol of voorspellingen.
+
+node scripts/research/segment-issuers.mjs London-20261218.json Segments-20261218.json MAP16 MAP17 GOLD
+met --details geeft report en result. Result besloten naast de invoer
+als Segment-issuers-20261218.json. Hash gecontroleerd tegen
+research/admission/2026-12-18/segment-issuers.json.
+MAP16 uit de eerdere ANNA-controle. MAP17 volgens GLEIF/ANNA
+https://mapping.gleif.org/api/v2/isin-lei/77693340-8155-4bb1-9f1c-7bc46d68aa49/download
+GOLD volgens GLEIF Golden Copy 18 december 00 UTC, 3532420 regels
+https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/18/1314560/20261218-0000-gleif-goldencopy-lei2-golden-copy.csv.zip
+Hash en bestandsnaam gecontroleerd in isin-map.py en gleif-entities.py.
+Tijdelijke nieuwe ZIP's verwijderd. Gebruik uitsluitend voor identificatie
+onder eerdere GLEIF-voorwaarden. Geen rechten op koersen afgeleid.
+
+Londen 1530 regels. 1181 unieke rechtspersonen voldoen aan registercontrole.
+Van 40 extra ISIN's voldoen 29 (30 regels, 25 uitgevers), 20 regels door
+naar activiteit en hoofdnotering. Totaal 915 daarvoor, 342 notering
+controleren, 273 uitgever controleren. TIME en TRB wel gekoppeld op 16,
+niet op 17 december. Behoud beide voor controle van officiële wijzigingen.
+Zürich 465 regels. 382 unieke rechtspersonen voldoen. Van 20 extra
+combinaties 16 registermatches, alle 16 nog notering controleren.
+Totaal 96 door naar activiteit en hoofdnotering, 310 notering en 59
+uitgever controleren. De tellingen gelden per beurs en kunnen overlappen.
+Hervat met officiële bedrijfsprofielen en hoofdnoteringsbewijs voor de
+47 doorgestuurde Londense regels met startdatum 2026 en de 2 Sparks-regels.
+Controleer expliciet de 16 Zwitserse koppelingen op gewijzigde effecten.
+Geen automatische afleiding van bedrijfsactiviteit uit registerstatus.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export.
+
 ## Actueel checkpoint — 18 december 2026, officiële segmentlijsten Londen en Zürich
 
 Basis a2839712 (50179628431 geslaagd en READY). Dagrun 50129581251

@@ -13,6 +13,9 @@ def extract(path, wanted, day):
     if day == '2026-12-15':
         sha = '643c22f59e7e8db7aedc91456bfbc345c7ffa17c93a03f64a4fb8edf6506211d'
         member = 'lei-isin-20261215T081510.csv'
+    elif day == '2026-12-17':
+        sha = 'd0e5c855a455224eae00858c2c06f3008de862b338860253ca3010bf4717afa1'
+        member = 'lei-isin-20261217T081512.csv'
     elif day == '2026-12-16':
         sha, member = SHA, MEMBER
     else:

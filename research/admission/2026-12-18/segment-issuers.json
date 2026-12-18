@@ -1,0 +1,116 @@
+{
+  "scope": "ISSUER_IDENTITY_ONLY",
+  "publicationApproved": false,
+  "storedPairs": 0,
+  "markets": {
+    "XLON": {
+      "all": {
+        "lines": 1530,
+        "uniqueIsins": 1509,
+        "registryIssuers": 1181,
+        "mapping": {
+          "CORROBORATED": 1340,
+          "NO_MAPPING": 110,
+          "NEW_LINK": 60,
+          "KNOWN_ELSEWHERE": 18,
+          "MAPPING_CHANGED": 2
+        },
+        "registry": {
+          "REGISTRY_MATCH": 1257,
+          "UNRESOLVED": 112,
+          "REGISTRATION_REVIEW": 111,
+          "EVIDENCE_REVIEW": 39,
+          "CATEGORY_REVIEW": 11
+        },
+        "next": {
+          "VERIFY_ACTIVITY_AND_PRIMARY": 915,
+          "VERIFY_ISSUER": 273,
+          "REVIEW_LISTING": 342
+        }
+      },
+      "additional": {
+        "lines": 41,
+        "uniqueIsins": 40,
+        "registryIssuers": 25,
+        "mapping": {
+          "NEW_LINK": 38,
+          "NO_MAPPING": 3
+        },
+        "registry": {
+          "REGISTRY_MATCH": 30,
+          "REGISTRATION_REVIEW": 4,
+          "EVIDENCE_REVIEW": 1,
+          "CATEGORY_REVIEW": 3,
+          "UNRESOLVED": 3
+        },
+        "next": {
+          "VERIFY_ACTIVITY_AND_PRIMARY": 20,
+          "VERIFY_ISSUER": 11,
+          "REVIEW_LISTING": 10
+        }
+      },
+      "recent": {
+        "lines": 84,
+        "uniqueIsins": 83,
+        "registryIssuers": 65,
+        "mapping": {
+          "CORROBORATED": 50,
+          "NEW_LINK": 21,
+          "NO_MAPPING": 13
+        },
+        "registry": {
+          "REGISTRY_MATCH": 69,
+          "UNRESOLVED": 13,
+          "REGISTRATION_REVIEW": 2
+        },
+        "next": {
+          "VERIFY_ACTIVITY_AND_PRIMARY": 47,
+          "VERIFY_ISSUER": 15,
+          "REVIEW_LISTING": 22
+        }
+      }
+    },
+    "XSWX": {
+      "all": {
+        "lines": 465,
+        "uniqueIsins": 465,
+        "registryIssuers": 382,
+        "mapping": {
+          "CORROBORATED": 386,
+          "NO_MAPPING": 36,
+          "NEW_LINK": 42,
+          "KNOWN_ELSEWHERE": 1
+        },
+        "registry": {
+          "REGISTRY_MATCH": 406,
+          "UNRESOLVED": 36,
+          "REGISTRATION_REVIEW": 23
+        },
+        "next": {
+          "VERIFY_ACTIVITY_AND_PRIMARY": 96,
+          "REVIEW_LISTING": 310,
+          "VERIFY_ISSUER": 59
+        }
+      },
+      "additional": {
+        "lines": 20,
+        "uniqueIsins": 20,
+        "registryIssuers": 16,
+        "mapping": {
+          "NO_MAPPING": 4,
+          "NEW_LINK": 15,
+          "KNOWN_ELSEWHERE": 1
+        },
+        "registry": {
+          "UNRESOLVED": 4,
+          "REGISTRY_MATCH": 16
+        },
+        "next": {
+          "VERIFY_ISSUER": 4,
+          "REVIEW_LISTING": 16
+        }
+      }
+    }
+  },
+  "detailsSha256": "95cc8ee037287c30a1a032f8b9e25708b4b8bbed411ca3a51e754f4e00ce570a"
+}

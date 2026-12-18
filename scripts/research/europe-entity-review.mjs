@@ -7,9 +7,9 @@ import {follow,regional} from './europe-follow.mjs';
 import {validLei} from '../history/issuer-identity.mjs';
 
 const read=file=>JSON.parse(readFileSync(file));
-const cutoff=Date.parse('2026-12-16T16:00:00Z');
+const originalCutoff=Date.parse('2026-12-16T16:00:00Z');
 
-export function registration(entity,lei){
+export function registration(entity,lei,cutoff=originalCutoff){
   if(!entity) return 'NOT_FOUND';
   if(entity.lei!==lei||!validLei(lei)||!entity.name.trim()) throw Error('ENTITY_ID');
   if(entity.status!=='ACTIVE'||entity.expiration) return 'INACTIVE_OR_EXPIRING';

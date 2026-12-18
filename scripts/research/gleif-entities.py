@@ -47,14 +47,19 @@ def select(stream, wanted, expected):
 
 
 if __name__ == '__main__':
+    day = sys.argv[2] if len(sys.argv) > 2 else '2026-12-16'
+    sha, stamp, count = {
+        '2026-12-16': ('1c22fa9c90e52e8c00e80cba82eed2f741d63a8e8c236757109060280c2fe627', '20261216-1600', 3530253),
+        '2026-12-18': ('3b5f13783371bff9ec944fb47faeb788768cb682995bd6b0b5d2860bd8e48c04', '20261218-0000', 3532420),
+    }[day]
     wanted = set(json.load(sys.stdin))
     with Path(sys.argv[1]).open('rb') as raw:
-        if hashlib.file_digest(raw, 'sha256').hexdigest() != '1c22fa9c90e52e8c00e80cba82eed2f741d63a8e8c236757109060280c2fe627':
+        if hashlib.file_digest(raw, 'sha256').hexdigest() != sha:
             raise ValueError('SOURCE_CHANGED')
         raw.seek(0)
         with ZipFile(raw) as archive:
-            if archive.namelist() != ['20261216-1600-gleif-goldencopy-lei2-golden-copy.csv']:
+            if archive.namelist() != [f'{stamp}-gleif-goldencopy-lei2-golden-copy.csv']:
                 raise ValueError('MEMBER')
             with archive.open(archive.namelist()[0]) as data:
                 text = io.TextIOWrapper(data, encoding='utf-8-sig', newline='')
-                print(json.dumps(select(text, wanted, 3530253)))
+                print(json.dumps(select(text, wanted, count)))
