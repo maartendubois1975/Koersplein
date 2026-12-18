@@ -1,5 +1,56 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, officiële segmentlijsten Londen en Zürich
+
+Basis a2839712 (50179628431 geslaagd en READY). Dagrun 50129581251
+geblokkeerd op Milaan na opslag vijf markten. TEST d23c1abf alleen gelezen.
+pending-tapes.mjs over 16 en 17 december met de drie eerdere rapporten
+geeft voor alle zeven markten geen open sessies. Nieuwe opslag per bedrijf
+en beurs 0. Archief ongewijzigd, zie grenzen in checkpoint na sluiting
+17 december. Geen nieuwe adapter, kalender, toelating of operationele markt.
+Geen verandering aan planning, dagelijkse keten, voorspellingen of uitrol.
+
+### London Stock Exchange
+https://www.londonstockexchange.com/reports verwijst naar latest.json onder
+https://docs.londonstockexchange.com/reports/issuers/ en /reports/instruments/.
+Beide gepubliceerd op 1 december voor 30 november 2026.
+https://docs.londonstockexchange.com/reports/issuers/Issuer%20list.xlsx
+https://docs.londonstockexchange.com/reports/instruments/Instrument%20list.xlsx
+Hashes en werkbladcontrole in scripts/research/lse-reports.py (openpyxl).
+node scripts/research/lse-segments.mjs Units-20261217.json Issuer.xlsx Instrument.xlsx
+met --details alleen besloten als London-20261218.json naast Units.
+1497 regels Companies en 1530 SHRS-regels voor 1509 ISIN's. AIM 602,
+Main Market 894, SFS 31 en alleen tot handel toegelaten 3. De match
+vereist dezelfde naam, oprichtingsland en markt voor de uitgeverslijst.
+1466 eerdere regels op ISIN, symbool en eenheid gekoppeld. 29 afwezig
+in Shares, 3 gewijzigde regels. Geen automatische beëindiging.
+41 regels met 40 nieuwe ISIN's tegenover oktober, waaronder VXI met
+ontbrekend oprichtingsland. 420 AIM en 477 Main Market door naar
+controle van activiteit en hoofdnotering (866 LEI's), 633 apart.
+Vervolg met actuele LEI-koppeling voor de 40 en officiële issuerprofielen
+voor de 35 doorgezette regels met startdatum in 2026. Een startdatum
+in deze tabel bewijst geen eerste beursgang.
+
+### SIX Swiss Exchange
+node scripts/research/six-segments.mjs Units-20261217.json MAP
+met --details alleen besloten als Segments-20261218.json naast Units.
+MAP bevat de elf ongewijzigde SIX-bestanden uit central-europe.json
+van 14 december (six01.gz t/m six08.gz en f1 t/m f3). Hash na decompressie.
+49190 regels Registered/Bearer Share januari–november, inclusief aparte
+handelslijnen. 445 catalogusregels plus 20 extra ISIN/valuta-combinaties.
+21 combinaties met meer dan één regel op dezelfde dag en 5 met veranderde
+kenmerken apart. 96 door naar actuele hoofdnotering en bedrijfsactiviteit
+(85 Mid & Small Cap, 9 Blue Chip, 2 Sparks), 369 apart. Controleer
+de nieuwe novemberreferenties voor EEII, Infomaniak en WISeQey op
+effectwissels en actuele notering. Namen uit de bron zijn geen LEI-bewijs.
+
+Beide detailhashes gecontroleerd tegen research/admission/2026-12-18.
+Alleen referentiecontrole, geen rechten voor opslag van koersen,
+modelgebruik, verspreiding of overdracht afgeleid. Geen ruwe rijen in Git.
+
+Cloud geslaagd — npm test, audit:codebase, history:test, alle researchtests,
+archiefreplay en Parijs-export. openpyxl gebruikte de standaardstijl.
+
 ## Actueel checkpoint — 18 december 2026 lokale tijd, noteringseenheden
 
 Basis 0ac873fd, Actions 50156483907 geslaagd en READY. TEST d23c1abf
