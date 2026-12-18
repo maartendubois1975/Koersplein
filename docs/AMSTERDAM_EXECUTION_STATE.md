@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, Londense noteringshistorie en Vast Resources
+
+Basis f1eb5aa4, Actions 50244735933 geslaagd en READY. TEST alleen gelezen (d23c1abf). Dagrun 50129581251 strandde op XMIL-identiteit na opslag voor vijf markten. Bestaande dekking 823 bedrijven, 18.092 paren t/m 17 december. Geen openstaande Euronext-transactiebestanden voor de zeven markten op 16–17 december. Sessie 18 december nog open. Per markt en bedrijf nul nieuwe paren, geen nieuwe toelating of dagkoppeling.
+
+Vier extra bedrijfsprofielen via issuer-activities.mjs. https://vastplc.com/aim-rule-26/ bevestigt AIM als enige notering. Hoofdnotering Arbuthnot Banking Group, Videndum en The Smarter Web Company nog toetsen, bij de laatste ook bedrijfsactiviteiten versus bitcoinbezit. Besloten bestanden in /workspace/Koersplein-overzicht-361b zijn Activities-20261218c.json en Lines-20261218.json. Beide hashes gecontroleerd tegen research/admission/2026-12-18.
+
+Bron https://www.londonstockexchange.com/en/reports/secondary-markets via latest.json. Daily Orderbook Trading.xlsx van 17 december (SHA256 567a7ddb566d5b72f1d0953271785204a6b89bfa201f9e1324303755ebb5445f) bevat alleen aggregaten. Trading statistics November 2026.xlsx (141cc89d1d8e51d2a55ec34fc8025b0ce29e16cdbab7b5d1a3e5cb481b0ca84c) als equities.xlsx met openpyxl en node scripts/research/lse-line-history.mjs Activities-20261218c.json equities.xlsx verwerken. Alleen referentievelden, bronbestanden verwijderd. Geen bewijs voor officiële dagparen of duurzame koersopslag.
+
+1.423 maandregels en 1.725 jaarregels. Van 1.530 noteringen kwamen 1.345 overeen, 152 ontbraken in november (handel onbekend), 22 vragen identiteitscontrole en 11 waren ambigu. Bij 36 regels komt dezelfde ticker bij een andere ISIN voor, 63 hebben meerdere jaarmatches. Controleer een officiële dagbron voor AYM, CORO, EDX, SOU, SNDA en VAST. Koppel nooit op ticker alleen, vooral bij AYM, CORO, SOU en SNDA. Hervat daarnaast de 21 recente Londense en 74 Zwitserse Mid & Small Cap-controles.
+
+Geslaagd: npm test, npm run history:test, alle research/test-*.mjs, archiefverificatie en Parijse exportcontrole. Audit 0 fouten, 1 bestaande waarschuwing XOSL.
+
 ## Actueel checkpoint — 18 december 2026, AIM-verklaringen en Zwitserse activiteiten
 
 Basis 9fb74b32 (50229103171 geslaagd en READY). TEST d23c1abf alleen
