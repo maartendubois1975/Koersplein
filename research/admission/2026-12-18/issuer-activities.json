@@ -8,21 +8,21 @@
         {
           "segment": "AIM",
           "tasks": {
-            "VERIFY_ACTIVITY_AND_PRIMARY": 409,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 401,
             "VERIFY_ISSUER": 140,
+            "CHECK_PRIMARY": 11,
             "REVIEW_LISTING": 37,
-            "CHECK_DAILY_SOURCE": 7,
-            "CHECK_PRIMARY": 5,
-            "INVESTMENT": 3,
+            "INVESTMENT": 4,
+            "CHECK_DAILY_SOURCE": 8,
             "CHECK_LEGAL_NAME": 1
           },
           "lines": 602,
-          "activityLines": 12,
-          "activityIssuers": 12,
-          "investmentLines": 3,
-          "awaitingActivityAndPrimary": 409,
-          "awaitingPrimary": 5,
-          "awaitingDailySource": 7
+          "activityLines": 19,
+          "activityIssuers": 19,
+          "investmentLines": 4,
+          "awaitingActivityAndPrimary": 401,
+          "awaitingPrimary": 11,
+          "awaitingDailySource": 8
         },
         {
           "segment": "MAIN MARKET",
@@ -75,30 +75,30 @@
         }
       ],
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 767,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 759,
         "FUND": 286,
         "VERIFY_ISSUER": 204,
+        "CHECK_PRIMARY": 21,
         "OTHER_RIGHTS": 38,
         "REVIEW_LISTING": 88,
         "CATEGORY_REVIEW": 38,
         "SHELL": 30,
-        "CHECK_PRIMARY": 15,
         "SECONDARY": 40,
-        "CHECK_DAILY_SOURCE": 7,
+        "INVESTMENT": 4,
+        "CHECK_DAILY_SOURCE": 8,
         "DEBT": 12,
-        "INVESTMENT": 3,
         "CHECK_LEGAL_NAME": 2
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 767,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 759,
         "FUND": 60,
+        "CHECK_PRIMARY": 21,
         "OTHER_RIGHTS": 24,
-        "CHECK_PRIMARY": 15,
+        "INVESTMENT": 4,
+        "CHECK_DAILY_SOURCE": 8,
         "SHELL": 12,
-        "CHECK_DAILY_SOURCE": 7,
         "SECONDARY": 13,
         "CATEGORY_REVIEW": 1,
-        "INVESTMENT": 3,
         "DEBT": 11,
         "CHECK_LEGAL_NAME": 2
       },
@@ -121,15 +121,16 @@
           "tasks": {
             "CHECK_PRIMARY": 59,
             "REVIEW_LISTING": 67,
-            "VERIFY_ACTIVITY_AND_PRIMARY": 23,
+            "PUBLIC_MANDATE": 1,
             "VERIFY_ISSUER": 29,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 22,
             "INVESTMENT": 3
           },
           "lines": 181,
           "activityLines": 59,
           "activityIssuers": 58,
           "investmentLines": 3,
-          "awaitingActivityAndPrimary": 23,
+          "awaitingActivityAndPrimary": 22,
           "awaitingPrimary": 59,
           "awaitingDailySource": 0
         },
@@ -166,16 +167,16 @@
         {
           "segment": "Blue Chip Shares",
           "tasks": {
-            "CHECK_PRIMARY": 5,
+            "CHECK_PRIMARY": 6,
             "REVIEW_LISTING": 18,
-            "VERIFY_ACTIVITY_AND_PRIMARY": 4
+            "VERIFY_ACTIVITY_AND_PRIMARY": 3
           },
           "lines": 27,
-          "activityLines": 5,
-          "activityIssuers": 5,
+          "activityLines": 6,
+          "activityIssuers": 6,
           "investmentLines": 0,
-          "awaitingActivityAndPrimary": 4,
-          "awaitingPrimary": 5,
+          "awaitingActivityAndPrimary": 3,
+          "awaitingPrimary": 6,
           "awaitingDailySource": 0
         },
         {
@@ -206,15 +207,17 @@
         }
       ],
       "all": {
-        "CHECK_PRIMARY": 65,
+        "CHECK_PRIMARY": 66,
         "REVIEW_LISTING": 310,
         "VERIFY_ISSUER": 59,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 27,
+        "PUBLIC_MANDATE": 1,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 25,
         "INVESTMENT": 4
       },
       "previousCandidates": {
-        "CHECK_PRIMARY": 65,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 27,
+        "CHECK_PRIMARY": 66,
+        "PUBLIC_MANDATE": 1,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 25,
         "INVESTMENT": 4
       },
       "focus": {
@@ -223,5 +226,5 @@
       }
     }
   },
-  "detailsSha256": "65cdfe29dcc96f7515baaf2e82599b6faec07434f1f8d9f3b687b27b2b1ee4ca"
+  "detailsSha256": "a215666b911bfb4d663e8099149f75b42f622ccf55c563b74b43597670dffdcb"
 }

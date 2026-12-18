@@ -27,7 +27,7 @@ for(const [category,state] of [
 const fund=proofs.find(r=>r.kind==='INVESTMENT');
 assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]}).next,'INVESTMENT');
 const declarations=proofs.filter(x=>x.primary);
-assert.equal(declarations.length,7);
+assert.equal(declarations.length,8);
 for(const item of declarations){
   const candidate={...row,lei:item.lei,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
     legalName:item.legalName,name:item.legalName};
@@ -45,7 +45,7 @@ assert.throws(()=>check([{...p,observed:'2026-12-19'}]),/PROOF_MISMATCH/);
 for(const item of proofs.filter(x=>x.market==='XSWX')){
   const swiss={...item,registry:'REGISTRY_MATCH',after:[item.lei],next:row.next};
   const reviewed=check([item],[],swiss);
-  assert.equal(reviewed.next,item.kind==='ACTIVITY'?'CHECK_PRIMARY':'INVESTMENT');
+  assert.equal(reviewed.next,item.kind==='ACTIVITY'?'CHECK_PRIMARY':item.kind);
   assert.equal(reviewed.admitted,false);
 }
 const classes=proofs.filter(x=>x.legalName==='The Swatch Group AG');
@@ -78,3 +78,11 @@ for(const patch of [{previousUntil:'2026-12-01'},{current:'OTHER PLC'},{number:'
   {sha256:''},{declarationSha256:'a'.repeat(64)},{lei:'OTHER'}])
   assert.equal(verifiedRename(renamed,axv,[{...change,...patch}]),false);
 assert.equal(verifiedRename(renamed,axv,[change,change]),false);
+const mandate=proofs.find(x=>x.kind==='PUBLIC_MANDATE');
+assert.equal(mandate.legalName,'Schweizerische Nationalbank');
+const bank={...mandate,registry:'REGISTRY_MATCH',after:[mandate.lei],next:row.next};
+assert.equal(check([mandate],[],bank).next,'PUBLIC_MANDATE');
+assert.equal(check([{...p,kind:'PUBLIC_MANDATE'}]).next,'PUBLIC_MANDATE');
+assert.equal(check([{...p,kind:'PUBLIC_MANDATE'}],[]).next,'LINE_REVIEW');
+assert.equal(check([{...p,kind:'INVESTMENT'}],[line,line]).next,'LINE_REVIEW');
+assert.throws(()=>check([{...p,kind:'UNKNOWN'}]),/PROOF_MISMATCH/);

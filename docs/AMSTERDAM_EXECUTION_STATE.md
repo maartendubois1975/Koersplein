@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, AIM en SIX (broncontrole 18 december UTC)
+
+Basis 077d2323, Actions 50388253918 geslaagd en READY. TEST alleen gelezen, d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte bij kandidaatidentiteiten XMIL en XOSL na vijf archieven. pending-tapes.mjs met Seven van 17 en Oslo, Four en Two van 18 geeft zeven lege wachtrijen. Geen nieuwe gesloten sessie. Per beurs en bedrijf +0, Coverage-20261218h.csv blijft geldig (823 bedrijven, 18.819 officiële paren). Geen nieuwe kalender, adapter, toelating, complete of operationele markt.
+
+AIM +7 activiteitsbewijzen voor ABDP, AGY, AEO, AOM, ANP, APTA en ATM. Agronomics apart op grond van het gepubliceerde investeringsbeleid. https://www.allergytherapeutics.com/investors/aim-rule-26/ bevestigt uitsluitend AIM. AGY GB00B02LCQ05 in GBX heeft één jaarmatch en een unieke maandmatch. Van acht verklaringen blijven zeven kandidaten voor dagbrononderzoek, AXV blijft apart. Nog geen bewijs voor officiële dagwaarden en archivering. SIX Geberit via de wereldwijde productsite bevestigd, hoofdnotering open. Schweizerische Nationalbank apart wegens wettelijk monetair mandaat. PUBLIC_MANDATE en INVESTMENT laten een bestaande blokkade op de beursregel intact.
+
+Zelfde drie gehashte LSE-bronbestanden en opdrachten als eerder. Handmatige bronbeoordelingen met URL en hash in issuer-pages.json en aim-declarations.json. Besloten Activities-20261218k.json en Lines-20261218k.json naast de eerdere rapporten. Beide hashes gecontroleerd. De eerdere i- en j-uitvoer hoort bij 077d2323.
+
+Hervat bij de overige AIM-bedrijven vanaf ARBB (401 regels voor activiteit en hoofdnotering in heel AIM), 14 recente Londense regels over alle segmenten en SIX (22 Mid & Small Cap en drie Blue Chip). Gebruik andere bronnen voor 80M, ABDX, ACSO, AET, ALU, AMCO, ASY, ANG, ANGS (403), Metall Zug (404), Zurich (geen leesbare inhoud) en Lindt (webwinkel zonder groepsbewijs). Controleer nieuwe sessies via de bestaande kalender.
+
+Geslaagd: npm test, history:test, alle researchtests, archiefverificatie, Parijse exportcontrole en audit:codebase.
+
 ## Actueel checkpoint — 18 december 2026, naamswijzigingen en handelsregels
 
 Basis 404985ac, Actions 50367597413 geslaagd en READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 na vijf archieven geblokkeerd op kandidaatidentiteit Milaan en Oslo. pending-tapes.mjs met Seven van 17 en Oslo, Four en Two van 18 toont zeven lege wachtrijen. Geen nieuwe gesloten sessie of opslag. De 727 paren van de dagrun zijn al meegeteld. Per beurs en bedrijf +0, 18.819 bevestigde paren bij 823 bedrijven. Closed-20261218.json opnieuw op hash gecontroleerd. Coverage-20261218h.csv blijft geldig. Geen nieuwe kalender, adapter, technische of operationele markt of toelating.
