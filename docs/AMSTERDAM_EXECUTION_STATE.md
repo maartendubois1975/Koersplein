@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, naamswijzigingen en handelsregels
+
+Basis 404985ac, Actions 50367597413 geslaagd en READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 na vijf archieven geblokkeerd op kandidaatidentiteit Milaan en Oslo. pending-tapes.mjs met Seven van 17 en Oslo, Four en Two van 18 toont zeven lege wachtrijen. Geen nieuwe gesloten sessie of opslag. De 727 paren van de dagrun zijn al meegeteld. Per beurs en bedrijf +0, 18.819 bevestigde paren bij 823 bedrijven. Closed-20261218.json opnieuw op hash gecontroleerd. Coverage-20261218h.csv blijft geldig. Geen nieuwe kalender, adapter, technische of operationele markt of toelating.
+
+Londen +3 activiteiten (AXV, SRVL, AEP). Meantime Resources omschrijft zich als investing company en staat apart. Companies House 14052251 bevestigt de overgang van AXIES VENTURES LTD naar PLC op 9 oktober. De AIM Rule 26-verklaring bevat hetzelfde nummer en uitsluitend AIM. uk-name-changes.json koppelt deze handmatige controle aan de vaste bronbewijzen. MOH en NEWS hebben geen sluitend bewijs voor afwijkende rechtsvorm of naam. Niet samenvoegen. De tweede controle in lse-line-history.mjs houdt AXV apart wegens een ambigue handelsregel. Van zeven kandidaten na de verklaringen blijven zes met een eenduidige maandmatch voor dagbrononderzoek. Geen toelating via ticker.
+
+SIX +8 activiteiten (Swisscom, UBS, Kühne + Nagel, Sandoz, Amrize, SFS, Highlight Event & Entertainment en Swiss Prime Site). Controleer hoofdnotering en bij holdings de feitelijke bedrijfsvoering voor toelating. Zie issuer-pages.json voor bron, peildatum en hash. Zelfde drie LSE-invoerbestanden als eerder. Besloten Activities-20261218i.json en Lines-20261218j.json zijn de definitieve uitvoer. Lines-20261218i.json is achterhaald. Alle hashes van de definitieve uitvoer gecontroleerd.
+
+Hervat 23 Mid & Small Cap, vier Blue Chip en 14 recente Londense activiteitscontroles. Gebruik alternatieve officiële bronnen voor 1947, AKN, LRES, AGI, AMC, Kudelski, DocMorris, Julius Bär en Geberit (403). TEK4 vereist bewijs van de groepsrelatie. Mantle vraagt beoordeling van het investeringskarakter. Zurich gaf geen leesbare activiteit. Laat individuele conflicten apart tijdens de brede aansluiting.
+
+Geslaagd: npm test, history:test, alle researchtests, archiefverificatie, Parijse exportcontrole en audit:codebase.
+
 ## Actueel checkpoint — 18 december 2026 na dagrun, zeven markten
 
 Fast-forward naar 13d8e0a1. Vorige regressie 50347351223 geslaagd, publicatiebewijs toen BLOCKED wegens verouderde sessies. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 archiveerde vijf markten en faalde daarna bij kandidaatcontrole. XMIL 360 en XOSL 244 blijven geblokkeerd met CANDIDATE_QUOTE_IDENTITY_MISMATCH. Geen officiële paren voor deze kandidaten. Geen nieuwe toelating, kalender, adapter of complete markt. Geen wijziging aan dagketen, planning, voorspellingen of uitrol.

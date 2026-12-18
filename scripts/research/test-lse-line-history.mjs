@@ -17,3 +17,8 @@ assert.equal(run([line,line]).status,'AMBIGUOUS_LINE');
 assert.equal(run([line],[line],[r,{...r,unit:'USD'}]).status,'AMBIGUOUS_LINE');
 assert.equal(run([{...line,issuer:'B'}]).sector,null);
 assert.equal(run([{...line,market:'MAIN MARKET'}]).status,'IDENTITY_REVIEW');
+const candidate={...r,next:'CHECK_DAILY_SOURCE'};
+for(const [month,year] of [[[],[line]],[[line,line],[line]],[[old],[line]],[[line],[]]])
+  assert.equal(run(month,year,[candidate]).task,'CHECK_TRADING_LINE');
+assert.equal(run([line],[line],[candidate]).task,'CHECK_DAILY_SOURCE');
+assert.equal(run([line],[line],[{...r,next:'CHECK_LEGAL_NAME'}]).task,'CHECK_LEGAL_NAME');

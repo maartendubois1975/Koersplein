@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {review,segmentCoverage} from './issuer-activities.mjs';
+import {review,segmentCoverage,verifiedRename} from './issuer-activities.mjs';
 const proofs=JSON.parse(readFileSync('research/admission/2026-12-18/issuer-pages.json'));
 const p=proofs.find(r=>r.symbol==='AYM');
 const row={lei:p.lei,market:p.market,isin:p.isin,symbol:p.symbol,unit:p.unit,segment:'AIM',name:p.legalName,
@@ -27,7 +27,7 @@ for(const [category,state] of [
 const fund=proofs.find(r=>r.kind==='INVESTMENT');
 assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]}).next,'INVESTMENT');
 const declarations=proofs.filter(x=>x.primary);
-assert.equal(declarations.length,6);
+assert.equal(declarations.length,7);
 for(const item of declarations){
   const candidate={...row,lei:item.lei,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
     legalName:item.legalName,name:item.legalName};
@@ -66,3 +66,15 @@ const [mixed]=segmentCoverage([...review(listings,[],classes.slice(0,1)),
   ...['VERIFY_ISSUER','REVIEW_LISTING','REVIEW_LISTING'].map(next=>({segment:listings[0].segment,next}))]);
 assert.deepEqual(mixed.tasks,{CHECK_PRIMARY:1,VERIFY_ACTIVITY_AND_PRIMARY:1,VERIFY_ISSUER:1,REVIEW_LISTING:2});
 assert.equal(Object.values(mixed.tasks).reduce((x,y)=>x+y,0),mixed.lines);
+const axv=proofs.find(x=>x.symbol==='AXV');
+const [change]=JSON.parse(readFileSync('research/admission/2026-12-18/uk-name-changes.json'));
+const renamed={...row,isin:axv.isin,unit:axv.unit,lei:axv.lei,after:[axv.lei],symbol:'AXV',
+  legalName:axv.legalName,name:'AXIES VENTURES PLC'};
+const renamedLine={...line,ISIN:axv.isin,TIDM:'AXV','Trading Currency':axv.unit,'Issuer Name':renamed.name};
+assert.equal(check([axv],[renamedLine],renamed).next,'CHECK_DAILY_SOURCE');
+assert.equal(check([], [renamedLine],renamed).next,'CHECK_LEGAL_NAME');
+assert.equal(check([{...axv,primary:null}],[renamedLine],renamed).next,'CHECK_LEGAL_NAME');
+for(const patch of [{previousUntil:'2026-12-01'},{current:'OTHER PLC'},{number:'00000000'},
+  {sha256:''},{declarationSha256:'a'.repeat(64)},{lei:'OTHER'}])
+  assert.equal(verifiedRename(renamed,axv,[{...change,...patch}]),false);
+assert.equal(verifiedRename(renamed,axv,[change,change]),false);

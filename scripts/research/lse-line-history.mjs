@@ -18,7 +18,8 @@ export function checkLines(rows,{month,year}){
     const status=!latest.length?'MONTH_ABSENT':!exact.length?'IDENTITY_REVIEW':
       latest.length!==1||lines[r.symbol].length!==1?'AMBIGUOUS_LINE':
       !annual.some(same)?'YEAR_REVIEW':'DATED_MATCH';
-    return {isin:r.isin,symbol:r.symbol,unit:r.unit,segment:r.segment,task:r.next,
+    const task=r.next==='CHECK_DAILY_SOURCE'&&status!=='DATED_MATCH'?'CHECK_TRADING_LINE':r.next;
+    return {isin:r.isin,symbol:r.symbol,unit:r.unit,segment:r.segment,task,
       status,sector:status==='DATED_MATCH'?exact[0].sector:null,otherIsins,
       annualMatches:annual.filter(same).length,joinByTicker:false,
       officialDailyPair:false,storedPairs:0};
@@ -37,6 +38,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     status:Object.fromEntries(Object.entries(Object.groupBy(a,r=>r.status)).map(([k,v])=>[k,v.length]))});
   console.log(JSON.stringify(process.argv.includes('--details')?result:{
     scope:'IDENTITY_ONLY',publicationApproved:false,storedPairs:0,all:summary(result),
+    heldForTradingLine:summary(result.filter(r=>r.task==='CHECK_TRADING_LINE')),
     candidates:summary(result.filter(r=>r.task==='CHECK_DAILY_SOURCE')),detailsSha256:digest(result)
   },null,2));
 }

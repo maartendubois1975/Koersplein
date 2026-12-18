@@ -15,6 +15,19 @@ export function confirmedAim(row,proof){
   return matches.length===1&&['url','sha256','basis'].every(k=>matches[0][k]===p[k]);
 }
 
+const changes=JSON.parse(readFileSync(new URL(
+  '../../research/admission/2026-12-18/uk-name-changes.json',import.meta.url)));
+export function verifiedRename(row,proof,records=changes){
+  const matches=records.filter(c=>c.isin===row.isin&&c.lei===row.after[0]&&
+    c.symbol===row.symbol&&c.previous===row.legalName&&c.current===row.name);
+  if(matches.length!==1||!proof||!confirmedAim(row,proof)) return false;
+  const c=matches[0];
+  return /^[0-9]{8}$/.test(c.number)&&c.url==='https://find-and-update.company-information.service.gov.uk/company/'+c.number&&
+    /^[a-f0-9]{64}$/.test(c.sha256)&&c.observed===proof.observed&&
+    /^2026-\d\d-\d\d$/.test(c.previousUntil)&&c.previousUntil<='2026-11-30'&&
+    c.declarationSha256===proof.primary.sha256&&proof.primary.basis.endsWith('company '+c.number);
+}
+
 const exclusions=new Map([
   ['Closed-ended investment funds','FUND'],
   ['Equity shares (shell companies)','SHELL'],
@@ -71,6 +84,9 @@ export function review(rows,shares,proofs){
     }
     const operating=proof?.kind==='ACTIVITY';
     const exclusive=operating&&confirmedAim(r,proof);
+    if(!hold&&r.market==='XLON'&&r.next==='VERIFY_ACTIVITY_AND_PRIMARY'&&
+       / (LTD|LIMITED)$/i.test(r.legalName)&&/ PLC$/i.test(r.name)&&!verifiedRename(r,proof))
+      hold='CHECK_LEGAL_NAME';
     const next=hold??(r.next!=='VERIFY_ACTIVITY_AND_PRIMARY'?r.next:
       !operating?'VERIFY_ACTIVITY_AND_PRIMARY':exclusive?'CHECK_DAILY_SOURCE':'CHECK_PRIMARY');
     return {...r,previous:r.next,category,proof:proof??null,next,admitted:false,storedPairs:0};
