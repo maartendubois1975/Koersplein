@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, aandelenklassen en bedrijfsactiviteiten
+
+Basis d86b3573, Actions 50281780867 geslaagd en READY. TEST alleen uitgelezen, d23c1abf HISTORY_TEST_PASSED. Dagrun 50129581251 gestopt op XMIL-identiteit na vijf markten. pending-tapes.mjs met Six-20261216, Oslo-20261216 en Seven-20261217 toont geen open transactiebestanden voor 16–17 december. Sessie 18 december nog open. Geen nieuwe kalender, adapter, toelating, volledige of operationele markt. Per bedrijf en beurs +0 paren. Besloten Coverage-20261218d.csv blijft geldig (1.503 regels, 823 met samen 18.092 bevestigde paren t/m 17 december).
+
+Zelfde drie LSE-bronhashes en opdrachten als hieronder. Activities-20261218e.json en Lines-20261218e.json besloten naast de d-bestanden (d hoort bij d86b3573). Beide nieuwe detailhashes kloppen met research/admission/2026-12-18. Per segment onderscheidt issuer-activities.mjs noteringen en unieke LEI’s met activiteitsbewijs. Geen overdracht tussen ISIN’s. Swatch telt eenmaal als onderneming en tweemaal als notering. De tests dekken ook ontbrekend bewijs voor één klasse en dubbel bewijs.
+
+Mid & Small Cap Shares +18 activiteitsregels voor 17 ondernemingen, nu 37 regels voor 36 ondernemingen met open hoofdnotering. BB Biotech en AIM Gunsynd apart wegens investeringsbeleid. Gunsynd gebruikt de unieke register-LEI bij ontbrekende bron-LEI. Handmatig beoordeelde bronnen en hashes in issuer-pages.json. Geen toestemming voor koersopslag afgeleid. Voor zes AIM-kandidaten blijft een officiële dagbron nodig.
+
+Hervat de 47 Zwitserse Mid & Small Cap-regels en 18 recente Londense regels voor activiteit en hoofdnotering. Dit zijn deelgroepen, daarnaast blijven identiteitscontroles open. Begin bij de kantonale banken en de overige AIM-bedrijven. Gebruik alternatieve officiële rapporten voor onder meer TX Group, Kudelski, EFG, HUBER+SUHNER, MCH, Montana Aerospace en Rift Helium (403), Bell Food en Chill Brands (503), SFS (404) en ARYZTA (onvoldoende inhoud). Controleer na sluiting eerst de nieuwe sessie.
+
+Geslaagd: npm test, history:test, alle researchtests, archiefverificatie, Parijse exportcontrole en audit:codebase.
+
 ## Actueel checkpoint — 18 december 2026, Zwitserse en Londense bedrijfsactiviteiten
 
 Basis c09ea9b1, Actions 50262031703 geslaagd en READY. TEST alleen gelezen, d23c1abf HISTORY_TEST_PASSED. Dagrun 50129581251 gestopt bij XMIL-identiteit na vijf markten. pending-tapes.mjs met Six-20261216, Oslo-20261216 en Seven-20261217 geeft zeven lege wachtrijen voor 16–17 december. Vandaag nog geen gesloten sessie. Geen nieuwe adapter, kalender, markt, toelating of opslag. Per bedrijf en beurs +0. Besloten Coverage-20261218d.csv uit Closed-20261217.json bevat eerste en laatste dag en aantallen, lege velden bij ontbrekend bewijs. 823 bedrijven met 18.092 bevestigde paren. Archiefgrenzen gelijk aan 17 december.

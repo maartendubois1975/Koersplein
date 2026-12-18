@@ -24,6 +24,19 @@ const exclusions=new Map([
 ]);
 const allowed=new Set(['Equity shares (commercial companies)','Equity shares (transition)']);
 const key=(isin,symbol,unit,market)=>JSON.stringify([isin,symbol,unit,market]);
+// One issuer can have several share classes. Keep each listing decision independent.
+export function segmentCoverage(rows){
+  return Object.entries(Object.groupBy(rows,r=>r.segment)).map(([segment,list])=>{
+    const operating=list.filter(r=>r.proof?.kind==='ACTIVITY');
+    return {segment,lines:list.length,activityLines:operating.length,
+      activityIssuers:new Set(operating.map(r=>r.proof.lei)).size,
+      investmentLines:list.filter(r=>r.proof?.kind==='INVESTMENT').length,
+      awaitingActivityAndPrimary:list.filter(r=>r.next==='VERIFY_ACTIVITY_AND_PRIMARY').length,
+      awaitingPrimary:list.filter(r=>r.next==='CHECK_PRIMARY').length,
+      awaitingDailySource:list.filter(r=>r.next==='CHECK_DAILY_SOURCE').length};
+  });
+}
+
 export function review(rows,shares,proofs){
   const index=Object.groupBy(shares,r=>key(r.ISIN,r.TIDM.trim(),r['Trading Currency'],r['LSE Market'].trim()));
   const seen=new Set();
@@ -68,7 +81,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const markets={};
   for(const [m,list] of Object.entries(Object.groupBy(result,r=>r.market))){
     const batch=list.filter(r=>r.previous==='VERIFY_ACTIVITY_AND_PRIMARY');
-    markets[m]={all:counts(list),previousCandidates:counts(batch),
+    markets[m]={segments:segmentCoverage(list),all:counts(list),previousCandidates:counts(batch),
       focus:counts(batch.filter(r=>r.recent||r.segment==='Sparks Shares'))};
   }
   console.log(JSON.stringify(process.argv.includes('--details')?result:{

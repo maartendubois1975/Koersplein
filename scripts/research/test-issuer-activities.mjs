@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {review} from './issuer-activities.mjs';
+import {review,segmentCoverage} from './issuer-activities.mjs';
 const proofs=JSON.parse(readFileSync('research/admission/2026-12-18/issuer-pages.json'));
 const p=proofs.find(r=>r.symbol==='AYM');
 const row={lei:p.lei,market:p.market,isin:p.isin,symbol:p.symbol,unit:p.unit,segment:'AIM',name:p.legalName,
@@ -48,3 +48,16 @@ for(const item of proofs.filter(x=>x.market==='XSWX')){
   assert.equal(reviewed.next,item.kind==='ACTIVITY'?'CHECK_PRIMARY':'INVESTMENT');
   assert.equal(reviewed.admitted,false);
 }
+const classes=proofs.filter(x=>x.legalName==='The Swatch Group AG');
+assert.equal(classes.length,2);
+const listings=classes.map(x=>({market:x.market,isin:x.isin,unit:x.unit,segment:'Mid & Small Cap Shares',
+  lei:x.lei,after:[x.lei],legalName:x.legalName,registry:'REGISTRY_MATCH',next:row.next}));
+const [both]=segmentCoverage(review(listings,[],classes));
+assert.equal(both.activityLines,2);
+assert.equal(both.activityIssuers,1);
+assert.equal(both.awaitingPrimary,2);
+assert.equal(both.awaitingDailySource,0);
+const [one]=segmentCoverage(review(listings,[],classes.slice(0,1)));
+assert.equal(one.awaitingActivityAndPrimary,1);
+assert.equal(one.awaitingPrimary,1);
+assert.throws(()=>review(listings,[],[classes[0],classes[0]]),/UNBOUND_EVIDENCE/);

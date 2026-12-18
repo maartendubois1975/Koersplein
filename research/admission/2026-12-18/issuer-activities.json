@@ -4,8 +4,50 @@
   "storedPairs": 0,
   "markets": {
     "XLON": {
+      "segments": [
+        {
+          "segment": "AIM",
+          "lines": 602,
+          "activityLines": 10,
+          "activityIssuers": 10,
+          "investmentLines": 2,
+          "awaitingActivityAndPrimary": 413,
+          "awaitingPrimary": 4,
+          "awaitingDailySource": 6
+        },
+        {
+          "segment": "MAIN MARKET",
+          "lines": 894,
+          "activityLines": 10,
+          "activityIssuers": 10,
+          "investmentLines": 0,
+          "awaitingActivityAndPrimary": 360,
+          "awaitingPrimary": 9,
+          "awaitingDailySource": 0
+        },
+        {
+          "segment": "MAIN MARKET - SFS",
+          "lines": 31,
+          "activityLines": 0,
+          "activityIssuers": 0,
+          "investmentLines": 0,
+          "awaitingActivityAndPrimary": 0,
+          "awaitingPrimary": 0,
+          "awaitingDailySource": 0
+        },
+        {
+          "segment": "ADMISSION TO TRADING ONLY",
+          "lines": 3,
+          "activityLines": 0,
+          "activityIssuers": 0,
+          "investmentLines": 0,
+          "awaitingActivityAndPrimary": 0,
+          "awaitingPrimary": 0,
+          "awaitingDailySource": 0
+        }
+      ],
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 774,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 773,
         "FUND": 286,
         "VERIFY_ISSUER": 204,
         "OTHER_RIGHTS": 38,
@@ -16,10 +58,10 @@
         "CHECK_DAILY_SOURCE": 6,
         "CHECK_PRIMARY": 13,
         "DEBT": 12,
-        "INVESTMENT": 1
+        "INVESTMENT": 2
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 774,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 773,
         "FUND": 60,
         "OTHER_RIGHTS": 24,
         "SHELL": 12,
@@ -27,33 +69,95 @@
         "CHECK_PRIMARY": 13,
         "SECONDARY": 13,
         "CATEGORY_REVIEW": 1,
-        "DEBT": 11,
-        "INVESTMENT": 1
+        "INVESTMENT": 2,
+        "DEBT": 11
       },
       "focus": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 19,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 18,
         "CHECK_DAILY_SOURCE": 6,
         "CHECK_PRIMARY": 13,
         "SECONDARY": 1,
         "FUND": 3,
         "CATEGORY_REVIEW": 1,
+        "INVESTMENT": 2,
         "SHELL": 2,
-        "INVESTMENT": 1,
         "OTHER_RIGHTS": 1
       }
     },
     "XSWX": {
+      "segments": [
+        {
+          "segment": "Mid & Small Cap Shares",
+          "lines": 181,
+          "activityLines": 37,
+          "activityIssuers": 36,
+          "investmentLines": 1,
+          "awaitingActivityAndPrimary": 47,
+          "awaitingPrimary": 37,
+          "awaitingDailySource": 0
+        },
+        {
+          "segment": "null",
+          "lines": 219,
+          "activityLines": 0,
+          "activityIssuers": 0,
+          "investmentLines": 0,
+          "awaitingActivityAndPrimary": 0,
+          "awaitingPrimary": 0,
+          "awaitingDailySource": 0
+        },
+        {
+          "segment": "Sparks Shares",
+          "lines": 5,
+          "activityLines": 1,
+          "activityIssuers": 1,
+          "investmentLines": 1,
+          "awaitingActivityAndPrimary": 0,
+          "awaitingPrimary": 1,
+          "awaitingDailySource": 0
+        },
+        {
+          "segment": "Blue Chip Shares",
+          "lines": 27,
+          "activityLines": 0,
+          "activityIssuers": 0,
+          "investmentLines": 0,
+          "awaitingActivityAndPrimary": 9,
+          "awaitingPrimary": 0,
+          "awaitingDailySource": 0
+        },
+        {
+          "segment": "Separate Trading Lines",
+          "lines": 22,
+          "activityLines": 0,
+          "activityIssuers": 0,
+          "investmentLines": 0,
+          "awaitingActivityAndPrimary": 0,
+          "awaitingPrimary": 0,
+          "awaitingDailySource": 0
+        },
+        {
+          "segment": "Secondary Listed & Misc. Shares",
+          "lines": 11,
+          "activityLines": 0,
+          "activityIssuers": 0,
+          "investmentLines": 0,
+          "awaitingActivityAndPrimary": 0,
+          "awaitingPrimary": 0,
+          "awaitingDailySource": 0
+        }
+      ],
       "all": {
-        "CHECK_PRIMARY": 20,
+        "CHECK_PRIMARY": 38,
         "REVIEW_LISTING": 310,
         "VERIFY_ISSUER": 59,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 75,
-        "INVESTMENT": 1
+        "VERIFY_ACTIVITY_AND_PRIMARY": 56,
+        "INVESTMENT": 2
       },
       "previousCandidates": {
-        "CHECK_PRIMARY": 20,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 75,
-        "INVESTMENT": 1
+        "CHECK_PRIMARY": 38,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 56,
+        "INVESTMENT": 2
       },
       "focus": {
         "CHECK_PRIMARY": 1,
@@ -61,5 +165,5 @@
       }
     }
   },
-  "detailsSha256": "581649c137710e7f6a8d387607bd7c154b2a581c2e6b00a17a7c38820c137ddf"
+  "detailsSha256": "ab0f22f0b4bf7efe231b4402dbff6f37a7d6123e0f57f8d467ea715a427948ae"
 }
