@@ -7,6 +7,14 @@
       "segments": [
         {
           "segment": "AIM",
+          "tasks": {
+            "VERIFY_ACTIVITY_AND_PRIMARY": 413,
+            "VERIFY_ISSUER": 140,
+            "REVIEW_LISTING": 37,
+            "CHECK_DAILY_SOURCE": 6,
+            "CHECK_PRIMARY": 4,
+            "INVESTMENT": 2
+          },
           "lines": 602,
           "activityLines": 10,
           "activityIssuers": 10,
@@ -17,6 +25,18 @@
         },
         {
           "segment": "MAIN MARKET",
+          "tasks": {
+            "FUND": 286,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 360,
+            "OTHER_RIGHTS": 38,
+            "VERIFY_ISSUER": 64,
+            "SHELL": 30,
+            "SECONDARY": 40,
+            "REVIEW_LISTING": 51,
+            "CHECK_PRIMARY": 9,
+            "DEBT": 12,
+            "CATEGORY_REVIEW": 4
+          },
           "lines": 894,
           "activityLines": 10,
           "activityIssuers": 10,
@@ -27,6 +47,9 @@
         },
         {
           "segment": "MAIN MARKET - SFS",
+          "tasks": {
+            "CATEGORY_REVIEW": 31
+          },
           "lines": 31,
           "activityLines": 0,
           "activityIssuers": 0,
@@ -37,6 +60,9 @@
         },
         {
           "segment": "ADMISSION TO TRADING ONLY",
+          "tasks": {
+            "CATEGORY_REVIEW": 3
+          },
           "lines": 3,
           "activityLines": 0,
           "activityIssuers": 0,
@@ -88,16 +114,27 @@
       "segments": [
         {
           "segment": "Mid & Small Cap Shares",
+          "tasks": {
+            "CHECK_PRIMARY": 49,
+            "REVIEW_LISTING": 67,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 35,
+            "VERIFY_ISSUER": 29,
+            "INVESTMENT": 1
+          },
           "lines": 181,
-          "activityLines": 37,
-          "activityIssuers": 36,
+          "activityLines": 49,
+          "activityIssuers": 48,
           "investmentLines": 1,
-          "awaitingActivityAndPrimary": 47,
-          "awaitingPrimary": 37,
+          "awaitingActivityAndPrimary": 35,
+          "awaitingPrimary": 49,
           "awaitingDailySource": 0
         },
         {
           "segment": "null",
+          "tasks": {
+            "VERIFY_ISSUER": 28,
+            "REVIEW_LISTING": 191
+          },
           "lines": 219,
           "activityLines": 0,
           "activityIssuers": 0,
@@ -108,6 +145,12 @@
         },
         {
           "segment": "Sparks Shares",
+          "tasks": {
+            "VERIFY_ISSUER": 2,
+            "CHECK_PRIMARY": 1,
+            "INVESTMENT": 1,
+            "REVIEW_LISTING": 1
+          },
           "lines": 5,
           "activityLines": 1,
           "activityIssuers": 1,
@@ -118,6 +161,10 @@
         },
         {
           "segment": "Blue Chip Shares",
+          "tasks": {
+            "VERIFY_ACTIVITY_AND_PRIMARY": 9,
+            "REVIEW_LISTING": 18
+          },
           "lines": 27,
           "activityLines": 0,
           "activityIssuers": 0,
@@ -128,6 +175,9 @@
         },
         {
           "segment": "Separate Trading Lines",
+          "tasks": {
+            "REVIEW_LISTING": 22
+          },
           "lines": 22,
           "activityLines": 0,
           "activityIssuers": 0,
@@ -138,6 +188,9 @@
         },
         {
           "segment": "Secondary Listed & Misc. Shares",
+          "tasks": {
+            "REVIEW_LISTING": 11
+          },
           "lines": 11,
           "activityLines": 0,
           "activityIssuers": 0,
@@ -148,15 +201,15 @@
         }
       ],
       "all": {
-        "CHECK_PRIMARY": 38,
+        "CHECK_PRIMARY": 50,
         "REVIEW_LISTING": 310,
         "VERIFY_ISSUER": 59,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 56,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 44,
         "INVESTMENT": 2
       },
       "previousCandidates": {
-        "CHECK_PRIMARY": 38,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 56,
+        "CHECK_PRIMARY": 50,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 44,
         "INVESTMENT": 2
       },
       "focus": {
@@ -165,5 +218,5 @@
       }
     }
   },
-  "detailsSha256": "ab0f22f0b4bf7efe231b4402dbff6f37a7d6123e0f57f8d467ea715a427948ae"
+  "detailsSha256": "589250ddff9f149a593e499d80162d8e6f3411315674f50b29aef20d0b2e4953"
 }

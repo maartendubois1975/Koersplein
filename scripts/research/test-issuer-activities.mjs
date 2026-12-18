@@ -61,3 +61,8 @@ const [one]=segmentCoverage(review(listings,[],classes.slice(0,1)));
 assert.equal(one.awaitingActivityAndPrimary,1);
 assert.equal(one.awaitingPrimary,1);
 assert.throws(()=>review(listings,[],[classes[0],classes[0]]),/UNBOUND_EVIDENCE/);
+assert.throws(()=>review(listings,[],[classes[0],{...classes[1],lei:'OTHER'}]),/SHARED_ISSUER_SOURCE/);
+const [mixed]=segmentCoverage([...review(listings,[],classes.slice(0,1)),
+  ...['VERIFY_ISSUER','REVIEW_LISTING','REVIEW_LISTING'].map(next=>({segment:listings[0].segment,next}))]);
+assert.deepEqual(mixed.tasks,{CHECK_PRIMARY:1,VERIFY_ACTIVITY_AND_PRIMARY:1,VERIFY_ISSUER:1,REVIEW_LISTING:2});
+assert.equal(Object.values(mixed.tasks).reduce((x,y)=>x+y,0),mixed.lines);

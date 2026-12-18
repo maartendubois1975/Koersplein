@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, bankactiviteiten en resterende selectie per segment
+
+Basis a2caad0b, Actions 50301085357 geslaagd en READY. TEST alleen uitgelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50129581251 strandde op XMIL-identiteit na vijf markten. pending-tapes.mjs met Six-20261216, Oslo-20261216 en Seven-20261217 vindt zeven lege wachtrijen voor 16 en 17 december. Sessie 18 december nog open. Per bedrijf en beurs +0 paren, geen nieuwe kalender, adapter, toegelaten onderneming, technisch complete of operationele markt. Besloten Coverage-20261218d.csv blijft geldig (823 bedrijven, 18.092 paren t/m 17 december).
+
+Twaalf bankactiviteiten geverifieerd op de eigen websites. Zie issuer-pages.json voor URL, datum en HTML-hash. Voor Glarus de rechtstreekse HTTPS-pagina gebruikt. Activiteitsbewijs met dezelfde URL en hash voor verschillende LEI’s wordt geweigerd. Dezelfde onderneming mag afzonderlijk gecontroleerde aandelenklassen hebben. Geen automatische bevestiging van hoofdnotering of koersrechten. Bronbestanden LSE en opdrachten gelijk aan eerder. Besloten Activities-20261218f.json en Lines-20261218f.json naast de e-bestanden, beide hashes gecontroleerd. De Londense regels bleven gelijk.
+
+Alle taken tellen per groep op tot het aantal regels voor Londen (1.530) en SIX (465). Bij SIX betekent groep “null” dat een segment ontbreekt (219 regels). Van 181 Mid & Small Cap-regels wachten 49 van 48 ondernemingen op hoofdnotering, 35 op activiteit en hoofdnotering, 67 op noteringscontrole en 29 op uitgevercontrole. Eén investering staat apart. Bij recente Londense noteringen wachten 18 op activiteit en hoofdnotering. Voor zes AIM-kandidaten ontbreekt een bewezen dagbron.
+
+Hervat na sluiting met de nieuwe sessie en de toegestane officiële dagbestanden. Verwerk daarnaast voor SIX de resterende vastgoed- en industriële ondernemingen en onderscheid eigen bedrijfsvoering van beleggingsvehikels. Gebruik andere officiële bronnen voor Genève (400), PSP, nebag, Wise, Coiled en Abenojar (403) en Halo (geen leesbare activiteit). Bevestig de hoofdnoteringen onafhankelijk.
+
+Geslaagd: npm test, history:test, alle researchtests, archiefverificatie, Parijse exportcontrole en audit:codebase.
+
 ## Actueel checkpoint — 18 december 2026, aandelenklassen en bedrijfsactiviteiten
 
 Basis d86b3573, Actions 50281780867 geslaagd en READY. TEST alleen uitgelezen, d23c1abf HISTORY_TEST_PASSED. Dagrun 50129581251 gestopt op XMIL-identiteit na vijf markten. pending-tapes.mjs met Six-20261216, Oslo-20261216 en Seven-20261217 toont geen open transactiebestanden voor 16–17 december. Sessie 18 december nog open. Geen nieuwe kalender, adapter, toelating, volledige of operationele markt. Per bedrijf en beurs +0 paren. Besloten Coverage-20261218d.csv blijft geldig (1.503 regels, 823 met samen 18.092 bevestigde paren t/m 17 december).

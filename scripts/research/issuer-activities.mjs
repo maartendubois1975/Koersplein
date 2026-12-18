@@ -28,7 +28,10 @@ const key=(isin,symbol,unit,market)=>JSON.stringify([isin,symbol,unit,market]);
 export function segmentCoverage(rows){
   return Object.entries(Object.groupBy(rows,r=>r.segment)).map(([segment,list])=>{
     const operating=list.filter(r=>r.proof?.kind==='ACTIVITY');
-    return {segment,lines:list.length,activityLines:operating.length,
+    // Include unresolved identity and category holds, even before activity review.
+    const tasks=Object.fromEntries(Object.entries(Object.groupBy(list,r=>r.next))
+      .map(([task,items])=>[task,items.length]));
+    return {segment,tasks,lines:list.length,activityLines:operating.length,
       activityIssuers:new Set(operating.map(r=>r.proof.lei)).size,
       investmentLines:list.filter(r=>r.proof?.kind==='INVESTMENT').length,
       awaitingActivityAndPrimary:list.filter(r=>r.next==='VERIFY_ACTIVITY_AND_PRIMARY').length,
@@ -40,6 +43,12 @@ export function segmentCoverage(rows){
 export function review(rows,shares,proofs){
   const index=Object.groupBy(shares,r=>key(r.ISIN,r.TIDM.trim(),r['Trading Currency'],r['LSE Market'].trim()));
   const seen=new Set();
+  const owners=new Map();
+  for(const proof of proofs){
+    const source=JSON.stringify([proof.url,proof.sha256]);
+    if(owners.has(source)&&owners.get(source)!==proof.lei) throw Error('SHARED_ISSUER_SOURCE');
+    owners.set(source,proof.lei);
+  }
   const result=rows.map(r=>{
     let category=null,hold=null;
     if(r.market==='XLON'){
