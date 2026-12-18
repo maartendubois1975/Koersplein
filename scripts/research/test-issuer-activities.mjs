@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {review} from './issuer-activities.mjs';
 const proofs=JSON.parse(readFileSync('research/admission/2026-12-18/issuer-pages.json'));
 const p=proofs.find(r=>r.symbol==='AYM');
-const row={market:p.market,isin:p.isin,symbol:p.symbol,unit:p.unit,segment:'AIM',name:p.legalName,
+const row={lei:p.lei,market:p.market,isin:p.isin,symbol:p.symbol,unit:p.unit,segment:'AIM',name:p.legalName,
   legalName:p.legalName,after:[p.lei],registry:'REGISTRY_MATCH',next:'VERIFY_ACTIVITY_AND_PRIMARY'};
 const line={ISIN:p.isin,TIDM:p.symbol,'Trading Currency':p.unit,'LSE Market':'AIM',
   'Issuer Name':p.legalName,'FCA Listing Category':null};
@@ -29,7 +29,7 @@ assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]
 const declarations=proofs.filter(x=>x.primary);
 assert.equal(declarations.length,6);
 for(const item of declarations){
-  const candidate={...row,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
+  const candidate={...row,lei:item.lei,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
     legalName:item.legalName,name:item.legalName};
   const listing={...line,ISIN:item.isin,TIDM:item.symbol,'Trading Currency':item.unit,'Issuer Name':item.legalName};
   assert.equal(check([item],[listing],candidate).next,'CHECK_DAILY_SOURCE');
@@ -37,4 +37,14 @@ for(const item of declarations){
     assert.equal(check([{...item,primary:{...item.primary,...change}}],[listing],candidate).next,'CHECK_PRIMARY');
   assert.equal(check([item],[],candidate).next,'LINE_REVIEW');
   assert.equal(check([item],[listing],{...candidate,next:'VERIFY_ISSUER'}).next,'VERIFY_ISSUER');
+}
+for(const delta of [{lei:'OTHER'},{after:[p.lei,'OTHER']}]){
+  assert.throws(()=>check([p],[line],{...row,...delta}),/PROOF_MISMATCH/);
+}
+assert.throws(()=>check([{...p,observed:'2026-12-19'}]),/PROOF_MISMATCH/);
+for(const item of proofs.filter(x=>x.market==='XSWX')){
+  const swiss={...item,registry:'REGISTRY_MATCH',after:[item.lei],next:row.next};
+  const reviewed=check([item],[],swiss);
+  assert.equal(reviewed.next,item.kind==='ACTIVITY'?'CHECK_PRIMARY':'INVESTMENT');
+  assert.equal(reviewed.admitted,false);
 }

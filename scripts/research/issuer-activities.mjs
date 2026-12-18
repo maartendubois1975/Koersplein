@@ -39,6 +39,7 @@ export function review(rows,shares,proofs){
     }
     const proof=proofs.find(p=>p.isin===r.isin&&p.market===r.market&&p.unit===r.unit);
     if(proof){
+      if(proof.observed!=='2026-12-18'||r.after.length!==1||(r.lei!=null&&r.lei!==proof.lei)) throw Error('PROOF_MISMATCH');
       if(!['ACTIVITY','INVESTMENT'].includes(proof.kind)||!proof.activity?.trim()||seen.has(proof)||!r.legalName||proof.legalName!==r.legalName||
         proof.lei!==r.after[0]||r.registry!=='REGISTRY_MATCH'||proof.symbol!==r.symbol||
         !/^https:\/\//.test(proof.url)||!(/^[a-f0-9]{64}$/).test(proof.sha256))

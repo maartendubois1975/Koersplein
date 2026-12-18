@@ -1,5 +1,15 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 18 december 2026, Zwitserse en Londense bedrijfsactiviteiten
+
+Basis c09ea9b1, Actions 50262031703 geslaagd en READY. TEST alleen gelezen, d23c1abf HISTORY_TEST_PASSED. Dagrun 50129581251 gestopt bij XMIL-identiteit na vijf markten. pending-tapes.mjs met Six-20261216, Oslo-20261216 en Seven-20261217 geeft zeven lege wachtrijen voor 16–17 december. Vandaag nog geen gesloten sessie. Geen nieuwe adapter, kalender, markt, toelating of opslag. Per bedrijf en beurs +0. Besloten Coverage-20261218d.csv uit Closed-20261217.json bevat eerste en laatste dag en aantallen, lege velden bij ontbrekend bewijs. 823 bedrijven met 18.092 bevestigde paren. Archiefgrenzen gelijk aan 17 december.
+
+Zelfde drie gehashte LSE-bestanden en opdrachten als hieronder. Onder /workspace/Koersplein-overzicht-361b zijn Activities-20261218d.json en Lines-20261218d.json gecontroleerd tegen de nieuwe rapporthashes. Voor de c-bestanden geldt commit c09ea9b1. issuer-pages.json bevat bron, datum en HTML-hash per handmatig gecontroleerde activiteit. De controle vereist één register-LEI, overeenkomst met een aanwezige beurs-LEI en de peildatum van dit bewijs.
+
+Acht Mid & Small Cap-activiteiten bevestigd (ams-OSRAM, Oerlikon, CPH, Stadler Rail, Bucher Industries, Elma Electronic, Cicor en Clariant). Hoofdnoteringen open. Mendell Helium produceert helium in Kansas. https://mendellhelium.com/investors noemt uitsluitend AIM maar draagt de titel Aquis Rule 4.14, dus apart houden. Reabold noemt zich investing company en valt af. Hervat bij 66 resterende Zwitserse Mid & Small Cap-regels en 19 recente Londense regels voor activiteit en hoofdnotering. Gebruik voor B&M, Lindt, Barry Callebaut en Novartis een andere officiële bron na HTTP 403. AEP-domein te koop, niet gebruiken. Zes AIM-kandidaten blijven zonder bewezen officiële dagbron.
+
+Geslaagd: npm test, history:test, alle researchtests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, bestaande waarschuwing XOSL).
+
 ## Actueel checkpoint — 18 december 2026, Londense noteringshistorie en Vast Resources
 
 Basis f1eb5aa4, Actions 50244735933 geslaagd en READY. TEST alleen gelezen (d23c1abf). Dagrun 50129581251 strandde op XMIL-identiteit na opslag voor vijf markten. Bestaande dekking 823 bedrijven, 18.092 paren t/m 17 december. Geen openstaande Euronext-transactiebestanden voor de zeven markten op 16–17 december. Sessie 18 december nog open. Per markt en bedrijf nul nieuwe paren, geen nieuwe toelating of dagkoppeling.
