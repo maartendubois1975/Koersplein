@@ -1,6 +1,7 @@
 // Offline only. A candidate for source research never authorizes a request.
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {remainingSessions} from './december-window.mjs';
 import {closedWindow} from './europe-session-window.mjs';
 import {products,preflight} from './business-rights.mjs';
 import {unit} from './listing-units.mjs';
@@ -8,14 +9,16 @@ import {primaryLines} from './primary-lines.mjs';
 import {digest} from './verify-session-history.mjs';
 
 export function marketWindow(mic,now){
-  let dates;
+  let dates,partial;
   try { dates=closedWindow(mic,now); }
   catch(error){
     if(!/^MARKET_CALENDAR_YEAR_NOT_APPROVED \d{4}$/.test(error.message)) throw error;
-    return {calendar:error.message,sessions:[]};
+    partial=remainingSessions(mic,now);
+    if(!partial) return {calendar:error.message,sessions:[]};
+    dates=partial.sessions.map(x=>x.day);
   }
   const sources=products().filter(p=>p.mic===mic);
-  return {calendar:'CLOSED_WINDOW',sessions:dates.map(session=>({
+  return {calendar:partial?'PARTIAL_RESEARCH_ONLY':'CLOSED_WINDOW',...(partial?{partial}:{}),sessions:dates.map(session=>({
     session,products:sources.map(({product})=>{
       const {missing,existingForwardRoute}=preflight(mic,product,session);
       return {product,missingForCollection:missing.collect,missingForArchive:missing.archive,

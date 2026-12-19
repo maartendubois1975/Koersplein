@@ -17,8 +17,12 @@ assert.equal(result.collectionAuthorized,false);
 assert.equal(result.storedPairs,0);
 assert.equal(result.markets.XLON.units.GBX.unitsPerCurrency,100);
 assert.equal(result.markets.XLON.sourceCandidates,1);
-assert.deepEqual(result.markets.XLON.sessions,[]);
-assert.match(result.markets.XLON.calendar,/YEAR_NOT_APPROVED 2026/);
+assert.deepEqual(result.markets.XLON.sessions.map(x=>x.session),['2026-12-17','2026-12-18']);
+assert.equal(result.markets.XLON.partial.researchOnly,true);
+assert.equal(result.markets.XLON.calendar,'PARTIAL_RESEARCH_ONLY');
+const early=marketWindow('XLON',new Date('2026-12-10T12:00Z'));
+assert.deepEqual(early.sessions,[]);
+assert.match(early.calendar,/YEAR_NOT_APPROVED 2026/);
 assert.deepEqual(result.markets.XSWX.sessions.map(s=>s.session),['2026-12-17','2026-12-18']);
 for(const s of result.markets.XSWX.sessions){
   const day=s.products.find(p=>p.product==='XSWX:day');

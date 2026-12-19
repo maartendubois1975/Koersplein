@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, Europese controle van officiële dagparen
+
+Basis 7cab28f3, Actions 50503939100 READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte na vijf archieven. Geen nieuwe afgesloten dag. Geen wijzigingen aan dagketen, rechten, voorspellingen of publicatie.
+
+selection-sessions gebruikt voor Londen en Luxemburg uitsluitend het gecontroleerde decembervenster voor onderzoek. 28 volledige kalenders, twee begrensde, Boekarest nog geblokkeerd (BVB HTTP 500). Geen nieuwe toestemming voor automatische verzameling met zakelijke opslag bij 127 broncombinaties.
+
+node scripts/research/europe-pair-check.mjs controleert 31 markten, 248 broncontroles over twee sessies en 1798 noteringsdagen tegen de bestaande dagbestanden en historie. Alleen samenvatting in research/admission/2026-12-19. Bewaar --details buiten Git. 17 en 18 december respectievelijk XAMS 75/76, XBRU 98/97, XDUB 14/14, XLIS 26/27, XPAR 521/513. Parijs mist 7/8 waarnemingen. Bestaand 18819 paren bij 823 van 899 noteringen. Geen nieuwe paren of toelatingen. Besloten Coverage-20261219i.csv onderscheidt ook 604 kandidaten.
+
+Hervat AIM bij Fonix en Forgent, vervolg acht Swiss-controles en valideer de volledige 2026-kalenders. Voor XMIL en XOSL uitsluitend prijsloze diagnose met originele besloten official.json.gz van 18 december, trade.zip en passende catalogus zodra beschikbaar. Geen herverzegeling of omzetting naar SESSION_UNVERIFIED zonder bewezen veilige herstelroute.
+
+Geslaagd voor npm test, history:test, 118 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, selectie gekoppeld aan kalender en bronrechten
 
 Basis bb493003, Actions 50502930756 READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte na vijf archieven. Geen originele besloten official.json.gz van 18 december voor Milaan of Oslo gevonden. Herhaal de prijsloze controle offline met originele capture, trade.zip en catalogus zodra beschikbaar. Geen versoepeling naar SESSION_UNVERIFIED of herverzegeling.
