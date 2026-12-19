@@ -4,14 +4,22 @@ import {pathToFileURL} from 'node:url';
 import {digest} from './verify-session-history.mjs';
 
 // Only reviewed issuer declarations can supplement a matching LSE admission.
-const declarations=JSON.parse(readFileSync(new URL(
-  '../../research/admission/2026-12-18/aim-declarations.json',import.meta.url)));
+const dates=['2026-12-18','2026-12-19'];
+const batches=file=>dates.flatMap(date=>JSON.parse(readFileSync(new URL(
+  '../../research/admission/'+date+'/'+file+'.json',import.meta.url))).map(item=>{
+    if(file==='issuer-pages'&&item.observed!==date) throw Error('BATCH_DATE');
+    return {...item,observed:date};
+  }));
+const declarations=batches('aim-declarations');
+export const issuerPages=()=>batches('issuer-pages');
+const observationKey=p=>JSON.stringify([p.market,p.isin,p.unit,p.observed]);
+const observations=new Set(issuerPages().map(observationKey));
 export function confirmedAim(row,proof){
   const p=proof?.primary;
-  if(!p||row.market!=='XLON'||row.segment!=='AIM'||row.symbol!==p.symbol||
+  if(!p||proof.secondary||row.market!=='XLON'||row.segment!=='AIM'||row.symbol!==p.symbol||
     p.market!=='AIM'||!/^https:\/\//.test(p.url)||!/^[a-f0-9]{64}$/.test(p.sha256)) return false;
   const matches=declarations.filter(d=>d.isin===row.isin&&d.lei===row.after[0]&&
-    d.unit===row.unit&&d.market===p.market&&d.symbol===p.symbol);
+    d.observed===proof.observed&&d.unit===row.unit&&d.market===p.market&&d.symbol===p.symbol);
   return matches.length===1&&['url','sha256','basis'].every(k=>matches[0][k]===p[k]);
 }
 
@@ -74,11 +82,17 @@ export function review(rows,shares,proofs){
     }
     const proof=proofs.find(p=>p.isin===r.isin&&p.market===r.market&&p.unit===r.unit);
     if(proof){
-      if(proof.observed!=='2026-12-18'||r.after.length!==1||(r.lei!=null&&r.lei!==proof.lei)) throw Error('PROOF_MISMATCH');
+      if(!dates.includes(proof.observed)||!observations.has(observationKey(proof))||r.after.length!==1||(r.lei!=null&&r.lei!==proof.lei)) throw Error('PROOF_MISMATCH');
       if(!['ACTIVITY','INVESTMENT','PUBLIC_MANDATE'].includes(proof.kind)||!proof.activity?.trim()||seen.has(proof)||!r.legalName||proof.legalName!==r.legalName||
         proof.lei!==r.after[0]||r.registry!=='REGISTRY_MATCH'||proof.symbol!==r.symbol||
         !/^https:\/\//.test(proof.url)||!(/^[a-f0-9]{64}$/).test(proof.sha256))
         throw Error('PROOF_MISMATCH');
+      if(proof.secondary){
+        const {venue,symbol,url,sha256}=proof.secondary;
+        if(!venue?.trim()||!symbol?.trim()||!/^https:\/\//.test(url)||!(/^[a-f0-9]{64}$/).test(sha256))
+          throw Error('SECONDARY_EVIDENCE');
+        hold??='CHECK_SECONDARY_VENUE';
+      }
       seen.add(proof);
       if(!hold&&proof.kind!=='ACTIVITY') hold=proof.kind;
     }
@@ -101,7 +115,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   if(digest(rows)!==read(root+'segment-issuers.json').detailsSha256) throw Error('SOURCE_CHANGED');
   const {shares}=JSON.parse(execFileSync('python3',['scripts/research/lse-reports.py',...process.argv.slice(3,5)],
     {maxBuffer:8000000}));
-  const result=review(rows,shares,read(root+'issuer-pages.json'));
+  const result=review(rows,shares,issuerPages());
   const counts=list=>Object.fromEntries(Object.entries(Object.groupBy(list,r=>r.next)).map(([k,v])=>[k,v.length]));
   const markets={};
   for(const [m,list] of Object.entries(Object.groupBy(result,r=>r.market))){

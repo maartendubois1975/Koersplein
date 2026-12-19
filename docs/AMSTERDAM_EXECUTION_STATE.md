@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, AIM en secundaire handelsplaatsen
+
+Basis 30938603, Actions 50407522413 geslaagd en READY. TEST alleen gelezen (d23c1abf HISTORY_TEST_PASSED). Dagrun 50363710245 stopte bij de kandidaatidentiteiten voor Milaan en Oslo na vijf archieven. pending-tapes.mjs met Seven van 17 en Oslo, Four en Two van 18 toont zeven lege wachtrijen. Geen nieuwe gesloten sessie. Per bedrijf en beurs +0, 823 bedrijven met 18.819 officiële paren. Coverage-20261218h.csv blijft geldig. Geen nieuwe kalender, adapter, technische of operationele markt of toelating.
+
+AIM +13 activiteiten (ARC AAU ATC AURR AVCT AVG BGO BCE BZT BIG BVXP BIRD BOR). Bronnen en HTML-hashes in research/admission/2026-12-19. De controle bindt de peildatum aan het bronbestand, de notering en de eenheid. ARC en BCE verklaren onder Rule 26 geen andere handelsplaats en hebben een maand- en jaarmatch. Negen kandidaten na handelsregelcontrole, AXV blijft apart. BZT noemt Aquis als secundaire markt onder BZT.GB en gaat naar CHECK_SECONDARY_VENUE, zonder overdracht van koersen of identiteit. Geen bewijs voor opslag van officiële dagkoersen toegevoegd.
+
+Zelfde gehashte LSE-invoer en opdrachten als eerder. Samenvattingen bij de selectie van 18 december. Besloten Activities-20261219a.json en Lines-20261219a.json gecontroleerd tegen de hashes. De bedrijfsuitvoer was bij herhaling bytegelijk. De k-uitvoer hoort bij 30938603.
+
+Hervat bij BMIN, BOW en BPM. AIM 388 regels voor activiteit en hoofdnotering, 21 voor hoofdnotering alleen. Gebruik andere officiële bronnen voor ARBB, AREC, AST, BOOM, ATOM, AUTG, BLOE en BOKU (403), toets bij BEM en BLU de bedrijfsactiviteit nader. Behoud de resterende 14 recente Londense controles en SIX 22 Mid & Small Cap en drie Blue Chip als deelgroepen. Gebruik Closed-20261218.json bij de volgende dagrun.
+
+Geslaagd: npm test, history:test, alle researchtests, archiefverificatie, Parijse exportcontrole en audit:codebase.
+
 ## Actueel checkpoint — 19 december 2026, AIM en SIX (broncontrole 18 december UTC)
 
 Basis 077d2323, Actions 50388253918 geslaagd en READY. TEST alleen gelezen, d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte bij kandidaatidentiteiten XMIL en XOSL na vijf archieven. pending-tapes.mjs met Seven van 17 en Oslo, Four en Two van 18 geeft zeven lege wachtrijen. Geen nieuwe gesloten sessie. Per beurs en bedrijf +0, Coverage-20261218h.csv blijft geldig (823 bedrijven, 18.819 officiële paren). Geen nieuwe kalender, adapter, toelating, complete of operationele markt.

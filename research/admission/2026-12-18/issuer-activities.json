@@ -8,21 +8,22 @@
         {
           "segment": "AIM",
           "tasks": {
-            "VERIFY_ACTIVITY_AND_PRIMARY": 401,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 388,
             "VERIFY_ISSUER": 140,
-            "CHECK_PRIMARY": 11,
+            "CHECK_PRIMARY": 21,
             "REVIEW_LISTING": 37,
             "INVESTMENT": 4,
-            "CHECK_DAILY_SOURCE": 8,
+            "CHECK_DAILY_SOURCE": 10,
+            "CHECK_SECONDARY_VENUE": 1,
             "CHECK_LEGAL_NAME": 1
           },
           "lines": 602,
-          "activityLines": 19,
-          "activityIssuers": 19,
+          "activityLines": 32,
+          "activityIssuers": 32,
           "investmentLines": 4,
-          "awaitingActivityAndPrimary": 401,
-          "awaitingPrimary": 11,
-          "awaitingDailySource": 8
+          "awaitingActivityAndPrimary": 388,
+          "awaitingPrimary": 21,
+          "awaitingDailySource": 10
         },
         {
           "segment": "MAIN MARKET",
@@ -75,29 +76,31 @@
         }
       ],
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 759,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 746,
         "FUND": 286,
         "VERIFY_ISSUER": 204,
-        "CHECK_PRIMARY": 21,
+        "CHECK_PRIMARY": 31,
         "OTHER_RIGHTS": 38,
         "REVIEW_LISTING": 88,
         "CATEGORY_REVIEW": 38,
         "SHELL": 30,
         "SECONDARY": 40,
         "INVESTMENT": 4,
-        "CHECK_DAILY_SOURCE": 8,
+        "CHECK_DAILY_SOURCE": 10,
+        "CHECK_SECONDARY_VENUE": 1,
         "DEBT": 12,
         "CHECK_LEGAL_NAME": 2
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 759,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 746,
         "FUND": 60,
-        "CHECK_PRIMARY": 21,
+        "CHECK_PRIMARY": 31,
         "OTHER_RIGHTS": 24,
         "INVESTMENT": 4,
-        "CHECK_DAILY_SOURCE": 8,
+        "CHECK_DAILY_SOURCE": 10,
         "SHELL": 12,
         "SECONDARY": 13,
+        "CHECK_SECONDARY_VENUE": 1,
         "CATEGORY_REVIEW": 1,
         "DEBT": 11,
         "CHECK_LEGAL_NAME": 2
@@ -226,5 +229,5 @@
       }
     }
   },
-  "detailsSha256": "a215666b911bfb4d663e8099149f75b42f622ccf55c563b74b43597670dffdcb"
+  "detailsSha256": "73ec0bc81c9d26d301763212a437876d8da7473616b9d94a4d88ed20a63b9d41"
 }

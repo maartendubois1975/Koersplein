@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {review,segmentCoverage,verifiedRename} from './issuer-activities.mjs';
-const proofs=JSON.parse(readFileSync('research/admission/2026-12-18/issuer-pages.json'));
+import {issuerPages,review,segmentCoverage,verifiedRename} from './issuer-activities.mjs';
+const proofs=issuerPages();
 const p=proofs.find(r=>r.symbol==='AYM');
 const row={lei:p.lei,market:p.market,isin:p.isin,symbol:p.symbol,unit:p.unit,segment:'AIM',name:p.legalName,
   legalName:p.legalName,after:[p.lei],registry:'REGISTRY_MATCH',next:'VERIFY_ACTIVITY_AND_PRIMARY'};
@@ -27,7 +27,7 @@ for(const [category,state] of [
 const fund=proofs.find(r=>r.kind==='INVESTMENT');
 assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]}).next,'INVESTMENT');
 const declarations=proofs.filter(x=>x.primary);
-assert.equal(declarations.length,8);
+assert.equal(declarations.length,10);
 for(const item of declarations){
   const candidate={...row,lei:item.lei,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
     legalName:item.legalName,name:item.legalName};
@@ -86,3 +86,8 @@ assert.equal(check([{...p,kind:'PUBLIC_MANDATE'}]).next,'PUBLIC_MANDATE');
 assert.equal(check([{...p,kind:'PUBLIC_MANDATE'}],[]).next,'LINE_REVIEW');
 assert.equal(check([{...p,kind:'INVESTMENT'}],[line,line]).next,'LINE_REVIEW');
 assert.throws(()=>check([{...p,kind:'UNKNOWN'}]),/PROOF_MISMATCH/);
+const secondary=proofs.find(x=>x.symbol==='BZT').secondary;
+assert.equal(check([{...p,secondary}]).next,'CHECK_SECONDARY_VENUE');
+assert.equal(check([{...p,secondary}],[]).next,'LINE_REVIEW');
+assert.throws(()=>check([{...p,secondary:{...secondary,sha256:''}}]),/SECONDARY_EVIDENCE/);
+assert.equal(proofs.filter(x=>x.observed==='2026-12-19').length,13);
