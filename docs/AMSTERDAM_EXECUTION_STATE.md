@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, selectie gekoppeld aan kalender en bronrechten
+
+Basis bb493003, Actions 50502930756 READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte na vijf archieven. Geen originele besloten official.json.gz van 18 december voor Milaan of Oslo gevonden. Herhaal de prijsloze controle offline met originele capture, trade.zip en catalogus zodra beschikbaar. Geen versoepeling naar SESSION_UNVERIFIED of herverzegeling.
+
+Twaalf AIM-activiteiten toegevoegd. EVPL, FDBK, FTC, FDR en TUNE voldoen aan de verklaring en maand- en jaarcontrole. FTC overstap vanaf 16 november 2015. FPO vermeldt AIM zonder duidelijke exclusiviteit, FLO heeft twee jaarmatches. Hoofdnotering open voor EGT, ADF, FEVR, BANK en FKE. EUA leverde HTTP 202 zonder voldoende bewijs, FNTL 403. Nog 323 activiteit en hoofdnotering en 57 hoofdnotering vóór controle handelsregels. Hervat bij Fonix en Forgent. SIX acht activiteiten en 82 hoofdnoteringen open.
+
+De vier besloten bestanden Activities, Lines, Primary en Coverage-delta met suffix -20261219h.json kloppen met hun rapporthashes. Zelfde drie werkboeken en opdrachten als hieronder, vorige selectie g op bb493003. Draai node scripts/research/selection-sessions.mjs met Activities en Lines. De controle herhaalt primaryLines, vergelijkt de hashes en hergebruikt listing-units, europe-session-window en business-rights. De 19 kandidaten van 1530 Londense regels noteren in GBX (100 per GBP). De kalender london-cash bevat alleen 2027. Zoek voor 2026 een volledige officiële LSE-kalender inclusief verkorte dagen. Geen datums afleiden van andere beurzen. SIX heeft 465 regels en geen vrijgegeven bronkandidaten. Voor 17 en 18 december mist XSWX:day bewijs voor automatische toegang en zakelijke bewaring. Geen koersverzoek of activatie via dit onderzoek.
+
+pending-tapes met Seven van 17 en Oslo, Four en Two van 18 december geeft zeven lege wachtrijen. Geen nieuwe officiële dagparen per bedrijf of beurs, geen nieuwe eerste of laatste dag. Coverage-20261218h.csv blijft geldig met 823 bedrijven en 18.819 paren. Geen nieuwe toelating, kalender, adapter of operationele markt.
+
+Geslaagd: npm test, history:test, 117 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, AIM en besloten selectiecontrole
 
 Basis f6a1f073, Actions 50490824712 READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte na vijf archieven. Geen nieuwe besloten official.json.gz voor 18 december voor Milaan of Oslo. Pas bij beschikbaarheid originele capture, trade.zip en catalogus offline met de bestaande prijsloze diagnostiek controleren. Geen afzwakking naar SESSION_UNVERIFIED of herverzegeling.

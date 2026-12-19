@@ -1,0 +1,129 @@
+{
+  "scope": "RESEARCH_ONLY",
+  "selectionSha256": "1ecaaaa67abfe7a7f42bb990696358671de90e86e615b90afd7a1b02f0fe53a1",
+  "collectionAuthorized": false,
+  "publicationApproved": false,
+  "storedPairs": 0,
+  "markets": {
+    "XLON": {
+      "lines": 1530,
+      "sourceCandidates": 19,
+      "units": {
+        "GBX": {
+          "quoteUnit": "GBX",
+          "currency": "GBP",
+          "unitsPerCurrency": 100,
+          "lines": 19
+        }
+      },
+      "calendar": "MARKET_CALENDAR_YEAR_NOT_APPROVED 2026",
+      "sessions": []
+    },
+    "XSWX": {
+      "lines": 465,
+      "sourceCandidates": 0,
+      "units": {},
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "session": "2026-12-17",
+          "products": [
+            {
+              "product": "XSWX:day",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-isin-resolver",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-chart",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:euronext-live",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            }
+          ]
+        },
+        {
+          "session": "2026-12-18",
+          "products": [
+            {
+              "product": "XSWX:day",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-isin-resolver",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-chart",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:euronext-live",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
