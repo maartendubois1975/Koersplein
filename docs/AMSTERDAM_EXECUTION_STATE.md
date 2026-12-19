@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, Praag BO en AK
+
+Basis f3dc2aa4, regressie 50505364713 READY, dagrun 50363710245 mislukt na vijf archieven. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Geen nieuwe dag, dagketen en archief ongewijzigd.
+
+XPRA gedeeltelijk aangesloten. https://ftp.pse.cz/readmeen.htm (SHA256 1bad756350280ecc3d2d3f728a4c0e2ba46f5d37abc3a51a1e835cd1e9e9284b) noemt anonieme toegang en vrije verspreiding van gratis data. https://www.pse.cz/en/download-files verwijst naar PL.zip. Alleen gratis results.ak/plYYMMDD.zip voor interne bestandscontrole in geheugen. Geen vrijgave zakelijke duurzame opslag, modelgebruik, publicatie of overdracht. Geen betaalde producten. https://ftp.pse.cz/Info.bas/Eng/Description_PL.pdf (SHA256 e4a314d9585ffe4ec96eabf89b0044415d5d12ab2b238285750577593b3a7b40) definieert BO kolommen 5/6 en AK 18/5 als opening/slot. Zelfde uitgever, geen onafhankelijke tweede bron. Beschikbaarheid vanaf 19.15 lokaal vervangt nooit de kalendergrens 23.00.
+
+Voer per dag python3 scripts/research/prague_daily.py YYYY-MM-DD uit met het toegestane zipbestand op stdin. Geef de twee prijsloze JSON-resultaten chronologisch aan node scripts/research/prague-window.mjs voor de laatste twee definitieve sessies. Bewijs per ISIN en bronhash in research/admission/2026-12-19/prague-window.json. Op 17/18 december Prime 11/12, Standard 5/6, Start 4/7 overeenkomsten. Nulvolume 10/5 apart, geen bevestiging zonder handel. Alle 30 kandidaten +0 archiefparen. Hervat met handelsvaluta uit officiële instrumentgegevens, ticker en hoofdnotering voor 23, zes meervoudige noteringen en één voertuig apart. Verifieer zakelijke opslag en bestaande append-only route vóór opname. Overige markten +0, vervolg AIM Fonix en Forgent.
+
+XMIL/XOSL hersorteerde bronregels wijzen in replay naar de oorspronkelijke cataloguspositie. Verkeerde MIC bij dezelfde ISIN blijft harde fout. Originele besloten capture van 18 december blijft nodig. Geen wijziging aan verzegelde gegevens.
+
+Geslaagd voor npm test, history:test, 119 onderzoekstests inclusief Python, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, Europese controle van officiële dagparen
 
 Basis 7cab28f3, Actions 50503939100 READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte na vijf archieven. Geen nieuwe afgesloten dag. Geen wijzigingen aan dagketen, rechten, voorspellingen of publicatie.

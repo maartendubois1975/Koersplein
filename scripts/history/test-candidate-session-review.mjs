@@ -40,6 +40,16 @@ try {
         message: 'CANDIDATE_QUOTE_IDENTITY_MISMATCH catalogIndex=' + index + ' failed=' + code
       });
     }
+    // Collector order must not become the diagnostic catalog position.
+    const reordered = structuredClone(evidence);
+    const target = reordered.results.shift();
+    reordered.results.splice(index === 0 ? 1 : 0, 0, target);
+    target.quote = null;
+    await assert.rejects(reviewCandidateSession(catalog, reordered, tape, {now}), {
+      message: 'CANDIDATE_QUOTE_IDENTITY_MISMATCH catalogIndex=' + index + ' failed=MISSING_QUOTE'
+    });
+    target.mic = target.mic === 'XOSL' ? 'MTAA' : 'XOSL';
+    await assert.rejects(reviewCandidateSession(catalog, reordered, tape, {now}), /CANDIDATE_SOURCE_IDENTITY_MISMATCH/);
     const noTrade = result.snapshot.results.find(row => row.status === 'NO_TRADES');
     const laterQuote = structuredClone(evidence);
     const zeroVolumeSource = laterQuote.results.find(row => row.isin === noTrade.isin);
