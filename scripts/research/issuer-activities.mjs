@@ -14,13 +14,25 @@ const declarations=batches('aim-declarations');
 export const issuerPages=()=>batches('issuer-pages');
 const observationKey=p=>JSON.stringify([p.market,p.isin,p.unit,p.observed]);
 const observations=new Set(issuerPages().map(observationKey));
-export function confirmedAim(row,proof){
+function validDate(value){
+  return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&
+    Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+}
+
+// Only a lower bound for venue research. This does not certify historical continuity.
+export function confirmedAim(row,proof,session=proof?.observed){
   const p=proof?.primary;
   if(!p||proof.tradingVenue||proof.secondary||row.market!=='XLON'||row.segment!=='AIM'||row.symbol!==p.symbol||
     p.market!=='AIM'||!/^https:\/\//.test(p.url)||!/^[a-f0-9]{64}$/.test(p.sha256)) return false;
+  if(!validDate(session)||!validDate(proof.observed)||session>proof.observed||
+     !Array.isArray(row.after)||row.after.length!==1||row.isin!==proof.isin||
+     row.unit!==proof.unit||row.after[0]!==proof.lei||row.symbol!==proof.symbol||
+     row.market!==proof.market) return false;
+  const start=p.effectiveFrom===undefined?proof.observed:p.effectiveFrom;
+  if(!validDate(start)||session<start) return false;
   const matches=declarations.filter(d=>d.isin===row.isin&&d.lei===row.after[0]&&
     d.observed===proof.observed&&d.unit===row.unit&&d.market===p.market&&d.symbol===p.symbol);
-  return matches.length===1&&['url','sha256','basis'].every(k=>matches[0][k]===p[k]);
+  return matches.length===1&&['url','sha256','basis','effectiveFrom'].every(k=>matches[0][k]===p[k]);
 }
 
 const changes=JSON.parse(readFileSync(new URL(

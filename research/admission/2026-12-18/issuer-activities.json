@@ -8,12 +8,12 @@
         {
           "segment": "AIM",
           "tasks": {
-            "VERIFY_ACTIVITY_AND_PRIMARY": 372,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 363,
             "VERIFY_ISSUER": 140,
-            "CHECK_PRIMARY": 26,
+            "CHECK_PRIMARY": 33,
             "REVIEW_LISTING": 37,
             "INVESTMENT": 5,
-            "CHECK_DAILY_SOURCE": 12,
+            "CHECK_DAILY_SOURCE": 14,
             "CHECK_SECONDARY_VENUE": 2,
             "CHECK_SHARE_RIGHTS": 6,
             "CHECK_EXCLUSIVITY": 1,
@@ -21,12 +21,12 @@
           },
           "lines": 602,
           "rightsFlags": 6,
-          "activityLines": 42,
-          "activityIssuers": 41,
+          "activityLines": 51,
+          "activityIssuers": 50,
           "investmentLines": 5,
-          "awaitingActivityAndPrimary": 372,
-          "awaitingPrimary": 26,
-          "awaitingDailySource": 12
+          "awaitingActivityAndPrimary": 363,
+          "awaitingPrimary": 33,
+          "awaitingDailySource": 14
         },
         {
           "segment": "MAIN MARKET",
@@ -82,17 +82,17 @@
         }
       ],
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 730,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 721,
         "FUND": 286,
         "VERIFY_ISSUER": 204,
-        "CHECK_PRIMARY": 36,
+        "CHECK_PRIMARY": 43,
         "OTHER_RIGHTS": 38,
         "REVIEW_LISTING": 88,
         "CATEGORY_REVIEW": 38,
         "SHELL": 30,
         "SECONDARY": 40,
         "INVESTMENT": 5,
-        "CHECK_DAILY_SOURCE": 12,
+        "CHECK_DAILY_SOURCE": 14,
         "CHECK_SECONDARY_VENUE": 2,
         "CHECK_SHARE_RIGHTS": 6,
         "DEBT": 12,
@@ -100,12 +100,12 @@
         "CHECK_LEGAL_NAME": 2
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 730,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 721,
         "FUND": 60,
-        "CHECK_PRIMARY": 36,
+        "CHECK_PRIMARY": 43,
         "OTHER_RIGHTS": 24,
         "INVESTMENT": 5,
-        "CHECK_DAILY_SOURCE": 12,
+        "CHECK_DAILY_SOURCE": 14,
         "SHELL": 12,
         "SECONDARY": 13,
         "CHECK_SECONDARY_VENUE": 2,
@@ -132,20 +132,20 @@
         {
           "segment": "Mid & Small Cap Shares",
           "tasks": {
-            "CHECK_PRIMARY": 67,
+            "CHECK_PRIMARY": 71,
             "REVIEW_LISTING": 67,
             "PUBLIC_MANDATE": 1,
             "VERIFY_ISSUER": 29,
-            "VERIFY_ACTIVITY_AND_PRIMARY": 14,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 10,
             "INVESTMENT": 3
           },
           "lines": 181,
           "rightsFlags": 0,
-          "activityLines": 67,
-          "activityIssuers": 66,
+          "activityLines": 71,
+          "activityIssuers": 70,
           "investmentLines": 3,
-          "awaitingActivityAndPrimary": 14,
-          "awaitingPrimary": 67,
+          "awaitingActivityAndPrimary": 10,
+          "awaitingPrimary": 71,
           "awaitingDailySource": 0
         },
         {
@@ -183,17 +183,17 @@
         {
           "segment": "Blue Chip Shares",
           "tasks": {
-            "CHECK_PRIMARY": 7,
+            "CHECK_PRIMARY": 8,
             "REVIEW_LISTING": 18,
-            "VERIFY_ACTIVITY_AND_PRIMARY": 2
+            "VERIFY_ACTIVITY_AND_PRIMARY": 1
           },
           "lines": 27,
           "rightsFlags": 0,
-          "activityLines": 7,
-          "activityIssuers": 7,
+          "activityLines": 8,
+          "activityIssuers": 8,
           "investmentLines": 0,
-          "awaitingActivityAndPrimary": 2,
-          "awaitingPrimary": 7,
+          "awaitingActivityAndPrimary": 1,
+          "awaitingPrimary": 8,
           "awaitingDailySource": 0
         },
         {
@@ -226,17 +226,17 @@
         }
       ],
       "all": {
-        "CHECK_PRIMARY": 75,
+        "CHECK_PRIMARY": 80,
         "REVIEW_LISTING": 310,
         "VERIFY_ISSUER": 59,
         "PUBLIC_MANDATE": 1,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 16,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 11,
         "INVESTMENT": 4
       },
       "previousCandidates": {
-        "CHECK_PRIMARY": 75,
+        "CHECK_PRIMARY": 80,
         "PUBLIC_MANDATE": 1,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 16,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 11,
         "INVESTMENT": 4
       },
       "focus": {
@@ -245,5 +245,5 @@
       }
     }
   },
-  "detailsSha256": "eb2d4485aee45a271738cab58dc629ae9a5a5943753f1c7e8bc0cf2d4f1b986c"
+  "detailsSha256": "6565874bb62601da1415d207045612b1b14828a0f724633217b2420f4436d38b"
 }

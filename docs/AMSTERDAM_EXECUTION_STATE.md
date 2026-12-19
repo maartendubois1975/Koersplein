@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, overstap naar AIM en SIX
+
+Basis e4f49a3a, Actions 50468735209 READY, TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Laatste dagrun 50363710245 gestopt na vijf archieven. Geen nieuwe besloten official.json.gz voor XMIL of XOSL van 18 december. Voor herstel blijven de oorspronkelijke capture, trade.zip en catalogus nodig. Gebruik bij beschikbaarheid de bestaande prijsloze diagnostiek offline. Geen versoepeling of herverzegeling.
+
+Negen AIM-activiteiten toegevoegd. CLON en CML bevestigen AIM als enige handelsplaats en hebben een passende maand- en jaarregel. Samen met AGY, ARC, BRCK, CDGP, EDX en VAST nu acht kandidaten voor officiële dagbronnen. CML stapte op 3 september 2021 over van de hoofdmarkt. confirmedAim controleert de ondergrens tegen de verklaring, identiteit en observatiedatum. Zonder ingangsdatum geldt alleen de waarnemingsdag. Dit bewijst geen historische continuïteit. Hoofdnotering open voor CKT, CTG, CRTA, CPH2, CTL, CHRT en CFX. AIM resteert 363 activiteit en hoofdnotering, 33 hoofdnotering en CHAR apart. Hervat met Comptoir Group en Concurrent Technologies.
+
+Vijf SIX-activiteiten toegevoegd. Kudelski, Huber+Suhner, Metall Zug en Fundamenta Real Estate naar hoofdnotering, Julius Bär per aandelenklasse. SIX nog 11 activiteit en hoofdnotering, 80 hoofdnotering inclusief klassecontrole. Controleer vervolgens Valartis en Banque Cantonale de Genève. Andere profielbronnen nodig voor Infracore, AEVIS, Cham en Churchill China (onvoldoende inhoud) en Novavest (403).
+
+Dezelfde drie gehashte Londense werkboeken en opdrachten als hieronder. Besloten Activities, Lines en Primary met suffix -20261219e.json gecontroleerd tegen drie rapporthashes. Coverage-delta-20261219e.csv bevat veertien regels. Geen toegestane officiële dagparen aangetoond voor deze bedrijven. pending-tapes met Seven van 17 en Oslo, Four en Two van 18 december geeft zeven lege wachtrijen. Per bedrijf en beurs +0 zonder nieuwe eerste of laatste dag. Coverage-20261218h.csv blijft geldig met 823 bedrijven en 18.819 paren. Geen nieuwe toelating, adapter, kalender of operationele markt.
+
+Geslaagd: npm test, history:test, 115 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, AIM en SIX
 
 Basis 1af28d34, Actions 50446785832 geslaagd met READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Geen nieuwere dagrun dan 50363710245. De twee GitHub-kandidaatrapporten zijn elk 380 bytes volgens de metadata. Geen besloten 2026-12-18/{XMIL,XOSL}/official.json.gz gevonden voor replay. Bij beschikbare toegestane capture samen met originele trade.zip en catalogus offline controleren. De bestaande prijsloze diagnose blijft actief op de ontwikkeltak. Geen omzetting naar SESSION_UNVERIFIED of herverzegeling zonder bewijs en append-only herstelroute.

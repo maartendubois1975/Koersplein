@@ -1,3 +1,4 @@
+import {confirmedAim} from './issuer-activities.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {issuerPages,review,segmentCoverage,verifiedRename} from './issuer-activities.mjs';
@@ -27,7 +28,7 @@ for(const [category,state] of [
 const fund=proofs.find(r=>r.kind==='INVESTMENT');
 assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]}).next,'INVESTMENT');
 const declarations=proofs.filter(x=>x.primary);
-assert.equal(declarations.length,12);
+assert.equal(declarations.length,14);
 for(const item of declarations){
   const candidate={...row,lei:item.lei,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
     legalName:item.legalName,name:item.legalName};
@@ -90,7 +91,7 @@ const secondary=proofs.find(x=>x.symbol==='BZT').secondary;
 assert.equal(check([{...p,secondary}]).next,'CHECK_SECONDARY_VENUE');
 assert.equal(check([{...p,secondary}],[]).next,'LINE_REVIEW');
 assert.throws(()=>check([{...p,secondary:{...secondary,sha256:''}}]),/SECONDARY_EVIDENCE/);
-assert.equal(proofs.filter(x=>x.observed==='2026-12-19').length,33);
+assert.equal(proofs.filter(x=>x.observed==='2026-12-19').length,47);
 for(const name of ["'A'NON.V ORD 25P",'6% CNV CUM PRF 60P','CNV PFD ORD 100P','NON-VOTING ORD']){
   const special={...line,'Instrument Name':name};
   assert.equal(check([p],[special]).next,'CHECK_SHARE_RIGHTS');
@@ -105,3 +106,13 @@ assert.equal(check([mention]).next,'CHECK_EXCLUSIVITY');
 assert.throws(()=>check([{...mention,primary:p.primary}]),/TRADING_VENUE_EVIDENCE/);
 for(const change of [{market:'OTHER'},{symbol:'OTHER'},{sha256:'bad'},{url:'file:///'}])
   assert.throws(()=>check([{...mention,tradingVenue:{...mention.tradingVenue,...change}}]),/TRADING_VENUE_EVIDENCE/);
+
+const transfer=proofs.find(x=>x.symbol==='CML');
+const moved={...transfer,after:[transfer.lei],segment:'AIM'};
+assert.equal(confirmedAim(moved,transfer,'2021-09-03'),true);
+for(const date of ['2021-09-02','2026-02-29','2026-12-20',null,''])
+  assert.equal(confirmedAim(moved,transfer,date),false);
+for(const effectiveFrom of [undefined,'2021-09-02','2021-02-29',null])
+  assert.equal(confirmedAim(moved,{...transfer,primary:{...transfer.primary,effectiveFrom}}),false);
+assert.equal(confirmedAim(row,p,'2026-12-17'),false);
+assert.equal(confirmedAim({...moved,after:[transfer.lei,'other']},transfer),false);
