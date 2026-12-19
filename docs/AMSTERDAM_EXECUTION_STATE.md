@@ -1,5 +1,19 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, Londense aandelenklassen en AIM
+
+Basis be8fca94, Actions 50422798425 geslaagd en READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte bij kandidaatidentiteiten Milaan en Oslo na vijf archieven. pending-tapes.mjs met Seven van 17 en Oslo, Four en Two van 18 geeft zeven lege wachtrijen. Geen nieuwe gesloten sessie. Per markt en bedrijf +0, Coverage-20261218h.csv blijft geldig (823 bedrijven, 18.819 officiële paren). Geen nieuwe kalender, adapter, technische of operationele markt of toelating.
+
+De officiële LSE Instrument Name geeft bij 54 van 1.530 regels aanwijzingen voor preferente, converteerbare of stemrechtloze aandelen. Controleer de precieze rechten onafhankelijk. Zes AIM-regels apart (BMT, CCPA, CCPC, HVTB, JHDA, LTHP). BMT en BMTO delen een onderneming, alleen BMTO gaat door naar controle hoofdnotering. De uitkomst bij een ontbrekende of ambigue beursregel blijft geblokkeerd.
+
+AIM +8 activiteitsregels voor zeven ondernemingen (BMIN, BMT/BMTO, BBSN, BRCK, CLBS, CAM, CER). KDNC als investeerder apart. BMIN noemt Botswana Stock Exchange zonder bevestigde tweede ticker. Geen automatische overdracht van rechten, identiteit of koersen. BRCK verklaart onder Rule 26 uitsluitend AIM en heeft een maand- en jaarmatch. Van elf verklaringen blijven tien kandidaten na controle van de handelsregel. AXV blijft apart. Voor daginvoer ontbreekt nog aangetoond toegestane officiële koersdekking.
+
+Zelfde drie gehashte LSE-invoerbestanden en opdrachten als eerder. Bewijs in research/admission/2026-12-19, samenvattingen bij de selectie van 18 december. Besloten Activities-20261219b.json en Lines-20261219b.json gecontroleerd tegen de hashes. Eerdere a-uitvoer hoort bij be8fca94.
+
+Hervat bij CDGP en CHAR. Nog 374 AIM-regels voor activiteit en hoofdnotering en 26 voor hoofdnotering alleen. Alternatieve bronnen nodig voor BOW, BPM, BTG, BUCE, BUR, CMCL, CLX, CMET, CASP, CTAI, CAV, CLBX, CCP en CAML (403 of 503). BUC en CEPS vereisen nader bewijs van operationele activiteiten. Houd de 14 recente Londense regels en SIX 22 Mid & Small Cap en drie Blue Chip als deelgroepen bij. Volgende dagrun tegen Closed-20261218.json controleren.
+
+Geslaagd: npm test, history:test, alle researchtests, archiefverificatie, Parijse exportcontrole en audit:codebase.
+
 ## Actueel checkpoint — 19 december 2026, AIM en secundaire handelsplaatsen
 
 Basis 30938603, Actions 50407522413 geslaagd en READY. TEST alleen gelezen (d23c1abf HISTORY_TEST_PASSED). Dagrun 50363710245 stopte bij de kandidaatidentiteiten voor Milaan en Oslo na vijf archieven. pending-tapes.mjs met Seven van 17 en Oslo, Four en Two van 18 toont zeven lege wachtrijen. Geen nieuwe gesloten sessie. Per bedrijf en beurs +0, 823 bedrijven met 18.819 officiële paren. Coverage-20261218h.csv blijft geldig. Geen nieuwe kalender, adapter, technische of operationele markt of toelating.

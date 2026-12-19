@@ -8,22 +8,24 @@
         {
           "segment": "AIM",
           "tasks": {
-            "VERIFY_ACTIVITY_AND_PRIMARY": 388,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 374,
             "VERIFY_ISSUER": 140,
-            "CHECK_PRIMARY": 21,
+            "CHECK_PRIMARY": 26,
             "REVIEW_LISTING": 37,
-            "INVESTMENT": 4,
-            "CHECK_DAILY_SOURCE": 10,
-            "CHECK_SECONDARY_VENUE": 1,
+            "INVESTMENT": 5,
+            "CHECK_DAILY_SOURCE": 11,
+            "CHECK_SECONDARY_VENUE": 2,
+            "CHECK_SHARE_RIGHTS": 6,
             "CHECK_LEGAL_NAME": 1
           },
           "lines": 602,
-          "activityLines": 32,
-          "activityIssuers": 32,
-          "investmentLines": 4,
-          "awaitingActivityAndPrimary": 388,
-          "awaitingPrimary": 21,
-          "awaitingDailySource": 10
+          "rightsFlags": 6,
+          "activityLines": 40,
+          "activityIssuers": 39,
+          "investmentLines": 5,
+          "awaitingActivityAndPrimary": 374,
+          "awaitingPrimary": 26,
+          "awaitingDailySource": 11
         },
         {
           "segment": "MAIN MARKET",
@@ -41,6 +43,7 @@
             "CHECK_LEGAL_NAME": 1
           },
           "lines": 894,
+          "rightsFlags": 46,
           "activityLines": 11,
           "activityIssuers": 11,
           "investmentLines": 0,
@@ -54,6 +57,7 @@
             "CATEGORY_REVIEW": 31
           },
           "lines": 31,
+          "rightsFlags": 1,
           "activityLines": 0,
           "activityIssuers": 0,
           "investmentLines": 0,
@@ -67,6 +71,7 @@
             "CATEGORY_REVIEW": 3
           },
           "lines": 3,
+          "rightsFlags": 1,
           "activityLines": 0,
           "activityIssuers": 0,
           "investmentLines": 0,
@@ -76,31 +81,33 @@
         }
       ],
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 746,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 732,
         "FUND": 286,
         "VERIFY_ISSUER": 204,
-        "CHECK_PRIMARY": 31,
+        "CHECK_PRIMARY": 36,
         "OTHER_RIGHTS": 38,
         "REVIEW_LISTING": 88,
         "CATEGORY_REVIEW": 38,
         "SHELL": 30,
         "SECONDARY": 40,
-        "INVESTMENT": 4,
-        "CHECK_DAILY_SOURCE": 10,
-        "CHECK_SECONDARY_VENUE": 1,
+        "INVESTMENT": 5,
+        "CHECK_DAILY_SOURCE": 11,
+        "CHECK_SECONDARY_VENUE": 2,
+        "CHECK_SHARE_RIGHTS": 6,
         "DEBT": 12,
         "CHECK_LEGAL_NAME": 2
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 746,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 732,
         "FUND": 60,
-        "CHECK_PRIMARY": 31,
+        "CHECK_PRIMARY": 36,
         "OTHER_RIGHTS": 24,
-        "INVESTMENT": 4,
-        "CHECK_DAILY_SOURCE": 10,
+        "INVESTMENT": 5,
+        "CHECK_DAILY_SOURCE": 11,
         "SHELL": 12,
         "SECONDARY": 13,
-        "CHECK_SECONDARY_VENUE": 1,
+        "CHECK_SECONDARY_VENUE": 2,
+        "CHECK_SHARE_RIGHTS": 6,
         "CATEGORY_REVIEW": 1,
         "DEBT": 11,
         "CHECK_LEGAL_NAME": 2
@@ -130,6 +137,7 @@
             "INVESTMENT": 3
           },
           "lines": 181,
+          "rightsFlags": 0,
           "activityLines": 59,
           "activityIssuers": 58,
           "investmentLines": 3,
@@ -144,6 +152,7 @@
             "REVIEW_LISTING": 191
           },
           "lines": 219,
+          "rightsFlags": 0,
           "activityLines": 0,
           "activityIssuers": 0,
           "investmentLines": 0,
@@ -160,6 +169,7 @@
             "REVIEW_LISTING": 1
           },
           "lines": 5,
+          "rightsFlags": 0,
           "activityLines": 1,
           "activityIssuers": 1,
           "investmentLines": 1,
@@ -175,6 +185,7 @@
             "VERIFY_ACTIVITY_AND_PRIMARY": 3
           },
           "lines": 27,
+          "rightsFlags": 0,
           "activityLines": 6,
           "activityIssuers": 6,
           "investmentLines": 0,
@@ -188,6 +199,7 @@
             "REVIEW_LISTING": 22
           },
           "lines": 22,
+          "rightsFlags": 0,
           "activityLines": 0,
           "activityIssuers": 0,
           "investmentLines": 0,
@@ -201,6 +213,7 @@
             "REVIEW_LISTING": 11
           },
           "lines": 11,
+          "rightsFlags": 0,
           "activityLines": 0,
           "activityIssuers": 0,
           "investmentLines": 0,
@@ -229,5 +242,5 @@
       }
     }
   },
-  "detailsSha256": "73ec0bc81c9d26d301763212a437876d8da7473616b9d94a4d88ed20a63b9d41"
+  "detailsSha256": "2cc6ab33a2160906ab450b69ffe7dca3c882ba8e4c5e8ffd4b3494e2099d9137"
 }

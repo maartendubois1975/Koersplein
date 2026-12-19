@@ -36,6 +36,13 @@ export function verifiedRename(row,proof,records=changes){
     c.declarationSha256===proof.primary.sha256&&proof.primary.basis.endsWith('company '+c.number);
 }
 
+// The LSE SHRS category includes preference and non-voting lines.
+export function rightsReview(name){
+  if(/\b(?:PRF|PFD|PREF|PREFERENCE|CNV|CONVERTIBLE)\b/i.test(name)) return 'PREFERENCE_OR_CONVERTIBLE';
+  if(/\b(?:NON[ .-]?V(?:OTING)?|NV)\b/i.test(name)) return 'NON_VOTING';
+  return null;
+}
+
 const exclusions=new Map([
   ['Closed-ended investment funds','FUND'],
   ['Equity shares (shell companies)','SHELL'],
@@ -52,7 +59,7 @@ export function segmentCoverage(rows){
     // Include unresolved identity and category holds, even before activity review.
     const tasks=Object.fromEntries(Object.entries(Object.groupBy(list,r=>r.next))
       .map(([task,items])=>[task,items.length]));
-    return {segment,tasks,lines:list.length,activityLines:operating.length,
+    return {segment,tasks,lines:list.length,rightsFlags:list.filter(r=>r.rights).length,activityLines:operating.length,
       activityIssuers:new Set(operating.map(r=>r.proof.lei)).size,
       investmentLines:list.filter(r=>r.proof?.kind==='INVESTMENT').length,
       awaitingActivityAndPrimary:list.filter(r=>r.next==='VERIFY_ACTIVITY_AND_PRIMARY').length,
@@ -71,15 +78,17 @@ export function review(rows,shares,proofs){
     owners.set(source,proof.lei);
   }
   const result=rows.map(r=>{
-    let category=null,hold=null;
+    let category=null,hold=null,rights=null;
     if(r.market==='XLON'){
       const lines=index[key(r.isin,r.symbol,r.unit,r.segment)]??[];
       if(lines.length!==1||lines[0]['Issuer Name'].trim()!==r.name) hold='LINE_REVIEW';
       else {
         category=lines[0]['FCA Listing Category'];
+        rights=rightsReview(lines[0]['Instrument Name']);
         hold=exclusions.get(category)??(allowed.has(category)||category===null&&r.segment==='AIM'?null:'CATEGORY_REVIEW');
       }
     }
+    if(rights&&!hold&&r.next==='VERIFY_ACTIVITY_AND_PRIMARY') hold='CHECK_SHARE_RIGHTS';
     const proof=proofs.find(p=>p.isin===r.isin&&p.market===r.market&&p.unit===r.unit);
     if(proof){
       if(!dates.includes(proof.observed)||!observations.has(observationKey(proof))||r.after.length!==1||(r.lei!=null&&r.lei!==proof.lei)) throw Error('PROOF_MISMATCH');
@@ -89,7 +98,7 @@ export function review(rows,shares,proofs){
         throw Error('PROOF_MISMATCH');
       if(proof.secondary){
         const {venue,symbol,url,sha256}=proof.secondary;
-        if(!venue?.trim()||!symbol?.trim()||!/^https:\/\//.test(url)||!(/^[a-f0-9]{64}$/).test(sha256))
+        if(!venue?.trim()||(symbol!==null&&!symbol?.trim())||!/^https:\/\//.test(url)||!(/^[a-f0-9]{64}$/).test(sha256))
           throw Error('SECONDARY_EVIDENCE');
         hold??='CHECK_SECONDARY_VENUE';
       }
@@ -103,7 +112,7 @@ export function review(rows,shares,proofs){
       hold='CHECK_LEGAL_NAME';
     const next=hold??(r.next!=='VERIFY_ACTIVITY_AND_PRIMARY'?r.next:
       !operating?'VERIFY_ACTIVITY_AND_PRIMARY':exclusive?'CHECK_DAILY_SOURCE':'CHECK_PRIMARY');
-    return {...r,previous:r.next,category,proof:proof??null,next,admitted:false,storedPairs:0};
+    return {...r,previous:r.next,category,...(rights?{rights}:{}),proof:proof??null,next,admitted:false,storedPairs:0};
   });
   if(seen.size!==proofs.length) throw Error('UNBOUND_EVIDENCE');
   return result;
