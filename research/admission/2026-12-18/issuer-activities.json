@@ -8,25 +8,25 @@
         {
           "segment": "AIM",
           "tasks": {
-            "VERIFY_ACTIVITY_AND_PRIMARY": 319,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 308,
             "VERIFY_ISSUER": 140,
-            "CHECK_PRIMARY": 57,
+            "CHECK_PRIMARY": 63,
             "REVIEW_LISTING": 37,
             "INVESTMENT": 6,
-            "CHECK_DAILY_SOURCE": 30,
-            "CHECK_SECONDARY_VENUE": 2,
+            "CHECK_DAILY_SOURCE": 34,
+            "CHECK_SECONDARY_VENUE": 3,
             "CHECK_SHARE_RIGHTS": 6,
             "CHECK_EXCLUSIVITY": 4,
             "CHECK_LEGAL_NAME": 1
           },
           "lines": 602,
           "rightsFlags": 6,
-          "activityLines": 94,
-          "activityIssuers": 93,
+          "activityLines": 105,
+          "activityIssuers": 104,
           "investmentLines": 6,
-          "awaitingActivityAndPrimary": 319,
-          "awaitingPrimary": 57,
-          "awaitingDailySource": 30
+          "awaitingActivityAndPrimary": 308,
+          "awaitingPrimary": 63,
+          "awaitingDailySource": 34
         },
         {
           "segment": "MAIN MARKET",
@@ -82,33 +82,33 @@
         }
       ],
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 677,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 666,
         "FUND": 286,
         "VERIFY_ISSUER": 204,
-        "CHECK_PRIMARY": 67,
+        "CHECK_PRIMARY": 73,
         "OTHER_RIGHTS": 38,
         "REVIEW_LISTING": 88,
         "CATEGORY_REVIEW": 38,
         "SHELL": 30,
         "SECONDARY": 40,
         "INVESTMENT": 6,
-        "CHECK_DAILY_SOURCE": 30,
-        "CHECK_SECONDARY_VENUE": 2,
+        "CHECK_DAILY_SOURCE": 34,
+        "CHECK_SECONDARY_VENUE": 3,
         "CHECK_SHARE_RIGHTS": 6,
         "DEBT": 12,
         "CHECK_EXCLUSIVITY": 4,
         "CHECK_LEGAL_NAME": 2
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 677,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 666,
         "FUND": 60,
-        "CHECK_PRIMARY": 67,
+        "CHECK_PRIMARY": 73,
         "OTHER_RIGHTS": 24,
         "INVESTMENT": 6,
-        "CHECK_DAILY_SOURCE": 30,
+        "CHECK_DAILY_SOURCE": 34,
         "SHELL": 12,
         "SECONDARY": 13,
-        "CHECK_SECONDARY_VENUE": 2,
+        "CHECK_SECONDARY_VENUE": 3,
         "CHECK_SHARE_RIGHTS": 6,
         "CHECK_EXCLUSIVITY": 4,
         "CATEGORY_REVIEW": 1,
@@ -132,20 +132,20 @@
         {
           "segment": "Mid & Small Cap Shares",
           "tasks": {
-            "CHECK_PRIMARY": 73,
+            "CHECK_PRIMARY": 74,
             "REVIEW_LISTING": 67,
             "PUBLIC_MANDATE": 1,
             "VERIFY_ISSUER": 29,
             "INVESTMENT": 4,
-            "VERIFY_ACTIVITY_AND_PRIMARY": 7
+            "VERIFY_ACTIVITY_AND_PRIMARY": 6
           },
           "lines": 181,
           "rightsFlags": 0,
-          "activityLines": 73,
-          "activityIssuers": 72,
+          "activityLines": 74,
+          "activityIssuers": 73,
           "investmentLines": 4,
-          "awaitingActivityAndPrimary": 7,
-          "awaitingPrimary": 73,
+          "awaitingActivityAndPrimary": 6,
+          "awaitingPrimary": 74,
           "awaitingDailySource": 0
         },
         {
@@ -226,18 +226,18 @@
         }
       ],
       "all": {
-        "CHECK_PRIMARY": 82,
+        "CHECK_PRIMARY": 83,
         "REVIEW_LISTING": 310,
         "VERIFY_ISSUER": 59,
         "PUBLIC_MANDATE": 1,
         "INVESTMENT": 5,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 8
+        "VERIFY_ACTIVITY_AND_PRIMARY": 7
       },
       "previousCandidates": {
-        "CHECK_PRIMARY": 82,
+        "CHECK_PRIMARY": 83,
         "PUBLIC_MANDATE": 1,
         "INVESTMENT": 5,
-        "VERIFY_ACTIVITY_AND_PRIMARY": 8
+        "VERIFY_ACTIVITY_AND_PRIMARY": 7
       },
       "focus": {
         "CHECK_PRIMARY": 1,
@@ -245,5 +245,5 @@
       }
     }
   },
-  "detailsSha256": "c7ee303317aa70641fd0dda997809e68e892b541c6ad6aac862657e381935cdd"
+  "detailsSha256": "f00f46d54352062334e902cdc80fb114cebc51f240221c302c25af9f5169b8b5"
 }

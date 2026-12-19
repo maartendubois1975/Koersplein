@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, activiteiten in Praag, Londen en Zwitserland
+
+Basis 229a2218, Actions 50515058989 READY. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe afgesloten sessie of originele besloten official.json.gz van 18 december gevonden voor XMIL/XOSL. Geen herverzegeling, wijziging aan dagketen of voorspellingen.
+
+XPRA gedeeltelijk. node scripts/research/prague-activities.mjs --details verbindt de 30 eerder gecontroleerde instrumenten met gedateerde bedrijfsbronnen en sessies. COLT, CEZ, KOMB, MONET, EFORU, FTSHP, SABFG, EMAN, FIXED, HWIO, MMCTE en PRAB hebben een activiteitenbron. Op 17/18 december respectievelijk 9/11 overeenkomsten en 3/1 nulvolume binnen deze twaalf. Bewijs van 19 december telt niet terug. Nog 18 activiteiten te controleren. Hoofdnotering en opslag niet vrijgegeven. Hervat bij Doosan Skoda Power en Kofola via andere officiële publicaties, eerdere websites 403 of onvoldoende informatie.
+
+XLON AIM 11 extra activiteiten. FUM, GATC, GCM en GELN door de november- en jaarcontrole naar de broncontrole, nu 27 GBX-kandidaten. GLR, GMR, GENI, GNIP, GETB en GTC wachten op bevestiging hoofdnotering. FMET noemt ook OTCQB FULMF en FSE J2M. Nog 308 AIM en 358 andere Londense regels voor activiteit en hoofdnotering. Hervat na Getech en houd FRP (403) en Gana apart. XSWX Infracore vastgoedactiviteit, hoofdnotering open. Nog zeven activiteitstoetsen. Gebruik voor Bell Food Group en Aryzta officiële groepsrapporten wegens geblokkeerde of onvolledige webpagina’s.
+
+Herhaal de bestaande LSE-opdrachten met de hashgebonden novemberbestanden. selection-delta vergelijkt k met m. Besloten Activities, Lines, Primary, Delta, Prague en Company-check met suffix 20261219m buiten Git. Per bedrijf nul nieuwe archiefparen. Geen extra kalender, dagadapter, toelating of operationele markt. Bestaande historie ongewijzigd. Zakelijke opslag voor deze kandidaten nog niet aangetoond.
+
+Geslaagd voor npm test, history:test, 121 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, officiële Praagse instrumenten en vier AIM-bedrijven
 
 Basis c362044a, regressie 50506486617 READY. Dagrun 50363710245 mislukt na vijf archieven. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Geen nieuw afgesloten sessie. Geen besloten official.json.gz van 18 december gevonden voor XMIL/XOSL. Harde blokkade en verzegelde gegevens blijven intact.
