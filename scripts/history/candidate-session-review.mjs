@@ -51,10 +51,11 @@ export async function reviewCandidateSession(catalog, evidence, tape, { now = ne
     const expectedUrl = 'https://live.euronext.com/en/ajax/getHistoricalPricePopup/' + share.isin + '-' + share.primaryMic;
     if (source.sourceUrl !== expectedUrl || hash(source.raw) !== source.sourceSha256) throw Error('CANDIDATE_SOURCE_BYTES_CHANGED');
     const quote = source.quote;
-    if (!quote?.identityMatch || quote.currency !== share.currency ||
-        quote.sourceUrl !== 'https://live.euronext.com/en/ajax/getDetailedQuote/' + share.isin + '-' + share.primaryMic ||
-        !/^[a-f0-9]{64}$/.test(quote.sourceSha256) || !Number.isFinite(Date.parse(quote.retrievedAt)) || new Date(quote.retrievedAt) > now) {
-      throw Error('CANDIDATE_QUOTE_IDENTITY_MISMATCH');
+    const failures = candidateQuoteFailures(quote, share, now);
+    if (failures.length) {
+      // Only a catalog position and fixed codes may leave the private review.
+      throw Error('CANDIDATE_QUOTE_IDENTITY_MISMATCH catalogIndex=' +
+        catalog.shares.indexOf(share) + ' failed=' + failures.join(','));
     }
     if (quote.raw !== undefined) {
       if (typeof quote.raw !== 'string' || hash(quote.raw) !== quote.sourceSha256) throw Error('CANDIDATE_QUOTE_BYTES_CHANGED');
@@ -168,4 +169,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   await fs.mkdir(outputDir, { recursive: true });
   for (const key of ['snapshot', 'summary', 'listings']) await fs.writeFile(outputDir + '/' + key + '.json', JSON.stringify(result[key], null, 2) + '\n');
   console.log(JSON.stringify(result.summary));
+}
+
+export function candidateQuoteFailures(quote, share, now) {
+  if (!quote || typeof quote !== 'object' || Array.isArray(quote)) return ['MISSING_QUOTE'];
+  const failed = [];
+  if (quote.identityMatch !== true) failed.push('IDENTITY');
+  if (quote.currency !== share.currency) failed.push('CURRENCY');
+  const expected = 'https://live.euronext.com/en/ajax/getDetailedQuote/' + share.isin + '-' + share.primaryMic;
+  if (quote.sourceUrl !== expected) failed.push('URL');
+  if (typeof quote.sourceSha256 !== 'string' || !/^[a-f0-9]{64}$/.test(quote.sourceSha256)) failed.push('HASH');
+  if (typeof quote.retrievedAt !== 'string' || !Number.isFinite(Date.parse(quote.retrievedAt))) failed.push('TIME_INVALID');
+  else if (new Date(quote.retrievedAt) > now) failed.push('TIME_FUTURE');
+  return failed;
 }

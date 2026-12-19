@@ -1,5 +1,15 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, kandidaatdiagnostiek en hoofdnoteringen
+
+Basis 5fbe63e4, Actions 50435584839 READY, TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte na vijf archieven. Download kandidaatrapporten via GitHub geweigerd (403). Geen bevestigde capture van de fout of geïdentificeerde notering. Gebruik bij beschikbaarheid uitsluitend de toegestane besloten replay met bijbehorende catalogus en tijd na ophalen. De nulgebaseerde catalogIndex en vaste codes onderscheiden ontbrekende quote, identiteit, valuta, URL, hashvorm en ongeldige/toekomstige tijd zonder bronwaarden. Beide historische integratietests slagen inclusief acht negatieve gevallen per markt. Geen omzetting naar SESSION_UNVERIFIED. Een hashvorm bewijst geen authenticiteit, ruwe quote kan ontbreken en afwijkende herverzegeling van forwardArchive blijft verboden. Eerst bytes en projectie bewijzen en een bestaande append-only route aantonen. Geen workflowwijziging.
+
+Draai node scripts/research/primary-lines.mjs met besloten Activities-20261219b.json en Lines-20261219b.json. Met --details komt dit overeen met Primary-20261219c.json (hash gecontroleerd). Onderzoeksselectie van 1530 Londense en 465 Zwitserse regels. Controle per klasse voor 3 respectievelijk 10 hoofdnoteringen. Van tien AIM-kandidaten blijven AGY, ARC, BRCK, EDX en VAST over voor onderzoek naar toegestane officiële dagbronnen. AYM, BCE, CORO en SOU hebben herhaalde jaarmatches, SNDA een andere ISIN bij dezelfde ticker. Apart houden zonder opvolging te veronderstellen. Hervat de brede activiteitstoets bij CDGP en CHAR en de 25 resterende SIX-regels.
+
+pending-tapes met Seven van 17 en Oslo, Four en Two van 18 december geeft nul open sessies voor alle zeven markten op 17 en 18 december. Per bedrijf en beurs +0, Coverage-20261218h.csv blijft geldig met 823 bedrijven en 18.819 officiële paren. Geen nieuwe toelating, kalender, adapter of operationele markt.
+
+Geslaagd in Cloud: npm test, history:test, 115 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, Londense aandelenklassen en AIM
 
 Basis be8fca94, Actions 50422798425 geslaagd en READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte bij kandidaatidentiteiten Milaan en Oslo na vijf archieven. pending-tapes.mjs met Seven van 17 en Oslo, Four en Two van 18 geeft zeven lege wachtrijen. Geen nieuwe gesloten sessie. Per markt en bedrijf +0, Coverage-20261218h.csv blijft geldig (823 bedrijven, 18.819 officiële paren). Geen nieuwe kalender, adapter, technische of operationele markt of toelating.

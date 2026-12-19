@@ -24,6 +24,22 @@ try {
     const evidence = JSON.parse(gunzipSync(await fs.readFile(base + '/official-source.json.gz')));
     const result = await reviewCandidateSession(catalog, evidence, tape, { now });
     assert.deepEqual(result.snapshot.counts, expected);
+    const probe = structuredClone(evidence);
+    const first = probe.results[0];
+    const original = first.quote;
+    const index = catalog.shares.findIndex(s => s.isin === first.isin);
+    for (const [patch, code] of [
+      [null, 'MISSING_QUOTE'], [{identityMatch:'false'}, 'IDENTITY'],
+      [{currency:'secret'}, 'CURRENCY'], [{sourceUrl:'secret'}, 'URL'],
+      [{sourceSha256:[original.sourceSha256]}, 'HASH'], [{retrievedAt:null}, 'TIME_INVALID'],
+      [{retrievedAt:'2099-01-01'}, 'TIME_FUTURE'],
+      [{identityMatch:false,currency:'secret',sourceUrl:'<private>',raw:'secret'}, 'IDENTITY,CURRENCY,URL']
+    ]) {
+      first.quote = patch && {...original,...patch};
+      await assert.rejects(reviewCandidateSession(catalog, probe, tape, {now}), {
+        message: 'CANDIDATE_QUOTE_IDENTITY_MISMATCH catalogIndex=' + index + ' failed=' + code
+      });
+    }
     const noTrade = result.snapshot.results.find(row => row.status === 'NO_TRADES');
     const laterQuote = structuredClone(evidence);
     const zeroVolumeSource = laterQuote.results.find(row => row.isin === noTrade.isin);
