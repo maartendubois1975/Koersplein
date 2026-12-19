@@ -1,6 +1,7 @@
 // A shared issuer is a research lead only. Never copy proof between instruments.
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {confirmedAim} from './issuer-activities.mjs';
 import {digest} from './verify-session-history.mjs';
 
 const key=r=>JSON.stringify([r.isin,r.symbol,r.unit,r.segment]);
@@ -21,13 +22,22 @@ export function primaryLines(rows,history){
     const matches=london[key(r)]??[];
     if(r.market==='XLON'&&(matches.length!==1||matches[0].status!=='DATED_MATCH'||
        matches[0].otherIsins.length||matches[0].annualMatches!==1)) flags.push('TRADING_HISTORY');
-    const task=r.market==='XLON'&&r.next==='CHECK_DAILY_SOURCE'&&matches.length===1&&matches[0].task==='CHECK_TRADING_LINE'?matches[0].task:r.next;
+    const expectedTask=r.next==='CHECK_DAILY_SOURCE'&&matches[0]?.status!=='DATED_MATCH'
+      ?'CHECK_TRADING_LINE':r.next;
+    if(r.market==='XLON'&&matches.length===1&&matches[0].task!==expectedTask)
+      flags.push('STALE_TRADING_DECISION');
+    const task=r.market==='XLON'&&matches.length===1?expectedTask:r.next;
+    if(task==='CHECK_DAILY_SOURCE'){
+      const proof=r.proof;
+      if(!lei||proof?.kind!=='ACTIVITY'||proof.lei!==lei||proof.isin!==r.isin||
+         proof.market!==r.market||proof.unit!==r.unit||proof.symbol!==r.symbol||
+         proof.legalName!==r.legalName||r.rights||!confirmedAim(r,proof))
+        flags.push('PRIMARY_EVIDENCE');
+    }
     let next=task;
     if(['CHECK_PRIMARY','CHECK_DAILY_SOURCE','VERIFY_ACTIVITY_AND_PRIMARY'].includes(task)){
       if(flags.length) next='CHECK_LINE_CONTEXT';
       else if(task==='CHECK_PRIMARY'&&peers.length) next='CHECK_PRIMARY_PER_CLASS';
-      else if(task==='CHECK_DAILY_SOURCE'&&(r.next!==task||r.proof?.kind!=='ACTIVITY'||r.market!=='XLON'))
-        next='CHECK_LINE_CONTEXT';
     }
     return {market:r.market,segment:r.segment,isin:r.isin,symbol:r.symbol,unit:r.unit,lei,
       relatedIsins:[...new Set(peers.map(x=>x.isin))].sort(),flags,task,next,admitted:false,storedPairs:0};

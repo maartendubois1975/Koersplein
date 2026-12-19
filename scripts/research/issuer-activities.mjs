@@ -16,7 +16,7 @@ const observationKey=p=>JSON.stringify([p.market,p.isin,p.unit,p.observed]);
 const observations=new Set(issuerPages().map(observationKey));
 export function confirmedAim(row,proof){
   const p=proof?.primary;
-  if(!p||proof.secondary||row.market!=='XLON'||row.segment!=='AIM'||row.symbol!==p.symbol||
+  if(!p||proof.tradingVenue||proof.secondary||row.market!=='XLON'||row.segment!=='AIM'||row.symbol!==p.symbol||
     p.market!=='AIM'||!/^https:\/\//.test(p.url)||!/^[a-f0-9]{64}$/.test(p.sha256)) return false;
   const matches=declarations.filter(d=>d.isin===row.isin&&d.lei===row.after[0]&&
     d.observed===proof.observed&&d.unit===row.unit&&d.market===p.market&&d.symbol===p.symbol);
@@ -96,6 +96,14 @@ export function review(rows,shares,proofs){
         proof.lei!==r.after[0]||r.registry!=='REGISTRY_MATCH'||proof.symbol!==r.symbol||
         !/^https:\/\//.test(proof.url)||!(/^[a-f0-9]{64}$/).test(proof.sha256))
         throw Error('PROOF_MISMATCH');
+      // A statement of trading on AIM does not prove exclusivity.
+      if(proof.tradingVenue){
+        const v=proof.tradingVenue;
+        if(proof.primary||r.market!=='XLON'||r.segment!=='AIM'||v.market!==r.segment||
+           v.symbol!==r.symbol||!v.symbol||!/^https:\/\//.test(v.url)||!/^[a-f0-9]{64}$/.test(v.sha256))
+          throw Error('TRADING_VENUE_EVIDENCE');
+        hold??='CHECK_EXCLUSIVITY';
+      }
       if(proof.secondary){
         const {venue,symbol,url,sha256}=proof.secondary;
         if(!venue?.trim()||(symbol!==null&&!symbol?.trim())||!/^https:\/\//.test(url)||!(/^[a-f0-9]{64}$/).test(sha256))

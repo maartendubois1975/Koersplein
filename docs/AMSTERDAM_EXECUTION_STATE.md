@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, AIM en SIX
+
+Basis 1af28d34, Actions 50446785832 geslaagd met READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Geen nieuwere dagrun dan 50363710245. De twee GitHub-kandidaatrapporten zijn elk 380 bytes volgens de metadata. Geen besloten 2026-12-18/{XMIL,XOSL}/official.json.gz gevonden voor replay. Bij beschikbare toegestane capture samen met originele trade.zip en catalogus offline controleren. De bestaande prijsloze diagnose blijft actief op de ontwikkeltak. Geen omzetting naar SESSION_UNVERIFIED of herverzegeling zonder bewijs en append-only herstelroute.
+
+Elf extra activiteiten bevestigd. Chapel Down verklaart AIM als enige handelsplaats en heeft maand- en jaarbevestiging. CDGP is naast AGY, ARC, BRCK, EDX en VAST kandidaat voor brononderzoek. Chariot bevestigt handel op AIM zonder exclusiviteit. Nieuwe CHECK_EXCLUSIVITY houdt CHAR apart. De onderzoekscontrole toetst de verklaring opnieuw aan de exacte identiteit en blokkeert ook verouderde beslissingen. AIM nog 372 activiteit en hoofdnotering, 26 hoofdnotering plus CHAR. Hervat met Checkit en Christie Group.
+
+SIX nog 16 activiteit en hoofdnotering, 75 hoofdnotering waarvan 13 per klasse. Nieuw per klasse Lindt, TX Group en Novartis. Verder Barry Callebaut, PSP Swiss Property, EFG International, MCH Group, DocMorris en Montana Aerospace. Hervat bij Kudelski en Infracore. Andere profielbron nodig voor Bell (503), Zurich, Leonteq en ARYZTA (onvoldoende tekst).
+
+Dezelfde drie gehashte Londense werkboeken en opdrachten als hieronder. Besloten Activities, Lines en Primary met suffix -20261219d.json gecontroleerd tegen de drie rapporthashes. Coverage-delta-20261219d.csv bevat alle elf nieuwe regels zonder koerswaarden. Geen aangetoond toegestane officiële dagbron voor die regels. pending-tapes met Seven van 17 en Oslo, Four en Two van 18 december geeft zeven lege wachtrijen. Per bedrijf en beurs +0, geen nieuwe eerste of laatste dag. Coverage-20261218h.csv blijft geldig met 823 bedrijven en 18.819 paren. Geen nieuwe toelating, adapter, kalender of operationele markt.
+
+Geslaagd: npm test, history:test, 115 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, kandidaatdiagnostiek en hoofdnoteringen
 
 Basis 5fbe63e4, Actions 50435584839 READY, TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte na vijf archieven. Download kandidaatrapporten via GitHub geweigerd (403). Geen bevestigde capture van de fout of geïdentificeerde notering. Gebruik bij beschikbaarheid uitsluitend de toegestane besloten replay met bijbehorende catalogus en tijd na ophalen. De nulgebaseerde catalogIndex en vaste codes onderscheiden ontbrekende quote, identiteit, valuta, URL, hashvorm en ongeldige/toekomstige tijd zonder bronwaarden. Beide historische integratietests slagen inclusief acht negatieve gevallen per markt. Geen omzetting naar SESSION_UNVERIFIED. Een hashvorm bewijst geen authenticiteit, ruwe quote kan ontbreken en afwijkende herverzegeling van forwardArchive blijft verboden. Eerst bytes en projectie bewijzen en een bestaande append-only route aantonen. Geen workflowwijziging.
