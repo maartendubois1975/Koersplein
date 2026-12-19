@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {selectionSessions,marketWindow} from './selection-sessions.mjs';
+import {evidenceTiming,selectionSessions,marketWindow} from './selection-sessions.mjs';
 import {issuerPages} from './issuer-activities.mjs';
 import {primaryLines} from './primary-lines.mjs';
 import {digest} from './verify-session-history.mjs';
@@ -34,3 +34,13 @@ for(const patch of [{inputs:[]},{publicationApproved:true},{storedPairs:1},{scop
   assert.throws(()=>run(patch),/SELECTION_INPUT/);
 assert.throws(()=>run({detailsSha256:'changed'}),/SELECTION_REPLAY/);
 assert.throws(()=>selectionSessions(rows,[],report,now),/SELECTION_INPUT/);
+assert.deepEqual(result.markets.XLON.sessions[1].evidenceTiming,
+  {earlier:0,sameDayUnconfirmed:0,later:1});
+assert.deepEqual(evidenceTiming(['2026-12-16','2026-12-17','2026-12-18'],'2026-12-17'),
+  {earlier:1,sameDayUnconfirmed:1,later:1});
+const dated=issuerPages().find(p=>p.primary&&p.observed==='2026-12-18'&&p.kind==='ACTIVITY');
+const sample=[{...dated,after:[dated.lei],registry:'REGISTRY_MATCH',segment:'AIM',proof:dated,next:'CHECK_DAILY_SOURCE'}];
+const matched=[{...sample[0],status:'DATED_MATCH',annualMatches:1,otherIsins:[],task:sample[0].next}];
+const replay=selectionSessions(sample,matched,{...report,inputs:[digest(sample),digest(matched)],
+  detailsSha256:digest(primaryLines(sample,matched))},now);
+assert.equal(replay.markets.XLON.sessions[1].evidenceTiming.sameDayUnconfirmed,1);

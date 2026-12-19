@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {digest} from './verify-session-history.mjs';
 
 // Only reviewed issuer declarations can supplement a matching LSE admission.
-const dates=['2026-12-18','2026-12-19'];
+const dates=['2026-12-18','2026-12-19','2026-12-20'];
 const batches=file=>dates.flatMap(date=>JSON.parse(readFileSync(new URL(
   '../../research/admission/'+date+'/'+file+'.json',import.meta.url))).map(item=>{
     if(file==='issuer-pages'&&item.observed!==date) throw Error('BATCH_DATE');

@@ -1,0 +1,62 @@
+{
+  "scope": "RESEARCH_ONLY",
+  "publicationApproved": false,
+  "storedPairs": 0,
+  "inputs": [
+    "b4aa5f422d6ef2f923ce6317f2b086283405e81c053f5eec58c6512e2f3c0db1",
+    "0e888ec1366a405b6ce4800ff6ea6d1c707e7fbf2c2c8683f19d49c27cf11607"
+  ],
+  "markets": {
+    "XLON": {
+      "lines": 1530,
+      "relatedLines": 119,
+      "flags": {
+        "TRADING_HISTORY": 263,
+        "REGISTRY": 273,
+        "MULTIPLE_MARKETS": 3,
+        "MULTIPLE_UNITS": 33,
+        "AMBIGUOUS_LINE": 9
+      },
+      "tasks": {
+        "CHECK_LINE_CONTEXT": 59,
+        "FUND": 286,
+        "VERIFY_ISSUER": 204,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 608,
+        "CHECK_PRIMARY": 64,
+        "OTHER_RIGHTS": 38,
+        "REVIEW_LISTING": 88,
+        "CATEGORY_REVIEW": 38,
+        "SHELL": 30,
+        "SECONDARY": 40,
+        "INVESTMENT": 6,
+        "CHECK_DAILY_SOURCE": 31,
+        "CHECK_PRIMARY_PER_CLASS": 5,
+        "CHECK_TRADING_LINE": 2,
+        "CHECK_SECONDARY_VENUE": 7,
+        "CHECK_SHARE_RIGHTS": 6,
+        "DEBT": 12,
+        "CHECK_EXCLUSIVITY": 4,
+        "CHECK_LEGAL_NAME": 2
+      }
+    },
+    "XSWX": {
+      "lines": 465,
+      "relatedLines": 48,
+      "flags": {
+        "REGISTRY": 59,
+        "MULTIPLE_MARKETS": 3,
+        "MULTIPLE_UNITS": 3
+      },
+      "tasks": {
+        "CHECK_PRIMARY": 69,
+        "REVIEW_LISTING": 310,
+        "VERIFY_ISSUER": 59,
+        "PUBLIC_MANDATE": 1,
+        "CHECK_PRIMARY_PER_CLASS": 14,
+        "INVESTMENT": 5,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 7
+      }
+    }
+  },
+  "detailsSha256": "9fa7bdbb5483841249ca0485226efbb5d1d06e6a616c9cef22ac66e9765b4418"
+}

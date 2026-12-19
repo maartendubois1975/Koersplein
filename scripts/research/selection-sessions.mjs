@@ -27,6 +27,14 @@ export function marketWindow(mic,now){
   }))};
 }
 
+export function evidenceTiming(observations,session){
+  return {
+    earlier:observations.filter(d=>d<session).length,
+    sameDayUnconfirmed:observations.filter(d=>d===session).length,
+    later:observations.filter(d=>d>session).length
+  };
+}
+
 export function selectionSessions(rows,history,report,now){
   if(report.scope!=='RESEARCH_ONLY'||report.publicationApproved!==false||report.storedPairs!==0||
      digest(rows)!==report.inputs?.[0]||digest(history)!==report.inputs?.[1])
@@ -45,8 +53,21 @@ export function selectionSessions(rows,history,report,now){
       units[row.unit]??={...basis,lines:0};
       units[row.unit].lines++;
     }
-    markets[mic]={lines:list.length,sourceCandidates:candidates.length,units,
-      ...marketWindow(mic,now)};
+    const plan=marketWindow(mic,now);
+    // Date-only evidence cannot establish availability before a same-day close.
+    const observations=candidates.map(candidate=>{
+      const matches=rows.filter(r=>r.market===mic&&r.isin===candidate.isin&&
+        r.unit===candidate.unit&&r.symbol===candidate.symbol);
+      const date=matches[0]?.proof?.observed;
+      if(matches.length!==1||!/^\d{4}-\d{2}-\d{2}$/.test(date)||
+        !Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)
+        throw Error('CANDIDATE_OBSERVATION');
+      return date;
+    });
+    for(const day of plan.sessions){
+      day.evidenceTiming=evidenceTiming(observations,day.session);
+    }
+    markets[mic]={lines:list.length,sourceCandidates:candidates.length,units,...plan};
   }
   return {scope:'RESEARCH_ONLY',selectionSha256:report.detailsSha256,
     collectionAuthorized:false,publicationApproved:false,storedPairs:0,markets};
@@ -54,6 +75,6 @@ export function selectionSessions(rows,history,report,now){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const read=file=>JSON.parse(readFileSync(file));
-  const report=read('research/admission/2026-12-19/primary-lines.json');
+  const report=read('research/admission/2026-12-20/primary-lines.json');
   console.log(JSON.stringify(selectionSessions(read(process.argv[2]),read(process.argv[3]),report,new Date()),null,2));
 }

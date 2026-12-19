@@ -48,7 +48,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const read=p=>JSON.parse(readFileSync(p));
   const inputs=['issuer-activities','lse-line-history'].map((name,i)=>{
     const rows=read(process.argv[i+2]);
-    if(digest(rows)!==read('research/admission/2026-12-18/'+name+'.json').detailsSha256)
+    if(digest(rows)!==read('research/admission/2026-12-20/'+name+'.json').detailsSha256)
       throw Error('INPUT_CHANGED');
     return rows;
   });

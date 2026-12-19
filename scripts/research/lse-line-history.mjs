@@ -29,7 +29,7 @@ export function checkLines(rows,{month,year}){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const read=p=>JSON.parse(readFileSync(p));
   const rows=read(process.argv[2]);
-  if(digest(rows)!==read('research/admission/2026-12-18/issuer-activities.json').detailsSha256)
+  if(digest(rows)!==read('research/admission/2026-12-20/issuer-activities.json').detailsSha256)
     throw Error('ACTIVITIES_CHANGED');
   const data=JSON.parse(execFileSync('python3',['scripts/research/lse-trading-reference.py',process.argv[3]]));
   const result=checkLines(rows,data);

@@ -1,0 +1,241 @@
+{
+  "scope": "RESEARCH_ONLY",
+  "selectionSha256": "9fa7bdbb5483841249ca0485226efbb5d1d06e6a616c9cef22ac66e9765b4418",
+  "collectionAuthorized": false,
+  "publicationApproved": false,
+  "storedPairs": 0,
+  "markets": {
+    "XLON": {
+      "lines": 1530,
+      "sourceCandidates": 31,
+      "units": {
+        "GBX": {
+          "quoteUnit": "GBX",
+          "currency": "GBP",
+          "unitsPerCurrency": 100,
+          "lines": 31
+        }
+      },
+      "calendar": "PARTIAL_RESEARCH_ONLY",
+      "partial": {
+        "sessions": [
+          {
+            "day": "2026-12-17",
+            "halfDay": false
+          },
+          {
+            "day": "2026-12-18",
+            "halfDay": false
+          }
+        ],
+        "sourceUrl": "https://www.londonstockexchange.com/equities-trading/business-days",
+        "decemberSha256": "c270c618c8f87a3491dced959e8692fc511591228444bd5d87ad7c052ccd0fe3",
+        "researchOnly": true
+      },
+      "sessions": [
+        {
+          "session": "2026-12-17",
+          "products": [
+            {
+              "product": "historySources:yahoo-isin-resolver",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-chart",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:euronext-live",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            }
+          ],
+          "evidenceTiming": {
+            "earlier": 0,
+            "sameDayUnconfirmed": 0,
+            "later": 31
+          }
+        },
+        {
+          "session": "2026-12-18",
+          "products": [
+            {
+              "product": "historySources:yahoo-isin-resolver",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-chart",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:euronext-live",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            }
+          ],
+          "evidenceTiming": {
+            "earlier": 0,
+            "sameDayUnconfirmed": 3,
+            "later": 28
+          }
+        }
+      ]
+    },
+    "XSWX": {
+      "lines": 465,
+      "sourceCandidates": 0,
+      "units": {},
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "session": "2026-12-17",
+          "products": [
+            {
+              "product": "XSWX:day",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-isin-resolver",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-chart",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:euronext-live",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            }
+          ],
+          "evidenceTiming": {
+            "earlier": 0,
+            "sameDayUnconfirmed": 0,
+            "later": 0
+          }
+        },
+        {
+          "session": "2026-12-18",
+          "products": [
+            {
+              "product": "XSWX:day",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-isin-resolver",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:yahoo-chart",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            },
+            {
+              "product": "historySources:euronext-live",
+              "missingForCollection": [
+                "automatedAccess"
+              ],
+              "missingForArchive": [
+                "automatedAccess",
+                "businessRetention"
+              ],
+              "existingForwardRoute": false
+            }
+          ],
+          "evidenceTiming": {
+            "earlier": 0,
+            "sameDayUnconfirmed": 0,
+            "later": 0
+          }
+        }
+      ]
+    }
+  }
+}

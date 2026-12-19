@@ -3,8 +3,8 @@ import {readFileSync} from 'node:fs';
 import {activityReview} from './prague-activities.mjs';
 
 const {summary,details}=activityReview();
-assert.deepEqual(summary,JSON.parse(readFileSync('research/admission/2026-12-19/prague-activity-review.json')));
-assert.equal(summary.observations,12);
+assert.deepEqual(summary,JSON.parse(readFileSync('research/admission/2026-12-20/prague-activity-review.json')));
+assert.equal(summary.observations,18);
 assert.equal(activityReview([]).summary.remaining,30);
 for(const row of details){
   assert.equal(row.admitted,false);

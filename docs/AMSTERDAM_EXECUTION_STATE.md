@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, Londense en Praagse bedrijfsselectie
+
+Basis 9173cfbd, Actions 50539022028 READY. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven, geen nieuwe afgesloten sessie. Geen oorspronkelijke besloten official.json.gz van 18 december voor XMIL/XOSL gevonden. Behoud harde controles, geen herverzegeling of wijziging aan dagketen.
+
+XLON 16 AIM-regels van 15 ondernemingen toegevoegd aan het activiteitenonderzoek. HSP, HUW, IGR en IMM door de verklaring en LSE-controles naar broncontrole. GGP, GWMO, GMET en HEX vermelden andere handelsplaatsen. HVT en HVTA apart per aandelenklasse. GROC, HDD, HAYD, HERC, HUD en IPX nog hoofdnotering controleren. HSM HTTP 403 en HALO onvoldoende bewijs. Nog 292 AIM en 358 overige Londense regels voor activiteit en hoofdnotering. XSWX zeven open activiteiten. Hervat bij Ingenta, Inspecs en Intercede.
+
+Nieuwe rapporten onder research/admission/2026-12-20. Gebruik Segment-issuers-20261218.json en dezelfde drie hashgebonden LSE-bronnen. Schrijf issuer-activities, lse-line-history, primary-lines en selection-sessions achtereenvolgens in het nieuwe rapportpad. selection-delta vergelijkt 19m met 20a. Besloten Activities, Lines, Primary, Delta, Prague en Company-check met suffix 20261220a buiten Git. Tijdcontrole XLON en XSWX telt bewijs vooraf, op dezelfde dag zonder tijd en later afzonderlijk. Voor Londen 17 december alle 31 later, 18 december drie dezelfde dag en 28 later. Geen automatische bronvrijgave.
+
+XPRA ERBAG, GEV, TMR, VIG, PEN (Photon Energy) en BEZVA hebben een activiteitsbron. Oude en nieuwe batch blijven gescheiden per datum. 18 van 30 met activiteit, 12 open. Op 17/18 december 13/16 overeenkomsten en 5/2 nulvolume bij deze 18. Bewijs ligt later, geen historische toelating. Houd meervoudige noteringen apart. Hervat met andere officiële bronnen voor Doosan Skoda Power en Kofola. Geen kalender, dagadapter, toelating of operationele markt toegevoegd. Alle beurzen en bedrijven nul nieuwe archiefparen. Geen bewezen nieuwe zakelijke opslagroute.
+
+Geslaagd voor npm test, history:test, 121 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, activiteiten in Praag, Londen en Zwitserland
 
 Basis 229a2218, Actions 50515058989 READY. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe afgesloten sessie of originele besloten official.json.gz van 18 december gevonden voor XMIL/XOSL. Geen herverzegeling, wijziging aan dagketen of voorspellingen.

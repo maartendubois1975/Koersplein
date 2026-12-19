@@ -7,7 +7,11 @@ const read=name=>JSON.parse(readFileSync('research/admission/2026-12-19/prague-'
 const window=read('window');
 const {rows}=bindInstruments(read('instruments'),window);
 if(digest(rows)!==read('bindings').rowsDigest) throw Error('XPRA_INSTRUMENT_DRIFT');
-const reviewed=read('activities');
+const reviewed=['2026-12-19','2026-12-20'].flatMap(date=>{
+  const batch=JSON.parse(readFileSync('research/admission/'+date+'/prague-activities.json'));
+  if(batch.some(item=>item.observed!==date)) throw Error('XPRA_BATCH_DATE');
+  return batch;
+});
 
 export function activityReview(evidence=reviewed){
   const seen=new Map(), hashes=new Set();
@@ -16,7 +20,7 @@ export function activityReview(evidence=reviewed){
     const original=reviewed.find(r=>r.isin===item.isin);
     if(!identity||!original||item.xetra!==identity.xetra||seen.has(item.isin)||
       hashes.has(item.sha256)||!/^https:\/\//.test(item.url)||!/^[a-f0-9]{64}$/.test(item.sha256)||
-      !item.activity?.trim()||item.observed!=='2026-12-19'||digest(item)!==digest(original))
+      !item.activity?.trim()||digest(item)!==digest(original))
       throw Error('XPRA_ACTIVITY_EVIDENCE');
     seen.set(item.isin,item);
     hashes.add(item.sha256);
@@ -24,7 +28,7 @@ export function activityReview(evidence=reviewed){
   const details=rows.map(row=>{
     const page=seen.get(row.isin);
     const sessions=window.sources.map(({session},i)=>({
-      session,comparison:row.sessions[i],activityKnownAtSession:!!page&&page.observed<=session,
+      session,comparison:row.sessions[i],activityKnownAtSession:!!page&&page.observed<session,
       storedPairs:0
     }));
     return {...row,activity:page?.activity??'UNVERIFIED',proof:page??null,sessions,
