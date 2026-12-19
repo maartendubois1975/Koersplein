@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, AIM en SIX
+
+Basis 71834cd7, Actions 50479640570 READY, TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Laatste dagrun 50363710245 stopte na vijf archieven. Geen nieuwe besloten official.json.gz voor Milaan en Oslo op 18 december gevonden. De bestaande prijsloze diagnostiek pas met originele capture, trade.zip en catalogus offline toepassen. Geen wijziging van SESSION_UNVERIFIED of archiefregels.
+
+Dertien extra AIM-activiteiten. CSSG, CRPR, DXRX en DIAL hebben passende maand- en jaarregels en een exclusieve AIM-verklaring. Samen met AGY, ARC, BRCK, CDGP, CLON, CML, EDX en VAST twaalf kandidaten voor onderzoek naar dagbronnen. CRU ontbreekt in het maandbestand, CRCL heeft twee jaarmatches. COM bevestigt toelating op 21 juni 2016, exclusiviteit blijft open. CNC, CGNR, CNS, TIN, CREO en DBOX vereisen controle van de hoofdnotering. De bewijscontrole weigert nu dubbele waarnemingen en verwisselde activiteitsgegevens, ontbrekende tweede handelsplaatsen en gewijzigde toelatingsdatums. AIM nog 350 activiteit en hoofdnotering, 40 hoofdnotering vóór toets van handelsregels, twee exclusiviteitsvragen. Hervat bij Distil en Dotlines. DSG verwijst door naar Ikiru People, controleer identiteit afzonderlijk. Voor COPC ontbreekt voldoende activiteitsbewijs.
+
+SIX Valartis en Banque Cantonale de Genève naar controle hoofdnotering, NEBAG als belegger apart. Nog acht activiteiten en 82 hoofdnoteringen. Zoek andere officiële bedrijfsprofielen voor Zurich Insurance en Infracore.
+
+Dezelfde gehashte Londense werkboeken en opdrachten als hieronder. Besloten Activities, Lines en Primary met suffix -20261219f.json gecontroleerd tegen de drie rapporthashes. Coverage-delta-20261219f.csv bevat alle zestien beoordelingen. Geen toegestane officiële dagparen aangetoond voor deze selectie. pending-tapes met Seven van 17 en Oslo, Four en Two van 18 december geeft zeven lege wachtrijen. Per beurs en bedrijf +0, geen nieuwe eerste of laatste dag. Coverage-20261218h.csv blijft geldig met 823 bedrijven en 18.819 paren. Geen nieuwe toelating, adapter, kalender of operationele markt.
+
+Geslaagd: npm test, history:test, 115 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, overstap naar AIM en SIX
 
 Basis e4f49a3a, Actions 50468735209 READY, TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Laatste dagrun 50363710245 gestopt na vijf archieven. Geen nieuwe besloten official.json.gz voor XMIL of XOSL van 18 december. Voor herstel blijven de oorspronkelijke capture, trade.zip en catalogus nodig. Gebruik bij beschikbaarheid de bestaande prijsloze diagnostiek offline. Geen versoepeling of herverzegeling.

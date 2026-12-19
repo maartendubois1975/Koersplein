@@ -28,7 +28,7 @@ for(const [category,state] of [
 const fund=proofs.find(r=>r.kind==='INVESTMENT');
 assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]}).next,'INVESTMENT');
 const declarations=proofs.filter(x=>x.primary);
-assert.equal(declarations.length,14);
+assert.equal(declarations.length,19);
 for(const item of declarations){
   const candidate={...row,lei:item.lei,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
     legalName:item.legalName,name:item.legalName};
@@ -83,15 +83,15 @@ const mandate=proofs.find(x=>x.kind==='PUBLIC_MANDATE');
 assert.equal(mandate.legalName,'Schweizerische Nationalbank');
 const bank={...mandate,registry:'REGISTRY_MATCH',after:[mandate.lei],next:row.next};
 assert.equal(check([mandate],[],bank).next,'PUBLIC_MANDATE');
-assert.equal(check([{...p,kind:'PUBLIC_MANDATE'}]).next,'PUBLIC_MANDATE');
-assert.equal(check([{...p,kind:'PUBLIC_MANDATE'}],[]).next,'LINE_REVIEW');
-assert.equal(check([{...p,kind:'INVESTMENT'}],[line,line]).next,'LINE_REVIEW');
+assert.throws(()=>check([{...p,kind:'PUBLIC_MANDATE'}]),/ACTIVITY_EVIDENCE_CHANGED/);
+const investorProof=proofs.find(x=>x.market==='XLON'&&x.kind==='INVESTMENT');
+assert.equal(check([investorProof],[],{...investorProof,segment:'AIM',registry:'REGISTRY_MATCH',after:[investorProof.lei],next:row.next}).next,'LINE_REVIEW');
 assert.throws(()=>check([{...p,kind:'UNKNOWN'}]),/PROOF_MISMATCH/);
 const secondary=proofs.find(x=>x.symbol==='BZT').secondary;
 assert.equal(check([{...p,secondary}]).next,'CHECK_SECONDARY_VENUE');
 assert.equal(check([{...p,secondary}],[]).next,'LINE_REVIEW');
 assert.throws(()=>check([{...p,secondary:{...secondary,sha256:''}}]),/SECONDARY_EVIDENCE/);
-assert.equal(proofs.filter(x=>x.observed==='2026-12-19').length,47);
+assert.equal(proofs.filter(x=>x.observed==='2026-12-19').length,63);
 for(const name of ["'A'NON.V ORD 25P",'6% CNV CUM PRF 60P','CNV PFD ORD 100P','NON-VOTING ORD']){
   const special={...line,'Instrument Name':name};
   assert.equal(check([p],[special]).next,'CHECK_SHARE_RIGHTS');
@@ -101,11 +101,19 @@ for(const name of ["'A'NON.V ORD 25P",'6% CNV CUM PRF 60P','CNV PFD ORD 100P','N
 assert.equal(check([p],[{...line,'Instrument Name':'ORD 25P'}]).next,'CHECK_DAILY_SOURCE');
 assert.equal(check([{...p,secondary:{...secondary,symbol:null}}]).next,'CHECK_SECONDARY_VENUE');
 
-const mention={...p,primary:null,tradingVenue:{...p.primary}};
-assert.equal(check([mention]).next,'CHECK_EXCLUSIVITY');
-assert.throws(()=>check([{...mention,primary:p.primary}]),/TRADING_VENUE_EVIDENCE/);
-for(const change of [{market:'OTHER'},{symbol:'OTHER'},{sha256:'bad'},{url:'file:///'}])
-  assert.throws(()=>check([{...mention,tradingVenue:{...mention.tradingVenue,...change}}]),/TRADING_VENUE_EVIDENCE/);
+for(const mention of proofs.filter(x=>x.tradingVenue)){
+  const candidate={...mention,name:mention.legalName,after:[mention.lei],segment:'AIM',registry:'REGISTRY_MATCH',next:row.next};
+  const listing={...line,ISIN:mention.isin,TIDM:mention.symbol,'Trading Currency':mention.unit,'Issuer Name':mention.legalName};
+  const evaluate=delta=>check([{...mention,...delta}],[listing],candidate);
+  assert.equal(evaluate({}).next,'CHECK_EXCLUSIVITY');
+  for(const delta of [{primary:p.primary},{tradingVenue:null},{secondary}])
+    assert.throws(()=>evaluate(delta),/TRADING_VENUE_EVIDENCE/);
+  for(const change of [{market:'OTHER'},{symbol:'OTHER'},{sha256:'a'.repeat(64)},{url:'https://example.org'},
+      {admittedOn:'2016-06-20'},{admittedOn:'2026-02-30'}])
+    assert.throws(()=>evaluate({tradingVenue:{...mention.tradingVenue,...change}}),/TRADING_VENUE_EVIDENCE/);
+}
+for(const change of [{kind:'INVESTMENT'},{activity:'other'},{url:'https://example.org'},{sha256:'0'.repeat(64)}])
+  assert.throws(()=>check([{...p,...change}]),/ACTIVITY_EVIDENCE_CHANGED/);
 
 const transfer=proofs.find(x=>x.symbol==='CML');
 const moved={...transfer,after:[transfer.lei],segment:'AIM'};
@@ -116,3 +124,8 @@ for(const effectiveFrom of [undefined,'2021-09-02','2021-02-29',null])
   assert.equal(confirmedAim(moved,{...transfer,primary:{...transfer.primary,effectiveFrom}}),false);
 assert.equal(confirmedAim(row,p,'2026-12-17'),false);
 assert.equal(confirmedAim({...moved,after:[transfer.lei,'other']},transfer),false);
+
+const dual=proofs.find(x=>x.symbol==='BZT');
+const dualRow={...dual,name:dual.legalName,segment:'AIM',registry:'REGISTRY_MATCH',after:[dual.lei],next:row.next};
+for(const replacement of [null,{...dual.secondary,venue:'OTHER'}])
+  assert.throws(()=>check([{...dual,secondary:replacement}],[],dualRow),/SECONDARY_EVIDENCE/);

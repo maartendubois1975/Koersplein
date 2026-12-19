@@ -13,7 +13,12 @@ const batches=file=>dates.flatMap(date=>JSON.parse(readFileSync(new URL(
 const declarations=batches('aim-declarations');
 export const issuerPages=()=>batches('issuer-pages');
 const observationKey=p=>JSON.stringify([p.market,p.isin,p.unit,p.observed]);
-const observations=new Set(issuerPages().map(observationKey));
+const observations=new Map();
+for(const page of issuerPages()){
+  const key=observationKey(page);
+  if(observations.has(key)) throw Error('AMBIGUOUS_OBSERVATION');
+  observations.set(key,page);
+}
 function validDate(value){
   return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&
     Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
@@ -108,14 +113,22 @@ export function review(rows,shares,proofs){
         proof.lei!==r.after[0]||r.registry!=='REGISTRY_MATCH'||proof.symbol!==r.symbol||
         !/^https:\/\//.test(proof.url)||!(/^[a-f0-9]{64}$/).test(proof.sha256))
         throw Error('PROOF_MISMATCH');
+      const recorded=observations.get(observationKey(proof));
+      if(['kind','activity','url','sha256'].some(field=>recorded[field]!==proof[field]))
+        throw Error('ACTIVITY_EVIDENCE_CHANGED');
       // A statement of trading on AIM does not prove exclusivity.
-      if(proof.tradingVenue){
+      if(proof.tradingVenue||recorded.tradingVenue){
         const v=proof.tradingVenue;
-        if(proof.primary||r.market!=='XLON'||r.segment!=='AIM'||v.market!==r.segment||
+        if(!v||!recorded.tradingVenue||proof.primary||proof.secondary||
+           ['market','symbol','admittedOn','url','sha256'].some(k=>v[k]!==recorded.tradingVenue[k])||
+           (v.admittedOn!==undefined&&(!validDate(v.admittedOn)||v.admittedOn>proof.observed))||
+           r.market!=='XLON'||r.segment!=='AIM'||v.market!==r.segment||
            v.symbol!==r.symbol||!v.symbol||!/^https:\/\//.test(v.url)||!/^[a-f0-9]{64}$/.test(v.sha256))
           throw Error('TRADING_VENUE_EVIDENCE');
         hold??='CHECK_EXCLUSIVITY';
       }
+      if(recorded.secondary&&(!proof.secondary||["venue","symbol","url","sha256"].some(k=>recorded.secondary[k]!==proof.secondary[k])))
+        throw Error("SECONDARY_EVIDENCE");
       if(proof.secondary){
         const {venue,symbol,url,sha256}=proof.secondary;
         if(!venue?.trim()||(symbol!==null&&!symbol?.trim())||!/^https:\/\//.test(url)||!(/^[a-f0-9]{64}$/).test(sha256))
