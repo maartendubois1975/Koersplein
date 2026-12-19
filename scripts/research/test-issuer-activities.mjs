@@ -28,11 +28,17 @@ for(const [category,state] of [
 const fund=proofs.find(r=>r.kind==='INVESTMENT');
 assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]}).next,'INVESTMENT');
 const declarations=proofs.filter(x=>x.primary);
-assert.equal(declarations.length,19);
+assert.equal(declarations.length,22);
 for(const item of declarations){
   const candidate={...row,lei:item.lei,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
     legalName:item.legalName,name:item.legalName};
   const listing={...line,ISIN:item.isin,TIDM:item.symbol,'Trading Currency':item.unit,'Issuer Name':item.legalName};
+  if(item.kind==='INVESTMENT'){
+    assert.equal(item.symbol,'DUKE');
+    assert.equal(check([item],[listing],candidate).next,'INVESTMENT');
+    assert.equal(check([item],[listing],candidate).admitted,false);
+    continue;
+  }
   assert.equal(check([item],[listing],candidate).next,'CHECK_DAILY_SOURCE');
   for(const change of [{sha256:'a'.repeat(64)},{basis:'different'},{market:'MAIN MARKET'}])
     assert.equal(check([{...item,primary:{...item.primary,...change}}],[listing],candidate).next,'CHECK_PRIMARY');
@@ -91,7 +97,7 @@ const secondary=proofs.find(x=>x.symbol==='BZT').secondary;
 assert.equal(check([{...p,secondary}]).next,'CHECK_SECONDARY_VENUE');
 assert.equal(check([{...p,secondary}],[]).next,'LINE_REVIEW');
 assert.throws(()=>check([{...p,secondary:{...secondary,sha256:''}}]),/SECONDARY_EVIDENCE/);
-assert.equal(proofs.filter(x=>x.observed==='2026-12-19').length,63);
+assert.equal(proofs.filter(x=>x.observed==='2026-12-19').length,78);
 for(const name of ["'A'NON.V ORD 25P",'6% CNV CUM PRF 60P','CNV PFD ORD 100P','NON-VOTING ORD']){
   const special={...line,'Instrument Name':name};
   assert.equal(check([p],[special]).next,'CHECK_SHARE_RIGHTS');

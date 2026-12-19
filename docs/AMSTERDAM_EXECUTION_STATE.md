@@ -1,5 +1,19 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, AIM en besloten selectiecontrole
+
+Basis f6a1f073, Actions 50490824712 READY. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 stopte na vijf archieven. Geen nieuwe besloten official.json.gz voor 18 december voor Milaan of Oslo. Pas bij beschikbaarheid originele capture, trade.zip en catalogus offline met de bestaande prijsloze diagnostiek controleren. Geen afzwakking naar SESSION_UNVERIFIED of herverzegeling.
+
+AIM veertien extra activiteiten. EAH en EME door maand- en jaarcontrole, nu veertien kandidaten voor onderzoek naar officiële dagbronnen. DUKE als belegger apart ondanks exclusieve AIM-verklaring. ECR vermeldt toelating zonder exclusiviteit. DIS ontbreekt in het maandbestand, DIS en EBQ hebben dubbele jaarmatches. Hoofdnotering nog toetsen voor DPP, DSW, EYE, EARN, EAAS, ELCO, EMR, ENSI en ENW. Resterend 335 activiteit en hoofdnotering, 51 hoofdnotering vóór handelscontrole. DOTL (503) en ECOB (onvoldoende tekst) apart. Hervat bij Eurasia Mining en European Green Transition.
+
+SIX nog acht activiteiten en 82 hoofdnoteringen. Alternatieve profielpagina’s van Zurich (toegangsblokkade), Infracore, Leonteq, ARYZTA, AEVIS (geen bruikbare inhoud) en Bell (503 of geweigerd) leverden geen bewijs. Zoek officiële jaarverslagen in plaats van herhaalde paginacontroles.
+
+Zelfde drie Londense werkboeken en opdrachten als hieronder. Besloten Activities, Lines, Primary en Coverage-delta met suffix -20261219g.json gecontroleerd tegen vier rapporthashes. Voor reproductie van deze ronde draait scripts/research/selection-delta.mjs met achtereenvolgens Activities-20261219f.json, Activities-20261219g.json, Primary-20261219g.json, issuer-activities.json uit research/admission/2026-12-18 op f6a1f073 en het huidige primary-lines.json van 19 december. Gebruik --details uitsluitend besloten. Vergelijkt nieuw bewijs binnen dezelfde selectie op noteringssleutel, weigert verwijderde of gewijzigde bewijsstukken en ongekoppelde nieuwe regels. Geen archiefmeting.
+
+Geen toegestane officiële dagparen aangetoond voor deze selectie. pending-tapes met Seven van 17 en Oslo, Four en Two van 18 december geeft zeven lege wachtrijen. Per beurs en bedrijf +0 zonder nieuwe eerste of laatste dag. Coverage-20261218h.csv blijft geldig met 823 bedrijven en 18.819 paren. Geen nieuwe toelating, adapter, kalender of operationele markt.
+
+Geslaagd: npm test, history:test, 116 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, AIM en SIX
 
 Basis 71834cd7, Actions 50479640570 READY, TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Laatste dagrun 50363710245 stopte na vijf archieven. Geen nieuwe besloten official.json.gz voor Milaan en Oslo op 18 december gevonden. De bestaande prijsloze diagnostiek pas met originele capture, trade.zip en catalogus offline toepassen. Geen wijziging van SESSION_UNVERIFIED of archiefregels.
