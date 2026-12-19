@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 19 december 2026, officiële Praagse instrumenten en vier AIM-bedrijven
+
+Basis c362044a, regressie 50506486617 READY. Dagrun 50363710245 mislukt na vijf archieven. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Geen nieuw afgesloten sessie. Geen besloten official.json.gz van 18 december gevonden voor XMIL/XOSL. Harde blokkade en verzegelde gegevens blijven intact.
+
+XPRA gedeeltelijk. Issuers.dta gaf HTTP 401. De openbare detailpagina per ISIN bevestigt voor 30/30 aandelen de handelsvaluta CZK, het marktsegment en de Xetra-ticker. Acht beurslabels verschillen van de ticker. Houd beide apart. scripts/research/prague_instruments.py ISIN leest de officiële pagina op stdin zonder prijzen uit te voeren. De bronhash en URL per ISIN staan in prague-instruments.json. node scripts/research/prague-instruments.mjs --details koppelt aan de controles van 17/18 december. Resultaat buiten Git in Prague-20261219k.json. De 45 overeenkomsten blijven ongearchiveerd. Voor 23 regels zijn hoofdnotering en activiteit nog open, zes meervoudige noteringen en één mogelijk beleggingsvehikel apart. Controleer eerst de operationele uitgevende instellingen in Prime en Standard. Geen automatische vrijgave op basis van ticker, valuta of de huidige instrumentpagina voor eerdere sessies.
+
+XLON AIM. Nieuwe activiteits- en noteringsverklaringen voor FNX Fonix, FORG Forgent, FRAN Franchise Brands en FIPP Frontier IP. Alle vier naar CHECK_DAILY_SOURCE na de LSE-controles voor november en de jaarvergelijking. Verklaringen waargenomen op 19 december gelden niet met terugwerkende kracht. 23 van 1530 Londense lijnen in broncontrole, allemaal GBX. XSWX 0 van 465. Bewaar Activities, Lines, Primary en Delta met suffix 20261219k buiten Git. De rapporten van 18 december volgen de bestaande registerbasis. selection-delta vergelijkt h met k. Herhaal de bestaande LSE-opdrachten met de hashgebonden novemberbestanden.
+
+Geen extra operationele markt, kalender, dagadapter, toelating of nieuw koerspaar op enige beurs. Bestaande 18819 paren ongewijzigd. Hervat AIM bij FRP Advisory en volgende open regels, daarna de acht Zwitserse controles. Geen toestemming voor automatische zakelijke opslag afleiden uit openbare noteringsgegevens.
+
+Nog 319 AIM- en 358 andere Londense regels voor activiteit en hoofdnotering. Geslaagd voor npm test, history:test, 120 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 19 december 2026, Praag BO en AK
 
 Basis f3dc2aa4, regressie 50505364713 READY, dagrun 50363710245 mislukt na vijf archieven. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Geen nieuwe dag, dagketen en archief ongewijzigd.
