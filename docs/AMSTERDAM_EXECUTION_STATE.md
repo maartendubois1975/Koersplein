@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 21 december 2026, zeven Euronext-markten vóór bedrijfsselectie
+
+Basis 7ae15103, regressie 50679473069 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor de kandidaatfout. Geen uitrol of wijziging aan dagelijkse verwerking, voorspellingen of registers.
+
+De gedeelde controle scripts/research/euronext-wide.mjs leest de besloten detailrapporten en de bijbehorende .summary.json via validateDetail en pendingTapes. De uitkomst staat in research/admission/2026-12-21/euronext-wide.json. Gebruikte bestanden Seven-20261217.json, Four-20261218.json, Two-20261218.json en Oslo-20261218.json. De bestaande ZIP-bestanden zijn verwijderd in eerdere rondes. Geen nieuwe download of aanname dat een transactieprijs de officiële opening of sluiting is.
+
+Op 17 en 18 december per dag 1721 catalogusregels, 1469 exacte MIC/ISIN-koppelingen met de rapporten. Buiten selectie zonder overeenkomst op ISIN en daarvan gescheiden een andere MIC bij dezelfde ISIN, respectievelijk Amsterdam 0/0, Brussel 0/0, Dublin 8/12, Lissabon 14/0, Milaan 47/1, Oslo 55/1 en Parijs 114/0. Ook 34 rapportregels per dag zonder exacte cataloguskoppeling. Deze verschillen bewijzen geen ontbrekende koersen.
+
+Bij een volgende toegestane interne EQUITIES-controle vóór verwijdering van de tijdelijke bestanden de detailrapporten als argumenten meegeven en per beurs MIC@JJJJ-MM-DD=/besloten/segment.zip toevoegen. Alleen bij gelijke ZIP- en CSV-hashes volgt beursbrede herverwerking. De waargenomen valuta is alleen een consistentiecontrole. Geen toelating, modelgebruik, koersopslag of externe verspreiding. Test-euronext-wide controleert synthetisch zeven ZIP-bestanden en weigert verwisseling. Geen nieuwe afgesloten sessie, geen nieuwe opgeslagen paren of archiefdatums en geen extra operationele markt. Hervat met de eerstvolgende toegestane beursbrede vergelijking en een afzonderlijke bron voor officiële dagwaarden.
+
+Geslaagd voor npm test, history:test, 136 onderzoekstests, test_prague_daily.py, test_prague_universe.py, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, uitbreiding Praag in de beursbrede invoer
 
 Basis 2b963110, regressie 50669057861 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen officiële foutcapture official.json.gz voor de kandidaatfout. Geen wijziging aan de dagelijkse keten, archieven, voorspellingen of uitrol.

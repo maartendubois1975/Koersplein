@@ -7,7 +7,7 @@ import { loadCompanyCatalog } from '../history/company-register.mjs';
 import { candidateSessionMarkets } from '../history/fetch-candidate-session-evidence.mjs';
 import { sessionCalendar, latestClosedSession } from '../history/trading-calendar.mjs';
 
-const markets = { XAMS:'AMS', XBRU:'BRU', XDUB:'DUB', XLIS:'LIS', XPAR:'PAR', XMIL:'MIL', XOSL:'OSL' };
+export const markets = { XAMS:'AMS', XBRU:'BRU', XDUB:'DUB', XLIS:'LIS', XPAR:'PAR', XMIL:'MIL', XOSL:'OSL' };
 const fields = ('TradingDateTime PublicationDateTime MifidInstrumentID Venue TradeUniqueIdentifier MifidPrice MifidQuantity MifidPriceNotation MifidCurrency MmtMarketMechanism MmtModificationIndicator MmtNegotiationIndicator MmtBenchMarkIndicator MmtContributionToPrice MmtContingentTransactionIndicator').split(' ');
 const stamp = /^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d\.\d{6}Z$/;
 const decimal = x => /^\d+(\.\d+)?$/.test(x) && Number.isFinite(+x) && +x > 0;
