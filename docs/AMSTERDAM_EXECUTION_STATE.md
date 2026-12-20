@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, Warschau en Zürich vóór bedrijfsselectie
+
+Basis db77b74e, regressie 50616854193 geslaagd. Dagrun 50363710245 mislukt na vijf archieven. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Zondag zonder nieuwe sessie. Geen nieuwe operationele markten, archiefparen, kalenders of live verzameling. Geen wijziging aan dagketen of voorspellingen.
+
+Gebruik node scripts/research/market-wide-sessions.mjs XWAR@2026-12-18=/besloten/dag.xls XSWX@2026-12-18=/besloten/maand.csv uitsluitend bij toegestane aanlevering met onafhankelijke bronbewijzen en dezelfde .json-velden als Zagreb hieronder. GPW gebruikt de dag in dd-mm-yyyy, SIX een maandbestand met jaar en yyyymm. De controle leest via Python 3 en voor GPW xlrd. Geen bedrijfsfilter. Dezelfde ISIN op meerdere regels blijft apart. Het bestand bewijst op zichzelf geen symbool en handelslijn. De uitvoer bevat geen koersen. Voor beide producten ontbreken automatedAccess en businessRetention. Geen modelgebruik of publicatie.
+
+Synthetische test-central-wide met tijdelijke GPW-fixture via SYNTHETIC_GPW (xlwt) en SIX CSV verwerkt 394 en 445 catalogusregels. 748 vragen handelslijnbewijs, 91 vragen valutacontrole wegens CHF-velden. Geen bewijs van echte handelsdagen. Losse proef op bestaande Milaan- en Oslo-fixtures na ISIN-sortering bevestigt de oorspronkelijke cataloguspositie bij ontbrekende quote en harde afwijzing bij dezelfde ISIN met verkeerde MIC. Geen originele foutcapture official.json.gz beschikbaar. Geen nieuwe SESSION_UNVERIFIED-route.
+
+Hervat met toegestane officiële handelslijnbestanden met symbool en segment voor GPW en SIX. Koppel bij ontbrekend bewijs een volgende beursbrede dagbron. Houd de zakelijke opslag gesloten tot onafhankelijke rechten en archiefroute vaststaan.
+
+Geslaagd voor npm test, history:test, 130 onderzoekstests, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, dagbestanden Zagreb en Ljubljana, Noordse sessies en archiefverschillen
 
 Beursbreed officiële dagparen vóór bedrijfsselectie. Basis e65fb245, regressie 50587300823 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Geen originele official.json.gz in de werkruimte voor de fout in Milaan of Oslo. Harde fout gehandhaafd. Zondag zonder nieuwe afgesloten sessie. De herhaling zonder extra bronbestanden komt exact overeen met market-wide-sessions.json. Geen nieuw opgeslagen paar op enige markt, geen nieuwe operationele of technisch complete markt, kalender of live aansluiting. Planning, dagketen, TEST en voorspellingen ongemoeid.

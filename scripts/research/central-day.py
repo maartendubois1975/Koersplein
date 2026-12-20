@@ -24,21 +24,26 @@ def warsaw(raw):
         yield [row[0], row[2], row[3], classify(values)]
 
 
-def zurich(raw):
+def zurich(raw, wide=False):
     rows = csv.DictReader(io.StringIO(raw.decode('utf-8-sig')), delimiter=';', strict=True)
     rows.fieldnames = ['ISIN' if k == 'Isin' else k for k in rows.fieldnames]
     if len(set(rows.fieldnames)) != len(rows.fieldnames):
         raise ValueError('SIX_SCHEMA')
     for row in rows:
-        if row['Six Product Segment Desc'] not in ('Blue Chip Shares','Mid & Small Cap Shares','Sparks Shares'):
+        if wide and (None in row or None in row.values()):
+            raise ValueError('SIX_WIDTH')
+        if not wide and row['Six Product Segment Desc'] not in ('Blue Chip Shares','Mid & Small Cap Shares','Sparks Shares'):
             continue
-        if row['Instrument Sub Type'] not in ('Registered Share','Bearer Share'):
+        if not wide and row['Instrument Sub Type'] not in ('Registered Share','Bearer Share'):
             continue
         values = [row[k] for k in ('Opening Price Chf','Daily High Price Chf','Daily Low Price Chf',
                                     'Closing Price Chf','Daily Volume','Number Of Trades')]
-        yield [row['Trade Date'],row['ISIN'],row['Trading Currency Code'],classify(values)]
+        line = [row['Trade Date'],row['ISIN'],row['Trading Currency Code'],classify(values)]
+        yield line + [row['Six Product Segment Desc']] if wide else line
 
 
 if __name__ == '__main__':
     decoder = {'XWAR':warsaw,'XSWX':zurich}[sys.argv[1]]
+    if sys.argv[2:] == ['--wide'] and sys.argv[1] == 'XSWX':
+        decoder = lambda data: zurich(data, wide=True)
     json.dump(list(decoder(sys.stdin.buffer.read())),sys.stdout)
