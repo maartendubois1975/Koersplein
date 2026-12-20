@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, Malta en de twee Atheense segmenten
+
+Basis fc9de86b, regressie 50666215577 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor de kandidaatfout. Geen aanpassing aan dagelijkse verwerking, uitrol, registers of voorspellingen.
+
+node scripts/research/mediterranean-reference.mjs /besloten/FIRDS-20261212.json vergelijkt de twee laatste gesloten dagen met de op SHA256 vastgelegde besloten referentie. Prijsloze uitkomst research/admission/2026-12-20/mediterranean-reference.json. Malta 26 van 33 en XATH 110 van 146 overeenkomsten op MIC en ISIN. Zeven Maltese en 29 Atheense regels zonder referentie. Zeven Atheense ISINs alleen op een andere MIC in deze deelverzameling (zes ENAX, één XBRU). Geen verplaatsing of uitsluiting. Nominale valuta bewijst geen handelseenheid. Het bestand van 12 december bewijst geen actuele volledige lijst op 17 en 18 december.
+
+Optionele argumenten XMAL@2026-12-18=/besloten/jaar.xls en XATH@2026-12-18=/besloten/dag.txt volgen de eerdere invoer. ENAX@2026-12-18=/besloten/growth.txt gebruikt de eigen handelskalender en vaste veldbreedtes, met .json achter de bestandsnaam voor market ENAX, session, sha256 en source uit preparation.json sources.ENAX gevolgd door /0/20261218/txt. Alleen bij toegestane aanlevering met onafhankelijk bronbewijs. Synthetische proef 14 regels per dag, geen actuele omvang afgeleid. Geen overname van XATH-rechten.
+
+Geen dagbestand aangeleverd voor deze drie routes op 17 of 18 december. Geen nieuwe officiële koersparen of opslagdatums op enige markt, geen extra operationele beurs. Voor Malta en XATH ontbreken automatedAccess en businessRetention. ENAX heeft geen afzonderlijke dagtoestemming in het productregister. Hervat met actuele officiële segmentlijsten en handelsvaluta per lijn en controleer bij toegestane bestanden alleen nieuwe of ontbrekende sessies.
+
+Geslaagd voor npm test, history:test, 134 onderzoekstests, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, Malta en gereguleerd Athene
 
 Basis 93562a97, regressie 50654265473 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen originele official.json.gz voor de kandidaatfout. Bestaande controles, dagelijkse keten, voorspellingen en uitrol ongemoeid.
