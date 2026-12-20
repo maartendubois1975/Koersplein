@@ -8,17 +8,17 @@
         {
           "segment": "AIM",
           "lines": 602,
-          "withEvidence": 289,
+          "withEvidence": 308,
           "nextChecks": {
-            "VERIFY_ACTIVITY_AND_PRIMARY": 130,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 111,
             "VERIFY_ISSUER": 140,
-            "CHECK_PRIMARY": 179,
+            "CHECK_PRIMARY": 191,
             "REVIEW_LISTING": 37,
+            "CHECK_SECONDARY_VENUE": 14,
             "INVESTMENT": 7,
-            "CHECK_DAILY_SOURCE": 76,
+            "CHECK_DAILY_SOURCE": 82,
             "CHECK_LINE_CONTEXT": 6,
             "CHECK_TRADING_LINE": 3,
-            "CHECK_SECONDARY_VENUE": 13,
             "CHECK_SHARE_RIGHTS": 6,
             "CHECK_EXCLUSIVITY": 4,
             "CHECK_LEGAL_NAME": 1
@@ -27,11 +27,11 @@
         {
           "segment": "MAIN MARKET",
           "lines": 894,
-          "withEvidence": 227,
+          "withEvidence": 230,
           "nextChecks": {
             "FUND": 286,
-            "CHECK_PRIMARY": 226,
-            "VERIFY_ACTIVITY_AND_PRIMARY": 142,
+            "CHECK_PRIMARY": 229,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 139,
             "OTHER_RIGHTS": 38,
             "VERIFY_ISSUER": 64,
             "SHELL": 30,
@@ -60,13 +60,13 @@
         }
       ],
       "lines": 1530,
-      "withEvidence": 516,
+      "withEvidence": 538,
       "sessions": [
         {
           "session": "2026-12-17",
           "timing": {
-            "NO_EVIDENCE": 1014,
-            "LATER": 516
+            "NO_EVIDENCE": 992,
+            "LATER": 538
           },
           "comparison": {
             "NOT_COLLECTED": 1530
@@ -75,8 +75,8 @@
         {
           "session": "2026-12-18",
           "timing": {
-            "NO_EVIDENCE": 1014,
-            "LATER": 482,
+            "NO_EVIDENCE": 992,
+            "LATER": 504,
             "SAME_DAY_UNCONFIRMED": 34
           },
           "comparison": {
@@ -234,5 +234,5 @@
       "newPairs": 0
     }
   },
-  "detailsSha256": "1156ff6532bbca184560487d9f71fac5eb58653b3736a492f08d49e2e8fd2e48"
+  "detailsSha256": "079e3d461aa5a4cf7bd1e3c5c5e062f5d5e2d9ffac5c9e8547cb41fb71e95508"
 }

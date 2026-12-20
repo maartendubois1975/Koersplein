@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, alleen gewijzigde controles en zes extra AIM-kandidaten
+
+Basis 28aa81a0, regressie 50584958408 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Zondag, geen nieuwe gesloten sessie. Dagketen, planning, TEST en voorspellingen ongemoeid. Geen nieuwe kalender, dagadapter, toegelaten notering, technisch complete of operationele markt of archiefpaar.
+
+XLON 40 nog open regels onderzocht. 22 nieuwe activiteitsindicaties (19 AIM en 3 Main Market), 29 besloten bestanden geverifieerd. AMCO, CASP, EML, EUA, MPE en QBT door naar dagbrononderzoek (76 naar 82). AEG meldt OTCQB. Bij 15 hoofdnotering nog controleren, waarvan één per aandelenklasse. Geen nieuwe paren voor deze bedrijven. Alle twaalf nieuwe kandidaatdagen 17 en 18 december zonder passende bronrechten en met later vastgelegd bewijs.
+
+Offline selectiecontrole voor XLON en XSWX. Voer node scripts/research/selection-followup.mjs <volledige vorige SHA> <vorige Activities> <vorige Lines> <vorige Repairs> <nieuwe Activities> <nieuwe Lines> uit na vernieuwing van de actuele selectie-, sessie- en herstelrapporten. Gebruik --details uitsluitend besloten. Volledige hercontrole van de invoer tegen de rapporten blijft verplicht. De werklijst scheidt gewijzigde beslissingen, nieuwe sessies, gewijzigde productvoorwaarden en herstelpunten. Geen automatische toelating of download. Uitblijven van een notering is geen bewijs van delisting. Zelfde invoer gaf nul nieuwe taken voor 1995 regels. Tegen de vorige versie bleven 1973 regels gelijk, waaronder 605 met bewijs. Alle 30 herstelpunten nog open, nul nieuwe of gewijzigde.
+
+Besloten Activities, Lines, Primary, Selection-coverage, Delta, Lse-batch, Activity-queue en Followup met suffix 20261220h34. Vorige selectie 20g81, Repairs 20d89 ongewijzigd. Hervat bij nieuwe toegestane officiële dagbestanden. Anders eerst 85 NEXT_BATCH. Van 211 open activiteitsregels zijn 126 apart gehouden. Daarnaast 36 handelslijnen en drie mogelijke beleggingsvehikels. Praag en Zwitserland elk zeven activiteitscontroles.
+
+Geslaagd voor npm test, history:test, 126 onderzoekstests, selectiecontrole met besloten invoer, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, 266 Londense activiteitsbeoordelingen
 
 Basis c9f3d552, regressie 50583700961 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Geen nieuwe gesloten sessie of bewezen nieuwe opslagroute. Geen extra kalender, dagadapter, toegelaten notering, technisch complete of operationele markt of nieuw archiefpaar. Planning, dagketen, TEST en voorspellingen ongemoeid.
