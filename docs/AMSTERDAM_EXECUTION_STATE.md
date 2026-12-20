@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, gedeelde Baltische invoer
+
+Basis 43fc2d11, regressie 50628612036 geslaagd. Laatste dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor de kandidaatfout. Harde controle gehandhaafd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Geen nieuwe sessie op zondag. Dagketen, voorspellingen en uitrol ongemoeid.
+
+Tallinn 30, Riga 15 en Vilnius 25 catalogusregels vóór bedrijfsselectie. Voor 17 en 18 december ontbreken alle zes lokale dagbestanden (140 notering-dagen). Zonder extra invoer is de herhaling bytegelijk aan research/admission/2026-12-20/market-wide-sessions.json. Geen nieuwe officiële paren of opslagdatums op enige beurs. Geen extra operationele markt, kalender of volledig geteste archiefroute.
+
+Gebruik alleen bij toegestane besloten aanlevering node scripts/research/market-wide-sessions.mjs BALT@2026-12-18=/besloten/batch.json. Eén pakket per datum bevat list en pages (array) als base64 van originele UTF-8-bestanden. Daarnaast vereist batch.json.json session, sha256 van het pakket, inventories met catalogushashes per MIC, list met url en sha256 en pages in dezelfde volgorde met mic, isin, url en sha256. Bewijs moet onafhankelijk zijn vastgelegd. Het pakket bewijst zelf geen authenticiteit. De standaarduitvoer bevat alleen totalen en bronverwijzingen. Houd --details besloten.
+
+Test-baltic-wide verwerkt twee synthetische dagen. Twee gedeelde ISINs vereisen scheiding per MIC. Verwisselde stad ondanks geldige hash, ontbrekende pagina, volumefout, nulvolume en ontbrekende officiële slotdefinitie blijven afzonderlijk zichtbaar. Geen handelsloosheid afgeleid. Voor alle drie ontbreekt bewijs automatedAccess en businessRetention. Geen opslag, publicatie of modelgebruik. Zoek vervolgens een officiële Baltische slotdefinitie en een afzonderlijk toegestaan dagproduct met segment en eenheid. Ga bij ontbreken daarvan door met de volgende gedeelde bron.
+
+Geslaagd voor npm test, history:test, 131 onderzoekstests, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, Warschau en Zürich vóór bedrijfsselectie
 
 Basis db77b74e, regressie 50616854193 geslaagd. Dagrun 50363710245 mislukt na vijf archieven. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Zondag zonder nieuwe sessie. Geen nieuwe operationele markten, archiefparen, kalenders of live verzameling. Geen wijziging aan dagketen of voorspellingen.

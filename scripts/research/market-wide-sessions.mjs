@@ -6,6 +6,7 @@ import {listingIdentity,validSessionDate} from '../../daily-session-view.mjs';
 import {isValidIsin} from './six-official-symbol-evidence.mjs';
 import {checkEurope} from './europe-pair-check.mjs';
 import {currencies,inspectWide} from './nordic-wide.mjs';
+import {balticBatch} from './baltic-wide.mjs';
 import {regionalSheet} from './regional-wide.mjs';
 import {products,preflight} from './business-rights.mjs';
 import {digest} from './verify-session-history.mjs';
@@ -79,7 +80,16 @@ export function pragueStatuses(catalog,window,date,inventoryHash){
 }
 
 export async function wide(now,inputs={},regional={}){
-  const pending=new Set(Object.keys(regional));
+  const baltic={};
+  for(const [id,packet] of Object.entries(regional)){
+    if(!id.startsWith('BALT@')) continue;
+    Object.assign(baltic,balticBatch(id.slice(5),packet.bytes,packet.record,now));
+  }
+  const pending=new Set(Object.keys(regional).filter(id=>!id.startsWith('BALT@')));
+  for(const id of Object.keys(baltic)){
+    if(pending.has(id)) throw Error('DUPLICATE_INPUT');
+    pending.add(id);
+  }
   if(Object.keys(inputs).some(m=>!Object.hasOwn(currencies,m)||!Buffer.isBuffer(inputs[m]))) throw Error('INPUT_SCOPE');
   const audit=await checkEurope(now);
   if(digest(audit.details)!==audit.summary.detailsSha256) throw Error('AUDIT_DRIFT');
@@ -98,7 +108,7 @@ export async function wide(now,inputs={},regional={}){
       const day=nordic?.sessions.find(x=>x.date===date);
       const id=mic+'@'+date;
       const packet=Object.hasOwn(regional,id)?regional[id]:null;
-      const local=packet?regionalSheet(mic,date,packet.bytes,packet.record,now):null;
+      const local=packet?regionalSheet(mic,date,packet.bytes,packet.record,now):baltic[id];
       if(local) pending.delete(id);
       const rows=local?.review??day?.review??(window&&pragueStatuses(catalog,window,date,inventory))??
         reconcileSheet(catalog,date,sheet,verified,k=>read('data/history/'+k+'.json'));
@@ -132,7 +142,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const inputs={},regional={};
     for(const arg of process.argv.slice(2)){
       if(arg==='--details') continue;
-      const match=/^((?:XZAG|XLJU|XWAR|XSWX)@\d{4}-\d{2}-\d{2})=(.+)$/.exec(arg);
+      const match=/^((?:BALT|XZAG|XLJU|XWAR|XSWX)@\d{4}-\d{2}-\d{2})=(.+)$/.exec(arg);
       if(match){
         const [,id,path]=match;
         if(regional[id]) throw Error('DUPLICATE_INPUT');
