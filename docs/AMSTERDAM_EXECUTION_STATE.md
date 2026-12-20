@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, dekking per notering en bedrijfsselectie
+
+Basis cf737dad, Actions 50551430153 READY. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen originele besloten official.json.gz van 18 december voor XMIL/XOSL. Behoud harde stop en gebruik uitsluitend oorspronkelijke bronnen bij replay. Geen wijziging aan dagketen, voorspellingen of TEST. europe-pair-check identiek aan 19 december voor alle 31 markten. Geen nieuw afgesloten sessie of nieuw toegestane opslag. Geen nieuwe kalender, dagadapter, technisch complete of operationele markt, toelating of archiefpaar.
+
+XLON AIM 18 nieuwe activiteiten. SPEC, IQE, IRON, ITM, IXI, JOG, KDR en KEFI naar broncontrole na verklaring en LSE-maand- en jaarcontrole. Nu 39 kandidaten. ING, IGP, ITX, JSE, JET2, JNEO, JDG en KEYS wachten op hoofdnotering. JHD per aandelenklasse. JLP noemt ook JSE AltX. IOF 406, JIM 503, KZG 403, ITIM onvoldoende bewijs. Hervat bij Kooth. Nog 274 AIM en 358 andere Londense regels voor activiteit en hoofdnotering. XSWX zeven open activiteiten.
+
+XPRA 23 van 30 met activiteitsbron. ENRGA, TOMA, FILL en PINK wachten op hoofdnotering. M2C blijft apart voor toetsing van de uitgevende entiteit. KARIN HTTP 403. Binnen de 23 op 17/18 december respectievelijk 14/19 overeenkomsten en 9/4 nulvolume. Alle bewijzen later verkregen. Geen koersopslag. Zoek andere bedrijfsbronnen voor de zeven resterende regels, waaronder Doosan Skoda Power en Kofola.
+
+Nieuw scripts/research/selection-coverage.mjs met Activities en Lines als argumenten. --details uitsluitend besloten. De selectie van 20 december koppelt 1530 XLON, 465 XSWX en 30 XPRA aan de twee sessies. Bronbewijs is geen toelating. Ook privé getest met test-selection-coverage.mjs en beide bestanden, inclusief omgewisselde en ontbrekende invoer. Bewaar Activities, Lines, Primary, Delta, Prague, Company-check en Selection-coverage met suffix 20261220b77 buiten Git. Delta vergelijkt 20a met 20b77. Gebruik bij volgende actualisering de bestaande registerbasis, werk de gekoppelde rapporten en dekking samen bij.
+
+Geslaagd voor npm test, history:test, 122 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 20 december 2026, Londense en Praagse bedrijfsselectie
 
 Basis 9173cfbd, Actions 50539022028 READY. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven, geen nieuwe afgesloten sessie. Geen oorspronkelijke besloten official.json.gz van 18 december voor XMIL/XOSL gevonden. Behoud harde controles, geen herverzegeling of wijziging aan dagketen.

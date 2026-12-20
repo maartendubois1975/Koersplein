@@ -1,0 +1,93 @@
+{
+  "scope": "RESEARCH_ONLY",
+  "collectionAuthorized": false,
+  "publicationApproved": false,
+  "markets": {
+    "XLON": {
+      "lines": 1530,
+      "withEvidence": 156,
+      "sessions": [
+        {
+          "session": "2026-12-17",
+          "timing": {
+            "NO_EVIDENCE": 1374,
+            "LATER": 156
+          },
+          "comparison": {
+            "NOT_COLLECTED": 1530
+          }
+        },
+        {
+          "session": "2026-12-18",
+          "timing": {
+            "NO_EVIDENCE": 1374,
+            "SAME_DAY_UNCONFIRMED": 34,
+            "LATER": 122
+          },
+          "comparison": {
+            "NOT_COLLECTED": 1530
+          }
+        }
+      ],
+      "newPairs": 0
+    },
+    "XSWX": {
+      "lines": 465,
+      "withEvidence": 89,
+      "sessions": [
+        {
+          "session": "2026-12-17",
+          "timing": {
+            "LATER": 89,
+            "NO_EVIDENCE": 376
+          },
+          "comparison": {
+            "NOT_COLLECTED": 465
+          }
+        },
+        {
+          "session": "2026-12-18",
+          "timing": {
+            "SAME_DAY_UNCONFIRMED": 71,
+            "NO_EVIDENCE": 376,
+            "LATER": 18
+          },
+          "comparison": {
+            "NOT_COLLECTED": 465
+          }
+        }
+      ],
+      "newPairs": 0
+    },
+    "XPRA": {
+      "lines": 30,
+      "withEvidence": 23,
+      "sessions": [
+        {
+          "session": "2026-12-17",
+          "timing": {
+            "LATER": 23,
+            "NO_EVIDENCE": 7
+          },
+          "comparison": {
+            "MATCH_PENDING_ADMISSION": 20,
+            "ZERO_VOLUME_REVIEW": 10
+          }
+        },
+        {
+          "session": "2026-12-18",
+          "timing": {
+            "LATER": 23,
+            "NO_EVIDENCE": 7
+          },
+          "comparison": {
+            "MATCH_PENDING_ADMISSION": 25,
+            "ZERO_VOLUME_REVIEW": 5
+          }
+        }
+      ],
+      "newPairs": 0
+    }
+  },
+  "detailsSha256": "75db3507235b16ebaa1980dcdde82a136901fce06f8f2037718d580cb5f5d31d"
+}
