@@ -32,11 +32,11 @@
           "segment": "MAIN MARKET",
           "tasks": {
             "FUND": 286,
-            "VERIFY_ACTIVITY_AND_PRIMARY": 358,
+            "CHECK_PRIMARY": 43,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 325,
             "OTHER_RIGHTS": 38,
             "VERIFY_ISSUER": 64,
             "SHELL": 30,
-            "CHECK_PRIMARY": 10,
             "SECONDARY": 40,
             "REVIEW_LISTING": 51,
             "DEBT": 12,
@@ -45,11 +45,11 @@
           },
           "lines": 894,
           "rightsFlags": 46,
-          "activityLines": 11,
-          "activityIssuers": 11,
+          "activityLines": 44,
+          "activityIssuers": 44,
           "investmentLines": 0,
-          "awaitingActivityAndPrimary": 358,
-          "awaitingPrimary": 10,
+          "awaitingActivityAndPrimary": 325,
+          "awaitingPrimary": 43,
           "awaitingDailySource": 0
         },
         {
@@ -82,10 +82,10 @@
         }
       ],
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 571,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 538,
         "FUND": 286,
         "VERIFY_ISSUER": 204,
-        "CHECK_PRIMARY": 131,
+        "CHECK_PRIMARY": 164,
         "OTHER_RIGHTS": 38,
         "REVIEW_LISTING": 88,
         "CATEGORY_REVIEW": 38,
@@ -100,9 +100,9 @@
         "CHECK_LEGAL_NAME": 2
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 571,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 538,
         "FUND": 60,
-        "CHECK_PRIMARY": 131,
+        "CHECK_PRIMARY": 164,
         "OTHER_RIGHTS": 24,
         "INVESTMENT": 7,
         "CHECK_DAILY_SOURCE": 62,
@@ -116,8 +116,8 @@
         "CHECK_LEGAL_NAME": 2
       },
       "focus": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 14,
-        "CHECK_PRIMARY": 15,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 13,
+        "CHECK_PRIMARY": 16,
         "CHECK_DAILY_SOURCE": 7,
         "SECONDARY": 1,
         "FUND": 3,
@@ -245,5 +245,5 @@
       }
     }
   },
-  "detailsSha256": "ec973917934795284d343c37c5afb7d5cb7c130516561d1b4f77dd7962a03be3"
+  "detailsSha256": "84ce50ec0818023894a6ec4634aae565cbc48461507c81554f128c4c23be249e"
 }

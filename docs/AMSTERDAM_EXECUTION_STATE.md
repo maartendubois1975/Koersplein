@@ -1,5 +1,15 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, Londense batchcontrole en 33 Main Market-activiteiten
+
+Basis 49e915f8, regressie 50582049414 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Geen nieuwe gesloten sessie of nieuwe toegestane opslagroute. Geen extra kalender, adapter, toegelaten notering, operationele of technisch complete markt of nieuw archiefpaar. Planning, dagketen, TEST en voorspellingen ongemoeid.
+
+Van 40 onderzochte Main Market-regels 33 activiteiten met bedrijfsbron en hash toegevoegd. AJB, AVON, BA., BARC, BYG, BATS en BNZL blijven buiten deze bewijsbatch. Bij 28 hoofdnotering controleren, bij ANTO, BOOT en BP. per klasse, bij AAL en BME eerst handelslijn. Alle 33 nul nieuwe paren. Besloten Activities, Lines, Primary, Selection-coverage, Delta en Lse-batch met suffix 20261220f72. Delta vanaf 20e68.
+
+Voer node scripts/research/lse-batch.mjs Activities.json Lines.json Issuer.xlsx Instrument.xlsx uit met de bij de huidige selectie horende besloten bestanden. Gebruik --details uitsluitend buiten Git. De twee LSE-lijsten van 30 november en de gedateerde handelsstatistiek ondersteunen selectie, nooit koersbewijs of automatische toelating. Na iedere wijziging van de selectie ook lse-batch.json vernieuwen. Van 1530 regels vallen 992 buiten VERIFY_ACTIVITY_AND_PRIMARY (geen toelatingsclaim). Nog 538, waarvan 36 handelslijncontroles en drie mogelijke beleggingsvehikels. Hervat rechtstreeks met REVIEW_ACTIVITY (194 AIM en 305 Main Market), groepeer naar sector, begin Main Market bij AFP, ALTN en AMIF. Bewaar primaire noteringscontrole apart. Praag en Zwitserland elk nog zeven activiteitscontroles.
+
+Geslaagd voor npm test, history:test, 124 onderzoekstests, selectiecontrole met besloten invoer, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, AIM en voortgang per segment
 
 Basis dbe9113e, regressie 50580565942 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt, blokkade Milaan en Oslo blijft staan. Zondag zonder nieuwe gesloten sessie. Geen wijziging in dagketen, planning, TEST of voorspellingen. Geen extra toegelaten notering, kalender, adapter, complete of operationele markt of archiefpaar.

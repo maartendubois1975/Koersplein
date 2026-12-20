@@ -27,14 +27,14 @@
         {
           "segment": "MAIN MARKET",
           "lines": 894,
-          "withEvidence": 11,
+          "withEvidence": 44,
           "nextChecks": {
             "FUND": 286,
-            "VERIFY_ACTIVITY_AND_PRIMARY": 358,
+            "CHECK_PRIMARY": 43,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 325,
             "OTHER_RIGHTS": 38,
             "VERIFY_ISSUER": 64,
             "SHELL": 30,
-            "CHECK_PRIMARY": 10,
             "SECONDARY": 40,
             "REVIEW_LISTING": 51,
             "DEBT": 12,
@@ -60,13 +60,13 @@
         }
       ],
       "lines": 1530,
-      "withEvidence": 217,
+      "withEvidence": 250,
       "sessions": [
         {
           "session": "2026-12-17",
           "timing": {
-            "NO_EVIDENCE": 1313,
-            "LATER": 217
+            "NO_EVIDENCE": 1280,
+            "LATER": 250
           },
           "comparison": {
             "NOT_COLLECTED": 1530
@@ -75,9 +75,9 @@
         {
           "session": "2026-12-18",
           "timing": {
-            "NO_EVIDENCE": 1313,
-            "SAME_DAY_UNCONFIRMED": 34,
-            "LATER": 183
+            "NO_EVIDENCE": 1280,
+            "LATER": 216,
+            "SAME_DAY_UNCONFIRMED": 34
           },
           "comparison": {
             "NOT_COLLECTED": 1530
@@ -234,5 +234,5 @@
       "newPairs": 0
     }
   },
-  "detailsSha256": "6d7c9eb5e4e760f4beb5d0ba7f330de279c7c4feb8e39f0df962f37cd15218ef"
+  "detailsSha256": "b5e5425ea34400f96e5891fa41884199a68bd88acc26f84fbb6c40613150f5d7"
 }
