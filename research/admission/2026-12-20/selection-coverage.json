@@ -4,14 +4,69 @@
   "publicationApproved": false,
   "markets": {
     "XLON": {
+      "segments": [
+        {
+          "segment": "AIM",
+          "lines": 602,
+          "withEvidence": 206,
+          "nextChecks": {
+            "VERIFY_ACTIVITY_AND_PRIMARY": 213,
+            "VERIFY_ISSUER": 140,
+            "CHECK_PRIMARY": 121,
+            "REVIEW_LISTING": 37,
+            "INVESTMENT": 7,
+            "CHECK_DAILY_SOURCE": 53,
+            "CHECK_LINE_CONTEXT": 6,
+            "CHECK_TRADING_LINE": 3,
+            "CHECK_SECONDARY_VENUE": 11,
+            "CHECK_SHARE_RIGHTS": 6,
+            "CHECK_EXCLUSIVITY": 4,
+            "CHECK_LEGAL_NAME": 1
+          }
+        },
+        {
+          "segment": "MAIN MARKET",
+          "lines": 894,
+          "withEvidence": 11,
+          "nextChecks": {
+            "FUND": 286,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 358,
+            "OTHER_RIGHTS": 38,
+            "VERIFY_ISSUER": 64,
+            "SHELL": 30,
+            "CHECK_PRIMARY": 10,
+            "SECONDARY": 40,
+            "REVIEW_LISTING": 51,
+            "DEBT": 12,
+            "CATEGORY_REVIEW": 4,
+            "CHECK_LEGAL_NAME": 1
+          }
+        },
+        {
+          "segment": "MAIN MARKET - SFS",
+          "lines": 31,
+          "withEvidence": 0,
+          "nextChecks": {
+            "CATEGORY_REVIEW": 31
+          }
+        },
+        {
+          "segment": "ADMISSION TO TRADING ONLY",
+          "lines": 3,
+          "withEvidence": 0,
+          "nextChecks": {
+            "CATEGORY_REVIEW": 3
+          }
+        }
+      ],
       "lines": 1530,
-      "withEvidence": 196,
+      "withEvidence": 217,
       "sessions": [
         {
           "session": "2026-12-17",
           "timing": {
-            "NO_EVIDENCE": 1334,
-            "LATER": 196
+            "NO_EVIDENCE": 1313,
+            "LATER": 217
           },
           "comparison": {
             "NOT_COLLECTED": 1530
@@ -20,9 +75,9 @@
         {
           "session": "2026-12-18",
           "timing": {
-            "NO_EVIDENCE": 1334,
+            "NO_EVIDENCE": 1313,
             "SAME_DAY_UNCONFIRMED": 34,
-            "LATER": 162
+            "LATER": 183
           },
           "comparison": {
             "NOT_COLLECTED": 1530
@@ -32,6 +87,67 @@
       "newPairs": 0
     },
     "XSWX": {
+      "segments": [
+        {
+          "segment": "Mid & Small Cap Shares",
+          "lines": 181,
+          "withEvidence": 79,
+          "nextChecks": {
+            "CHECK_PRIMARY": 74,
+            "REVIEW_LISTING": 67,
+            "PUBLIC_MANDATE": 1,
+            "VERIFY_ISSUER": 29,
+            "INVESTMENT": 4,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 6
+          }
+        },
+        {
+          "segment": null,
+          "lines": 219,
+          "withEvidence": 0,
+          "nextChecks": {
+            "VERIFY_ISSUER": 28,
+            "REVIEW_LISTING": 191
+          }
+        },
+        {
+          "segment": "Sparks Shares",
+          "lines": 5,
+          "withEvidence": 2,
+          "nextChecks": {
+            "VERIFY_ISSUER": 2,
+            "CHECK_PRIMARY": 1,
+            "INVESTMENT": 1,
+            "REVIEW_LISTING": 1
+          }
+        },
+        {
+          "segment": "Blue Chip Shares",
+          "lines": 27,
+          "withEvidence": 8,
+          "nextChecks": {
+            "CHECK_PRIMARY": 8,
+            "REVIEW_LISTING": 18,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 1
+          }
+        },
+        {
+          "segment": "Separate Trading Lines",
+          "lines": 22,
+          "withEvidence": 0,
+          "nextChecks": {
+            "REVIEW_LISTING": 22
+          }
+        },
+        {
+          "segment": "Secondary Listed & Misc. Shares",
+          "lines": 11,
+          "withEvidence": 0,
+          "nextChecks": {
+            "REVIEW_LISTING": 11
+          }
+        }
+      ],
       "lines": 465,
       "withEvidence": 89,
       "sessions": [
@@ -60,6 +176,35 @@
       "newPairs": 0
     },
     "XPRA": {
+      "segments": [
+        {
+          "segment": "Prime Market",
+          "lines": 12,
+          "withEvidence": 8,
+          "nextChecks": {
+            "PRIMARY_REQUIRED": 7,
+            "MULTIPLE_LISTINGS": 5
+          }
+        },
+        {
+          "segment": "Standard Market",
+          "lines": 8,
+          "withEvidence": 6,
+          "nextChecks": {
+            "PRIMARY_REQUIRED": 7,
+            "MULTIPLE_LISTINGS": 1
+          }
+        },
+        {
+          "segment": "Start Market",
+          "lines": 10,
+          "withEvidence": 9,
+          "nextChecks": {
+            "PRIMARY_REQUIRED": 9,
+            "VEHICLE_REVIEW": 1
+          }
+        }
+      ],
       "lines": 30,
       "withEvidence": 23,
       "sessions": [
@@ -89,5 +234,5 @@
       "newPairs": 0
     }
   },
-  "detailsSha256": "15fee67673fddca772b360718d095115ccc43ba0fedbeeedcc5bad12d59726fd"
+  "detailsSha256": "6d7c9eb5e4e760f4beb5d0ba7f330de279c7c4feb8e39f0df962f37cd15218ef"
 }

@@ -1,5 +1,15 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, AIM en voortgang per segment
+
+Basis dbe9113e, regressie 50580565942 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt, blokkade Milaan en Oslo blijft staan. Zondag zonder nieuwe gesloten sessie. Geen wijziging in dagketen, planning, TEST of voorspellingen. Geen extra toegelaten notering, kalender, adapter, complete of operationele markt of archiefpaar.
+
+XLON AIM 21 nieuwe activiteitsbeoordelingen met bronhash. NTBR, NWF, ORCA, ORCH, OBD en PEEL na AIM-verklaring en LSE-controles naar dagbrononderzoek (47 naar 53). PEB wacht op handelslijncontrole en veertien op hoofdnotering. Alle 21 zonder nieuwe koersparen. Nog 213 AIM-regels in VERIFY_ACTIVITY_AND_PRIMARY. Hervat bij Pantheon Resources (homepage niet opgehaald), Panther Securities (vastgoedstatus toetsen) en Petro Matad.
+
+Selection-coverage splitst 2025 onderzochte noteringen in Londen, Zwitserland en Praag naar segment en eerstvolgende controle. Zes AIM-regels met open lijncontrole blijven buiten de 53. Geen toelatingsbesluit. Besloten Activities, Lines, Primary, Selection-coverage en Delta hebben suffix 20261220e68. Delta vanaf 20d89. Controleer bij volgende sessie de toegestane bronbestanden en de bestaande herstellijst afzonderlijk.
+
+Geslaagd voor npm test, history:test, 123 onderzoekstests, selectiecontrole met besloten invoer, archiefverificatie en exportcontrole Parijs. Codeaudit 0 fouten en 1 waarschuwing.
+
 ## Actueel checkpoint — 20 december 2026, AIM tot NIOX en zes markten op de herstellijst
 
 Basis 897d6125, regressie 50573612983 READY. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen originele besloten official.json.gz van 18 december voor Milaan of Oslo aangetroffen. Harde blokkade behouden. europe-pair-check voor 31 markten identiek aan 19 december. Geen nieuwe sessie of bewezen nieuwe opslagroute. Geen extra kalender, dagadapter, toegelaten notering, technisch complete of operationele markt of nieuw archiefpaar. Planning, dagketen, TEST en voorspellingen ongemoeid.

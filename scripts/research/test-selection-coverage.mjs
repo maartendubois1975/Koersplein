@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {classifyTiming,coverage} from './selection-coverage.mjs';
+import {classifyTiming,coverage,segmentProgress} from './selection-coverage.mjs';
 import {digest} from './verify-session-history.mjs';
 const date='2026-12-18';
 for(const [observed,expected] of [[null,'NO_EVIDENCE'],['2026-12-17','EARLIER'],
@@ -32,4 +32,19 @@ if(process.argv.length===4){
   assert.equal(result.details.length,2025);
   assert.throws(()=>coverage(rows.toReversed(),lines),/SELECTION_INPUT/);
   assert.throws(()=>coverage(rows,lines.slice(1)),/SELECTION_INPUT/);
+}
+
+const source='CHECK_DAILY_SOURCE',blocked='CHECK_LINE_CONTEXT';
+assert.deepEqual(segmentProgress([
+  {segment:'AIM',pending:[source,blocked],observed:date},
+  {segment:'AIM',pending:[source]}, {segment:null,pending:[]}
+]),[
+  {segment:'AIM',lines:2,withEvidence:1,nextChecks:{[blocked]:1,[source]:1}},
+  {segment:null,lines:1,withEvidence:0,nextChecks:{NO_PENDING_CHECK:1}}
+]);
+assert.throws(()=>segmentProgress([{pending:[null]}]),/INVALID_PENDING/);
+for(const market of Object.values(summary.markets)){
+  assert.equal(market.segments.reduce((sum,s)=>sum+s.lines,0),market.lines);
+  for(const s of market.segments)
+    assert.equal(Object.values(s.nextChecks).reduce((a,b)=>a+b,0),s.lines);
 }

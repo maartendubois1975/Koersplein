@@ -20,6 +20,20 @@ export function classifyTiming(observed,session){
   return observed===session?'SAME_DAY_UNCONFIRMED':observed<session?'EARLIER':'LATER';
 }
 
+// A source candidate with an outstanding line check is still blocked.
+export function segmentProgress(list){
+  return Array.from(Map.groupBy(list,r=>r.segment??null),([segment,rows])=>{
+    const tasks=rows.map(({pending})=>{
+      if(!Array.isArray(pending)||pending.some(x=>typeof x!=='string'||!x))
+        throw Error('INVALID_PENDING');
+      return pending.find(x=>x!=='CHECK_DAILY_SOURCE')??pending[0]??'NO_PENDING_CHECK';
+    });
+    return {segment,lines:rows.length,withEvidence:rows.filter(r=>r.observed).length,
+      nextChecks:Object.fromEntries(Object.entries(Object.groupBy(tasks,x=>x))
+        .map(([task,items])=>[task,items.length]))};
+  });
+}
+
 export function coverage(rows,history){
   const replay=selectionSessions(rows,history,primary,new Date('2026-12-20T00:00:00Z'));
   if(digest(replay)!==digest(sessions)) throw Error('SESSION_REPORT_DRIFT');
@@ -48,7 +62,7 @@ export function coverage(rows,history){
   const markets={};
   for(const [mic,list] of Object.entries(Object.groupBy(details,r=>r.market))){
     const dates=list[0].sessions.map(s=>s.session);
-    markets[mic]={lines:list.length,withEvidence:list.filter(r=>r.observed).length,
+    markets[mic]={segments:segmentProgress(list),lines:list.length,withEvidence:list.filter(r=>r.observed).length,
       sessions:dates.map((session,i)=>{
         const observations=list.map(row=>row.sessions[i]);
         if(observations.some(s=>s.session!==session)) throw Error('SESSION_DRIFT');
