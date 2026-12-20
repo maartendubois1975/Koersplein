@@ -28,7 +28,7 @@ for(const [category,state] of [
 const fund=proofs.find(r=>r.kind==='INVESTMENT');
 assert.equal(check([fund],[],{...fund,registry:'REGISTRY_MATCH',after:[fund.lei]}).next,'INVESTMENT');
 const declarations=proofs.filter(x=>x.primary);
-assert.equal(declarations.length,63);
+assert.equal(declarations.length,86);
 for(const item of declarations){
   const candidate={...row,lei:item.lei,isin:item.isin,after:[item.lei],symbol:item.symbol,unit:item.unit,
     legalName:item.legalName,name:item.legalName};

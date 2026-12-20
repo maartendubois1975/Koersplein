@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, 266 Londense activiteitsbeoordelingen
+
+Basis c9f3d552, regressie 50583700961 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Geen nieuwe gesloten sessie of bewezen nieuwe opslagroute. Geen extra kalender, dagadapter, toegelaten notering, technisch complete of operationele markt of nieuw archiefpaar. Planning, dagketen, TEST en voorspellingen ongemoeid.
+
+XLON 374 van 499 kandidaten onderzocht via bedrijfswebsites en gekoppeld aan de bestaande gedateerde LSE-selectie. 183 Main Market en 83 AIM met nieuwe activiteitsindicatie. Eerste selectie op bedrijfsnaam, domein, trefwoord en beurssector. Geen bewijs van actuele omzet of toelating. Hoofdnotering open bij 234 plus zeven per aandelenklasse. POW en SAV hebben andere handelsplaatsen. Bij 23 AIM-noteringen ondersteunen Rule 26 en de bestaande lijncontroles de stap naar dagbrononderzoek (53 naar 76). Alle 266 nul nieuwe paren.
+
+Besloten Activities, Lines, Primary, Selection-coverage, Delta, Lse-batch en Activity-queue met suffix 20261220g81. Delta vanaf 20f72. node scripts/research/verify-issuer-batch.mjs <besloten-map> toetst Delta.json en de 291 bronbestanden (symbool en optioneel symbool met p, ieder met .url) aan de huidige delta en vastgelegde hashes. Alleen voor beschikbare rechtmatig bewaarde invoer. Geen broninhoud in Git. Vernieuw bij de volgende batch ook lse-batch.json.
+
+Nog 233 REVIEW_ACTIVITY (111 AIM en 122 Main Market). Hervat met 125 NEXT_BATCH, waaronder 80M, AEG en ACRM. Daarna 39 zonder capture, 66 met onvoldoende bron- of activiteitsbewijs, drie conflicten WSP, TMO en PULS. Daarnaast 36 handelslijnen en drie mogelijke beleggingsvehikels. Praag en Zwitserland elk zeven activiteitscontroles. Gebruik de 76 AIM-kandidaten bij nieuwe toegestane officiële dagbronnen.
+
+Geslaagd voor npm test, history:test, 125 onderzoekstests, selectiecontrole met besloten invoer en exportcontrole Parijs. Codeaudit 0 fouten en 1 waarschuwing. Archiefverificatie na ENOSPC herhaald en geslaagd na gzip van eigen tijdelijke webbestanden. Hercontrole van 291 uitgepakte bronnen geslaagd. Gebruik voor de CLI ongecomprimeerde invoer.
+
 ## Actueel checkpoint — 20 december 2026, Londense batchcontrole en 33 Main Market-activiteiten
 
 Basis 49e915f8, regressie 50582049414 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Geen nieuwe gesloten sessie of nieuwe toegestane opslagroute. Geen extra kalender, adapter, toegelaten notering, operationele of technisch complete markt of nieuw archiefpaar. Planning, dagketen, TEST en voorspellingen ongemoeid.
