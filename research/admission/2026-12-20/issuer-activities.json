@@ -8,25 +8,25 @@
         {
           "segment": "AIM",
           "tasks": {
-            "VERIFY_ACTIVITY_AND_PRIMARY": 255,
+            "VERIFY_ACTIVITY_AND_PRIMARY": 234,
             "VERIFY_ISSUER": 140,
-            "CHECK_PRIMARY": 93,
+            "CHECK_PRIMARY": 106,
             "REVIEW_LISTING": 37,
-            "INVESTMENT": 6,
-            "CHECK_DAILY_SOURCE": 50,
-            "CHECK_SECONDARY_VENUE": 10,
+            "INVESTMENT": 7,
+            "CHECK_DAILY_SOURCE": 56,
+            "CHECK_SECONDARY_VENUE": 11,
             "CHECK_SHARE_RIGHTS": 6,
             "CHECK_EXCLUSIVITY": 4,
             "CHECK_LEGAL_NAME": 1
           },
           "lines": 602,
           "rightsFlags": 6,
-          "activityLines": 158,
-          "activityIssuers": 156,
-          "investmentLines": 6,
-          "awaitingActivityAndPrimary": 255,
-          "awaitingPrimary": 93,
-          "awaitingDailySource": 50
+          "activityLines": 178,
+          "activityIssuers": 176,
+          "investmentLines": 7,
+          "awaitingActivityAndPrimary": 234,
+          "awaitingPrimary": 106,
+          "awaitingDailySource": 56
         },
         {
           "segment": "MAIN MARKET",
@@ -82,33 +82,33 @@
         }
       ],
       "all": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 613,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 592,
         "FUND": 286,
         "VERIFY_ISSUER": 204,
-        "CHECK_PRIMARY": 103,
+        "CHECK_PRIMARY": 116,
         "OTHER_RIGHTS": 38,
         "REVIEW_LISTING": 88,
         "CATEGORY_REVIEW": 38,
         "SHELL": 30,
         "SECONDARY": 40,
-        "INVESTMENT": 6,
-        "CHECK_DAILY_SOURCE": 50,
-        "CHECK_SECONDARY_VENUE": 10,
+        "INVESTMENT": 7,
+        "CHECK_DAILY_SOURCE": 56,
+        "CHECK_SECONDARY_VENUE": 11,
         "CHECK_SHARE_RIGHTS": 6,
         "DEBT": 12,
         "CHECK_EXCLUSIVITY": 4,
         "CHECK_LEGAL_NAME": 2
       },
       "previousCandidates": {
-        "VERIFY_ACTIVITY_AND_PRIMARY": 613,
+        "VERIFY_ACTIVITY_AND_PRIMARY": 592,
         "FUND": 60,
-        "CHECK_PRIMARY": 103,
+        "CHECK_PRIMARY": 116,
         "OTHER_RIGHTS": 24,
-        "INVESTMENT": 6,
-        "CHECK_DAILY_SOURCE": 50,
+        "INVESTMENT": 7,
+        "CHECK_DAILY_SOURCE": 56,
         "SHELL": 12,
         "SECONDARY": 13,
-        "CHECK_SECONDARY_VENUE": 10,
+        "CHECK_SECONDARY_VENUE": 11,
         "CHECK_SHARE_RIGHTS": 6,
         "CHECK_EXCLUSIVITY": 4,
         "CATEGORY_REVIEW": 1,
@@ -245,5 +245,5 @@
       }
     }
   },
-  "detailsSha256": "fb87ea3c223a6b5296f7a88e5035b3e7b6de031de8cd62e435f693b2b1a03a0c"
+  "detailsSha256": "51f4ec015d78f80e961c512ebc44da1f9885c84aed3ae89ab82c6a7a33ae019c"
 }

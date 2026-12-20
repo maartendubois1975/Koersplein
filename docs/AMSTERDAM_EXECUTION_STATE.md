@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, AIM tot NIOX en zes markten op de herstellijst
+
+Basis 897d6125, regressie 50573612983 READY. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen originele besloten official.json.gz van 18 december voor Milaan of Oslo aangetroffen. Harde blokkade behouden. europe-pair-check voor 31 markten identiek aan 19 december. Geen nieuwe sessie of bewezen nieuwe opslagroute. Geen extra kalender, dagadapter, toegelaten notering, technisch complete of operationele markt of nieuw archiefpaar. Planning, dagketen, TEST en voorspellingen ongemoeid.
+
+XLON 21 nieuwe AIM-beoordelingen. MHA, MTC, NFG, NEXS en NICL door verklaring en LSE-controles naar brononderzoek. Nu 47 kandidaten. MIDW en NTVO hebben een open handelslijncontrole. WINE vermeldt OTCQX, MFAI is een beleggingsportefeuille. Twaalf hoofdnoteringen nog open waaronder SAAS en SALT. Nog 234 AIM en 358 overige Londense regels voor activiteit en hoofdnotering. Ga door met Norman Broadbent, Northamber en Northcoders. Praag en Zwitserland elk zeven open activiteiten.
+
+node scripts/research/session-repairs.mjs controleert de dagbestanden en historie voor de vijf operationele registers plus het gedateerde Praagse venster. Hersteluitvoer met --details uitsluitend buiten Git. Controleer segment-MIC met het gedateerde register, niet via een vergelijking met de bovenliggende beurscode. Voor 17 en 18 december samen 1858 noteringsdagen. 1461 bestaande bevestigde paren, 318 zonder handel, vier niet genoteerd, 15 ontbrekende in Parijs. XPRA 45 niet toegelaten overeenkomsten en 15 nulvolumes zonder handelsbevestiging. Wacht met detailherstel tot na de brede aansluiting. Ververs bij nieuwe dagen het afzonderlijke Praagse venster alleen met toegestane bestanden.
+
+Besloten Activities, Lines, Primary, Delta, Selection-coverage en Repairs met suffix 20261220d89. Delta vergelijkt 20c55 met 20d89. Alle nieuwe beoordelingen hebben nul archiefparen. Test-selection-coverage ook uitgevoerd met de besloten invoer voor 2025 noteringen.
+
+Geslaagd voor npm test, history:test, 123 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 20 december 2026, dagbereik Praag en AIM tot Metals One
 
 Basis 6046131c, Actions 50562740748 READY, TEST uitsluitend gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen oorspronkelijke besloten official.json.gz van 18 december voor XMIL/XOSL gevonden. Geen verzwakking of herverzegeling. europe-pair-check voor 31 markten identiek aan 19 december. Geen nieuw afgesloten sessie, kalender, dagadapter, technisch complete markt, toelating, operationele markt of nieuw archiefpaar.
