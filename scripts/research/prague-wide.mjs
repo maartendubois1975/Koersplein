@@ -17,7 +17,8 @@ export function pragueSheet(date,packet,now,catalog,inventory,previous){
     throw Error('XPRA_CHANGED');
   let result;
   try{
-    result=JSON.parse(execFileSync('python3',[fileURLToPath(new URL('./prague_daily.py',import.meta.url)),date,'--coverage'],
+    result=JSON.parse(execFileSync('python3',[fileURLToPath(new URL('./prague_daily.py',import.meta.url)),date,'--coverage',
+      ...(packet.extension?[packet.extension]:[])],
       {input:bytes,stdio:['pipe','pipe','ignore'],timeout:20000}));
   }catch{throw Error('XPRA_PACKAGE');}
   if(result.sha256!==record.sha256||result.source!==source||result.session!==date||
@@ -31,7 +32,10 @@ export function pragueSheet(date,packet,now,catalog,inventory,previous){
       throw Error('XPRA_REPLAY');
     return {market:mic,mic,isin,symbol,segment,unit:currency,date,status};
   });
-  return {review,unbound:result.outside.distinct,evidence:{source,sha256:result.sha256,inventory,
-    outside:result.outside,priorMatched:Boolean(prior),collectionAuthorized:false,archiveWrite:false,
+  if(packet.extension&&!result.extension) throw Error('XPRA_EXTENSION');
+  const linked=Object.values(result.extension?.segments??{}).reduce((n,s)=>n+s.lines-s.missingBoth,0);
+  if(linked>result.outside.distinct) throw Error('XPRA_COVERAGE');
+  return {review,unbound:result.outside.distinct-linked,evidence:{source,sha256:result.sha256,inventory,
+    ...(result.extension?{extension:result.extension}:{}),outside:result.outside,priorMatched:Boolean(prior),collectionAuthorized:false,archiveWrite:false,
     modelInput:false,publicationApproved:false}};
 }

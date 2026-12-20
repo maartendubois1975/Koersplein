@@ -29,3 +29,4 @@ assert.throws(()=>run({},new Date('2026-12-18T18:14:59Z')),/XPRA_WINDOW/);
 for(const patch of [{source:'RE.zip'},{source:'Results.old'},{session:'2026-12-17'},{sha256:'bad'},{inventory:'bad'}])
   assert.throws(()=>run(patch),/XPRA_EVIDENCE/);
 assert.throws(()=>run({},now,JSON.parse(readFileSync('research/admission/2026-12-19/prague-window.json'))),/XPRA_CHANGED/);
+assert.throws(()=>pragueSheet(date,{bytes,record,extension:'package.json'},now,catalog,hash(raw),{sources:[]}),/XPRA_PACKAGE/);

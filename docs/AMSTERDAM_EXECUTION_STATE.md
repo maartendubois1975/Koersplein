@@ -1,5 +1,19 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, uitbreiding Praag in de beursbrede invoer
+
+Basis 2b963110, regressie 50669057861 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen officiële foutcapture official.json.gz voor de kandidaatfout. Geen wijziging aan de dagelijkse keten, archieven, voorspellingen of uitrol.
+
+https://ftp.pse.cz/Info.bas/Eng/Description_PL.pdf SHA256 e4a314d9585ffe4ec96eabf89b0044415d5d12ab2b238285750577593b3a7b40 noemt kolom drie BIC, type A met lengte 8. Geen bewijs dat een Xetra-ticker dit veld mag vervangen. De nieuwe prijsloze controle onderscheidt ontbrekende rij, ontbrekende BIC, afwijkende BIC en gelijke niet-lege BIC. Alle bestaande harde controles blijven gelden.
+
+Voeg --xpra-details=/besloten/Prague-20261220free.json toe aan market-wide-sessions.mjs met een of twee toegestane XPRA-pakketten zoals hieronder beschreven. De hash moet passen bij prague-universe.json. Deze momentopname van 20 december is geen historische of toekomstige toelating. De 30 bestaande regels blijven in de hoofdtelling, de 33 extra regels staan apart onder sessions[].evidence.extension.segments. Geen opname in modellen of registers. Alleen de extra regels die in minstens één tabel voorkomen gaan af van unbound.
+
+Nieuwe integratieproef in geheugen op beide gratis PL-bestanden. Alle eerdere hashes en segmentuitkomsten gelijk. Per dag 318 overige instrumenten. Free Market op 17 en 18 december elk 27 BIC_MISSING en 5 overeenkomsten. Extra Start-regel respectievelijk nulvolume en overeenkomst. Geen nieuwe handelsdag of nieuw opgeslagen paar. Geen extra operationele markt. Geen volledige archiefvrijgave in de 127 productcombinaties voor 31 markten in business-rights voor 18 december. Dit laat bestaande goedgekeurde dagroutes ongemoeid.
+
+Hervat bij de volgende afgesloten sessie met de nieuwe PL-invoer en actuele segmentbewijzen. Laat de 27 conflicten op de herstellijst tot onafhankelijk bewijs beschikbaar is. Ga verder met andere Europese dagproducten zonder deze twee dagen opnieuw op te halen.
+
+Geslaagd voor npm test, history:test, 135 onderzoekstests, test_prague_daily.py, test_prague_universe.py, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, Praag 63 aandelenregels
 
 Basis c4470248, regressie 50668044413 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen originele official.json.gz voor de kandidaatfout. Dagketen, registers, uitrol en voorspellingen ongemoeid.

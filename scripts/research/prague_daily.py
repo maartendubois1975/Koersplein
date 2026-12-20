@@ -66,7 +66,17 @@ def compare(bo, ak, day):
     return "MATCH_PENDING_ADMISSION"
 
 
-def review(raw, day, now, shares, outside=None):
+def bic_status(bo, ak):
+    if not bo or not ak:
+        return "ROW_MISSING"
+    if not bo[1] or not ak[1]:
+        return "BIC_MISSING"
+    if bo[1] != ak[1]:
+        return "BIC_MISMATCH"
+    return "BIC_PRESENT_BOTH"
+
+
+def review(raw, day, now, shares, outside=None, extension=None):
     url = source(day, now)
     require(url and len(raw) <= 4000000)
     wanted = {s["isin"] for s in shares}
@@ -80,19 +90,59 @@ def review(raw, day, now, shares, outside=None):
     if outside is not None:
         outside["states"] = dict(Counter(compare(bo.get(k), ak.get(k), day)
                                          for k in (bo.keys() | ak.keys()) - wanted))
+    if extension is not None:
+        extension["checks"] = {}
+        for segment, ids in extension["segments"].items():
+            require(not wanted.intersection(ids))
+            extension["checks"][segment] = dict(
+                lines=len(ids),
+                outcomes=dict(Counter(compare(bo.get(k), ak.get(k), day) for k in ids)),
+                identity=dict(Counter(bic_status(bo.get(k), ak.get(k)) for k in ids)),
+                missingBoth=len(set(ids) - bo.keys() - ak.keys()))
     rows = {key: compare(bo.get(key), ak.get(key), day) for key in sorted(wanted)}
     return dict(session=str(day), source=url, sha256=hashlib.sha256(raw).hexdigest(),
                 counts=dict(Counter(rows.values())), listings=rows, storedPairs=0,
                 modelInput=False, publicationApproved=False)
 
 
+def verified_extension(raw):
+    # Exact private metadata captured with the 13 PSE tables, never a rights grant.
+    from pathlib import Path
+    evidence = json.loads(Path("research/admission/2026-12-20/prague-universe.json").read_bytes())
+    details = json.loads(raw)
+    require(hashlib.sha256(json.dumps(details, sort_keys=True).encode()).hexdigest()
+            == evidence["detailsSha256"])
+    require(len(details) == evidence["detailCount"])
+    segments = {}
+    for item in details:
+        fields = item["fields"]
+        segment = fields["Market Segment"]
+        require(segment in ("Free Market", "Start Market") and fields["Trading Currency"] == "CZK"
+                and fields["Type Of Security"] == "Shares" and fields["Ticker Xetra®"])
+        segments.setdefault(segment, []).append(item["isin"])
+    return dict(segments=segments, evidence=evidence)
+
+
 if __name__ == "__main__":
     try:
         with open("data/euronext-prague.json") as f:
             shares = json.load(f)["shares"]
-        outside = {"BO": [], "AK": []} if sys.argv[2:] == ["--coverage"] else None
+        outside = {"BO": [], "AK": []} if sys.argv[2:3] == ["--coverage"] else None
+        extension = None
+        if outside is not None and len(sys.argv) == 4:
+            with open(sys.argv[3], "rb") as handle:
+                extension = verified_extension(handle.read(1000000))
+
         report = review(sys.stdin.buffer.read(4000001), date.fromisoformat(sys.argv[1]),
-                        datetime.now().astimezone(), shares, outside)
+                        datetime.now().astimezone(), shares, outside, extension)
+        if extension is not None:
+            evidence = extension["evidence"]
+            prior = evidence["sessions"].get(report["session"])
+            if prior:
+                require(prior["sha256"] == report["sha256"])
+                require(prior["segmentChecks"] == {k: v["outcomes"] for k, v in extension["checks"].items()})
+            report["extension"] = dict(snapshot=evidence["observedAt"], sha256=evidence["detailsSha256"],
+                                       segments=extension["checks"], archiveWrite=False)
         if outside is not None:
             bo, ak = set(outside["BO"]), set(outside["AK"])
             report["outside"] = dict(boRows=len(outside["BO"]), akRows=len(outside["AK"]),

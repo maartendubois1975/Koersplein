@@ -141,8 +141,14 @@ export async function wide(now,inputs={},regional={}){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   try{
     const inputs={},regional={};
+    let extension;
     for(const arg of process.argv.slice(2)){
       if(arg==='--details') continue;
+      if(arg.startsWith('--xpra-details=')){
+        if(extension||!arg.slice(15)) throw Error('XPRA_DETAILS');
+        extension=arg.slice(15);
+        continue;
+      }
       const match=/^((?:BALT|XPRA|XATH|XMAL|XMAD|XBUL|XZAG|XLJU|XWAR|XSWX)@\d{4}-\d{2}-\d{2})=(.+)$/.exec(arg);
       if(match){
         const [,id,path]=match;
@@ -153,6 +159,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
       const mic=arg.slice(0,4);
       if(!Object.hasOwn(currencies,mic)||arg[4]!=='='||inputs[mic]) throw Error('INPUT_SCOPE');
       inputs[mic]=readFileSync(arg.slice(5));
+    }
+    if(extension){
+      const keys=Object.keys(regional).filter(id=>id.startsWith('XPRA@'));
+      if(!keys.length) throw Error('XPRA_UNUSED_DETAILS');
+      for(const id of keys) regional[id].extension=extension;
     }
     const result=await wide(new Date(),inputs,regional);
     console.log(JSON.stringify(process.argv.includes('--details')?result.details:result.summary,null,2));

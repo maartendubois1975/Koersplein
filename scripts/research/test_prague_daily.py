@@ -38,3 +38,28 @@ for patch in [dict(low="1.01"), dict(high="1.99"), dict(low=".00"),
               dict(low="3.00", high="1.00"), dict(ak_high="2.01")]:
     assert test(**patch) == {"CONFLICT": 1}
 assert test(low=".99", high="2.01") == {"MATCH_PENDING_ADMISSION": 1}
+
+from prague_daily import bic_status, compare, verified_extension
+
+bar = ((1, 2, 1, 2, 10), 'CODE', 1)
+for code, expected in [('', 'BIC_MISSING'), ('OTHER', 'BIC_MISMATCH')]:
+    other = (bar[0], code, '2026/12/18')
+    assert bic_status(bar, other) == bic_status(other, bar) == expected
+    assert compare(bar, other, day) == 'CONFLICT'
+assert bic_status(None, bar) == 'ROW_MISSING'
+assert bic_status(bar, bar) == 'BIC_PRESENT_BOTH'
+try:
+    verified_extension(b'[]')
+except ValueError:
+    pass
+else:
+    raise AssertionError('Unpinned metadata accepted')
+
+packet = io.BytesIO()
+with zipfile.ZipFile(packet, 'w') as archive:
+    archive.writestr('BO261218.csv', 'CZ0000000000,Test,,2026/12/18,1.00,2.00,1.00,2.00,1,2.00,1\n')
+    archive.writestr('AK261218.csv', 'CZ0000000000,Test,,2026/12/18,2.00,0,0,0,0,1,2.00,2026/12/18,A,A,A,1.00,2.00,1.00,1\n')
+ext = {'segments': {'Free Market': ['CZ0000000000', 'CZ0000000001']}}
+review(packet.getvalue(), day, now, [], {'BO': [], 'AK': []}, ext)
+assert ext['checks']['Free Market'] == dict(lines=2, missingBoth=1,
+    outcomes={'CONFLICT': 1, 'MISSING_ROW': 1}, identity={'BIC_MISSING': 1, 'ROW_MISSING': 1})
