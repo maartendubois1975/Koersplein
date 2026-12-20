@@ -142,7 +142,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const inputs={},regional={};
     for(const arg of process.argv.slice(2)){
       if(arg==='--details') continue;
-      const match=/^((?:BALT|XZAG|XLJU|XWAR|XSWX)@\d{4}-\d{2}-\d{2})=(.+)$/.exec(arg);
+      const match=/^((?:BALT|XMAD|XBUL|XZAG|XLJU|XWAR|XSWX)@\d{4}-\d{2}-\d{2})=(.+)$/.exec(arg);
       if(match){
         const [,id,path]=match;
         if(regional[id]) throw Error('DUPLICATE_INPUT');

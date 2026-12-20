@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, Madrid en Sofia
+
+Basis 70e0b064, regressie 50641865156 geslaagd. Dagrun 50363710245 mislukt na vijf archieven. Geen originele official.json.gz voor de fout bij de kandidaten. Harde controles intact. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Zondag zonder nieuwe handelssessie. Geen uitrol of aanpassing aan dagketen, registers en voorspellingen.
+
+Beursbrede offline controle van de bestaande catalogi zonder bedrijfsselectie. XMAD 121 en XBUL 158 regels. Op 17 en 18 december ontbreken lokaal respectievelijk 242 en 316 waarnemingen. Geen nieuwe opgeslagen paren of archiefdatums op enige markt. Geen nieuwe operationele markt of volledige bron-archiefroute. De herhaling zonder extra invoer is bytegelijk aan market-wide-sessions.json.
+
+Voor toegestane besloten bestanden ondersteunt node scripts/research/market-wide-sessions.mjs XMAD@2026-12-18=/besloten/madrid.json XBUL@2026-12-18=/besloten/sofia.json een object met base64 van de originele bytes per sleutel. Bijbestand met extra extensie .json vereist market, product (MIC:day), session, source (producttemplate met {date} ingevuld), inventory en sha256 zoals Zagreb, plus files met per sleutel de onafhankelijke url, sha256 en bij POST de exacte parameters in post. Voor Madrid is de sleutel de ISIN. Voor Sofia zijn dat session.html, session.json, profile-SYMBOOL en chart-SYMBOOL. Zie test-southern-wide voor synthetische voorbeelden en negatieve controles. De controle levert geen authenticiteitsbewijs of opslagrecht.
+
+Beide producten missen automatedAccess en businessRetention. Madrid mist de opening en SIBE bewijst niet zelfstandig het segment. Sofia vergelijkt Premium en Standard met de grafiek, maar overeenstemming met de laatste transactie bewijst geen officieel koerspaar. Andere segmenten blijven onbevestigd. Hervat met een afzonderlijke officiële openingsbron voor Madrid en een officiële dagdefinitie voor Sofia. Ga bij ontbreken daarvan door met de Maltese handelsstatistieken en de beursbrede invoer voor Athene.
+
+Geslaagd voor npm test, history:test, 132 onderzoekstests, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, gedeelde Baltische invoer
 
 Basis 43fc2d11, regressie 50628612036 geslaagd. Laatste dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor de kandidaatfout. Harde controle gehandhaafd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Geen nieuwe sessie op zondag. Dagketen, voorspellingen en uitrol ongemoeid.
