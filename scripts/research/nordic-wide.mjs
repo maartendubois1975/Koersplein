@@ -28,15 +28,16 @@ export function inspectWide(mic,bytes,now){
   const {books,inventory}=orderBooks(mic);
   const days=closedWindow(mic,now),rows=JSON.parse(bytes);
   if(!Array.isArray(rows)) throw Error('ROWS');
-  const seen=new Map();
+  const seen=new Map(),supplied=new Set();
   let unbound=0;
   for(const r of rows){
     if(![mic,growth[mic]].includes(r?.mic)||!days.includes(r.date)) throw Error('SESSION_SCOPE');
+    supplied.add(r.date);
     if(!books.has(r.book)){unbound++;continue;}
     const id=r.date+'|'+r.book;
     seen.set(id,seen.has(id)?null:r);
   }
-  const sessions=days.map(date=>({date,review:Array.from(books.values(),line=>{
+  const sessions=days.map(date=>({date,supplied:supplied.has(date),review:Array.from(books.values(),line=>{
     const id=date+'|'+line.book,row=seen.get(id);
     const status=!line.symbol||!isValidIsin(line.isin)||line.status==='IDENTITY_REVIEW'?'IDENTITY_REVIEW':
       !line.segment?'SEGMENT_REVIEW':

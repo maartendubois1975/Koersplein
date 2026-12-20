@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, dagbestanden Zagreb en Ljubljana, Noordse sessies en archiefverschillen
+
+Beursbreed officiële dagparen vóór bedrijfsselectie. Basis e65fb245, regressie 50587300823 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Geen originele official.json.gz in de werkruimte voor de fout in Milaan of Oslo. Harde fout gehandhaafd. Zondag zonder nieuwe afgesloten sessie. De herhaling zonder extra bronbestanden komt exact overeen met market-wide-sessions.json. Geen nieuw opgeslagen paar op enige markt, geen nieuwe operationele of technisch complete markt, kalender of live aansluiting. Planning, dagketen, TEST en voorspellingen ongemoeid.
+
+node scripts/research/market-wide-sessions.mjs XZAG@2026-12-18=/besloten/dag.csv accepteert ook XLJU en afzonderlijke bestanden per gesloten dag. Vereist naast ieder CSV een bestand met extra extensie .json met market, product (MIC:day), source (exacte product-URL met datum), session, sha256 (oorspronkelijke bytes), inventory (SHA256 van de beurscatalogus). Alleen toegestane invoer. Bron en hash moeten onafhankelijk zijn vastgelegd. Een zelf aangemaakt bijbestand bewijst geen authenticiteit. Controleer de officiële definities, herkomst en rechten vóór opslag. Geen schrijfroute actief. Nulvolume is geen bewijs van handelsloosheid.
+
+De vier Noordse invoeropties melden nu alleen een bronhash voor dagen die daadwerkelijk zijn aangeleverd. Test-regional-wide verwerkt in één synthetische proef 73 XZAG, 17 XLJU en 1114 Noordse regels. 1203 vereisen verder bronbewijs en één identiteit blijft apart. Voor XZAG, XLJU, XSTO, XCSE en XHEL ontbreken automatedAccess, businessRetention en een goedgekeurde forward-route. Voor XICE ontbreekt het specifieke dagproduct. XBSE TradingCalendar gaf HTTP 500 met blokkademelding. Gebruik een andere officiële kalenderbron bij nieuw bewijs.
+
+node scripts/research/archive-line-gaps.mjs vergelijkt de vijf goedgekeurde archieven met de brede lijsten. Voor 17 en 18 december zijn 1417 van 1461 bestaande paren exact gekoppeld. Afzonderlijke besloten lijst Archive-gaps-20261220j44.json via --details. Dublin 22 segmentverschillen, Parijs 16 ontbrekende ISIN-koppelingen en zes symboolverschillen. Geen herverdeling. Hervat met onafhankelijke bronbewijzen voor officiële dagbestanden en gecontroleerde besloten opslag. Ga bij ontbrekende rechten door met andere Europese bestandsroutes.
+
+Geslaagd voor npm test, history:test, 129 onderzoekstests en exportcontrole Parijs. Codeaudit 0 fouten en 1 waarschuwing. Na ENOSPC tijdelijke werkkopieën gecomprimeerd en archiefverificatie opnieuw uitgevoerd en geslaagd.
+
 ## Actueel checkpoint — 20 december 2026, beursbrede koersinvoer vóór bedrijfsselectie
 
 Nieuwste opdracht gaat voor. Eerst officiële dagparen voor alle aandelenlijnen in Europa, bedrijfsactiviteit en hoofdnotering pas na volledige Europese koersdekking. Geen individueel bedrijfsonderzoek. Houd technische noteringsidentiteit, rechten, besloten voorselectie en goedgekeurde registers gescheiden. Basis 64254260, regressie 50585847765 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Zondag zonder nieuwe gesloten sessie. Dagketen, planning, TEST en voorspellingen ongemoeid.

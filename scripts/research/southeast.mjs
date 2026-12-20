@@ -21,7 +21,7 @@ const startDate='2026-01-01',endDate='2026-12-11';
 const csv=line=>line.split(',').map(x=>x.replace(/^"|"$/g,''));
 export function zagreb(raw,date) { return regionalList(raw,date,'XZAG'); }
 
-export function regionalList(raw,date,mic,{strict=false}={}) {
+export function regionalList(raw,date,mic,{strict=false,includeSegment=false}={}) {
   if (!['XZAG','XLJU','XZAP','XLJM'].includes(mic)) throw Error('UNKNOWN_MARKET');
   const models=mic==='XLJM'?['AUCT']:mic==='XLJU'?['CT','AUCT']:['CT','CTLL'];
   const segments=mic==='XLJM'?['N','O']:mic==='XZAP'?['SS']:mic==='XLJU'?['A','B']:['RP','RO','RR'];
@@ -54,7 +54,7 @@ export function regionalList(raw,date,mic,{strict=false}={}) {
     }
     if (strict && status==='ZERO_REPORTED' && (!r.turnover?.trim()||Number(r.turnover)!==0))
       status='TURNOVER_REVIEW';
-    result.set(r.isin,{symbol:r.symbol,currency:r.price_currency,status,...(['XZAP','XLJM'].includes(mic)?{segment:r.segment,model:r.model}:{})});
+    result.set(r.isin,{symbol:r.symbol,currency:r.price_currency,status,...(includeSegment||['XZAP','XLJM'].includes(mic)?{segment:r.segment,model:r.model}:{})});
   }
   if (!result.size) throw Error('NO_EQUITIES');
   return result;

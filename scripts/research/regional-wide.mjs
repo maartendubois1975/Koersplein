@@ -1,0 +1,42 @@
+// Offline, price-free reconciliation. A matching sidecar is not a licence.
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {preflight} from './business-rights.mjs';
+import {checkDay} from '../history/regional-day-review.mjs';
+import {regionalList} from './southeast.mjs';
+import {closedWindow} from './europe-session-window.mjs';
+import {isValidIsin} from './six-official-symbol-evidence.mjs';
+
+const catalogs={XZAG:'zagreb',XLJU:'ljubljana'};
+const hash=b=>createHash('sha256').update(b).digest('hex');
+export function regionalSheet(mic,date,bytes,record,now){
+  if(!Object.hasOwn(catalogs,mic)||!closedWindow(mic,now).includes(date)) throw Error('REGIONAL_DATE');
+  const product=mic+':day',rights=preflight(mic,product,date);
+  const source=rights.source.replace('{date}',date);
+  if(!Buffer.isBuffer(bytes)||!bytes.length||bytes.length>8000000||
+    record?.market!==mic||record.product!==product||record.source!==source||
+    record.session!==date||record.sha256!==hash(bytes)) throw Error('REGIONAL_EVIDENCE');
+  const file=readFileSync('data/euronext-'+catalogs[mic]+'.json');
+  const inventory=hash(file);
+  if(record.inventory!==inventory) throw Error('REGIONAL_CATALOG');
+  const {shares}=JSON.parse(file);
+  if(shares.some(s=>!isValidIsin(s.isin))) throw Error('REGIONAL_ISIN');
+  let decisions,rows;
+  try{
+    const raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    if(raw.split(/\r?\n/).some(line=>line.split(',').some(cell=>cell.includes('"')&&!/^"[^"]*"$/.test(cell))))
+      throw Error('CSV_QUOTES');
+    ({decisions}=checkDay(raw,mic,date,shares,now));
+    rows=regionalList(raw,date,mic,{strict:true,includeSegment:true});
+  }catch{throw Error('REGIONAL_INPUT');}
+  const review=shares.map(({isin,symbol,currency})=>{
+    const line=rows.get(isin),state=decisions[isin];
+    const status=state==='CHECKED'?'PAIR_REQUIRES_PROOF':state==='ZERO_REPORTED'?'ZERO_VOLUME_REVIEW':state;
+    return {market:mic,mic,isin,symbol,unit:currency,segment:line?.segment??null,date,status};
+  });
+  const unbound=[...rows.keys()].filter(id=>!Object.hasOwn(decisions,id)).length;
+  return {review,unbound,evidence:{product,source,inventory,sha256:record.sha256,
+    missingCollection:rights.missing.collect,missingArchive:rights.missing.archive,
+    missingModel:rights.missing.model,existingForwardRoute:rights.existingForwardRoute,
+    collectionAuthorized:false,archiveWrite:false,modelInput:false,publicationApproved:false}};
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "READ_ONLY",
+  "markets": {
+    "XLIS": {
+      "verified": 53,
+      "matched": 53,
+      "byReason": {}
+    },
+    "XDUB": {
+      "verified": 28,
+      "matched": 6,
+      "byReason": {
+        "MIC_DIFFERENT": 22
+      }
+    },
+    "XAMS": {
+      "verified": 151,
+      "matched": 151,
+      "byReason": {}
+    },
+    "XBRU": {
+      "verified": 195,
+      "matched": 195,
+      "byReason": {}
+    },
+    "XPAR": {
+      "verified": 1034,
+      "matched": 1012,
+      "byReason": {
+        "ISIN_ABSENT": 16,
+        "SYMBOL_DIFFERENT": 6
+      }
+    }
+  },
+  "pending": 44,
+  "newPairs": 0,
+  "archiveWrite": false,
+  "detailsSha256": "19366f61cd92136278f818a5797e33bf8c377051d9c06d3386adcc697ffcfed0"
+}
