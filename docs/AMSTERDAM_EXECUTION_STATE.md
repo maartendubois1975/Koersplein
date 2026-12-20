@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, Malta en gereguleerd Athene
+
+Basis 93562a97, regressie 50654265473 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen originele official.json.gz voor de kandidaatfout. Bestaande controles, dagelijkse keten, voorspellingen en uitrol ongemoeid.
+
+De beursbrede offline invoer gebruikt de bestaande catalogi zonder bedrijfsfilter. Zondag zonder nieuwe sessie. De herhaling zonder extra bestanden is bytegelijk aan market-wide-sessions.json. Voor 17 en 18 december ontbreken lokaal 66 waarnemingen voor Malta en 292 voor Athene. Geen nieuwe officiële archiefparen, opslagdatums, operationele beurzen of complete archiefroutes.
+
+Gebruik uitsluitend bij aantoonbaar toegestane aanlevering node scripts/research/market-wide-sessions.mjs XMAL@2026-12-18=/besloten/jaar.xls XATH@2026-12-18=/besloten/dag.txt met bijbestand per invoer (extra extensie .json, market, product MIC:day, session, source volgens productregister, sha256 van originele bytes en inventory van catalogus). Onafhankelijke herkomst en rechten blijven vereist. XATH betreft alleen de gereguleerde dagindeling, geen ENAX. Controle op ISIN, ticker, handelsdatum, volume, transacties en bereik. XMAL controleert 2026 en marktcode 510. Het jaarbestand mist ISIN en valuta. Alle 33 catalogusregels blijven zichtbaar inclusief één USD-regel. Geen handelsloosheid afgeleid.
+
+Voor de volledige synthetische proef met Python xlwt, xlrd en olefile voer python3 scripts/research/synthetic-malta.py > /tmp/synthetic-malta.xls uit en daarna SYNTHETIC_MALTA=/tmp/synthetic-malta.xls node scripts/research/test-mediterranean-wide.mjs. Twee dagen met elk 146 en 33 regels. Zonder variabele alleen negatieve XLS-controle en Griekse proef. Beide producten missen automatedAccess en businessRetention. Hervat met onafhankelijk bewijs voor Maltese handelslijnen en het afzonderlijke ENAX-dagproduct inclusief segmentcatalogus. Geen prijsopslag vóór sluitend bronbewijs en goedgekeurde archiefroute.
+
+Geslaagd voor npm test, history:test, 133 onderzoekstests, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, Madrid en Sofia
 
 Basis 70e0b064, regressie 50641865156 geslaagd. Dagrun 50363710245 mislukt na vijf archieven. Geen originele official.json.gz voor de fout bij de kandidaten. Harde controles intact. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Zondag zonder nieuwe handelssessie. Geen uitrol of aanpassing aan dagketen, registers en voorspellingen.
