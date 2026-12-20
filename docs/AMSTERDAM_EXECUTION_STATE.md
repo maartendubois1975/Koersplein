@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, dagbereik Praag en AIM tot Metals One
+
+Basis 6046131c, Actions 50562740748 READY, TEST uitsluitend gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen oorspronkelijke besloten official.json.gz van 18 december voor XMIL/XOSL gevonden. Geen verzwakking of herverzegeling. europe-pair-check voor 31 markten identiek aan 19 december. Geen nieuw afgesloten sessie, kalender, dagadapter, technisch complete markt, toelating, operationele markt of nieuw archiefpaar.
+
+XPRA gedeeltelijk. scripts/research/prague_daily.py vergelijkt nu ook BO kolom 7/8 met AK 16/17 volgens Description_PL.pdf secties 1 en 4. Bij positieve omzet in stuks moeten opening en slot binnen hetzelfde positieve dagbereik vallen. Afwijkingen blijven CONFLICT. Synthetische grensproeven en nieuwe controle in geheugen van gratis results.ak/pl261217.zip en pl261218.zip met dezelfde SHA256 als prague-window.json. Prijsloze replay bytegelijk. 20 en 25 overeenkomsten en 10 en 5 nulvolume. Geen archivering zonder bedrijfs- en rechtenbewijs. Zeven open activiteiten.
+
+XLON 19 AIM-activiteiten. LIKE, MFX, MTL door de november- en jaarcontrole, nu 42 kandidaten voor brononderzoek. KRPZ ontbreekt in de maandtabel ondanks jaarmatch. KP2 vermeldt JSE en MET1 OTCQB MTOPF. LTHM per klasse verifiëren. Twaalf hoofdnoteringen nog open in deze batch. LDG en MRK HTTP 403, MET 503, MPAL onvoldoende identiteit. Nog 255 AIM en 358 andere Londense regels voor activiteit en hoofdnotering. XSWX zeven open activiteiten. Hervat bij MHA, Microlise en MicroSalt en vervolg de andere Europese segmenten.
+
+Besloten Activities, Lines, Primary, Delta, Selection-coverage en Company-check met suffix 20261220c55 buiten Git. Delta vergelijkt 20b77 met 20c55. Test-selection-coverage met de twee besloten invoerbestanden controleerde 2025 regels en de koppeling aan de samenvatting. Dagverwerking, voorspellingen en TEST ongemoeid.
+
+Geslaagd voor npm test, history:test, 122 onderzoekstests, archiefverificatie, Parijse exportcontrole en audit:codebase (0 fouten, 1 bestaande XOSL-waarschuwing).
+
 ## Actueel checkpoint — 20 december 2026, dekking per notering en bedrijfsselectie
 
 Basis cf737dad, Actions 50551430153 READY. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen originele besloten official.json.gz van 18 december voor XMIL/XOSL. Behoud harde stop en gebruik uitsluitend oorspronkelijke bronnen bij replay. Geen wijziging aan dagketen, voorspellingen of TEST. europe-pair-check identiek aan 19 december voor alle 31 markten. Geen nieuw afgesloten sessie of nieuw toegestane opslag. Geen nieuwe kalender, dagadapter, technisch complete of operationele markt, toelating of archiefpaar.

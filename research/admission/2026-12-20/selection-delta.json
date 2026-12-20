@@ -2,17 +2,18 @@
   "scope": "RESEARCH_ONLY",
   "publicationApproved": false,
   "markets": {
-    "XLON": 18
+    "XLON": 19
   },
   "kinds": {
-    "ACTIVITY": 18
+    "ACTIVITY": 19
   },
   "tasks": {
-    "CHECK_PRIMARY": 8,
-    "CHECK_DAILY_SOURCE": 8,
+    "CHECK_PRIMARY": 12,
+    "CHECK_SECONDARY_VENUE": 2,
+    "CHECK_TRADING_LINE": 1,
     "CHECK_PRIMARY_PER_CLASS": 1,
-    "CHECK_SECONDARY_VENUE": 1
+    "CHECK_DAILY_SOURCE": 3
   },
   "newPairs": 0,
-  "detailsSha256": "bce1694eb29c7c852449aeebeec119d9205e8eae07e02c7df7dabcf1095cc3e8"
+  "detailsSha256": "33c251f2a00bd147b943701c1ab430422be9439bb60e7f126424b24a4a2fa457"
 }

@@ -32,11 +32,12 @@ def parse(data, kind, day, wanted):
         if isin not in wanted:
             continue
         require(isin not in result and row[3] == day.strftime("%Y/%m/%d"))
-        indices = (4, 5, 8) if kind == "BO" else (17, 4, 9)
+        # Description_PL.pdf sections 1 and 4, zero-based open, close, low, high, volume.
+        indices = (4, 5, 6, 7, 8) if kind == "BO" else (17, 4, 15, 16, 9)
         fields = [row[i].strip() for i in indices]
-        for field in fields[:2]:
+        for field in fields[:-1]:
             require(re.fullmatch(r"[0-9]{0,13}\.[0-9]{2}", field))
-        require(re.fullmatch(r"[0-9]{1,11}", fields[2]))
+        require(re.fullmatch(r"[0-9]{1,11}", fields[-1]))
         if kind == "BO":
             require(row[10].strip().isascii() and row[10].strip().isdigit())
         result[isin] = (tuple(map(Decimal, fields)), row[2].strip(),
@@ -49,12 +50,16 @@ def compare(bo, ak, day):
         return "MISSING_ROW"
     if not bo[1] or bo[:2] != ak[:2]:
         return "CONFLICT"
-    opening, closing, volume = bo[0]
+    opening, closing, low, high, volume = bo[0]
     if not volume:
         return "ZERO_VOLUME_REVIEW"
     if not bo[2] or ak[2] != day.strftime("%Y/%m/%d"):
         return "TRADE_DATE_OR_COUNT_REVIEW"
-    return "MATCH_PENDING_ADMISSION" if opening and closing else "MISSING_PRICE"
+    if not opening or not closing:
+        return "MISSING_PRICE"
+    if not low or not high or not low <= min(opening, closing) <= max(opening, closing) <= high:
+        return "CONFLICT"
+    return "MATCH_PENDING_ADMISSION"
 
 
 def review(raw, day, now, shares):
