@@ -1,5 +1,19 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, Praag 63 aandelenregels
+
+Basis c4470248, regressie 50668044413 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen originele official.json.gz voor de kandidaatfout. Dagketen, registers, uitrol en voorspellingen ongemoeid.
+
+scripts/research/prague_universe.py koppelt de 13 officiële PSE-tabellen via /en/detail/ISIN aan de twee gratis PL-bestanden met bestaande bronhashes. Uitsluitend in geheugen gecontroleerd. Zie research/admission/2026-12-20/prague-universe.json voor bronnen, hashes en tellingen. Op 17 én 18 december zijn alle 351 extra ISINs herleid tot één tabel. Daarvan staan er 142 op schuldpapierlijsten, 39 op fondslijsten, 137 bij gestructureerde producten en 33 bij aandelen. De huidige aandelenlijsten tellen Prime 12, Standard 8, Start 11 en Free 32. Dit is geen bewijs van de historische samenstelling.
+
+De extra 33 officiële detailpagina's https://www.pse.cz/en/detail/{isin} leverden elk de bijbehorende ISIN, Shares, CZK, segment en Xetra-symbool. Alle ISIN-controlecijfers geldig. Besloten technische gegevens zonder koersen in Prague-20261220free.json bij het bestaande overzicht. Voor offline controle met toegestane bestanden gebruikt het script de map met {groep}/{segment}.html en pl261217.zip en pl261218.zip als eerste argument en die metadata als tweede argument. Geen bedrijfsfilter of toelating.
+
+Free Market geeft op beide dagen 5 overeenkomsten en 27 conflicten. Bij alle 27 ontbreekt het derde veld in beide tabellen, terwijl de vijf numerieke vergelijkingsvelden overeenkomen. Daarvan hebben 14 respectievelijk 16 nulvolume. Geen omzetting naar handelsloosheid. De extra Start-regel geeft nulvolume op 17 en een overeenkomst op 18 december. Totaal met de vorige 30 aandelenregels nu 25 en 31 overeenkomsten. Geen nieuwe opgeslagen paren, archiefdatums of operationele markten. Zakelijke opslag en modelgebruik voor PL blijven onbewezen.
+
+Hervat met de officiële definitie van het ontbrekende derde veld en onafhankelijke identificatie van de handelslijn voor Free Market. Houd de harde controle intact. Onderzoek bij blokkade een andere toegestane Europese dagbron. Geen herhaling van de twee PL-dagen zonder nieuwe informatie.
+
+Geslaagd voor npm test, history:test, 135 onderzoekstests, test_prague_daily.py, test_prague_universe.py, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, Praag over de volledige PL-bestanden
 
 Basis 671a7285, regressie 50667134565 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor de kandidaatfout. Geen wijziging aan dagketen, uitrol, archief, registers of voorspellingen.

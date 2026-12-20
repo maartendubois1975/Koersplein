@@ -1,0 +1,137 @@
+{
+  "tables": {
+    "shares/prime-market": {
+      "source": "https://www.pse.cz/en/market-data/shares/prime-market",
+      "sha256": "25ff346d4a975378ab9f9260969d3dee9c8cfb96cee232e5884ac81aa3ccfac5",
+      "lines": 12
+    },
+    "shares/standard-market": {
+      "source": "https://www.pse.cz/en/market-data/shares/standard-market",
+      "sha256": "1096abce59fd3849da2dd1662453dee75f082c12b5ee6006b334d15aa95355dd",
+      "lines": 8
+    },
+    "shares/start-market": {
+      "source": "https://www.pse.cz/en/market-data/shares/start-market",
+      "sha256": "fbc47eaa4a7a5eb9b67dca893700b2c88c13b9658bdcaebe9286c7b1115a2cf4",
+      "lines": 11
+    },
+    "shares/free-market": {
+      "source": "https://www.pse.cz/en/market-data/shares/free-market",
+      "sha256": "b4b12823b04f8edfefe0e4749f8a9e30c12e7d39a6bf41666a4c3281e013b0eb",
+      "lines": 32
+    },
+    "debt-securities/corporate-sector": {
+      "source": "https://www.pse.cz/en/market-data/debt-securities/corporate-sector",
+      "sha256": "a7b692a368566f2f2689a93cb97e5eae2c42dcd513bc5dfe1a03ec31ddbab4cc",
+      "lines": 91
+    },
+    "debt-securities/financial-sector": {
+      "source": "https://www.pse.cz/en/market-data/debt-securities/financial-sector",
+      "sha256": "ca2434e8f175ff6d11a57eca707ed1de5c46e3d5aef8de3fc2f5d66afc9cbe50",
+      "lines": 12
+    },
+    "debt-securities/other-debt-securities": {
+      "source": "https://www.pse.cz/en/market-data/debt-securities/other-debt-securities",
+      "sha256": "0009626c77ce860ec83d4076c0a15e5fe5f81fba14b6b398fa696371b23f4ee9",
+      "lines": 2
+    },
+    "debt-securities/public-sector": {
+      "source": "https://www.pse.cz/en/market-data/debt-securities/public-sector",
+      "sha256": "c97bf88fb4616cfaee6d130fa323dd3bbb138d6a4b2d6dc47ee83d319073909b",
+      "lines": 37
+    },
+    "investment-funds/etfs": {
+      "source": "https://www.pse.cz/en/market-data/investment-funds/etfs",
+      "sha256": "3794acb75a3ea8b9d8b412763f34c30d65eaf084d5f186f4f2678d650d71a302",
+      "lines": 2
+    },
+    "investment-funds/foreign-investment-funds": {
+      "source": "https://www.pse.cz/en/market-data/investment-funds/foreign-investment-funds",
+      "sha256": "7a491f1ca136db480cbaa1f20d1e9459a96bb97901c526dba0d61aff13ff6ab5",
+      "lines": 1
+    },
+    "investment-funds/qualified-investors-funds": {
+      "source": "https://www.pse.cz/en/market-data/investment-funds/qualified-investors-funds",
+      "sha256": "483d6ac9123ecf0abab0b8698e43887ac92a6f8ca1f03b86acc9af25409b84cd",
+      "lines": 36
+    },
+    "structured-products/certificates": {
+      "source": "https://www.pse.cz/en/market-data/structured-products/certificates",
+      "sha256": "689bf5cace713a8e0d6379b7e2a75f702f6bd429cb13ec336ea71ae128993252",
+      "lines": 9
+    },
+    "structured-products/warrants": {
+      "source": "https://www.pse.cz/en/market-data/structured-products/warrants",
+      "sha256": "1b8472ed3a533272689f39d373d367828205da2d3f833f06930ec6323faaec3b",
+      "lines": 128
+    }
+  },
+  "sessions": {
+    "2026-12-17": {
+      "source": "https://ftp.pse.cz/results.ak/pl261217.zip",
+      "sha256": "1544d3d779bd2cdc62ecf7ed94e2d85a8ff3130208bdc2afe6eb8146491abb86",
+      "extra": 351,
+      "segmentChecks": {
+        "Start Market": {
+          "ZERO_VOLUME_REVIEW": 1
+        },
+        "Free Market": {
+          "CONFLICT": 27,
+          "MATCH_PENDING_ADMISSION": 5
+        }
+      },
+      "groups": {
+        "debt-securities/corporate-sector": 91,
+        "debt-securities/financial-sector": 12,
+        "debt-securities/other-debt-securities": 2,
+        "debt-securities/public-sector": 37,
+        "investment-funds/etfs": 2,
+        "investment-funds/foreign-investment-funds": 1,
+        "investment-funds/qualified-investors-funds": 36,
+        "shares/free-market": 32,
+        "shares/start-market": 1,
+        "structured-products/certificates": 9,
+        "structured-products/warrants": 128
+      }
+    },
+    "2026-12-18": {
+      "source": "https://ftp.pse.cz/results.ak/pl261218.zip",
+      "sha256": "793095ed19bd2b3ccaa159dddb830a308d2ddaea90941d0d752af181d70dee03",
+      "extra": 351,
+      "segmentChecks": {
+        "Start Market": {
+          "MATCH_PENDING_ADMISSION": 1
+        },
+        "Free Market": {
+          "CONFLICT": 27,
+          "MATCH_PENDING_ADMISSION": 5
+        }
+      },
+      "groups": {
+        "debt-securities/corporate-sector": 91,
+        "debt-securities/financial-sector": 12,
+        "debt-securities/other-debt-securities": 2,
+        "debt-securities/public-sector": 37,
+        "investment-funds/etfs": 2,
+        "investment-funds/foreign-investment-funds": 1,
+        "investment-funds/qualified-investors-funds": 36,
+        "shares/free-market": 32,
+        "shares/start-market": 1,
+        "structured-products/certificates": 9,
+        "structured-products/warrants": 128
+      }
+    }
+  },
+  "storedPairs": 0,
+  "publicationApproved": false,
+  "modelInput": false,
+  "missingTables": [],
+  "catalog": {
+    "shares/prime-market": 12,
+    "shares/standard-market": 8,
+    "shares/start-market": 10
+  },
+  "detailCount": 33,
+  "detailsSha256": "c61fd9835e9fa43a13844e14a0d8a3c6502cf264385784939afc1632616eebef",
+  "observedAt": "2026-12-20T20:19:18.427603+01:00"
+}
