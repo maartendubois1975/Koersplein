@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, beursbrede koersinvoer vóór bedrijfsselectie
+
+Nieuwste opdracht gaat voor. Eerst officiële dagparen voor alle aandelenlijnen in Europa, bedrijfsactiviteit en hoofdnotering pas na volledige Europese koersdekking. Geen individueel bedrijfsonderzoek. Houd technische noteringsidentiteit, rechten, besloten voorselectie en goedgekeurde registers gescheiden. Basis 64254260, regressie 50585847765 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Zondag zonder nieuwe gesloten sessie. Dagketen, planning, TEST en voorspellingen ongemoeid.
+
+node scripts/research/market-wide-sessions.mjs gebruikt de beschikbare beurscatalogi en voor vier Noordse markten de vastgelegde orderboeken. 7462 regels in 31 markten, geen claim van volledige of actuele beurslijsten. 14746 noteringsdagen voor 17 en 18 december. XBSE mist een bevestigd venster. Besloten Wide-20261220i55.json via --details, digest gecontroleerd. Zonder invoer betekent NO_LOCAL_SHEET uitsluitend dat geen dagbestand aan deze controle is aangeboden. Praag gebruikt de bestaande prijsloze BO/AK-vergelijking, 45 overeenkomsten en 15 nulvolumes zonder bevestigde handel. Vijf goedgekeurde registers samen 1461 bestaande bevestigde paren. Daarvan koppelen 1417 exact aan de brede lijsten. Dublin 22 afwijkende segmentcodes, Parijs 16 zonder overeenkomstige ISIN en 6 afwijkende symbolen. Geen historie verplaatst of overschreven.
+
+Optionele argumenten XSTO=bestand XCSE=bestand XHEL=bestand XICE=bestand wijzen naar besloten JSON-arrays uit toegestane bronnen. Zie test-market-wide-sessions.mjs voor velden. De aparte technische controle omvat 1114 lijnen inclusief 408 First North (SSME, DSME, FSME, FNIS). Volledige synthetische proef voor één sessie gaf 1113 paren die nog bronbewijs vereisen en één identiteit apart. De oude BOUND-controle blijft intact. Geen automatische erkenning van koersen, bronrechten of handelsloze dagen. Geen nieuwe live adapter, kalender, complete of operationele markt of opgeslagen paar.
+
+Hervat bij de officiële dagbestanden en de koppeling van bronbewijs per product aan de besloten invoer. Controleer specifiek het onderscheid tussen de gedateerde officiële slotwaarde en laatste transactie. Geen opslag zonder toestemming voor geautomatiseerd ophalen en duurzame interne opslag en een gecontroleerde archiefroute. Houd resterende MIC- en symboolconflicten apart.
+
+Geslaagd voor npm test, history:test, 127 onderzoekstests, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, alleen gewijzigde controles en zes extra AIM-kandidaten
 
 Basis 28aa81a0, regressie 50584958408 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt. Zondag, geen nieuwe gesloten sessie. Dagketen, planning, TEST en voorspellingen ongemoeid. Geen nieuwe kalender, dagadapter, toegelaten notering, technisch complete of operationele markt of archiefpaar.

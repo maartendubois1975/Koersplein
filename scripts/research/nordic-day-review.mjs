@@ -9,7 +9,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const positive=v=>typeof v==='string' && /^\d+(?:\.\d+)?$/.test(v) && Number.isFinite(+v) && +v>0;
 
 // Offline normalized input only. Never return prices or infer an official close from a sale.
-function classify(r,listing,unit) {
+export function classify(r,listing,unit) {
   if(r.isin!==listing.isin||r.symbol!==listing.symbol||r.currency!==unit) return 'IDENTITY_CONFLICT';
   if(r.kind==='NO_TRADE') return r.open==null&&r.close==null&&(r.volume==null||r.volume==='0')
     ?'NO_TRADE_REQUIRES_EVIDENCE':'CONFLICT';

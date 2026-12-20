@@ -1,0 +1,869 @@
+{
+  "scope": "OFFLINE_CATALOG_REPLAY",
+  "collectionAuthorized": false,
+  "publicationApproved": false,
+  "modelInput": false,
+  "newPairs": 0,
+  "markets": {
+    "XAMS": {
+      "inventory": "57f0ab26aad82ad7a40f7891208f892e46b5e227de1685c69736ffdafab457b7",
+      "unbound": 0,
+      "lines": 80,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": "00ed46944b62bc869be0db03c8945894e5c728fdef3f1adf0bbd8c1dc3bd0f56",
+          "counts": {
+            "VERIFIED": 75,
+            "NO_TRADES": 4,
+            "NOT_LISTED": 1
+          },
+          "approvedReplay": {
+            "VERIFIED": 75,
+            "NO_TRADES": 4,
+            "NOT_LISTED": 1
+          },
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": "6f30870358732c333ae8eb69b29b251d335bc9d46883b29e28c849c7679a52dd",
+          "counts": {
+            "VERIFIED": 76,
+            "NO_TRADES": 3,
+            "NOT_LISTED": 1
+          },
+          "approvedReplay": {
+            "VERIFIED": 76,
+            "NO_TRADES": 3,
+            "NOT_LISTED": 1
+          },
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XATH": {
+      "inventory": "f6acecad497dec0f0794262766e41db9be45b7ad336c7bafa6ed940c894139a1",
+      "unbound": 0,
+      "lines": 146,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 146
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 146
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XBRA": {
+      "inventory": "ec90c68c9ec713e070e6149e9a284447564a0fa462360bada527a6e24853d948",
+      "unbound": 0,
+      "lines": 9,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 9
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 9
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XBRU": {
+      "inventory": "5671bbb427a8372895176f5d0bb3a6425b9e92a11b2c17d2b715230ed68e30e2",
+      "unbound": 0,
+      "lines": 105,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": "653f3054cd62cb0defca690db034495f6dacc8a5291400e3e1a47449b73c5b5a",
+          "counts": {
+            "VERIFIED": 98,
+            "NO_TRADES": 7
+          },
+          "approvedReplay": {
+            "VERIFIED": 98,
+            "NO_TRADES": 7
+          },
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": "76646364bbebc8e07fc1b1710b6b0ae87b8bcd1afaa652a976b6cc63ba98be20",
+          "counts": {
+            "VERIFIED": 97,
+            "NO_TRADES": 8
+          },
+          "approvedReplay": {
+            "VERIFIED": 97,
+            "NO_TRADES": 8
+          },
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XBSE": {
+      "inventory": "f8953d4960c6895c6cf8b76decc1fa7afaaf1eb57b1db86e85d2d105095217be",
+      "unbound": 0,
+      "lines": 89,
+      "calendar": "MARKET_CALENDAR_NOT_APPROVED XBSE",
+      "sessions": []
+    },
+    "XBUD": {
+      "inventory": "eec659cd02bc4e0f1e019b1153a1fd7547fd90004f68a166a1ee43c9f9fd64c8",
+      "unbound": 0,
+      "lines": 29,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 29
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 29
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XCSE": {
+      "inventory": "7290938c20ad0d79a47f83b3029c2f38b63062e8ef7d67a15f323af4ae3c7d6a",
+      "unbound": 0,
+      "lines": 144,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 144
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 144
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XCYS": {
+      "inventory": "05e83da2c87274a5b9888c361cef14beb9edd76ee4e1ff044387295f34bdfd2b",
+      "unbound": 0,
+      "lines": 49,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 49
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 49
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XDUB": {
+      "inventory": "41c062a30d02c02022f6516c3b9a826633ae8ccc723898704ce9aedeadef1eef",
+      "unbound": 0,
+      "lines": 23,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": "e7e11ea2cc5e2975910dfa01212b782ac95809bcadf9c68908083fbb46179a00",
+          "counts": {
+            "NO_SHEET_ROW": 20,
+            "VERIFIED": 3
+          },
+          "approvedReplay": {
+            "VERIFIED": 14,
+            "NOT_LISTED": 1,
+            "NO_TRADES": 1
+          },
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": "06b8f16b7f196d0921d4a8337f48546cd1915e7d2b811e49f5c4902da75dee04",
+          "counts": {
+            "NO_SHEET_ROW": 20,
+            "VERIFIED": 3
+          },
+          "approvedReplay": {
+            "VERIFIED": 14,
+            "NOT_LISTED": 1,
+            "NO_TRADES": 1
+          },
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XETR": {
+      "inventory": "e8790cd1406c417a6d38b03a6889d6785476dfe061af13f839750d29f3a6b22c",
+      "unbound": 0,
+      "lines": 1417,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 1417
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 1417
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XHEL": {
+      "inventory": "7290938c20ad0d79a47f83b3029c2f38b63062e8ef7d67a15f323af4ae3c7d6a",
+      "unbound": 0,
+      "lines": 199,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 199
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 199
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XLIS": {
+      "inventory": "99abd833a062a3770bffd3ad977aace2dbbe125e935bf96469f1e1fd7cc4f379",
+      "unbound": 0,
+      "lines": 48,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": "45fbc7ee928de18d4a48023d8b740fd47adbcf022c1d6466c1fb50d0c02c1edb",
+          "counts": {
+            "VERIFIED": 26,
+            "NO_SHEET_ROW": 14,
+            "NO_TRADES": 8
+          },
+          "approvedReplay": {
+            "NO_TRADES": 8,
+            "VERIFIED": 26
+          },
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": "7bab687ddfed4f2ad5df5a4f323a56a646f872dbbfec95e699ef7e3bb9a0aee7",
+          "counts": {
+            "VERIFIED": 27,
+            "NO_SHEET_ROW": 14,
+            "NO_TRADES": 7
+          },
+          "approvedReplay": {
+            "NO_TRADES": 7,
+            "VERIFIED": 27
+          },
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XLJU": {
+      "inventory": "6448c388a48bcc2eb78103942c672ad135c5968f4a93e49027dd1f6fd174b1fa",
+      "unbound": 0,
+      "lines": 17,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 17
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 17
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XLON": {
+      "inventory": "956bf1615351595f605c61eebfc9945ac00a833721939180d332d125a53b876a",
+      "unbound": 0,
+      "lines": 1498,
+      "calendar": "PARTIAL_RESEARCH_ONLY",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 1498
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 1498
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XLUX": {
+      "inventory": "02f1fe0b4a5596072ad5e28b7d9874d6271428f6c9e544985775229f7328b510",
+      "unbound": 0,
+      "lines": 14,
+      "calendar": "PARTIAL_RESEARCH_ONLY",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 14
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 14
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XMAD": {
+      "inventory": "8cadf47a8a990ef75de0fc3014944ec3f3f31a9a0cbd52df8640dcf9e521dce4",
+      "unbound": 0,
+      "lines": 121,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 121
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 121
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XMAL": {
+      "inventory": "e256567209cc9eff4124d12639ff01c9211ca588c303e26a3e0920968f7440de",
+      "unbound": 0,
+      "lines": 33,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 33
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 33
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XMIL": {
+      "inventory": "ee2252cee48f5d4bc5356a0c4b9c4def14d4b612e91804c86f4e7dec5fafccab",
+      "unbound": 0,
+      "lines": 401,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 401
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 401
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XOSL": {
+      "inventory": "774d81bde584bdba6ad5080a6738736ec3dddf89a7cfd2c3b65bbe6be79c44c8",
+      "unbound": 0,
+      "lines": 294,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 294
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 294
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XPAR": {
+      "inventory": "44016632f33ff9f21e77dd6f9a18c2cb51643f56f577e84e64a22a32025fb71a",
+      "unbound": 0,
+      "lines": 770,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": "c4e139c4ca1b7ea94d5949cc15769f2226fccdc5ef1a67907ebde1343d0f602f",
+          "counts": {
+            "VERIFIED": 510,
+            "NO_SHEET_ROW": 114,
+            "NO_TRADES": 135,
+            "MISSING": 7,
+            "SYMBOL_REVIEW": 4
+          },
+          "approvedReplay": {
+            "VERIFIED": 521,
+            "NO_TRADES": 136,
+            "MISSING": 7
+          },
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": "11e5850de1a0fa61dafe22a82fc1efac0d8390c8de8f63f4ac88c8824d8f20d4",
+          "counts": {
+            "VERIFIED": 502,
+            "NO_SHEET_ROW": 114,
+            "NO_TRADES": 142,
+            "MISSING": 8,
+            "SYMBOL_REVIEW": 4
+          },
+          "approvedReplay": {
+            "VERIFIED": 513,
+            "NO_TRADES": 143,
+            "MISSING": 8
+          },
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XPRA": {
+      "inventory": "0702787470d87edee58ce010f9ad4b097b5562c02cb9699c267204e73cdd2809",
+      "unbound": 0,
+      "lines": 30,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": "1544d3d779bd2cdc62ecf7ed94e2d85a8ff3130208bdc2afe6eb8146491abb86",
+          "counts": {
+            "MATCH_PENDING_ADMISSION": 20,
+            "ZERO_VOLUME_REVIEW": 10
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": "793095ed19bd2b3ccaa159dddb830a308d2ddaea90941d0d752af181d70dee03",
+          "counts": {
+            "MATCH_PENDING_ADMISSION": 25,
+            "ZERO_VOLUME_REVIEW": 5
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XICE": {
+      "inventory": "7290938c20ad0d79a47f83b3029c2f38b63062e8ef7d67a15f323af4ae3c7d6a",
+      "unbound": 0,
+      "lines": 33,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 33
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 33
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XRIS": {
+      "inventory": "25ed0b2054df4c19e1c63b502316755dbdd4c61ab59e98109b49feaff4d60cf6",
+      "unbound": 0,
+      "lines": 15,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 15
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 15
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XBUL": {
+      "inventory": "b202b66ca724459e234b0431a708e7accaa46b67068a0e290c40e620f4ed4701",
+      "unbound": 0,
+      "lines": 158,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 158
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 158
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XSTO": {
+      "inventory": "7290938c20ad0d79a47f83b3029c2f38b63062e8ef7d67a15f323af4ae3c7d6a",
+      "unbound": 0,
+      "lines": 738,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 737,
+            "IDENTITY_REVIEW": 1
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 737,
+            "IDENTITY_REVIEW": 1
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XTAL": {
+      "inventory": "0ded1ee4be87562aac53357c6dcf495d557418b4bee823263d60c3c53a14c5ad",
+      "unbound": 0,
+      "lines": 30,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 30
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 30
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XWBO": {
+      "inventory": "d1d758c2df56b6b7cd5ddbe0a06d19a18179a6f8ad4509bfea19debdcbac324c",
+      "unbound": 0,
+      "lines": 35,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 35
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 35
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XLIT": {
+      "inventory": "aa58a2006ee8ed0d452c4f51281d6b4d172f3c96f69d314cd5749206ea2e8980",
+      "unbound": 0,
+      "lines": 25,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 25
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 25
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XWAR": {
+      "inventory": "b5e4f68076cf87a16d5f669a3580049c851b6f662a87e95c96d4acf45d63182f",
+      "unbound": 0,
+      "lines": 394,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 394
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 394
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XZAG": {
+      "inventory": "eb9f4c15cabb017958b8f541d31b9acbc708ad891b1e799eb96e5f88abec64e8",
+      "unbound": 0,
+      "lines": 73,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 73
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 73
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    },
+    "XSWX": {
+      "inventory": "bbd8cd0b10a13a1d6d62f355318ed8c64d4e952a15449c1207bf269789230b2b",
+      "unbound": 0,
+      "lines": 445,
+      "calendar": "CLOSED_WINDOW",
+      "sessions": [
+        {
+          "date": "2026-12-17",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 445
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        },
+        {
+          "date": "2026-12-18",
+          "sourceDigest": null,
+          "counts": {
+            "NO_LOCAL_SHEET": 445
+          },
+          "approvedReplay": {},
+          "archiveRightsConfirmed": []
+        }
+      ]
+    }
+  },
+  "counts": {
+    "VERIFIED": 1417,
+    "NO_TRADES": 314,
+    "NOT_LISTED": 2,
+    "NO_LOCAL_SHEET": 12632,
+    "NO_SHEET_ROW": 296,
+    "MISSING": 15,
+    "SYMBOL_REVIEW": 8,
+    "MATCH_PENDING_ADMISSION": 45,
+    "ZERO_VOLUME_REVIEW": 15,
+    "IDENTITY_REVIEW": 2
+  },
+  "detailsSha256": "4915d97c718726ffc031f147fc50de04970eba268f198bce752b4fb84ee8e302"
+}
