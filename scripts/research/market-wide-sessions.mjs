@@ -1,3 +1,4 @@
+import {pragueSheet} from './prague-wide.mjs';
 // Technical coverage before company selection. No network, price output or writes.
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -108,7 +109,7 @@ export async function wide(now,inputs={},regional={}){
       const day=nordic?.sessions.find(x=>x.date===date);
       const id=mic+'@'+date;
       const packet=Object.hasOwn(regional,id)?regional[id]:null;
-      const local=packet?regionalSheet(mic,date,packet.bytes,packet.record,now):baltic[id];
+      const local=packet&&window?pragueSheet(date,packet,now,catalog,inventory,window):packet?regionalSheet(mic,date,packet.bytes,packet.record,now):baltic[id];
       if(local) pending.delete(id);
       const rows=local?.review??day?.review??(window&&pragueStatuses(catalog,window,date,inventory))??
         reconcileSheet(catalog,date,sheet,verified,k=>read('data/history/'+k+'.json'));
@@ -142,7 +143,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const inputs={},regional={};
     for(const arg of process.argv.slice(2)){
       if(arg==='--details') continue;
-      const match=/^((?:BALT|XATH|XMAL|XMAD|XBUL|XZAG|XLJU|XWAR|XSWX)@\d{4}-\d{2}-\d{2})=(.+)$/.exec(arg);
+      const match=/^((?:BALT|XPRA|XATH|XMAL|XMAD|XBUL|XZAG|XLJU|XWAR|XSWX)@\d{4}-\d{2}-\d{2})=(.+)$/.exec(arg);
       if(match){
         const [,id,path]=match;
         if(regional[id]) throw Error('DUPLICATE_INPUT');

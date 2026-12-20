@@ -1,5 +1,17 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 20 december 2026, Praag over de volledige PL-bestanden
+
+Basis 671a7285, regressie 50667134565 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor de kandidaatfout. Geen wijziging aan dagketen, uitrol, archief, registers of voorspellingen.
+
+De nieuwe XPRA-invoer in market-wide-sessions.mjs leest afzonderlijke gratis PL-dagbestanden. Controle uitsluitend in geheugen. Gebruik bij toegestane aanlevering XPRA@2026-12-18=/besloten/pl261218.zip en een bijbestand met extra extensie .json met market XPRA, session, exacte source, sha256 en inventory (hash van data/euronext-prague.json). Geen betaald bestand. Vanaf 19.15 uur Europe/Prague kan de bron beschikbaar zijn. Ook het bestaande latere gesloten sessievenster moet geldig zijn. Bij bekende dagen moeten de onafhankelijke hashes en de 30 eerdere uitkomsten overeenkomen met research/admission/2026-12-19/prague-window.json. Een bijbestand op zichzelf bewijst geen herkomst.
+
+Echte gratis results.ak/pl261217.zip en pl261218.zip in geheugen vergeleken. Beide hashes en alle eerdere uitkomsten gelijk. Op 17 december 20 overeenkomsten en 10 nulvolumes, op 18 december 25 en 5. Extra dekking van de controle buiten de catalogus per dag 351 ISINs in zowel AK als BO. Op 17 december 26 overeenkomsten, 159 nulvolumes en 166 conflicten. Op 18 december 27 overeenkomsten, 158 nulvolumes en 166 conflicten. Deze extra regels hebben geen bewezen aandelensegment of handelseenheid. Nulvolume blijft onbevestigd. Beide tabellen komen van dezelfde uitgever.
+
+Geen nieuwe opgeslagen paren, archiefdatums of operationele markten. Zakelijke opslag en modelgebruik voor PL zijn niet vrijgegeven. Hervat met officiële PSE-instrumentlijst inclusief Free Market en segmentcodes om de extra regels per MIC, ISIN, symbool en valuta te koppelen zonder bedrijfsfilter. Controleer daarna alleen nieuwe of ontbrekende sessies. Geen herhaling van deze volledige bronproef zonder nieuwe informatie.
+
+Geslaagd voor npm test, history:test, 135 onderzoekstests, test_prague_daily.py, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 20 december 2026, Malta en de twee Atheense segmenten
 
 Basis fc9de86b, regressie 50666215577 geslaagd. TEST alleen gelezen d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor de kandidaatfout. Geen aanpassing aan dagelijkse verwerking, uitrol, registers of voorspellingen.

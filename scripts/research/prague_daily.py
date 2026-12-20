@@ -24,13 +24,17 @@ def source(day, now):
     return f"https://ftp.pse.cz/results.ak/pl{day:%y%m%d}.zip"
 
 
-def parse(data, kind, day, wanted):
+def parse(data, kind, day, wanted, outside=None):
     result = {}
     for row in csv.reader(io.StringIO(data.decode("cp1250")), strict=True):
         require(len(row) == (11 if kind == "BO" else 19))
         isin = row[0]
         if isin not in wanted:
-            continue
+            if outside is not None:
+                require(isin and row[3] == day.strftime("%Y/%m/%d"))
+                outside[kind].append(isin)
+            else:
+                continue
         require(isin not in result and row[3] == day.strftime("%Y/%m/%d"))
         # Description_PL.pdf sections 1 and 4, zero-based open, close, low, high, volume.
         indices = (4, 5, 6, 7, 8) if kind == "BO" else (17, 4, 15, 16, 9)
@@ -62,7 +66,7 @@ def compare(bo, ak, day):
     return "MATCH_PENDING_ADMISSION"
 
 
-def review(raw, day, now, shares):
+def review(raw, day, now, shares, outside=None):
     url = source(day, now)
     require(url and len(raw) <= 4000000)
     wanted = {s["isin"] for s in shares}
@@ -72,7 +76,10 @@ def review(raw, day, now, shares):
         names = {k: f"{k}{day:%y%m%d}.csv" for k in ("BO", "AK")}
         require(sorted(archive.namelist()) == sorted(names.values()))
         require(all(0 < i.file_size <= 8000000 for i in archive.infolist()))
-        bo, ak = [parse(archive.read(v), k, day, wanted) for k, v in names.items()]
+        bo, ak = [parse(archive.read(v), k, day, wanted, outside) for k, v in names.items()]
+    if outside is not None:
+        outside["states"] = dict(Counter(compare(bo.get(k), ak.get(k), day)
+                                         for k in (bo.keys() | ak.keys()) - wanted))
     rows = {key: compare(bo.get(key), ak.get(key), day) for key in sorted(wanted)}
     return dict(session=str(day), source=url, sha256=hashlib.sha256(raw).hexdigest(),
                 counts=dict(Counter(rows.values())), listings=rows, storedPairs=0,
@@ -83,7 +90,13 @@ if __name__ == "__main__":
     try:
         with open("data/euronext-prague.json") as f:
             shares = json.load(f)["shares"]
-        print(json.dumps(review(sys.stdin.buffer.read(4000001), date.fromisoformat(sys.argv[1]),
-                                datetime.now().astimezone(), shares), indent=2))
+        outside = {"BO": [], "AK": []} if sys.argv[2:] == ["--coverage"] else None
+        report = review(sys.stdin.buffer.read(4000001), date.fromisoformat(sys.argv[1]),
+                        datetime.now().astimezone(), shares, outside)
+        if outside is not None:
+            bo, ak = set(outside["BO"]), set(outside["AK"])
+            report["outside"] = dict(boRows=len(outside["BO"]), akRows=len(outside["AK"]),
+                                     both=len(bo & ak), distinct=len(bo | ak), checks=outside["states"])
+        print(json.dumps(report, indent=2))
     except Exception:
         sys.exit("XPRA_INVALID_PACKAGE")
