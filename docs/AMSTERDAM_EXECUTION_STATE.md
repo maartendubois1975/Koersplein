@@ -1,5 +1,15 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 21 december 2026, Warschau en Zürich
+
+Basis ea4d8d16, regressie 50705440793 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen uitrol, wijzigingen aan dagketen, planning, registers of voorspellingen. Voor 21 december is nog geen afgesloten sessie beschikbaar.
+
+De besloten controle in market-wide-sessions.mjs houdt dubbele ISIN’s in de GPW- en SIX-catalogi per betrokken notering apart. Elke ongekoppelde bronregel telt eenmaal mee onder evidence.gaps wegens ongeldige ISIN, onbekende ISIN, dubbel bronaanbod of onzekere catalogusidentiteit. Voor SIX worden dezelfde maandbytes binnen één uitvoering eenmaal gedecodeerd. Per sessie blijven bronbewijs, kalender en catalogus verplicht. Lever voor 17 en 18 december ieder een eigen sessiebewijs met dezelfde bestandshash bij een gedeeld maandbestand. Ontbrekende vereiste kolommen blokkeren de invoer. Afwijkend of leeg SIX-segment gaat naar SEGMENT_REVIEW.
+
+Synthetische proef met 394 XWAR- en 445 XSWX-regels. Eén extra dubbele GPW-regel laat 393 andere regels controleerbaar. Bij SIX zijn twee sessies, een gewijzigde buffer en een segmentconflict getest. Beide markten blijven gedeeltelijk aangesloten. Geen bewijs voor automatische toegang en zakelijke bewaring, geen nieuwe officiële paren of gedekte noteringen. Werkelijke hiaten op 17 en 18 december blijven onbekend. Xetra Daily Statistics valt als betaald product af. Hervat met dezelfde uitsplitsing voor de Adriatische dagbestanden XZAG en XLJU en benut aantoonbaar toegestane officiële bestanden zodra beschikbaar.
+
+Geslaagd voor npm test, history:test, 137 onderzoekstests, beide Praagse Python-suites, audit:codebase, archiefverificatie en exportcontrole Parijs. Geen official.json.gz voor de eerdere kandidaatfout in de werkruimte.
+
 ## Actueel checkpoint — 21 december 2026, Xetra en Frankfurt
 
 Basis 0596a3ac, regressie 50692552844 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor Milaan en Oslo. Harde controles blijven staan. Geen uitrol of wijzigingen aan planning, dagketen of voorspellingen.

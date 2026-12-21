@@ -81,7 +81,7 @@ export function pragueStatuses(catalog,window,date,inventoryHash){
 }
 
 export async function wide(now,inputs={},regional={}){
-  const baltic={};
+  const baltic={},batch={};
   for(const [id,packet] of Object.entries(regional)){
     if(!id.startsWith('BALT@')) continue;
     Object.assign(baltic,balticBatch(id.slice(5),packet.bytes,packet.record,now));
@@ -109,7 +109,7 @@ export async function wide(now,inputs={},regional={}){
       const day=nordic?.sessions.find(x=>x.date===date);
       const id=mic+'@'+date;
       const packet=Object.hasOwn(regional,id)?regional[id]:null;
-      const local=packet&&window?pragueSheet(date,packet,now,catalog,inventory,window):packet?regionalSheet(mic,date,packet.bytes,packet.record,now):baltic[id];
+      const local=packet&&window?pragueSheet(date,packet,now,catalog,inventory,window):packet?regionalSheet(mic,date,packet.bytes,packet.record,now,batch):baltic[id];
       if(local) pending.delete(id);
       const rows=local?.review??day?.review??(window&&pragueStatuses(catalog,window,date,inventory))??
         reconcileSheet(catalog,date,sheet,verified,k=>read('data/history/'+k+'.json'));

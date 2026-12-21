@@ -29,6 +29,11 @@ def zurich(raw, wide=False):
     rows.fieldnames = ['ISIN' if k == 'Isin' else k for k in rows.fieldnames]
     if len(set(rows.fieldnames)) != len(rows.fieldnames):
         raise ValueError('SIX_SCHEMA')
+    required = {"Trade Date", "ISIN", "Trading Currency Code", "Six Product Segment Desc",
+                "Opening Price Chf", "Daily High Price Chf", "Daily Low Price Chf",
+                "Closing Price Chf", "Daily Volume", "Number Of Trades"}
+    if wide and not required.issubset(rows.fieldnames):
+        raise ValueError("SIX_SCHEMA")
     for row in rows:
         if wide and (None in row or None in row.values()):
             raise ValueError('SIX_WIDTH')

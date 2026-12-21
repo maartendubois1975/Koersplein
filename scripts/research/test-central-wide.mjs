@@ -43,3 +43,28 @@ for(const key of Object.keys(packets)){
   assert.equal(session.counts.LINE_PROOF_REQUIRED,key.startsWith('XWAR')?394:shares.filter(s=>s.currency==='CHF').length);
   console.log(key,session.counts,session.evidence.missingArchive);
 }
+
+import {centralRows} from './central-wide.mjs';
+assert.equal(duplicate.evidence.gaps.duplicateSource,2);
+const other=shares.findIndex((s,j)=>j!==i&&s.currency==='CHF');
+const sample=[shares[i],shares[other],shares[other]];
+const batch={};
+const earlier='2026-12-17';
+const monthly=packet([lines[i],lines[other],lines[i].replace(date,earlier).replace(';10;1',';0;0'),
+  lines[i].replace(shares[i].isin,'INVALID')]);
+const decode=(day,bytes,items=sample)=>centralRows('XSWX',day,bytes,items,now,batch);
+const check=decode(date,monthly.bytes);
+assert.deepEqual(check.review.map(x=>x.status),['LINE_PROOF_REQUIRED','CATALOG_IDENTITY_REVIEW','CATALOG_IDENTITY_REVIEW']);
+assert.deepEqual(check.gaps,{invalidIsin:1,unknown:0,duplicateSource:0,catalogReview:1});
+assert.equal(decode(earlier,Buffer.from(monthly.bytes)).review[0].status,'ZERO_VOLUME_REVIEW');
+assert.equal(decode(date,monthly.bytes,[{...shares[i],segment:'Different'}]).review[0].status,'SEGMENT_REVIEW');
+assert.equal(decode(date,monthly.bytes,[shares[i]]).gaps.unknown,1);
+monthly.bytes.fill(0);
+assert.throws(()=>decode(date,monthly.bytes),/CENTRAL_FILE/);
+if(process.env.SYNTHETIC_GPW){
+  const {bytes}=packets['XWAR@'+date];
+  const list=JSON.parse(readFileSync('data/euronext-warsaw.json')).shares;
+  const gpw=centralRows('XWAR',date,bytes,[...list,list[0]],now,batch);
+  assert.equal(gpw.gaps.catalogReview,1);
+  assert.equal(gpw.review.filter(x=>x.status==='LINE_PROOF_REQUIRED').length,393);
+}

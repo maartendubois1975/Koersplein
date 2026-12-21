@@ -12,7 +12,7 @@ import {isValidIsin} from './six-official-symbol-evidence.mjs';
 import {centralRows} from './central-wide.mjs';
 const catalogs={XMAL:'malta',XATH:'athens',XMAD:'madrid',XBUL:'sofia',XWAR:'warsaw',XSWX:'zurich',XZAG:'zagreb',XLJU:'ljubljana'};
 const hash=b=>createHash('sha256').update(b).digest('hex');
-export function regionalSheet(mic,date,bytes,record,now){
+export function regionalSheet(mic,date,bytes,record,now,batch={}){
   if(!Object.hasOwn(catalogs,mic)||!closedWindow(mic,now).includes(date)) throw Error('REGIONAL_DATE');
   const product=mic+':day',rights=preflight(mic,product,date);
   const source=rights.source.replace('{date}',date)
@@ -26,11 +26,11 @@ export function regionalSheet(mic,date,bytes,record,now){
   if(record.inventory!==inventory) throw Error('REGIONAL_CATALOG');
   const {shares}=JSON.parse(file);
   if(shares.some(s=>!isValidIsin(s.isin))) throw Error('REGIONAL_ISIN');
-  const {review,unbound}=mic==='XMAL'||mic==='XATH'
+  const {review,unbound,gaps}=mic==='XMAL'||mic==='XATH'
     ?mediterraneanRows(mic,date,bytes,shares,now):mic==='XMAD'||mic==='XBUL'
     ?southernRows(mic,date,bytes,shares,record,source):mic==='XWAR'||mic==='XSWX'
-    ?centralRows(mic,date,bytes,shares,now):adriaticRows(mic,date,bytes,shares,now);
-  return {review,unbound,evidence:{product,source,inventory,sha256:record.sha256,
+    ?centralRows(mic,date,bytes,shares,now,batch):adriaticRows(mic,date,bytes,shares,now);
+  return {review,unbound,evidence:{...(gaps?{gaps}:{}),product,source,inventory,sha256:record.sha256,
     missingCollection:rights.missing.collect,missingArchive:rights.missing.archive,
     missingModel:rights.missing.model,existingForwardRoute:rights.existingForwardRoute,
     collectionAuthorized:false,archiveWrite:false,modelInput:false,publicationApproved:false}};
