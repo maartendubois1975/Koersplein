@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {identify,verifySeries} from './internal-europe-history.mjs';
+const date='2026-12-18';
+const s={mic:'XETR',isin:'DE0007164600',symbol:'TEST',currency:'EUR'};
+const row={...s,firstDate:date,lastDate:date,recordCount:1};
+const key=s.isin,target={s,key,row};
+const bar={date,open:2,close:3,high:4,low:1,volume:150};
+const check=(patch={},instrument=s)=>verifySeries(target,{instrument,bars:[{...bar,...patch}]},date);
+assert.equal(check(),'STRUCTURAL_ONLY');
+assert.equal(identify(s,s.mic+':'+key,row,date),'EXACT_INDEX');
+assert.equal(identify(s,'XFRA:'+key,row,date),'IDENTITY_REVIEW');
+assert.equal(identify(s,key,{...row,firstDate:'2026-02-31'},date),'INDEX_REVIEW');
+assert.equal(identify(s,key,{...row,lastDate:'2026-12-21'},date),'INDEX_REVIEW');
+assert.equal(identify(s,key,null,date),'ABSENT');
+for(const patch of [{isin:'DE0000000000'},{symbol:'OTHER'},{mic:'XFRA'}])
+  assert.equal(check({},{...s,...patch}),'IDENTITY_REVIEW');
+assert.equal(check({},{...s,currency:'USD'}),'UNIT_REVIEW');
+for(const patch of [{open:0},{close:5},{high:null},{date:'2026-12-17'}])
+  assert.equal(check(patch),'BAR_REVIEW');
+assert.equal(check({volume:0}),'VOLUME_REVIEW');
+assert.equal(verifySeries(target,{instrument:s,bars:[]},date),'COUNT_REVIEW');
+assert.equal(verifySeries({...target,row:{...row,recordCount:2}},{instrument:s,bars:[bar,bar]},date),'BAR_REVIEW');
+import {compareDays} from './internal-europe-history.mjs';
+const day={...s,date,unit:'EUR',status:'VERIFIED'};
+const counts=(patch={})=>compareDays([target],[{...day,...patch}]);
+assert.equal(counts()[date].overlapReview,1);
+assert.equal(counts({mic:'XFRA'})[date].unmatched,1);
+assert.equal(counts({unit:'USD'})[date].unitReview,1);
+assert.equal(counts({status:'NO_TRADES'})[date].verified,0);
+assert.equal(counts({date:'2026-12-21'})['2026-12-21'].afterLegacy,1);
+assert.throws(()=>compareDays([target],[day,day]),/DUPLICATE_DAY_LINE/);

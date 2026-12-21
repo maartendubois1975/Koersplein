@@ -1,0 +1,1144 @@
+{
+  "today": "2026-12-21",
+  "manifest": "d904667e4365cde38ef851cbf2707821b920e3b323c1ff3f5c36366bbe765cf3",
+  "daily": "4915d97c718726ffc031f147fc50de04970eba268f198bce752b4fb84ee8e302",
+  "scope": "INTERNAL_INDEX_AND_SMALL_SERIES_SAMPLE",
+  "newPairs": 0,
+  "publicationApproved": false,
+  "modelInput": false,
+  "markets": {
+    "XAMS": {
+      "catalog": "57f0ab26aad82ad7a40f7891208f892e46b5e227de1685c69736ffdafab457b7",
+      "lines": 80,
+      "counts": {
+        "EXACT_INDEX": 80
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 75,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 75,
+          "overlapReview": 0,
+          "noTrades": 4
+        },
+        "2026-12-18": {
+          "verified": 76,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 76,
+          "overlapReview": 0,
+          "noTrades": 3
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "d6dad0f2730fa26476b5b495a3beb493ab0cf97a3d0bbd39420b670e1565dd7e",
+          "status": "READ_FAILED"
+        },
+        {
+          "keyHash": "a63675c4bcb96893f1cbb7345fd7ebfc41a06c77c454b02e8824ea4cc7f2513c",
+          "status": "READ_FAILED"
+        }
+      ]
+    },
+    "XATH": {
+      "catalog": "f6acecad497dec0f0794262766e41db9be45b7ad336c7bafa6ed940c894139a1",
+      "lines": 146,
+      "counts": {
+        "IDENTITY_REVIEW": 146
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": []
+    },
+    "XBRA": {
+      "catalog": "ec90c68c9ec713e070e6149e9a284447564a0fa462360bada527a6e24853d948",
+      "lines": 9,
+      "counts": {
+        "EXACT_INDEX": 8,
+        "ABSENT": 1
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "7a210dee123013befde9feeff8e45e2ba1c56b9749ada681141968838e964a5d",
+          "sha256": "4bc2fc7e2c0327c624ad233cc739f56487307d0c11924a93ac069e2c3cbf3fea",
+          "status": "VOLUME_REVIEW"
+        },
+        {
+          "keyHash": "126bc1c1e82836678eca2cef7712d98c3cb8a1a4e0b8a0d86112449347b8f35a",
+          "sha256": "abd8e923b887fd56181231e52116a66221ace54b936a8397895d30e9bb33d297",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    },
+    "XBRU": {
+      "catalog": "5671bbb427a8372895176f5d0bb3a6425b9e92a11b2c17d2b715230ed68e30e2",
+      "lines": 105,
+      "counts": {
+        "EXACT_INDEX": 105
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 98,
+          "afterLegacy": 0,
+          "unmatched": 5,
+          "unitReview": 93,
+          "overlapReview": 0,
+          "noTrades": 7
+        },
+        "2026-12-18": {
+          "verified": 97,
+          "afterLegacy": 0,
+          "unmatched": 4,
+          "unitReview": 93,
+          "overlapReview": 0,
+          "noTrades": 8
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "444a514c659b35186de25cc04db695ffa8bfafac9bb7f390dedd6c938c0ebdd4",
+          "status": "READ_FAILED"
+        },
+        {
+          "keyHash": "3ca1a945eb3534374c999c262ea7c3c5d99d82c77576a05f8c8ec56a26ad1da6",
+          "status": "READ_FAILED"
+        }
+      ]
+    },
+    "XBSE": {
+      "catalog": "f8953d4960c6895c6cf8b76decc1fa7afaaf1eb57b1db86e85d2d105095217be",
+      "lines": 89,
+      "counts": {
+        "EXACT_INDEX": 89
+      },
+      "sessions": {},
+      "sample": [
+        {
+          "keyHash": "031c57e4ef8fc8d325b871f7212b8a0bfdbf1c42c50b72877a41c6f8a7a33fe8",
+          "sha256": "c5f6cf9eb4c82b35d6891ec3f7965e72759fd81b417e1d32f8946e2c99708d09",
+          "status": "VOLUME_REVIEW"
+        },
+        {
+          "keyHash": "260695a1ded72d90d46336b766fd045cfcced2423562ab5418c53431c0ef7420",
+          "sha256": "4c1f76a14bddc7099592d660a30a980e9a121c76e70b0713dfc69e93ad9d5ac9",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2026-06-02",
+          "lastDate": "2026-10-26",
+          "recordCount": 92
+        }
+      ]
+    },
+    "XBUD": {
+      "catalog": "eec659cd02bc4e0f1e019b1153a1fd7547fd90004f68a166a1ee43c9f9fd64c8",
+      "lines": 29,
+      "counts": {
+        "EXACT_INDEX": 29
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "81c7e135409c0501babf8600ab72773d685bfd51af4c86ea02cf446b78f4c7cd",
+          "sha256": "59f59000acea58ac1c556875dddb322c69c4eec3ddae5dc64bcca76d53e321e9",
+          "status": "VOLUME_REVIEW"
+        },
+        {
+          "keyHash": "6fc1a0ebff67c6cf73d8cd67a83436f892848f6065b8c56e52287dc4e87f9e7d",
+          "sha256": "cb85c64b4c0268dac71304a6485ea72eab5edc910bf61dc74b6747f99ccaf783",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    },
+    "XCSE": {
+      "catalog": "7e8dc9f36a9d69eb8b2bf0c290a5852d3ad15ac677323a171716470d76d6fb35",
+      "lines": 115,
+      "counts": {
+        "EXACT_INDEX": 115
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "ed90a2ce24efbdb8067787fddf9bc42a35af81c4b26fdb81ae89f17e16061406",
+          "sha256": "8003d86572d50a8eb8d3103d75cb4988c3c2a8584d05d486fb1f3f5229d04710",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2026-06-11",
+          "lastDate": "2026-10-26",
+          "recordCount": 98
+        },
+        {
+          "keyHash": "70245d72f585f769cd99cfd347d88e48e3b0d1b238a8a5ca71aa85d46505f830",
+          "sha256": "d7437448028b016e98eac426d89f3ee1410846ee2728e7ed8a69bb97b27a39d0",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2026-05-28",
+          "lastDate": "2026-10-26",
+          "recordCount": 107
+        }
+      ]
+    },
+    "XCYS": {
+      "catalog": "05e83da2c87274a5b9888c361cef14beb9edd76ee4e1ff044387295f34bdfd2b",
+      "lines": 49,
+      "counts": {
+        "EXACT_INDEX": 38,
+        "ABSENT": 11
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "cc595807e11c339c114f9a65edd5c542d6d943b4b010c867fdee3780657a4801",
+          "sha256": "35abf4bf7b332e1ed0cff241658396ff1e43f2301347b465e21986c8725f7def",
+          "status": "VOLUME_REVIEW"
+        },
+        {
+          "keyHash": "2dacbd9b550a25cf9b5fac6d81fe8877b2668b04288493404ba281e0bf2d998c",
+          "sha256": "45067cb412dd1389df8e6fd297655283b8e7f42c3b58b206a9a36ae1660cdf2b",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    },
+    "XDUB": {
+      "catalog": "41c062a30d02c02022f6516c3b9a826633ae8ccc723898704ce9aedeadef1eef",
+      "lines": 23,
+      "counts": {
+        "EXACT_INDEX": 22,
+        "ABSENT": 1
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 3,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 3,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 3,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 3,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "4eab346db93f591e18e76c658c880265eab6ae2f407e5d3b13765af85eedbb84",
+          "status": "READ_FAILED"
+        },
+        {
+          "keyHash": "76e31329d382ba3a75dcab90489ae1547d9c2317bd24e83517c01f8e9c9cafb4",
+          "status": "READ_FAILED"
+        }
+      ]
+    },
+    "XETR": {
+      "catalog": "e8790cd1406c417a6d38b03a6889d6785476dfe061af13f839750d29f3a6b22c",
+      "lines": 1417,
+      "counts": {
+        "EXACT_INDEX": 1416,
+        "ABSENT": 1
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "2961be21997d1151b46c0f977a24e6a488e27a5dc0fc0e2eba223dea7e1dd941",
+          "status": "READ_FAILED"
+        },
+        {
+          "keyHash": "f241969165e1fb20cf11592f3e260ab4faa7c4f8c1133d5a1b2562cf14a67a16",
+          "sha256": "b18b31b21c9d92141f7e45f4b45711da7407831fe132d0c4e9b6dcf8777268a2",
+          "status": "UNIT_REVIEW"
+        }
+      ]
+    },
+    "XHEL": {
+      "catalog": "c63858923a12d6b9d51cae373affb7791bec0cbbc60d84e46e4b17648a5c9643",
+      "lines": 144,
+      "counts": {
+        "EXACT_INDEX": 144
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "e1ef2e5185584e97e41aa458e509b648eba27bd88cf30ec17f4335d383299b02",
+          "sha256": "189d03934ce7af0ff66b0874a657e1fa609b13dfddd46a624e7bc627ed0a1352",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2026-07-03",
+          "lastDate": "2026-10-26",
+          "recordCount": 82
+        },
+        {
+          "keyHash": "34a37b8b24822ca7f4b6a537ddeae646ed23ce0f39e24524bd34c1b4f49bb9cb",
+          "sha256": "e5e76dbb740a9a84b9f5d47a133d0bae64dc55a4b464508b05238d26e5f79ff4",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2026-06-23",
+          "lastDate": "2026-10-26",
+          "recordCount": 90
+        }
+      ]
+    },
+    "XLIS": {
+      "catalog": "99abd833a062a3770bffd3ad977aace2dbbe125e935bf96469f1e1fd7cc4f379",
+      "lines": 48,
+      "counts": {
+        "EXACT_INDEX": 43,
+        "ABSENT": 5
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 26,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 26,
+          "overlapReview": 0,
+          "noTrades": 8
+        },
+        "2026-12-18": {
+          "verified": 27,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 27,
+          "overlapReview": 0,
+          "noTrades": 7
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "4ad403882177ae5f3d673d636b8582e201a671518f1abf447ad8bf8656ed8a52",
+          "sha256": "224890c425846c64391c22bca4e63fc2c4124d82c640e9e847ae61611155f725",
+          "status": "BAR_REVIEW"
+        },
+        {
+          "keyHash": "eb2ddb85a54a2c438a4ef1058ea3ccb172a50102da6d5f2296fb611aaaeb2ce7",
+          "sha256": "e8e1c62ab71eb6befbb967ee455034e17a4b9a6754cf51d7c31a2e57477e166a",
+          "status": "BAR_REVIEW"
+        }
+      ]
+    },
+    "XLJU": {
+      "catalog": "6448c388a48bcc2eb78103942c672ad135c5968f4a93e49027dd1f6fd174b1fa",
+      "lines": 17,
+      "counts": {
+        "EXACT_INDEX": 16,
+        "ABSENT": 1
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "40c7d852b930f5296b6c353beef02a8a53208f5c786d71da21a1b403f4c049e1",
+          "sha256": "8ab5e3257064c734813933d1bf5547fc8d8cfd48f61eebf8ced3fc81531c6a96",
+          "status": "VOLUME_REVIEW"
+        },
+        {
+          "keyHash": "5512983978538da1187d8148d2e26e1c8457dbbae9fb311b6e03cfb2ac43e7b7",
+          "sha256": "b7a7788bb04fb6f67ea4de0a4dc3347136d47629aa9c4f12e59d8e6e9f2ae442",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    },
+    "XLON": {
+      "catalog": "956bf1615351595f605c61eebfc9945ac00a833721939180d332d125a53b876a",
+      "lines": 1498,
+      "counts": {
+        "EXACT_INDEX": 1479,
+        "ABSENT": 19
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "e0005a5bf51fe38f07a5977d8551eb3bcff2555c912a526141805ffa8898e1ad",
+          "sha256": "599efdb30c0ec13d369f6e72c56a56952ec41867a5b4961d7184a1f214d30e10",
+          "status": "BAR_REVIEW"
+        },
+        {
+          "keyHash": "4657f5b8269ddbbcce16799f7690684cd6c62cff823c48996f32f7cf591e1317",
+          "sha256": "e7ef96241441815aa1e4b8714131d9fcc1fcfc70d0d10801623ad72d76102a8f",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2025-01-03",
+          "lastDate": "2025-01-03",
+          "recordCount": 1
+        }
+      ]
+    },
+    "XLUX": {
+      "catalog": "02f1fe0b4a5596072ad5e28b7d9874d6271428f6c9e544985775229f7328b510",
+      "lines": 14,
+      "counts": {
+        "EXACT_INDEX": 14
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "cfdad080cf344fa949a7ffed77364a7cf95570432b0bbc084a8fce76c2c13e00",
+          "sha256": "4d08c941c7a2a7542a94c997e91cbfa91f8999fae3cb1629ee7daad046a8a436",
+          "status": "BAR_REVIEW"
+        },
+        {
+          "keyHash": "cde0c4e8b32a2711d44b7d980f3058155c46595470f2ea3988c7032975d2484a",
+          "sha256": "74a2b410491778057c3cbfb7056b16623cac2d286ad840e206281387b0ce2bf1",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    },
+    "XMAD": {
+      "catalog": "8cadf47a8a990ef75de0fc3014944ec3f3f31a9a0cbd52df8640dcf9e521dce4",
+      "lines": 121,
+      "counts": {
+        "EXACT_INDEX": 121
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "994d23edb27273c7245d512ce25ba34e29e2513376bf26cb4bd3a74b802de986",
+          "sha256": "e4f1fafc7b59a8b48624f5a31afed1379e2028599a01692db283be9bc82fb985",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2025-07-09",
+          "lastDate": "2026-10-26",
+          "recordCount": 333
+        },
+        {
+          "keyHash": "7335eddfd343386bb844b34bf3c24cdc50e56cf2d0186ab876f0fc4e950f0376",
+          "sha256": "3a7a8716730648e8eea6f32dd6607908542756edf608803c09556b77c96b350e",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2025-02-13",
+          "lastDate": "2026-10-26",
+          "recordCount": 434
+        }
+      ]
+    },
+    "XMAL": {
+      "catalog": "e256567209cc9eff4124d12639ff01c9211ca588c303e26a3e0920968f7440de",
+      "lines": 33,
+      "counts": {
+        "EXACT_INDEX": 31,
+        "ABSENT": 2
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "e5baebe058a04b8ca0260f5e3ec3ca5036abb53628d623af7a43d250e5a8958e",
+          "sha256": "36ccfa747fb3078e5f5321b6faa97bcdc09f3047ed7d673e0bbfbf20d67fd250",
+          "status": "VOLUME_REVIEW"
+        },
+        {
+          "keyHash": "73fa7e7c8fa0784abaef8e8072a4d5f82fba013c17ed24c166ee877cc72dd0fa",
+          "sha256": "b1a22fbd17fe754e9a33fe5915ae37c6ae1729eceebd946ca1eafa9271d42613",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    },
+    "XMIL": {
+      "catalog": "ee2252cee48f5d4bc5356a0c4b9c4def14d4b612e91804c86f4e7dec5fafccab",
+      "lines": 401,
+      "counts": {
+        "EXACT_INDEX": 401
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "304e1b064e5dc37515b0883ba8f4baf3045c3e06e9a04a6af0e4a0e0ad5e5d7c",
+          "sha256": "995815e2db59429b6899cdcd66db4449cfe41e7228d0f4e86e01b67a54a80276",
+          "status": "BAR_REVIEW"
+        },
+        {
+          "keyHash": "41c39c2c0dac7728cc3f86dd27b93931fe1d39820f59679d652284c2ea339034",
+          "sha256": "e2a4acb1c76125e41faedb42f0362f3fb38ac0b94934216eeb4260068f0a5563",
+          "status": "UNIT_REVIEW"
+        }
+      ]
+    },
+    "XOSL": {
+      "catalog": "774d81bde584bdba6ad5080a6738736ec3dddf89a7cfd2c3b65bbe6be79c44c8",
+      "lines": 294,
+      "counts": {
+        "EXACT_INDEX": 294
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "15715139d1004751782eb30a37b22a9f54b20dff437eff10e558c6ded4ea9aaa",
+          "status": "READ_FAILED"
+        },
+        {
+          "keyHash": "e2d061a4eaca79f98f4fa01f67a2814c00657a346fce5a633cfadc86857bdd4d",
+          "status": "READ_FAILED"
+        }
+      ]
+    },
+    "XPAR": {
+      "catalog": "44016632f33ff9f21e77dd6f9a18c2cb51643f56f577e84e64a22a32025fb71a",
+      "lines": 770,
+      "counts": {
+        "EXACT_INDEX": 717,
+        "ABSENT": 53
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 510,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 510,
+          "overlapReview": 0,
+          "noTrades": 135
+        },
+        "2026-12-18": {
+          "verified": 502,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 502,
+          "overlapReview": 0,
+          "noTrades": 142
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "9829b03e298172cf316862a769cb0f688baa1d267eccff69f1a0557fdf60dbba",
+          "status": "READ_FAILED"
+        },
+        {
+          "keyHash": "ee30c0f57fc33fa1b39bc9c5d4ced53b9c62a17764be974f1e4e5617b65f4694",
+          "status": "READ_FAILED"
+        }
+      ]
+    },
+    "XPRA": {
+      "catalog": "0702787470d87edee58ce010f9ad4b097b5562c02cb9699c267204e73cdd2809",
+      "lines": 30,
+      "counts": {
+        "EXACT_INDEX": 30
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "72ba09b9b48b922fdb448ae418c930f91dd187800c047406232b1f5d46831f1a",
+          "sha256": "75ed51c2ef47485406a9d57a9b5f48e43ebb53fc60cf5a3db7443086f24ee8b1",
+          "status": "VOLUME_REVIEW"
+        },
+        {
+          "keyHash": "793a46d4d5b92c8e1494491c07dccca2c31a6b0324b22ab09265b6e970f8f2d3",
+          "sha256": "a52fe4f6f971534986762eed8ab94179ce00275d7043bfc7430db5d2faaa0aac",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    },
+    "XICE": {
+      "catalog": "e57c8302f329a95fd4d6b84d31d7eb5698b66b2aef72a4300575191d3787d194",
+      "lines": 27,
+      "counts": {
+        "IDENTITY_REVIEW": 27
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": []
+    },
+    "XRIS": {
+      "catalog": "25ed0b2054df4c19e1c63b502316755dbdd4c61ab59e98109b49feaff4d60cf6",
+      "lines": 15,
+      "counts": {
+        "EXACT_INDEX": 14,
+        "ABSENT": 1
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "4ee645feb221f1b50c9687090bdfdd199bdebbfc4460c9e16f4153734637d728",
+          "sha256": "044817ef567935b00ebd9a29cb54a6e89a8ecd5999a13f9128b9b982d3267315",
+          "status": "VOLUME_REVIEW"
+        },
+        {
+          "keyHash": "8fff60e838b24e3f95021b1cf05b2f0067b33d9b6cf6e3aa525085d997fdd06c",
+          "sha256": "82c0d8ab0aadd70949869ea0b9ffeca2c1afa103b8d59315fded94f8cffa1f79",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    },
+    "XBUL": {
+      "catalog": "b202b66ca724459e234b0431a708e7accaa46b67068a0e290c40e620f4ed4701",
+      "lines": 158,
+      "counts": {
+        "EXACT_INDEX": 153,
+        "IDENTITY_REVIEW": 5
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "9efa320f78a54f7d1d628cc54582fb117d03bd6700477856a1c6a16f6fa9fb0c",
+          "sha256": "43bea4c70851b4f3d387e94079c84ee97c88b9757421ec5eb7e8fbb5589e2cf8",
+          "status": "UNIT_REVIEW"
+        },
+        {
+          "keyHash": "12532c4ad66b297ff0df459c0d8ff9e157334610435afd6c69fb7ad5d4172b4c",
+          "sha256": "39311b60fd8a6adcdd67ea6dd958dc10852541f055e25976a7982192fb38f581",
+          "status": "UNIT_REVIEW"
+        }
+      ]
+    },
+    "XSTO": {
+      "catalog": "8e86fb3a0136febae4981f1e8e93330eb7e468d5d37392da207236836e4f4ddc",
+      "lines": 398,
+      "counts": {
+        "EXACT_INDEX": 398
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "07100af5994734cf3f6ba4c7bab45c2ab1e02c09ca85b0a019ce95796f76c772",
+          "sha256": "57b0d5c44b67eb53f7b513878b235822329069d80c78c46f728ef50261540025",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2026-08-24",
+          "lastDate": "2026-08-24",
+          "recordCount": 1
+        },
+        {
+          "keyHash": "0044d3358b34649ad84db02828478f601a244ca71a129bb947d6a17f85ee1547",
+          "sha256": "ef61a1dda87f8482a08806d5795ea63dd9eae751fdf1e9ede2afb72a3236cc12",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2026-09-25",
+          "lastDate": "2026-10-26",
+          "recordCount": 22
+        }
+      ]
+    },
+    "XTAL": {
+      "catalog": "0ded1ee4be87562aac53357c6dcf495d557418b4bee823263d60c3c53a14c5ad",
+      "lines": 30,
+      "counts": {
+        "EXACT_INDEX": 29,
+        "ABSENT": 1
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "81f0bb61f7a1407aa3f7d5c79e62dc91932fd51b602629af00c992aac13ca3dc",
+          "status": "READ_FAILED"
+        },
+        {
+          "keyHash": "eb01c1aa30e13139ecc8199bc0de70cc3bd1e3193d42220195e7f1cc04147d53",
+          "status": "READ_FAILED"
+        }
+      ]
+    },
+    "XWBO": {
+      "catalog": "d1d758c2df56b6b7cd5ddbe0a06d19a18179a6f8ad4509bfea19debdcbac324c",
+      "lines": 35,
+      "counts": {
+        "EXACT_INDEX": 35
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "6ba125d635cb29a0aaeca20c8c54326b939c4636db7d3de9b3ff81404d927eb7",
+          "sha256": "096531de3ddda182420bfd19ffe989a532101f809a8fa3e76f3d3541c7d206bd",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2026-06-29",
+          "lastDate": "2026-10-23",
+          "recordCount": 85
+        },
+        {
+          "keyHash": "9dea0e4f47176c5e9382948fb686c23cb5e2b1c70a159dd59dbf1f9c3ce82251",
+          "sha256": "b1e5709318db0c5e3926a8e4c5ed96911cbf210a6768bd9848acb6ab5593867d",
+          "status": "STRUCTURAL_ONLY",
+          "firstDate": "2023-09-22",
+          "lastDate": "2026-10-23",
+          "recordCount": 783
+        }
+      ]
+    },
+    "XLIT": {
+      "catalog": "aa58a2006ee8ed0d452c4f51281d6b4d172f3c96f69d314cd5749206ea2e8980",
+      "lines": 25,
+      "counts": {
+        "EXACT_INDEX": 25
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "f0c16180e7b7e4223c8c5ef77b3a0ddf3f5cb11c6842e93f2c2a204b7a340062",
+          "sha256": "dd6c9ab958bc3b560a0212e86702f89274e955bd1b703ef30f23726b71bb3d6a",
+          "status": "VOLUME_REVIEW"
+        },
+        {
+          "keyHash": "969be7ef2e71f60cf114ea6cde9ec93e5b9e8a39fcbe04f7259ab079688b41c9",
+          "sha256": "87cb1fb322e7937c6a52ef7e7f857caa30e8680e1cb44707276092cac995f708",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    },
+    "XWAR": {
+      "catalog": "b5e4f68076cf87a16d5f669a3580049c851b6f662a87e95c96d4acf45d63182f",
+      "lines": 394,
+      "counts": {
+        "IDENTITY_REVIEW": 394
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": []
+    },
+    "XZAG": {
+      "catalog": "eb9f4c15cabb017958b8f541d31b9acbc708ad891b1e799eb96e5f88abec64e8",
+      "lines": 73,
+      "counts": {
+        "EXACT_INDEX": 70,
+        "ABSENT": 3
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "be0c1e86f7085388fe1121b2b0eeb05967361ca2d0735115b2fffb5c9de7f64f",
+          "sha256": "7d9bee36e6d79639d8a4b958e2873812c1c5630dd2891c3f20581a1214b72e74",
+          "status": "BAR_REVIEW"
+        },
+        {
+          "keyHash": "10d1b256f00212508e5b91c3f97138bdc4623d17cd093e33861f35d890517fd2",
+          "sha256": "0ff101c00d57f01fbaa3e02a6ed063b11cb760d19795623069b95b7c8927a8de",
+          "status": "BAR_REVIEW"
+        }
+      ]
+    },
+    "XSWX": {
+      "catalog": "bbd8cd0b10a13a1d6d62f355318ed8c64d4e952a15449c1207bf269789230b2b",
+      "lines": 445,
+      "counts": {
+        "EXACT_INDEX": 443,
+        "ABSENT": 2
+      },
+      "sessions": {
+        "2026-12-17": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        },
+        "2026-12-18": {
+          "verified": 0,
+          "afterLegacy": 0,
+          "unmatched": 0,
+          "unitReview": 0,
+          "overlapReview": 0,
+          "noTrades": 0
+        }
+      },
+      "sample": [
+        {
+          "keyHash": "673671f2f54c718b52f54941b8d645636244bc0eae8a0cfa746b702ff0688bd8",
+          "status": "READ_FAILED"
+        },
+        {
+          "keyHash": "b0b09a250a193ad0cde06a03a384334da969b53dd428a29aa6a19d64f8fe44db",
+          "sha256": "cc3961f2e3dafa8d22943171f91b58744a076f1ad6fec28f7277f3e0bed9bd4f",
+          "status": "VOLUME_REVIEW"
+        }
+      ]
+    }
+  }
+}

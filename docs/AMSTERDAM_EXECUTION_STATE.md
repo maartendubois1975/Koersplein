@@ -1,5 +1,19 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 21 december 2026, intern gebruik en oude Europese historie
+
+De eigenaar heeft verkoop laten vervallen. Uitsluitend intern gebruik. De vaste cloudopdracht is aangepast zonder planningswijziging. Geen verkoop- of overdrachtsonderzoek. Bewijs voor toepasselijke toegang en interne bewaring blijft nodig. De bestaande archiefcontrole vraagt geen verkooprecht. Geen bedrijfsfilter, uitrol, aanpassingen aan dagketen, registers of voorspellingen.
+
+Basis 266314bc, regressie 50728277380 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. De sessie van 21 december is nog niet gesloten.
+
+node scripts/research/internal-europe-history.mjs leest de bestaande openbare Koersplein-index en de twee kleinste exact gekoppelde reeksen per beschikbare markt met GET. Bewijs in research/admission/2026-12-21/internal-europe-history.json. Alle 31 huidige catalogi, 7032 regels, 6359 exacte indexkoppelingen, 572 identiteitsvragen en 101 afwezig. Athene, Warschau en IJsland hebben geen exacte koppeling bij deze toets. De oudere telling 6984 van 7104 gebruikte andere catalogi en liet symboolkoppelingen toe. Dit verschil bewijst geen gegevensverlies.
+
+Van 56 steekproeven uit 28 markten zijn 42 leesbaar. 12 reeksen met 2128 dagregels voldoen aan structuur, eenheid en positief volume. 19 volumevragen, 4 valutavragen, 7 problemen met dagregels en 14 leesfouten. Geen bewijs voor officiële openings- of slotdefinities. Geen extrapolatie naar hele beurzen.
+
+De vijf bestaande registers bevatten 1461 geverifieerde paren over 17 en 18 december. De brede replay koppelt 1417 daarvan aan actuele lijsten. Van die 1417 ontbreken bij 1408 sluitende valuta-overeenkomsten met de oudere catalogus en bij 9 een exacte oude lijn. Geen samenvoeging, 0 nieuwe paren en 0 nieuwe operationele markten. Hervat met gedateerde eenheidsbewijzen voor de vijf markten en batchgewijze controle van de oude opslagsleutels van Warschau, Athene en IJsland. Gebruik nooit enkel het symbool om historische reeksen toe te wijzen. Geef beschikbare officiële dagbestanden voor de 26 overige markten voorrang.
+
+Geslaagd voor npm test, history:test, 139 onderzoekstests, beide Praagse Python-suites, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 21 december 2026, Zagreb en Ljubljana inclusief XZAP en XLJM
 
 Basis 52e3e3b5, regressie 50718901785 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen uitrol of wijzigingen aan planning, dagketen, registers of voorspellingen.
