@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-21",
+  "sharedIsins": 1743,
+  "storedPairs": 0,
+  "publicationApproved": false,
+  "modelInput": false,
+  "markets": [
+    {
+      "mic": "XETR",
+      "source": "https://www.cashmarket.deutsche-boerse.com/resource/blob/1528/1888af041dd4a52c39a50dce92e32bf6/data/t7-xetr-allTradableInstruments.csv",
+      "sha256": "4c16f5ef09899b1d818583451537170eb864c73f0ed24304431190f6215664b0",
+      "lines": 1745,
+      "states": {
+        "REFERENCE_ONLY": 1742,
+        "IDENTITY_REVIEW": 3
+      }
+    },
+    {
+      "mic": "XFRA",
+      "source": "https://www.cashmarket.deutsche-boerse.com/resource/blob/2289108/5ed03c812e27e521ed9e0f72ce746392/data/t7-xfra-BF-allTradableInstruments.csv",
+      "sha256": "493774ca49bc78cd25d180323f61749b354172456ee33a9fe10f0ff400fa07bf",
+      "lines": 14609,
+      "states": {
+        "REFERENCE_ONLY": 14607,
+        "IDENTITY_REVIEW": 2
+      }
+    }
+  ]
+}

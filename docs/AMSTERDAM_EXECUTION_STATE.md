@@ -1,5 +1,15 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 21 december 2026, Xetra en Frankfurt
+
+Basis 0596a3ac, regressie 50692552844 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor Milaan en Oslo. Harde controles blijven staan. Geen uitrol of wijzigingen aan planning, dagketen of voorspellingen.
+
+scripts/research/t7-wide.mjs leest beide officiële T7-bestanden zonder bedrijfs- of hoofdnoteringsfilter. Bron en SHA-256 van de uitgepakte bestanden staan in research/admission/2026-12-21/t7-wide.json. Alleen type CS verwerkt. XETR 1745 regels waarvan 3 met identiteitsvraag, XFRA 14609 waarvan 2 met identiteitsvraag. De 1743 gedeelde ISIN’s blijven gescheiden. changes op XFRA van 15 naar 21 december gaf op instrument-ID 25 nieuwe, 6 gewijzigde, 14578 gelijke en 31 afwezige regels. Afwezigheid bevestigt geen beëindiging.
+
+checkPrints koppelt uitsluitend eenduidige XETR EUR-regels aan de bestaande transactiecontrole. Synthetisch getest. De referentiebestanden bevatten geen officiële openings- en slotparen. Voor beide markten 0 nieuwe paren, geen nieuwe dekking en ontbrekende sessies niet meetbaar. 21 december nog niet afgesloten. Hervat met officiële dagbestanden voor 17 en 18 december voor beide markten zodra velddefinities, automatische toegang en duurzame zakelijke opslag vaststaan. Vergelijk volgende T7-lijsten met 21 december en houd andere instrumenttypen apart.
+
+Geslaagd voor npm test, history:test, 137 onderzoekstests, test_prague_daily.py, test_prague_universe.py, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 21 december 2026, zeven Euronext-markten vóór bedrijfsselectie
 
 Basis 7ae15103, regressie 50679473069 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen nieuwe official.json.gz voor de kandidaatfout. Geen uitrol of wijziging aan dagelijkse verwerking, voorspellingen of registers.
