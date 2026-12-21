@@ -1,3 +1,4 @@
+import {lineStatus} from './adriatic-replay.mjs';
 import {mediterraneanRows} from './mediterranean-wide.mjs';
 import {southernRows} from './southern-wide.mjs';
 // Offline, price-free reconciliation. A matching sidecar is not a licence.
@@ -51,5 +52,11 @@ function adriaticRows(mic,date,bytes,shares,now){
     return {market:mic,mic,isin,symbol,unit:currency,segment:line?.segment??null,date,status};
   });
   const unbound=[...rows.keys()].filter(id=>!Object.hasOwn(decisions,id)).length;
-  return {review,unbound};
+  const catalog=Map.groupBy(shares,s=>s.isin);
+  const gaps={};
+  for(const [isin,row] of rows){
+    const reason=lineStatus(catalog,mic,isin,row);
+    gaps[reason]=(gaps[reason]??0)+1;
+  }
+  return {review,unbound,gaps};
 }

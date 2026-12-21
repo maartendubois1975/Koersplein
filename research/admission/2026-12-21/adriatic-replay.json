@@ -1,0 +1,97 @@
+{
+  "markets": [
+    {
+      "mic": "XZAG",
+      "manifestSha256": "66264ee6def74ea2008501e5571c3be0cf035e8f2f129d2ba7b1cf136d7df88c",
+      "first": "2026-08-10",
+      "last": "2026-12-11",
+      "files": 89,
+      "missingSessions": [],
+      "distinctLines": 71,
+      "added": 2,
+      "absent": 3,
+      "segments": {
+        "RP": 534,
+        "RO": 1694,
+        "RR": 3850
+      },
+      "gaps": {
+        "MATCH": 6075,
+        "OUTSIDE_CATALOG": 3
+      },
+      "states": {
+        "PAIR_REQUIRES_PROOF": 2951,
+        "ZERO_VOLUME_REVIEW": 3127
+      }
+    },
+    {
+      "mic": "XLJU",
+      "manifestSha256": "b91e9f37f690b644d14a250f91ef5190a2e240fc800f42d581d4df77d01cd802",
+      "first": "2026-08-10",
+      "last": "2026-12-11",
+      "files": 90,
+      "missingSessions": [],
+      "distinctLines": 17,
+      "added": 0,
+      "absent": 0,
+      "segments": {
+        "A": 720,
+        "B": 810
+      },
+      "gaps": {
+        "MATCH": 1530
+      },
+      "states": {
+        "PAIR_REQUIRES_PROOF": 1002,
+        "ZERO_VOLUME_REVIEW": 528
+      }
+    },
+    {
+      "mic": "XZAP",
+      "manifestSha256": "01c007c0eaafdd5848e346a315511833f23c9ed809a62b0ea8aefab1d25ebdba",
+      "first": "2026-01-02",
+      "last": "2026-12-11",
+      "files": 238,
+      "missingSessions": null,
+      "distinctLines": 4,
+      "added": 1,
+      "absent": 1,
+      "segments": {
+        "SS": 714
+      },
+      "gaps": {
+        "NO_CATALOG": 714
+      },
+      "states": {
+        "ZERO_VOLUME_REVIEW": 652,
+        "PAIR_REQUIRES_PROOF": 62
+      }
+    },
+    {
+      "mic": "XLJM",
+      "manifestSha256": "01c007c0eaafdd5848e346a315511833f23c9ed809a62b0ea8aefab1d25ebdba",
+      "first": "2026-01-05",
+      "last": "2026-12-11",
+      "files": 240,
+      "missingSessions": null,
+      "distinctLines": 38,
+      "added": 2,
+      "absent": 35,
+      "segments": {
+        "N": 431,
+        "O": 2345
+      },
+      "gaps": {
+        "NO_CATALOG": 2776
+      },
+      "states": {
+        "ZERO_VOLUME_REVIEW": 2595,
+        "PAIR_REQUIRES_PROOF": 181
+      }
+    }
+  ],
+  "storedPairs": 0,
+  "confirmedNoTrade": 0,
+  "publicationApproved": false,
+  "modelInput": false
+}

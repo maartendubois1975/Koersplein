@@ -1,5 +1,24 @@
 # Koersplein ontwikkeloverdracht
 
+## Actueel checkpoint — 21 december 2026, Zagreb en Ljubljana inclusief XZAP en XLJM
+
+Basis 52e3e3b5, regressie 50718901785 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen uitrol of wijzigingen aan planning, dagketen, registers of voorspellingen.
+
+node scripts/research/adriatic-replay.mjs /tmp/se72 /tmp/ac81 /tmp/xt101 /tmp/xt101/lj controleerde 657 bestaande besloten CSV-bestanden tegen de URL en SHA-256 uit de drie manifesten van 14 december. De mappen zijn tijdelijke invoer. Gebruik bij herhaling uitsluitend geautoriseerde kopieën. Resultaat zonder prijzen in research/admission/2026-12-21/adriatic-replay.json. regional-wide rapporteert dezelfde uitsplitsing per handelslijn voor XZAG en XLJU. Alleen de door regionalList ondersteunde gewone aandelen en handelsmodellen. Geen bedrijfsfilter.
+
+| MIC | Bestanden tot 11 december | Vanaf 2026 | Unieke lijnen | Paren te bewijzen | Nulvolume te controleren | Nieuw opgeslagen |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| XZAG | 89 | 10 augustus | 71 | 2951 | 3127 | 0 |
+| XLJU | 90 | 10 augustus | 17 | 1002 | 528 | 0 |
+| XZAP | 238 | 2 januari | 4 | 62 | 652 | 0 |
+| XLJM | 240 | 5 januari | 38 | 181 | 2595 | 0 |
+
+Binnen de gemeten periode ontbreken geen dagbestanden volgens de XZAG- en XLJU-kalenders. Drie XZAG-dagregels vallen buiten de huidige catalogus. Gebruik bij herstel de gedateerde beurslijst. XZAP en XLJM hebben in deze controle geen onafhankelijke catalogus of kalender. Verschillen tussen opeenvolgende bestanden bewijzen geen toelating of beëindiging. Geen bevestigde handelsloosheid. Geen nieuwe archiefdekking of operationele activering.
+
+Voor 17 en 18 december ontbreken hier toegestane bestanden. 21 december nog niet afgesloten. XZAG en XLJU missen bewijs voor automatisch ophalen en duurzame zakelijke bewaring. Ook de groeimarkten hebben geen vrijgegeven opslagroute. Hervat met een kosteloze bron met aantoonbare zakelijke bewaring en officiële openings- en slotdefinitie. Verwerk eerst nieuwe sessies en herhaal deze historische proef alleen bij gewijzigd bewijs of code.
+
+Geslaagd voor npm test, history:test, 138 onderzoekstests, beide Praagse Python-suites, audit:codebase, archiefverificatie en exportcontrole Parijs.
+
 ## Actueel checkpoint — 21 december 2026, Warschau en Zürich
 
 Basis ea4d8d16, regressie 50705440793 geslaagd. TEST alleen gelezen op d23c1abf HISTORY_TEST_PASSED. Dagrun 50363710245 mislukt na vijf archieven. Geen uitrol, wijzigingen aan dagketen, planning, registers of voorspellingen. Voor 21 december is nog geen afgesloten sessie beschikbaar.
