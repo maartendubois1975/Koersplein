@@ -1,8 +1,8 @@
 {
   "market": "XDUB",
-  "session": "2026-12-21",
+  "session": "2026-12-22",
   "calendar": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "market": "XDUB",
     "timezone": "Europe/Dublin",
     "finalizedAfter": "18:15",
@@ -11,12 +11,12 @@
     "sourceUrl": "https://www.euronext.com/en/trading/trading-hours-holidays"
   },
   "counts": {
-    "TRADED": 13,
-    "NO_TRADES": 2,
+    "TRADED": 14,
+    "NO_TRADES": 1,
     "NOT_LISTED": 1
   },
   "readOnly": true,
-  "generatedAt": "2026-12-21T18:45:18.546Z",
+  "generatedAt": "2026-12-22T18:45:29.031Z",
   "results": [
     {
       "isin": "IE0000669501",
@@ -25,13 +25,13 @@
       "name": "Glanbia",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 18.39,
-        "high": 18.5,
-        "low": 18.22,
-        "close": 18.44,
+        "date": "2026-12-22",
+        "open": 18.5,
+        "high": 18.57,
+        "low": 18.41,
+        "close": 18.43,
         "adjustedClose": null,
-        "volume": 279504
+        "volume": 269556
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0000669501-XMSM"
@@ -43,13 +43,13 @@
       "name": "FBD Holdings",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 19.55,
-        "high": 19.9,
-        "low": 19.3,
-        "close": 19.75,
+        "date": "2026-12-22",
+        "open": 19.7,
+        "high": 19.7,
+        "low": 19.55,
+        "close": 19.7,
         "adjustedClose": null,
-        "volume": 7409
+        "volume": 4112
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0003290289-XMSM"
@@ -61,13 +61,13 @@
       "name": "Kerry Group",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 108,
-        "high": 108.7,
-        "low": 106.5,
-        "close": 108.1,
+        "date": "2026-12-22",
+        "open": 109,
+        "high": 109.7,
+        "low": 108.4,
+        "close": 109.6,
         "adjustedClose": null,
-        "volume": 269475
+        "volume": 226915
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0004906560-XMSM"
@@ -79,13 +79,13 @@
       "name": "Kingspan Group",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 91.6,
-        "high": 92.05,
-        "low": 90.65,
-        "close": 90.65,
+        "date": "2026-12-22",
+        "open": 90.95,
+        "high": 91,
+        "low": 89.3,
+        "close": 89.9,
         "adjustedClose": null,
-        "volume": 259986
+        "volume": 180898
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE0004927939-XMSM"
@@ -100,20 +100,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
       "evidence": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "mic": "XACD",
         "isin": "IE000O0F49R3",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE000O0F49R3-XACD",
-        "retrievedAt": "2026-12-21T18:45:21.318Z",
+        "retrievedAt": "2026-12-22T18:45:31.112Z",
         "lastTradeDate": "2026-05-18",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 6.15,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE000O0F49R3-XACD",
-        "quoteSha256": "1757f8140f043dfc419e3a50d3e1a0d904e2a5219fa82eab9bac9b17f9efe84e",
-        "stateObservedAt": "2026-12-21T18:45:21.777Z",
+        "quoteSha256": "2c0c3ac0b12d84df54be28a29637702d0392e0ca18d33b0137f1eb6c4b4d9f55",
+        "stateObservedAt": "2026-12-22T18:45:31.485Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -134,13 +134,13 @@
       "name": "Origin Enterprises",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 4.35,
-        "high": 4.35,
-        "low": 4.175,
+        "date": "2026-12-22",
+        "open": 4.28,
+        "high": 4.28,
+        "low": 4.235,
         "close": 4.25,
         "adjustedClose": null,
-        "volume": 5877
+        "volume": 10136
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00B1WV4493-XESM"
@@ -152,13 +152,13 @@
       "name": "Bank of Ireland Group",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 17.585,
-        "high": 17.81,
-        "low": 17.52,
-        "close": 17.81,
+        "date": "2026-12-22",
+        "open": 17.965,
+        "high": 18.15,
+        "low": 17.895,
+        "close": 17.905,
         "adjustedClose": null,
-        "volume": 1573495
+        "volume": 1797717
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD1RP616-XMSM"
@@ -168,37 +168,18 @@
       "mic": "XESM",
       "symbol": "MIO",
       "name": "Mincon Group",
-      "status": "NO_TRADES",
-      "bar": null,
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
-      "evidence": {
-        "date": "2026-12-21",
-        "mic": "XESM",
-        "isin": "IE00BD64C665",
-        "provider": "euronext-live",
-        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
-        "retrievedAt": "2026-12-21T18:45:20.739Z",
-        "lastTradeDate": "2026-12-18",
-        "status": "NO_TRADES",
-        "volume": 0,
-        "referenceClose": 0.8,
-        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
-        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/IE00BD64C665-XESM",
-        "quoteSha256": "0fc1a5eedac71d63f20069421bcb3d0177580597eaf727da75f6b00d0af5bf94",
-        "stateObservedAt": "2026-12-21T18:45:21.218Z",
-        "currentTradingState": "CLO",
-        "currentHaltReason": null
-      },
-      "lastConfirmedBar": {
-        "date": "2026-12-18",
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-12-22",
         "open": 0.8,
         "high": 0.8,
         "low": 0.8,
         "close": 0.8,
         "adjustedClose": null,
-        "volume": 18
-      }
+        "volume": 26273
+      },
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM"
     },
     {
       "isin": "IE00BD6JX574",
@@ -207,13 +188,13 @@
       "name": "Glenveagh Properties",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 2.365,
-        "high": 2.365,
-        "low": 2.305,
-        "close": 2.34,
+        "date": "2026-12-22",
+        "open": 2.33,
+        "high": 2.39,
+        "low": 2.33,
+        "close": 2.36,
         "adjustedClose": null,
-        "volume": 2063643
+        "volume": 758747
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD6JX574-XMSM"
@@ -225,13 +206,13 @@
       "name": "AIB Group",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 10.435,
-        "high": 10.49,
-        "low": 10.34,
-        "close": 10.485,
+        "date": "2026-12-22",
+        "open": 10.52,
+        "high": 10.71,
+        "low": 10.52,
+        "close": 10.58,
         "adjustedClose": null,
-        "volume": 2973475
+        "volume": 1945387
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BF0L3536-XMSM"
@@ -243,13 +224,13 @@
       "name": "Irish Residential Properties REIT",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "open": 1.354,
-        "high": 1.36,
-        "low": 1.354,
-        "close": 1.358,
+        "high": 1.356,
+        "low": 1.352,
+        "close": 1.352,
         "adjustedClose": null,
-        "volume": 1072508
+        "volume": 2206469
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BJ34P519-XMSM"
@@ -261,13 +242,13 @@
       "name": "Uniphar",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 4.25,
-        "high": 4.365,
-        "low": 4.25,
-        "close": 4.31,
+        "date": "2026-12-22",
+        "open": 4.225,
+        "high": 4.375,
+        "low": 4.225,
+        "close": 4.28,
         "adjustedClose": null,
-        "volume": 77906
+        "volume": 317842
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BJ5FQX74-XESM"
@@ -280,7 +261,7 @@
       "status": "NOT_LISTED",
       "bar": null,
       "evidence": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "effectiveDate": "2026-11-23",
         "lastTradingDate": "2026-11-20",
         "sourceUrl": "https://www.globenewswire.com/news-release/2026/11/23/3408056/0/en/delisting-and-cancellation-of-trading-in-icg-units.html",
@@ -294,13 +275,13 @@
       "name": "Permanent TSB Group Holdings",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 3.07,
+        "date": "2026-12-22",
+        "open": 3.09,
         "high": 3.1,
-        "low": 3.07,
+        "low": 3.08,
         "close": 3.09,
         "adjustedClose": null,
-        "volume": 82466
+        "volume": 286642
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BWB8X525-XMSM"
@@ -312,13 +293,13 @@
       "name": "Cairn Homes",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 2.79,
-        "high": 2.79,
-        "low": 2.65,
-        "close": 2.69,
+        "date": "2026-12-22",
+        "open": 2.73,
+        "high": 2.73,
+        "low": 2.685,
+        "close": 2.7,
         "adjustedClose": null,
-        "volume": 949381
+        "volume": 357017
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BWY4ZF18-XMSM"
@@ -330,13 +311,13 @@
       "name": "Ryanair Holdings",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-21",
-        "open": 26.5,
-        "high": 26.63,
-        "low": 26.35,
-        "close": 26.49,
+        "date": "2026-12-22",
+        "open": 26.69,
+        "high": 26.89,
+        "low": 26.2,
+        "close": 26.32,
         "adjustedClose": null,
-        "volume": 807623
+        "volume": 585415
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BYTBXV33-XMSM"
@@ -345,7 +326,7 @@
   "recovery": {
     "schemaVersion": 1,
     "policy": "ONE_TARGETED_TRANSIENT_RETRY",
-    "performedAt": "2026-12-21T18:45:18.546Z",
+    "performedAt": "2026-12-22T18:45:29.031Z",
     "reusedConfirmed": 0,
     "initialUnverified": 0,
     "retried": 0,
