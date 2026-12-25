@@ -17,7 +17,7 @@
     "NOT_LISTED": 1
   },
   "readOnly": true,
-  "generatedAt": "2026-12-24T18:45:15.142Z",
+  "generatedAt": "2026-12-25T18:45:09.745Z",
   "results": [
     {
       "isin": "IE0000669501",
@@ -171,8 +171,40 @@
       "name": "Mincon Group",
       "status": "SESSION_UNVERIFIED",
       "bar": null,
-      "reasonCode": "PROVIDER_DATA_UNAVAILABLE",
-      "evidence": null,
+      "sourceClose": {
+        "date": "2026-12-24",
+        "isin": "IE00BD64C665",
+        "mic": "XESM",
+        "close": 0.84,
+        "volume": 7936,
+        "kind": "OFFICIAL_CLOSING_VALUE",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
+        "sourceSha256": "a5e3792a21e358cd5bb4a102d4114eb481fdffec1025105a9899c8b7294d914f",
+        "retrievedAt": "2026-12-25T18:45:10.316Z"
+      },
+      "reasonCode": "INCOMPLETE_OFFICIAL_DAILY_ROW",
+      "evidence": {
+        "date": "2026-12-24",
+        "mic": "XESM",
+        "isin": "IE00BD64C665",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
+        "retrievedAt": "2026-12-25T18:45:10.316Z",
+        "lastTradeDate": null,
+        "sourceClose": {
+          "date": "2026-12-24",
+          "isin": "IE00BD64C665",
+          "mic": "XESM",
+          "close": 0.84,
+          "volume": 7936,
+          "kind": "OFFICIAL_CLOSING_VALUE",
+          "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
+          "sourceSha256": "a5e3792a21e358cd5bb4a102d4114eb481fdffec1025105a9899c8b7294d914f",
+          "retrievedAt": "2026-12-25T18:45:10.316Z"
+        },
+        "status": "SESSION_UNVERIFIED",
+        "reasonCode": "INCOMPLETE_OFFICIAL_DAILY_ROW"
+      },
       "officialError": null,
       "error": "Alle providers faalden voor IE00BD64C665: euronext-live: Geen verhandelde Euronext koershistorie voor IE00BD64C665-XESM; mislukte vensters: 0",
       "lastConfirmedBar": {
@@ -330,8 +362,8 @@
   "recovery": {
     "schemaVersion": 1,
     "policy": "ONE_TARGETED_TRANSIENT_RETRY",
-    "performedAt": "2026-12-24T18:45:15.142Z",
-    "reusedConfirmed": 0,
+    "performedAt": "2026-12-25T18:45:09.745Z",
+    "reusedConfirmed": 15,
     "initialUnverified": 1,
     "retried": 0,
     "recovered": 0,
