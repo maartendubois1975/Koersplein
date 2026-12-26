@@ -23,3 +23,6 @@ assert.throws(()=>preflight('XMAL','DELAYED_EQUITIES',day));
 assert.throws(()=>inspectPrivateEnvelope('XMIL',tape.product,day),/BUSINESS_RESEARCH_BLOCKED/);
 assert.equal(preflight('XMIL','dailySources:euronext-live',day).terms,null);
 assert.equal(preflight('XMIL',tape.product,day).terms.product,tape.product);
+const delayedPse=preflight('XPRA','PSE_PL',day);
+assert.notEqual(delayedPse.source,preflight('XPRA','PSE_LIST',day).source);
+assert.deepEqual(delayedPse.missing.archive,['automatedAccess','businessRetention']);

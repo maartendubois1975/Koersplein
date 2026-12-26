@@ -31,6 +31,7 @@ export function products() {
         'https://tradereports.nasdaq.com/baltic-trade-reports/equity/post-trade'});
     }
     if (mic==='XPRA') list.push({mic,product:'PSE_LIST',source:'https://www.pse.cz/en/market-data/statistics/official-price-list'});
+    if (mic==='XPRA') list.push({mic,product:'PSE_PL',source:'https://ftp.pse.cz/results.ak/pl{yymmdd}.zip'});
     const day=europeAdmissionPlan.markets.find(m=>m.mic===mic)?.daySource;
     if (segments[mic]) list.push({mic,product:'DELAYED_EQUITIES',source:delayed+'/download/EQUITIES/CURRENT_TRADING_DAY/'+segments[mic]});
     if (day&&day!==delayed) list.push({mic,product:mic+':day',source:day});

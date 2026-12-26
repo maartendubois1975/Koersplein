@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {compareBars,delta} from './verified-session-delta.mjs';
+const date='2026-12-21',instrument={mic:'XAMS',currency:'EUR'};
+const a={date:'2026-12-18'},b={date};
+const book=(...bars)=>({instrument,bars});
+assert.equal(compareBars(book(a),book(a,b),date),'ADDED');
+assert.equal(compareBars(book(a,b),book(a,b),date),'EXISTING');
+assert.throws(()=>compareBars(book(a),book(b),date),/HISTORY_CHANGED/);
+assert.throws(()=>compareBars(book(a),book(a,b,b),date),/STRUCTURE/);
+assert.throws(()=>compareBars(book(a),{...book(a,b),instrument:{mic:'XBRU'}},date),/LINE_CHANGED/);
+await assert.rejects(delta('HEAD',date),/SCOPE/);

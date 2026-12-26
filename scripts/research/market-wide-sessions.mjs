@@ -138,15 +138,31 @@ export async function wide(now,inputs={},regional={}){
     publicationApproved:false,modelInput:false,newPairs:0,markets,counts:counts(details),
     detailsSha256:digest(details)}};
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  try{
+export function readWideInputs(args){
     const inputs={},regional={};
     let extension;
-    for(const arg of process.argv.slice(2)){
+    for(const arg of args){
       if(arg==='--details') continue;
       if(arg.startsWith('--xpra-details=')){
         if(extension||!arg.slice(15)) throw Error('XPRA_DETAILS');
         extension=arg.slice(15);
+        continue;
+      }
+      // The monthly file is shared. Each supplied day still needs its own evidence.
+      const monthly=/^XSWX@(\d{4}-\d{2})=(.+)$/.exec(arg);
+      if(monthly){
+        const [,month,path]=monthly;
+        const records=read(path+'.json');
+        if(!Array.isArray(records)||!records.length||records.length>2)throw Error('MONTHLY_SCOPE');
+        const bytes=readFileSync(path);
+        for(const record of records){
+          const day=record?.session;
+          if(typeof day!=='string'||!validSessionDate(day)||day.slice(0,7)!==month||
+             record.market!=='XSWX'||record.product!=='XSWX:day')throw Error('MONTHLY_SCOPE');
+          const id='XSWX@'+day;
+          if(regional[id])throw Error('DUPLICATE_INPUT');
+          regional[id]={bytes,record};
+        }
         continue;
       }
       const match=/^((?:BALT|XPRA|XATH|XMAL|XMAD|XBUL|XZAG|XLJU|XWAR|XSWX)@\d{4}-\d{2}-\d{2})=(.+)$/.exec(arg);
@@ -165,6 +181,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
       if(!keys.length) throw Error('XPRA_UNUSED_DETAILS');
       for(const id of keys) regional[id].extension=extension;
     }
+    return {inputs,regional};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  try{
+    const {inputs,regional}=readWideInputs(process.argv.slice(2));
     const result=await wide(new Date(),inputs,regional);
     console.log(JSON.stringify(process.argv.includes('--details')?result.details:result.summary,null,2));
   }catch{console.error('MARKET_SESSION_REPLAY_FAILED');process.exitCode=1;}

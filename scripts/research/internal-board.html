@@ -1,0 +1,246 @@
+<!doctype html><html lang="nl"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koersplein · Europa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#142c35;font:15px system-ui}
+main{max-width:1180px;margin:auto;padding:3vw}header{background:#102e37;color:white;padding:28px;border-radius:16px}
+small{color:#8ee4be;letter-spacing:2px}h1{font-size:clamp(28px,5vw,46px);margin:10px 0}
+nav,footer{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:center}
+select,input,button,label{background:white;border:1px solid #c9d6d3;border-radius:8px;padding:11px;font:inherit;max-width:100%}
+button,label{cursor:pointer}button:disabled{opacity:.5}#box{overflow:auto;background:white;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:12px;border-bottom:1px solid #e6edeb;text-align:left}th{background:#dce7e4;font-size:13px}tr:hover{background:#eef9f4}
+.ok{color:#05704b;font-weight:600}p{line-height:1.55}#note{color:#335560}
+</style>
+<main><header><small>KOERSPLEIN / INTERN</small><h1>Europese dagkoersen</h1><div id="stats"></div></header>
+<details style="margin-top:20px"><summary style="cursor:pointer">Dekking per beurs · laatste twee sessies</summary>
+<p>Kies een beurs om de regels voor die dag te bekijken. De bestandscontrole toont het begin van de SHA-256 van het ingelezen bestand. Kandidaten tellen niet mee als opgeslagen koersparen. Zonder kalender is de handelsdag onbekend.</p>
+<div style="overflow:auto"><table><thead><tr><th>Beurs</th><th>Datum</th><th>Regels</th><th>Koersparen</th><th>Geen handel</th><th>Niet genoteerd</th><th>Te controleren</th><th>Waarvan bewijs nodig</th><th>Bronbestand</th></tr></thead><tbody id="coverage"></tbody></table></div></details>
+<details style="margin-top:20px"><summary style="cursor:pointer">Archief en ontbrekende handelsdagen</summary>
+<p>De periode loopt van het eerste tot het laatste geverifieerde paar. Bij beurzen zonder eigen dagarchief zijn alleen de twee laatste beschikbare sessies gecontroleerd. Kies een datum voor de openstaande regels.</p>
+<div style="overflow:auto"><table><thead><tr><th>Markt</th><th>Handelslijnen</th><th>Paren</th><th>Eerste</th><th>Laatste</th><th>Bestand ontbreekt</th><th>Gedeeltelijk</th><th>Onbevestigd</th></tr></thead><tbody id="historyRows"></tbody></table></div></details>
+<nav><select id="venue" aria-label="Beurs"></select><select id="day" aria-label="Handelsdag"></select>
+<select id="state" aria-label="Status"><option value="">Alle statussen</option><option value="yes">Geverifieerd</option><option value="no">Geen handel</option><option value="gap">Te controleren</option></select>
+<select id="reason" aria-label="Controle per invoerbestand" hidden><option value="">Alle invoercontroles</option></select>
+<input type="search" id="query" placeholder="Symbool of ISIN" aria-label="Zoeken"></nav>
+<p id="note">Selecteer de bestaande map data/daily-sessions om de prijzen lokaal te tonen. Alleen gecontroleerde bestanden worden gebruikt. Kies daarna een symbool om de reeks te zien. Er wordt niets verzonden.</p>
+<nav><label>Dagbestanden openen<input id="pick" type="file" webkitdirectory multiple hidden></label><button id="clear">Prijzen wissen</button><span id="feedback" role="status"></span></nav>
+<details><summary style="cursor:pointer;padding:14px;background:#dce7e4">Historisch grafiekarchief · <span id="oldStats"></span></summary>
+<p>Losse historische bron. Deze regels tellen niet mee als officiële dagkoersen. Kies data/retained-chart-archive. Alleen de gekozen reeks wordt in het geheugen geopend.</p>
+<nav><label>Archiefmap openen<input type="file" id="oldFiles" webkitdirectory multiple hidden></label>
+<select id="oldName" aria-label="Historische notering"><option value="">Kies een symbool</option></select>
+<select id="period" aria-label="Maand"></select></nav><p id="oldNote" role="status"></p></details>
+<section id="series"  hidden style="background:white;padding:16px;border-radius:12px;margin-bottom:16px">
+<strong id="caption"></strong><p><span style="color:#be510d">● Opening</span>　<span style="color:#006857">● Slot</span>　Lege dag = geen geladen paar</p>
+<canvas id="chart" width="1000" height="250" style="width:100%" aria-label="Opening en slot per handelsdag"></canvas></section>
+<div id="box"><table><thead><tr><th>Markt</th><th>Datum</th><th>MIC</th><th>Symbool</th><th>ISIN</th><th>Status</th><th>Opening</th><th>Slot</th><th>Valuta</th><th>Oude valuta</th><th>Segment</th><th>Orderboek</th><th>Openingscontrole</th><th>Slot of identiteit</th></tr></thead><tbody id="list"></tbody></table></div>
+<footer><button id="prev">Vorige</button><span id="total"></span><button id="next">Volgende</button></footer>
+<p>Een regel zonder datum heeft nog geen goedgekeurde kalender. De oude valuta komt uit het bewaarde grafiekbestand. Een overeenkomst bevestigt geen doorlopende koershistorie. Ontbrekende gegevens blijven onbekend.</p></main>
+<script>
+const report=/*REPORT*/;
+const el=id=>document.getElementById(id);
+const labels={
+ OPEN_MATCH_REQUIRES_PROOF:'Veiling gelijk, bewijs nodig',CLOSE_MATCH_REQUIRES_PROOF:'Slot gelijk, bewijs nodig',
+ OPEN_CONFLICT:'Afwijkende opening',CLOSE_CONFLICT:'Afwijkend slot',OPEN_BASIS_REVIEW:'Uitvoering openingsveiling controleren',
+ CLOSE_BOOK_UNBOUND:'Orderboek ontbreekt of wijkt af',BOOK_IDENTITY_REVIEW:'Identiteit orderboek controleren',
+ OFFICIAL_CLOSE_UNPROVEN:'Officieel slot onbevestigd',VALOR_MATCH:'Valor gelijk',VALOR_CONFLICT:'Valor wijkt af',
+ PAIR_REQUIRES_PROOF:'Paar wacht op bewijs',LINE_PROOF_REQUIRED:'Handelslijn controleren',VOLUME_UNVERIFIED:'Volume onbevestigd',PRICE_CONFLICT:'Koersverschil',MISSING_FILE:'Dagbestand ontbreekt',CALENDAR_BLOCKED:'Kalender ontbreekt',VERIFIED:'Geverifieerd',NO_TRADES:'Geen handel',NOT_LISTED:'Niet genoteerd',NO_LOCAL_SHEET:'Dagbestand ontbreekt',NO_SHEET_ROW:'Regel ontbreekt',MISSING:'Ontbreekt',MATCH_PENDING_ADMISSION:'Bewijs vereist',ZERO_VOLUME_REVIEW:'Nulvolume controleren',IDENTITY_REVIEW:'Identiteit controleren',SYMBOL_REVIEW:'Symbool controleren',SAME_CURRENCY:'Gelijk',NO_SNAPSHOT:'Geen bewijs',UNIT_REVIEW:'Controleren'};
+const group=r=>r.status==='NOT_LISTED'?'absent':r.status==='VERIFIED'?'yes':r.status==='NO_TRADES'?'no':'gap';
+const days=[...new Set(report.rows.map(r=>r.date).filter(Boolean))].sort().reverse();
+for(const [id,title,items] of [['venue','Alle beurzen',report.markets],['day','Alle dagen',days]]){
+  el(id).add(new Option(title,''));
+  for(const item of items) el(id).add(new Option(item,item));
+}
+el('stats').textContent=report.markets.length+' markten · '+report.rows.filter(r=>group(r)==='yes').length+' bestaande koersparen · '+days.at(-1)+' t/m '+days[0];
+let page=0,prices=new Map(),generation=0;
+const key=r=>JSON.stringify([r.market,r.date,r.mic,r.isin,r.symbol]);
+const valid=new Set(report.rows.filter(r=>group(r)==='yes').map(key));
+/*CHECK*/
+let retainedFiles=new Map(),sequence=0,active=null;
+const chartList=report.charts.filter(c=>c.usable).sort((a,b)=>a.symbol.localeCompare(b.symbol));
+el('oldStats').textContent=chartList.length+' reeksen · '+chartList.reduce((n,c)=>n+c.usable,0).toLocaleString('nl-NL')+' bruikbare dagregels';
+for(const [i,c] of chartList.entries()) el('oldName').add(new Option(c.symbol+' · '+c.mic+' · '+c.isin,i));
+function clearOld(){
+ sequence++;active=null;el('series').hidden=true;el('caption').textContent='';
+ el('chart').getContext('2d').clearRect(0,0,1000,250);
+ el('period').replaceChildren();el('oldNote').textContent='';
+}
+async function sha(bytes){
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function showMonth(){
+ if(!active)return;
+ const {meta,months}=active,month=el('period').value;
+ const points=months.get(month);
+ el('series').hidden=true;
+ el('oldNote').textContent=meta.first+' – '+meta.last+' · '+meta.usable+' bruikbaar · '+meta.noVolume+' zonder bevestigd volume · '+meta.invalid+' met ongeldige koersvelden';
+ if(!points.some(p=>p.pair)){el('oldNote').textContent+=' · Geen bruikbare paren deze maand';return;}
+ paint({symbol:'Grafiekarchief '+month+' · '+meta.symbol,mic:meta.mic,unit:meta.currency},points);
+}
+el('period').onchange=showMonth;
+el('oldName').onchange=async()=>{
+ clearOld();
+ if(!el('oldName').value)return;
+ const token=sequence,meta=chartList[Number(el('oldName').value)],file=retainedFiles.get(meta.file);
+ if(!file){el('oldNote').textContent='Selecteer de archiefmap met het juiste bestand.';return;}
+ try{
+   if(file.size>5000000||await sha(await file.arrayBuffer())!==meta.packed)throw Error();
+   const bytes=await new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+   if(await sha(bytes)!==meta.sha256)throw Error();
+   const check=checkChart(JSON.parse(new TextDecoder().decode(bytes)),meta);
+   if(check.usable!==meta.usable||check.noVolume!==meta.noVolume||check.invalid!==meta.invalid)throw Error();
+   if(token!==sequence)return;
+   const months=new Map();
+   for(const p of check.points){
+     const m=p.date.slice(0,7);
+     if(!months.has(m))months.set(m,[]);
+     months.get(m).push(p);
+   }
+   for(const m of [...months.keys()].reverse())el('period').add(new Option(m,m));
+   active={meta,months};showMonth();
+ }catch{if(token===sequence)el('oldNote').textContent='Archiefcontrole mislukt. Geen grafiek geladen.'}
+};
+el('oldFiles').onchange=e=>{
+ clearOld();retainedFiles.clear();
+ const names=new Set(chartList.map(c=>c.file));
+ for(const file of e.target.files){
+   if(!names.has(file.name))continue;
+   if(retainedFiles.has(file.name)){retainedFiles.clear();el('oldNote').textContent='Dubbele bestandsnaam.';return;}
+   retainedFiles.set(file.name,file);
+ }
+ el('oldName').value='';el('oldNote').textContent=retainedFiles.size+' bestanden gevonden. Kies een symbool.';
+};
+function plot(r){
+ clearOld();el('oldName').value='';
+ const points=report.rows.filter(x=>x.market===r.market&&x.mic===r.mic&&x.isin===r.isin&&x.symbol===r.symbol&&x.date)
+   .sort((a,b)=>a.date.localeCompare(b.date))
+   .map(x=>({date:x.date,pair:x.unit===r.unit&&x.status==='VERIFIED'?prices.get(key(x)):null}));
+ paint(r,points);
+}
+function paint(r,points){
+ const values=points.flatMap(x=>x.pair||[]);
+ if(!values.length)return;
+ const low=Math.min(...values),high=Math.max(...values);
+ el('caption').textContent=r.symbol+' · '+r.mic+' · '+r.unit+' · '+values.length/2+' van '+points.length+' dagen met geladen koerspaar';
+ const canvas=el('chart'),ctx=canvas.getContext('2d');
+ ctx.clearRect(0,0,1000,250);
+ ctx.font='15px system-ui';ctx.fillStyle='#153943';
+ for(let i=0;i<5;i++){
+   const h=20+i*46;
+   ctx.fillText((high-(high-low)*i/4).toLocaleString('nl-NL',{maximumFractionDigits:5}),5,h+5);
+   ctx.fillStyle='#dfeae8';ctx.fillRect(110,h,880,1);ctx.fillStyle='#153943';
+ }
+ points.forEach(({date,pair},i)=>{
+   const x=110+880*(i+0.5)/points.length;
+   if(i%Math.ceil(points.length/8)===0||i===points.length-1){
+     ctx.fillStyle='#153943';ctx.fillText(date.slice(5).split('-').reverse().join('/'),x-19,232);
+   }
+   if(!pair)return;
+   const y=pair.map(n=>high===low?112:20+184*(high-n)/(high-low));
+   ctx.strokeStyle='#8ba2a6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-3,y[0]);ctx.lineTo(x+3,y[1]);ctx.stroke();
+   y.forEach((v,n)=>{
+     ctx.fillStyle=n?'#006857':'#be510d';ctx.beginPath();ctx.arc(x+(n?3:-3),v,4,0,Math.PI*2);ctx.fill();
+   });
+ });
+ el('series').hidden=false;
+ el('series').scrollIntoView({block:'nearest'});
+}
+const supplied=new Set(report.coverage.filter(s=>s.input).map(s=>s.market+'@'+s.date));
+const imported=r=>supplied.has(r.market+'@'+r.date);
+if(supplied.size){
+ el('reason').hidden=false;
+ el('reason').add(new Option('Alleen aangeleverde bestanden','*'));
+ for(const code of [...new Set(report.rows.filter(imported).flatMap(r=>[r.status,r.openCheck,r.closeCheck,r.valorCheck].filter(Boolean)))].sort())
+   el('reason').add(new Option(labels[code]||code,code));
+}
+function draw(){
+ clearOld();el("oldName").value="";
+ el('series').hidden=true;
+ el('chart').getContext('2d').clearRect(0,0,1000,250);
+ el('caption').textContent='';
+ const q=el('query').value.trim().toUpperCase();
+ const reason=el('reason').value;
+ const rows=report.rows.filter(r=>(!reason||imported(r)&&(reason==='*'||[r.status,r.openCheck,r.closeCheck,r.valorCheck].includes(reason)))&&(!el('venue').value||el('venue').value===r.market)&&(!el('day').value||el('day').value===r.date)&&(!el('state').value||el('state').value===group(r))&&[r.isin,r.symbol].some(v=>String(v).toUpperCase().includes(q)));
+ el('list').replaceChildren();
+ for(const r of rows.slice(page*50,page*50+50)){
+   const tr=el('list').insertRow(),pair=group(r)==='yes'?prices.get(key(r)):null;
+   for(const v of [r.market,r.date,r.mic,r.symbol,r.isin,labels[r.status]||r.status,pair?.[0],pair?.[1],r.unit,labels[r.history],r.segment,r.book,labels[r.openCheck]??r.openCheck,labels[r.closeCheck??r.valorCheck]??r.closeCheck??r.valorCheck]){
+     const td=tr.insertCell();td.textContent=v??'—';
+   }
+   if(pair){
+     const link=document.createElement('button');link.textContent=r.symbol+' ↗';
+     link.onclick=()=>plot(r);tr.cells[3].replaceChildren(link);
+   }
+   if(group(r)==='yes')tr.cells[5].className='ok';
+ }
+ el('prev').disabled=!page;el('next').disabled=(page+1)*50>=rows.length;
+ el('total').textContent=rows.length+' regels · '+rows.filter(r=>group(r)==='yes').length+' paren · pagina '+(page+1);
+}
+for(const id of ['query','venue','day','state','reason'])el(id).oninput=()=>{page=0;draw()};
+el('prev').onclick=()=>{page--;draw()};el('next').onclick=()=>{page++;draw()};
+function reset(){generation++;retainedFiles.clear();el("oldFiles").value="";prices.clear();el('pick').value='';el('feedback').textContent='';draw()}
+el('clear').onclick=reset;
+el('pick').onchange=async e=>{
+ const files=[...e.target.files];reset();const token=generation;
+ const loaded=new Map(),seen=new Set();
+ try{
+  for(const file of files){
+   const path=file.webkitRelativePath.split('/').slice(-2).join('/');
+   if(!Object.hasOwn(report.files,path))continue;
+   if(seen.has(path)||file.size>8000000)throw Error();
+   seen.add(path);
+   const raw=await file.arrayBuffer();
+   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),n=>n.toString(16).padStart(2,'0')).join('');
+   if(digest!==report.files[path])throw Error();
+   const j=JSON.parse(new TextDecoder().decode(raw));
+   if(path!==j.market+'/'+j.session+'.json')throw Error();
+   for(const r of j.results){
+    const id=key({...r,market:j.market,date:j.session});
+    if(!valid.has(id))continue;
+    if(loaded.has(id)||r.status!=='TRADED'||r.bar.date!==j.session||![r.bar.open,r.bar.close].every(x=>Number.isFinite(x)&&x>0))throw Error();
+    loaded.set(id,[r.bar.open,r.bar.close]);
+   }
+  }
+  if(token!==generation)return;
+  prices=loaded;el('feedback').textContent=prices.size+' paren geladen uit '+seen.size+' bestanden';draw();
+ }catch{if(token===generation)el('feedback').textContent='Bestandscontrole mislukt. Geen prijzen geladen.'}
+};
+function selectSession(market,date,state){
+ el('venue').value=market;
+ el('day').value=date||'';
+ el('reason').value=el('query').value='';
+ el('state').value=state;
+ page=0;
+ draw();
+ el('venue').focus();
+}
+for(const h of report.history){
+ const tr=el('historyRows').insertRow();
+ for(const value of [h.market,h.lines,h.pairs,h.first,h.last])tr.insertCell().textContent=value??'—';
+ if(h.calendarBlocked){
+   const td=tr.insertCell();td.colSpan=3;td.textContent='Kalender ontbreekt';continue;
+ }
+ for(const dates of [h.missingDays,h.partialDays,h.unresolvedDays]){
+   const td=tr.insertCell();
+   if(!dates.length){td.textContent='0';continue;}
+   const select=document.createElement('select');
+   select.setAttribute('aria-label',h.market+' '+tr.closest('table').tHead.rows[0].cells[td.cellIndex].textContent);
+   select.add(new Option(dates.length+' ×',''));
+   for(const day of dates)select.add(new Option(day,day));
+   select.onchange=()=>{
+     if(select.value)selectSession(h.market,select.value,'gap');
+     select.value='';
+   };
+   td.append(select);
+ }
+}
+for(const s of report.coverage){
+ const tr=el('coverage').insertRow(),button=document.createElement('button');
+ button.textContent=s.market;
+ button.onclick=()=>selectSession(s.market,s.date,'');
+ tr.insertCell().append(button);
+ for(const item of [s.date||'Kalender ontbreekt',s.total,s.pairs,s.noTrades,s.absent,s.review,s.input?.candidates??'—',s.input?.sha256.slice(0,12)??'—'])
+   tr.insertCell().textContent=item;
+}
+draw();
+</script></html>

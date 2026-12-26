@@ -60,7 +60,13 @@ export function compareDays(targets,details){
   }
   return sessions;
 }
+export function requestedMarkets(args){
+  if(args.some(m=>!/^X[A-Z0-9]{3}$/.test(m))||new Set(args).size!==args.length)
+    throw Error('MARKET_SCOPE');
+  return new Set(args);
+}
 async function run(){
+  const requested=requestedMarkets(process.argv.slice(2));
   const today=new Date().toISOString().slice(0,10);
   const bytes=await get('manifest.json'),{instruments}=JSON.parse(bytes);
   const records=Object.entries(instruments).map(([isin,row])=>({...row,isin}));
@@ -85,10 +91,10 @@ async function run(){
     }
     const market=markets[mic]={catalog:hash(raw),lines:shares.length,counts,sessions:compareDays(targets,daily.details.filter(r=>r.market===mic)),sample:[]};
     // Keep requests small. This sample never stands in for market coverage.
-    for(const target of targets.sort((a,b)=>a.row.recordCount-b.row.recordCount).slice(0,2))
+    for(const target of selectSeries(requested,mic,targets))
       queue.push({target,market});
   }
-  if(Object.keys(markets).length!==31) throw Error();
+  if([...requested].some(m=>!markets[m])||Object.keys(markets).length!==31) throw Error();
   for(let n=0;n<queue.length;n+=3){
     await Promise.all(queue.slice(n,n+3).map(async({target,market})=>{
       const result={keyHash:hash(target.key)};
@@ -104,8 +110,13 @@ async function run(){
       }catch{result.status='READ_FAILED';}
     }));
   }
-  console.log(JSON.stringify({today,manifest:hash(bytes),daily:daily.summary.detailsSha256,scope:'INTERNAL_INDEX_AND_SMALL_SERIES_SAMPLE',
+  console.log(JSON.stringify({today,manifest:hash(bytes),daily:daily.summary.detailsSha256,scope:requested.size?'INTERNAL_SELECTED_MARKETS':'INTERNAL_INDEX_AND_SMALL_SERIES_SAMPLE',selected:[...requested],
     newPairs:0,publicationApproved:false,modelInput:false,markets},null,2));
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
   run().catch(()=>{console.error('INTERNAL_HISTORY_CHECK_FAILED');process.exitCode=1;});
+
+export function selectSeries(requested,mic,targets){
+  if(requested.size)return requested.has(mic)?targets:[];
+  return targets.slice().sort((a,b)=>a.row.recordCount-b.row.recordCount).slice(0,2);
+}

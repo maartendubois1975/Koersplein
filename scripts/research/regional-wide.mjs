@@ -10,11 +10,23 @@ import {regionalList} from './southeast.mjs';
 import {closedWindow} from './europe-session-window.mjs';
 import {isValidIsin} from './six-official-symbol-evidence.mjs';
 
+import {sessionCalendar,latestClosedSession} from '../history/trading-calendar.mjs';
 import {centralRows} from './central-wide.mjs';
 const catalogs={XMAL:'malta',XATH:'athens',XMAD:'madrid',XBUL:'sofia',XWAR:'warsaw',XSWX:'zurich',XZAG:'zagreb',XLJU:'ljubljana'};
 const hash=b=>createHash('sha256').update(b).digest('hex');
 export function regionalSheet(mic,date,bytes,record,now,batch={}){
   if(!Object.hasOwn(catalogs,mic)||!closedWindow(mic,now).includes(date)) throw Error('REGIONAL_DATE');
+  return validateRegional(mic,date,bytes,record,now,batch);
+}
+
+// Offline replay only. Keep the two-day limit on the live review entry point.
+export function replayRegional(mic,date,bytes,record,now,batch={}){
+  if(!Object.hasOwn(catalogs,mic)||date<'2026-12-21'||!sessionCalendar(mic,date).open||
+     date>latestClosedSession(mic,now)) throw Error('REPLAY_DATE');
+  return validateRegional(mic,date,bytes,record,now,batch);
+}
+
+function validateRegional(mic,date,bytes,record,now,batch){
   const product=mic+':day',rights=preflight(mic,product,date);
   const source=rights.source.replace('{date}',date)
     .replace('{dd-mm-yyyy}',date.split('-').reverse().join('-'))

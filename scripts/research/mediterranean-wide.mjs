@@ -5,7 +5,7 @@ import {sessionCalendar,latestClosedSession} from '../history/trading-calendar.m
 import {classify} from './malta-statistics.mjs';
 import {isValidIsin} from './six-official-symbol-evidence.mjs';
 
-function athens(row,symbol){
+export function athens(row,symbol){
   if(!row) return 'MISSING';
   if(row.ticker!==symbol) return 'IDENTITY_REVIEW';
   if(row.status==='NO_EXECUTION_REPORTED') return 'ZERO_VOLUME_REVIEW';

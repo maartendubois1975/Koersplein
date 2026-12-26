@@ -68,3 +68,44 @@ if(process.env.SYNTHETIC_GPW){
   assert.equal(gpw.gaps.catalogReview,1);
   assert.equal(gpw.review.filter(x=>x.status==='LINE_PROOF_REQUIRED').length,393);
 }
+
+import {readWideInputs} from './market-wide-sessions.mjs';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+const temp=mkdtempSync(tmpdir()+'/six-session-');
+try{
+  const path=temp+'/month.csv',arg='XSWX@2026-12='+path;
+  const combined=packet([...lines,...lines.map(l=>l.replace(date,earlier))]);
+  writeFileSync(path,combined.bytes);
+  const records=[{...combined.record,session:earlier},combined.record];
+  const load=list=>{
+    writeFileSync(path+'.json',JSON.stringify(list));
+    return readWideInputs([arg]).regional;
+  };
+  const group=load(records);
+  assert.equal(group['XSWX@'+earlier].bytes,group['XSWX@'+date].bytes);
+  const sessionResults=(await wide(now,{},group)).summary.markets.XSWX.sessions;
+  assert.deepEqual(sessionResults.map(s=>s.date),[earlier,date]);
+  for(const s of sessionResults){
+    assert.equal(s.sourceDigest,hash(combined.bytes));
+    assert.equal(s.evidence.archiveWrite,false);
+    assert.ok(s.counts.LINE_PROOF_REQUIRED>0);
+  }
+  assert.throws(()=>load([records[0],records[0]]),/DUPLICATE_INPUT/);
+  assert.throws(()=>load([{...records[0],session:'2026-11-30'}]),/MONTHLY_SCOPE/);
+  assert.throws(()=>load([]),/MONTHLY_SCOPE/);
+  await assert.rejects(wide(now,{},load([records[0],{...records[1],sha256:'0'.repeat(64)}])),/REGIONAL_EVIDENCE/);
+}finally{rmSync(temp,{recursive:true})}
+
+const numeric=shares.findIndex(s=>s.currency==='CHF'&&/^\d+$/.test(s.symbol));
+const otherCHF=shares.findIndex((s,j)=>s.currency==='CHF'&&j!==numeric);
+const valor=shares[numeric].symbol;
+const withValor=(v,extra=[])=>{
+  const b=Buffer.from([header+';Valor Number',lines[numeric]+';'+v,...extra].join('\n'));
+  return centralRows('XSWX',date,b,shares,now).review[numeric];
+};
+assert.equal(withValor(valor).valorCheck,'VALOR_MATCH');
+assert.equal(withValor(valor).status,'LINE_PROOF_REQUIRED');
+assert.equal(withValor(valor+'1').status,'VALOR_CONFLICT');
+assert.equal(withValor('bad').status,'VALOR_INVALID');
+assert.equal(withValor(valor,[lines[otherCHF]+';'+valor]).status,'VALOR_COLLISION');

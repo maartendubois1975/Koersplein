@@ -18,16 +18,21 @@ export function centralRows(mic,date,bytes,shares,now,batch={}){
   if(mic==='XSWX'&&rows!==previous?.rows) monthly.set(batch,{bytes:Buffer.from(bytes),rows});
   const byId=new Map(),sessions=new Map();
   let observed=0;
-  for(const [day,isin,currency,status,segment] of rows){
+  const valorIds=new Map();
+  for(const [day,isin,currency,status,segment,valor] of rows){
     if(typeof day!=='string'||(mic==='XWAR'?day!==date:day.slice(0,7)!==date.slice(0,7))||
        day>latest||!/^\d{4}-\d\d-\d\d$/.test(day)) throw Error('CENTRAL_DATE');
     if(!sessions.has(day)) sessions.set(day,sessionCalendar(mic,day).open);
     if(!sessions.get(day)) throw Error('CENTRAL_CLOSED');
     if(day!==date) continue;
     observed++;
+    if(mic==='XSWX'&&valor){
+      if(!valorIds.has(valor))valorIds.set(valor,new Set());
+      valorIds.get(valor).add(isin);
+    }
     if(!isValidIsin(isin)) continue;
     if(!byId.has(isin)) byId.set(isin,[]);
-    byId.get(isin).push({currency,status,segment});
+    byId.get(isin).push({currency,status,segment,valor});
   }
   if(!observed) throw Error('CENTRAL_ABSENT');
   const catalog=Map.groupBy(shares,s=>s.isin);
@@ -54,7 +59,16 @@ export function centralRows(mic,date,bytes,shares,now,batch={}){
       else if(source.status==='ZERO_REPORTED') status='ZERO_VOLUME_REVIEW';
       else status=source.status;
     }
-    return {market:mic,mic,isin,symbol,unit:currency,date,status,
+    let valorCheck;
+    if(mic==='XSWX'&&source&&lines.length===1){
+      const v=source.valor;
+      valorCheck=!v?'VALOR_MISSING':!/^[1-9]\d*$/.test(v)?'VALOR_INVALID':
+        valorIds.get(v).size!==1?'VALOR_COLLISION':!/^\d+$/.test(symbol)?'VALOR_UNBOUND':
+        symbol===v?'VALOR_MATCH':'VALOR_CONFLICT';
+      if(status==='LINE_PROOF_REQUIRED'&&['VALOR_INVALID','VALOR_COLLISION','VALOR_CONFLICT'].includes(valorCheck))
+        status=valorCheck;
+    }
+    return {...(valorCheck?{valorCheck}:{}),market:mic,mic,isin,symbol,unit:currency,date,status,
       segment:segment??(lines.length===1&&['Blue Chip Shares','Mid & Small Cap Shares','Sparks Shares'].includes(source.segment)?source.segment:null)};
   });
   const unbound=observed-bound;

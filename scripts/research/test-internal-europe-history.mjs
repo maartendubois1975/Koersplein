@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {identify,verifySeries} from './internal-europe-history.mjs';
+import {identify,verifySeries,requestedMarkets,selectSeries} from './internal-europe-history.mjs';
 const date='2026-12-18';
 const s={mic:'XETR',isin:'DE0007164600',symbol:'TEST',currency:'EUR'};
 const row={...s,firstDate:date,lastDate:date,recordCount:1};
@@ -29,3 +29,9 @@ assert.equal(counts({unit:'USD'})[date].unitReview,1);
 assert.equal(counts({status:'NO_TRADES'})[date].verified,0);
 assert.equal(counts({date:'2026-12-21'})['2026-12-21'].afterLegacy,1);
 assert.throws(()=>compareDays([target],[day,day]),/DUPLICATE_DAY_LINE/);
+const batch=[3,1,2].map(recordCount=>({row:{recordCount}}));
+const scope=requestedMarkets(['XPRA','XLJU']);
+assert.deepEqual(selectSeries(scope,'XPRA',batch),batch);
+assert.deepEqual(selectSeries(scope,'XBRA',batch),[]);
+assert.deepEqual(selectSeries(new Set(),'XPRA',batch),[batch[1],batch[2]]);
+for(const args of [['XPRA','XPRA'],['../']])assert.throws(()=>requestedMarkets(args),/MARKET_SCOPE/);

@@ -1,3 +1,5 @@
+import {latestClosedSession,sessionCalendar} from '../history/trading-calendar.mjs';
+import {compareClose,compareAuction} from './gcf-close.mjs';
 // Offline comparison only. The last transaction is not an official close.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -17,6 +19,15 @@ function decode(data,proof,url){
 }
 
 export function balticBatch(date,bytes,record,now){
+  return inspectBaltic(date,bytes,record,mic=>closedWindow(mic,now).includes(date));
+}
+
+export function replayBaltic(date,bytes,record,now){
+  return inspectBaltic(date,bytes,record,mic=>date>='2026-12-21'&&sessionCalendar(mic,date).open&&
+    date<=latestClosedSession(mic,now));
+}
+
+function inspectBaltic(date,bytes,record,eligible){
   if(!Buffer.isBuffer(bytes)||bytes.length>64000000||record?.session!==date||
     hash(bytes)!==record.sha256) throw Error('BALTIC_PACKET');
   let packet;
@@ -43,10 +54,33 @@ export function balticBatch(date,bytes,record,now){
     if(!seen.has(key)||pages.has(key)||!isValidIsin(isin)) throw Error('BALTIC_PAGE');
     pages.set(key,decode(data,proof,base+'instrument/'+isin+'/trading?date='+date));
   }
+  // Separate, dated normalized reference. Hash matching permits comparison
+  // only. Neither this reference nor a quote can authorize an archive write.
+  const books=new Map(),ids=new Set();
+  if(packet.books!==undefined||record.booksSha256!==undefined){
+    if(!Array.isArray(packet.books)||!packet.books.length||
+       hash(JSON.stringify(packet.books))!==record.booksSha256)throw Error('BALTIC_BOOK_HASH');
+    for(const ref of packet.books){
+      const id=ref?.mic+':'+ref?.isin;
+      if(!seen.has(id)||ref.date!==date||typeof ref.book!=='string'||!/^TX[0-9]{1,12}$/.test(ref.book)||
+         books.has(id)||ids.has(ref.book))throw Error('BALTIC_BOOK_SCOPE');
+      books.set(id,ref);
+      ids.add(ref.book);
+    }
+  }
+  const summaries=new Map();
+  if(packet.gcf!==undefined){
+    if(!Array.isArray(packet.gcf))throw Error('BALTIC_GCF');
+    for(const msg of packet.gcf){
+      const id=msg?.mic+':'+msg?.isin;
+      if(!seen.has(id)||msg.date!==date||summaries.has(id))throw Error('BALTIC_GCF');
+      summaries.set(id,msg);
+    }
+  }
   const result={};
   for(const [mic,city] of Object.values(markets)){
     const subset=rows.filter(r=>r.mic===mic);
-    if(!closedWindow(mic,now).includes(date)){
+    if(!eligible(mic)){
       if(subset.length) throw Error('BALTIC_SESSION');
       continue;
     }
@@ -56,15 +90,17 @@ export function balticBatch(date,bytes,record,now){
     const product=mic+':day',rights=preflight(mic,product,date);
     if(rights.source!==base+'instrument/{isin}/trading?date={date}') throw Error('BALTIC_PRODUCT');
     const used=new Set();
-    const review=catalog.shares.map(s=>{
+    const byIsin=new Map(subset.map(row=>[row.isin,row]));
+    const known=Map.groupBy(catalog.shares,s=>s.isin);
+    function inspectLine(s,extra=false){
       const {isin,symbol,currency}=s;
-      const row=subset.find(r=>r.isin===isin);
+      const row=byIsin.get(isin);
       let status='MISSING_LIST_ROW',segment=null;
       if(s.mic!==mic||currency!=='EUR'||!isValidIsin(isin)||!symbol||
-          catalog.shares.filter(x=>x.isin===isin).length!==1||row&&row.symbol!==symbol)
+          (!extra&&known.get(isin).length!==1)||row&&row.symbol!==symbol)
         status='IDENTITY_REVIEW';
       else if(row){
-        used.add(isin);
+        if(!extra)used.add(isin);
         const page=pages.get(mic+':'+isin);
         status='MISSING_TRADING_PAGE';
         if(page){
@@ -76,9 +112,33 @@ export function balticBatch(date,bytes,record,now){
           if(status==='LAST_AND_RANGE_CHECKED') status='OFFICIAL_CLOSE_UNPROVEN';
         }
       }
+      const id=mic+':'+isin,message=summaries.get(id),ref=books.get(id);
+      if(extra&&segment&&(!ref||ref.segment!==segment||ref.symbol!==symbol||ref.currency!==currency))
+        status='BOOK_IDENTITY_REVIEW';
+      if(status==='OFFICIAL_CLOSE_UNPROVEN'&&message){
+        const line={date,mic,isin,symbol,currency,segment};
+        if(ref&&['currency','symbol','segment'].some(k=>ref[k]!==line[k]))
+          return {market:mic,mic,isin,symbol,unit:currency,date,segment,status,closeCheck:'BOOK_IDENTITY_REVIEW'};
+        const book=ref?.book;
+        const closeCheck=compareClose(message,{...line,book},row.last);
+        let openCheck;
+        if(message.auction!==undefined){
+          const matches=[...clean(pages.get(id)).matchAll(/\bOpen (\S+)/g)];
+          openCheck=compareAuction(message.auction,{...line,book},matches.length===1?matches[0][1]:null);
+        }
+        return {market:mic,mic,isin,symbol,unit:currency,date,segment,status,closeCheck,openCheck,book};
+      }
       return {market:mic,mic,isin,symbol,unit:currency,date,segment,status};
+    }
+    const review=catalog.shares.map(s=>inspectLine(s));
+    // Keep additional trading lines separate from the approved inventory.
+    const outside=subset.filter(row=>!known.has(row.isin)).map(row=>{
+      const ref=books.get(mic+':'+row.isin);
+      if(!ref||ref.currency!=='EUR'||ref.symbol!==row.symbol||!ref.segment)
+        return {market:mic,mic,date,isin:row.isin,status:'BOOK_IDENTITY_REVIEW'};
+      return inspectLine({...row,currency:ref.currency},true);
     });
-    result[mic+'@'+date]={review,unbound:subset.length-used.size,evidence:{
+    result[mic+'@'+date]={review,outside,unbound:subset.length-used.size,evidence:{
       product,inventory,sha256:record.sha256,listSha256:record.list.sha256,
       suppliedPages:subset.filter(r=>pages.has(mic+':'+r.isin)).length,
       missingCollection:rights.missing.collect,missingArchive:rights.missing.archive,

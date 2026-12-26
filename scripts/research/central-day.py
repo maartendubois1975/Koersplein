@@ -44,7 +44,7 @@ def zurich(raw, wide=False):
         values = [row[k] for k in ('Opening Price Chf','Daily High Price Chf','Daily Low Price Chf',
                                     'Closing Price Chf','Daily Volume','Number Of Trades')]
         line = [row['Trade Date'],row['ISIN'],row['Trading Currency Code'],classify(values)]
-        yield line + [row['Six Product Segment Desc']] if wide else line
+        yield line + [row['Six Product Segment Desc'], row.get('Valor Number')] if wide else line
 
 
 if __name__ == '__main__':
