@@ -21,7 +21,7 @@ def matches(s,r):
             bool(re.fullmatch('[A-Z]{3}',r.get('currency') or '')) and
             (not s.get('currency') or s['currency']==r['currency']))
 
-def review(root):
+def review(root, *, ledger=False):
     if (root.stat().st_mode & 0o077 or root.stat().st_uid!=os.getuid()
             or root.is_relative_to(Path.cwd()) or root in Path.cwd().parents):
         raise ValueError('PRIVATE_DIRECTORY')
@@ -197,6 +197,12 @@ def review(root):
         c['verified']+=real==2
         c['work_including_verified']+=filled==2 and len(units)==1
     for (m,k),fields in verified.items(): archive[m]+=len(fields)==2
+    if ledger:
+        from transfer_ledger import complete_rows, persist
+        rows=list(complete_rows(list(register.values()), index, flags))
+        if len(rows)!=5588:
+            raise ValueError('COMPLETE_COUNT')
+        persist(root, hashlib.sha256(manifest).hexdigest(), rows)
     return dict(manifest=hashlib.sha256(manifest).hexdigest(),markets=result,recovered=recovered,unmatched=unmatched,archive=archive,
                 unbound=len(set(register)-set(catalog)),classification=Counter(x[6] for x in index),
                 usage='REVIEW_ONLY_NO_RIGHTS_ASSUMED',evidence=index,selection=selected,repair=repair)
@@ -204,7 +210,7 @@ def review(root):
 if __name__=='__main__':
     os.umask(0o077)
     root=Path(sys.argv[1]).resolve()
-    data=review(root)
+    data=review(root, ledger='--ledger' in sys.argv[2:])
     raw=json.dumps(data,sort_keys=True).encode()
     file=root/('review-'+hashlib.sha256(raw).hexdigest()+'.json')
     if file.exists():
