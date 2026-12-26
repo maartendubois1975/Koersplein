@@ -21,7 +21,7 @@ def classify(states):
     return 'unconfirmed'
 
 
-def complete_rows(register, evidence, flags):
+def complete_rows(register, evidence, flags, tags=None):
     entries = {}
     for mic, isin, date, field, source, pos, state, _ in evidence:
         if source != 'register.json':
@@ -38,7 +38,8 @@ def complete_rows(register, evidence, flags):
         key = row['mic'], row['isin']
         states = [entries.get((*key, date, field), 'missing') for date, field in FIELDS]
         concerns = sorted({flag for _, field in FIELDS for flag in flags.get((key, field), ())})
-        yield (*key, pos, *states, classify(states), ','.join(concerns))
+        yield (*key, pos, *states, classify(states), ','.join(concerns),
+               ','.join(sorted((tags or {}).get(key, ()))))
 
 
 def persist(root, manifest, rows):
@@ -62,9 +63,9 @@ def persist(root, manifest, rows):
                     db.execute('''CREATE TABLE review(
                         mic TEXT, isin TEXT, source_row INTEGER UNIQUE NOT NULL,
                         close21 TEXT NOT NULL, open22 TEXT NOT NULL,
-                        result TEXT NOT NULL, flags TEXT NOT NULL,
+                        result TEXT NOT NULL, flags TEXT NOT NULL, diagnostics TEXT NOT NULL,
                         PRIMARY KEY(mic, isin)) WITHOUT ROWID''')
-                    db.executemany('INSERT INTO review VALUES (?,?,?,?,?,?,?)', rows)
+                    db.executemany('INSERT INTO review VALUES (?,?,?,?,?,?,?,?)', rows)
             finally:
                 db.close()
             os.link(name, target)

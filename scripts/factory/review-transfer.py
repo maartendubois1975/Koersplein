@@ -199,7 +199,12 @@ def review(root, *, ledger=False):
     for (m,k),fields in verified.items(): archive[m]+=len(fields)==2
     if ledger:
         from transfer_ledger import complete_rows, persist
-        rows=list(complete_rows(list(register.values()), index, flags))
+        from transfer_sources import diagnostics
+        originals=(row for name in ('london_koersen_aangevuld_v2','frankfurt_koersen_compleet')
+                   for row in csv.DictReader(io.StringIO(
+                       files['bronbestanden/'+name+'.csv'].decode('utf-8-sig'))))
+        tags=diagnostics(register, cache, originals)
+        rows=list(complete_rows(list(register.values()), index, flags, tags))
         if len(rows)!=5588:
             raise ValueError('COMPLETE_COUNT')
         persist(root, hashlib.sha256(manifest).hexdigest(), rows)

@@ -22,7 +22,7 @@ class Ledger(unittest.TestCase):
     def test_atomic(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            row = ('AAAA','TEST',0,'snapshot','snapshot','unconfirmed','')
+            row = ('AAAA','TEST',0,'snapshot','snapshot','unconfirmed','','')
             with self.assertRaises(sqlite3.IntegrityError):
                 persist(root,'m',[row,row])
             self.assertFalse(list(root.iterdir()))
