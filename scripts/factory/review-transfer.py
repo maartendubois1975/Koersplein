@@ -127,6 +127,7 @@ def review(root, *, ledger=False):
                         kind='positive_volume' if positive(r['volume']) else ('zero_volume' if r['volume']=='0' else 'volume_review')
                     elif r['status']=='candidate_last_transaction': kind='last_transaction'
                     add(r,r['date'],f,r[f],name,i,kind)
+    from transfer_sources import volume_state, review_candidates, compare
     # Nested cache observations are evidence only, even when eodVerified is true.
     cache=json.loads(files['werkdata/cache(1).json'])
     for i,packet in enumerate(cache.values()):
@@ -135,7 +136,14 @@ def review(root, *, ledger=False):
                 date=bar.get('date')
                 if date not in DATES: continue
                 f=DATES[date]
-                kind='cache_review' if date in (r.get('conflictDates') or []) or not positive(bar.get('volume')) else 'candidate'
+                volume=volume_state(bar)
+                instrument=r['instrument']
+                k=key(instrument)
+                if (volume in ('zero_with_trades','positive_without_trades') and
+                        k in register and matches(catalog.get(k),instrument) and
+                        compare(register[k],date,bar,instrument)=='equal'):
+                    flags[k,f].add('volume_conflict')
+                kind='cache_review' if date in (r.get('conflictDates') or []) or volume!='positive_volume' else 'candidate'
                 add(r['instrument'],date,f,bar.get(f),'cache(1).json',[i,j,b],kind)
     # A previous verified close is a reference only, including for no-trade sessions.
     previous=json.loads(subprocess.check_output(['node','--input-type=module','-e',
@@ -182,11 +190,10 @@ def review(root, *, ledger=False):
                 continue
             candidates=refs[k,f]
             direct={(u,v) for u,v,_,kind,_ in candidates if kind not in ('prior','zero_volume','reference')}
-            if 'zero_volume' in flags[k,f]:
-                candidates=[x for x in candidates if x[3] in ('prior','zero_volume','reference')]
+            candidates=review_candidates(candidates,flags[k,f])
             if len(direct)>1: flags[k,f].add('conflict')
             if flags[k,f]: c['flagged_fields']+=1
-            if candidates and not (flags[k,f]-{'zero_volume'}) and status.get((k,f))!='NOT_LISTED':
+            if candidates and not (flags[k,f]-{'zero_volume','volume_conflict'}) and status.get((k,f))!='NOT_LISTED':
                 u,_,_,_,pos=min(candidates,key=lambda x:(x[2],['positive_volume','exact','snapshot','candidate','prior','zero_volume','reference'].index(x[3])))
                 units.add(u)
                 filled+=1

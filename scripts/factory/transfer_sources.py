@@ -31,6 +31,29 @@ def compare(row, date, bar, instrument):
     return 'difference'
 
 
+def volume_state(bar):
+    """A zero quantity does not prove absence of trades."""
+    volume, trades = bar.get('volume'), bar.get('trades')
+    if volume is None:
+        return 'volume_missing'
+    if type(volume) not in (int, float) or not 0 <= volume < float('inf'):
+        return 'volume_invalid'
+    if trades is not None and (type(trades) is not int or trades < 0):
+        return 'trade_count_invalid'
+    if volume == 0:
+        return 'zero_with_trades' if trades else 'volume_zero'
+    if trades == 0:
+        return 'positive_without_trades'
+    return 'positive_volume'
+
+
+def review_candidates(candidates, flags):
+    # Allow independently labelled references only when volume evidence clashes.
+    if flags.intersection({'volume_conflict', 'zero_volume'}):
+        return [x for x in candidates if x[3] in ('prior', 'zero_volume', 'reference')]
+    return candidates
+
+
 def diagnostics(register, cache, originals):
     tags = defaultdict(set)
     for packet in cache.values():
@@ -53,13 +76,10 @@ def diagnostics(register, cache, originals):
                     continue
                 if state != 'equal':
                     continue
-                volume = bar.get('volume')
-                if type(volume) not in (int, float) or not 0 < volume < float('inf'):
-                    tags[key].add(prefix + 'volume_review')
-                elif item.get('eodVerified') is True:
-                    tags[key].add(prefix + 'eod_hint_positive_volume')
-                else:
-                    tags[key].add(prefix + 'positive_volume')
+                volume = volume_state(bar)
+                if volume == 'positive_volume' and item.get('eodVerified') is True:
+                    volume = 'eod_hint_positive_volume'
+                tags[key].add(prefix + volume)
     for source in originals:
         key = source['mic'], source['isin']
         row = register.get(key)
