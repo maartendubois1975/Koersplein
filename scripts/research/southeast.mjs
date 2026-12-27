@@ -46,14 +46,19 @@ export function regionalList(raw,date,mic,{strict=false,includeSegment=false}={}
     else if (r.num_trades==='0' && v===0) status='ZERO_REPORTED';
     else if (r.trade_date!==date || !Number.isSafeInteger(n)||n<=0||v===0) status='TRADE_UNVERIFIED';
     else if ([o,h,l,c].every(x=>Number.isFinite(x)&&x>=l&&x<=h)&&l>0) status='CHECKED';
+    if (strict && status==='CHECKED' && n>v) status='TRADE_UNVERIFIED';
     if (strict && status==='CHECKED') {
       const decimal=x=>/^\d+(\.\d+)?$/.test(x);
       if (![r.open_price,r.high_price,r.low_price,r.close_price,r.volume,r.num_trades,r.turnover].every(decimal) ||
-          r.turnover_currency!=='EUR'||Number(r.turnover)<l*v-.01||Number(r.turnover)>h*v+.01)
+          r.turnover_currency!=='EUR'||!Number.isFinite(h*v)||!Number.isFinite(Number(r.turnover))||
+          Number(r.turnover)<=0||Number(r.turnover)<l*v-.01||Number(r.turnover)>h*v+.01)
         status='TURNOVER_REVIEW';
     }
-    if (strict && status==='ZERO_REPORTED' && (!r.turnover?.trim()||Number(r.turnover)!==0))
-      status='TURNOVER_REVIEW';
+    if (strict && status==='ZERO_REPORTED') {
+      const zero=x=>/^0+(?:\.0+)?$/.test(x);
+      if (!zero(r.volume)) status='VOLUME_UNVERIFIED';
+      else if (!zero(r.turnover)||r.turnover_currency!=='EUR') status='TURNOVER_REVIEW';
+    }
     result.set(r.isin,{symbol:r.symbol,currency:r.price_currency,status,...(includeSegment||['XZAP','XLJM'].includes(mic)?{segment:r.segment,model:r.model}:{})});
   }
   if (!result.size) throw Error('NO_EQUITIES');

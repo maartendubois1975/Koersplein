@@ -13,6 +13,15 @@ for(const [mic,segment,model,host] of [['XZAG','RO','CT','zse.hr'],['XZAP','SS',
   };
   const entry=read([row]).get(isin);
   assert.equal(entry.status,'CHECKED');
+  const status=r=>read([r]).get(isin).status;
+  const zero=row.with(11,0).with(12,'0.00').with(13,'0.00');
+  assert.equal(status(zero),'ZERO_REPORTED');
+  assert.equal(status(zero.with(12,'0x0')),'VOLUME_UNVERIFIED');
+  assert.equal(status(zero.with(13,'1e-999')),'TURNOVER_REVIEW');
+  assert.equal(status(zero.with(17,'USD')),'TURNOVER_REVIEW');
+  assert.equal(status(row.with(11,101)),'TRADE_UNVERIFIED');
+  assert.equal(status(row.with(7,'1'+'0'.repeat(307)).with(13,'1'+'0'.repeat(310))),'TURNOVER_REVIEW');
+  assert.equal(status(row.with(10,'2026-12-10')),'TRADE_UNVERIFIED');
   assert.equal(entry.segment,segment);
   assert.equal(lineStatus(new Map(),mic,isin,entry),'OUTSIDE_CATALOG');
   const item={mic,symbol:'TEST',currency:'EUR'};
