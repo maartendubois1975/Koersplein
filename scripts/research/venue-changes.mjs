@@ -38,18 +38,23 @@ export function changes(listings,events){
 
 export function pairedCheck(lines,shares,change){
   const [mic,isin]=change.listing.split(':');
+  const verified=Array.isArray(change.events)&&changes([change],change.events)[0];
   if(change.market!=='XMIL'||mic!=='EXGM'||change.replacement!=='MTAA'||
-    change.status!=='TRANSFER_REVIEW'||shares.filter(s=>s.isin===isin&&s.primaryMic===mic&&
+    change.status!=='TRANSFER_REVIEW'||change.listing!==mic+':'+isin||
+    shares.some(s=>s.isin===isin&&s.primaryMic===change.replacement)||
+    verified?.replacement!==change.replacement||
+    shares.filter(s=>s.isin===isin&&s.primaryMic===mic&&
       s.symbol===change.symbol&&s.currency==='EUR'&&
-      change.events.some(e=>e.kind==='NewRcrd'&&e.mic===change.replacement&&validLei(e.lei)&&s.issuerId==='LEI:'+e.lei)).length!==1) throw Error('TRANSFER_SCOPE');
-  const projected=shares.map(s=>s.isin===isin?{...s,primaryMic:change.replacement}:s);
+      verified.events.some(e=>e.requested==='true'&&!e.end&&e.kind==='NewRcrd'&&e.mic===change.replacement&&validLei(e.lei)&&s.issuerId==='LEI:'+e.lei)).length!==1) throw Error('TRANSFER_SCOPE');
+  const projected=shares.map(s=>s.isin===isin&&s.primaryMic===mic?{...s,primaryMic:change.replacement}:s);
   const run=list=>compare(lines,'XMIL',session,list,[],true);
   const before=run(shares),after=run(projected);
-  const unaffected=r=>r.coverage.filter(c=>!c.listing.endsWith(':'+isin));
+  const target=change.replacement+':'+isin;
+  const unaffected=r=>r.coverage.filter(c=>c.listing!==change.listing&&c.listing!==target);
   if(digest(unaffected(before))!==digest(unaffected(after))) throw Error('UNRELATED_CHANGE');
-  const status=r=>r.coverage.find(c=>c.listing.endsWith(':'+isin)).status;
+  const status=(r,key)=>r.coverage.find(c=>c.listing===key).status;
   return {listings:before.listings,unchanged:unaffected(before).length,
-    original:status(before),projected:status(after),beforePairs:before.pairs,afterPairs:after.pairs};
+    original:status(before,change.listing),projected:status(after,target),beforePairs:before.pairs,afterPairs:after.pairs};
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

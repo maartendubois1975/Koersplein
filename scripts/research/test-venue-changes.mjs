@@ -25,3 +25,14 @@ assert.equal(result.afterPairs,2);
 assert.equal(result.unchanged,1);
 assert.equal(shares[0].primaryMic,'EXGM');
 assert.throws(()=>pairedCheck(lines,[{...shares[0],issuerId:'wrong'}],review([old,next])),/TRANSFER_SCOPE/);
+
+const move=review([old,next]);
+const parallel={...shares[0],primaryMic:'XPAR'};
+const multi=pairedCheck(lines,[parallel,...shares],move);
+assert.equal(multi.unchanged,2);
+assert.equal(multi.projected,result.projected);
+assert.equal(multi.original,result.original);
+assert.equal(parallel.primaryMic,'XPAR');
+assert.throws(()=>pairedCheck(lines,[...shares,{...parallel,primaryMic:'MTAA'}],move),/TRANSFER_SCOPE/);
+for(const events of [[next],[old,next,next],[old,{...next,isin:shares[1].isin}]])
+  assert.throws(()=>pairedCheck(lines,shares,{...move,events}),/TRANSFER_SCOPE/);
