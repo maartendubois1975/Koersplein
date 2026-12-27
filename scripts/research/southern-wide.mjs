@@ -25,6 +25,24 @@ function post(key,params){
     [key+'_1[parameters]['+k+']',v]),[key+'_1[frequency]','0']]);
 }
 
+// The chart endpoint is keyed by symbol alone. Reject ambiguous cross-market
+// matches and require the actual alternative equities table, even if empty.
+function checkedSofiaRows(payload,html,date){
+  const rows=sessionRows(payload,html,date);
+  const base=payload[1].result.tables.filter(t=>
+    t.table_name==='BASE ALTERNATIVE MARKET – Equities Segment');
+  if(base.length!==1) throw Error('BASE_SEGMENT');
+  const [{names,data}]=base;
+  if(!Array.isArray(names)||new Set(names).size!==names.length) throw Error('BASE_SCHEMA');
+  const seen=new Set(rows.keys());
+  for(const values of data){
+    const symbol=values[names.indexOf('code')].split('#link:')[0].trim();
+    if(!symbol||seen.has(symbol)) throw Error('AMBIGUOUS_SYMBOL');
+    seen.add(symbol);
+  }
+  return rows;
+}
+
 export function southernRows(mic,date,bytes,shares,record,source){
   try{
     const files=JSON.parse(text(bytes)),proof=record.files;
@@ -41,7 +59,7 @@ export function southernRows(mic,date,bytes,shares,record,source){
       if(!value||typeof value!=='object'||Array.isArray(value)) throw Error();
       return value;
     }
-    const rows=mic==='XBUL'?sessionRows(read('session.json',dispatch,
+    const rows=mic==='XBUL'?checkedSofiaRows(read('session.json',dispatch,
       post('sessionresults',{type:'SESS',sessdate:date})),read('session.html',source),date):null;
     const start=Date.parse(date+'T00:00:00Z')/1000;
     const seen=new Set();
@@ -61,6 +79,8 @@ export function southernRows(mic,date,bytes,shares,record,source){
         const chart=read('chart-'+symbol,root+'get/charts/history?symbol='+encodeURIComponent(symbol)+
           '&resolution=1D&from='+start+'&to='+(start+86400)+'&countback=1');
         if(profile&&chart){
+          if(chart.s==='no_data'&&['t','o','h','l','c','v'].some(k=>
+            Object.hasOwn(chart,k)&&(!Array.isArray(chart[k])||chart[k].length))) throw Error('CONTRADICTORY_CHART');
           const fields=profile[1].result.data;
           if(new Set(fields.map(([key])=>key.trim())).size!==fields.length) throw Error();
           try{

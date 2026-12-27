@@ -47,6 +47,22 @@ for(const date of ['2026-12-17','2026-12-18']){
         'sessionresults_1[parameters][type]':'SESS','sessionresults_1[parameters][sessdate]':date,
         'sessionresults_1[frequency]':'0'});
     }
+    if(mic==='XBUL'){
+      function reject(key,value){
+        const changed=structuredClone(record),raw=Buffer.from(JSON.stringify(value));
+        changed.files[key].sha256=hash(raw);
+        const bytes=Buffer.from(JSON.stringify({...files,[key]:raw.toString('base64')}));
+        changed.sha256=hash(bytes);
+        assert.throws(()=>regionalSheet(mic,date,bytes,changed,now),/SOUTHERN_INPUT/);
+      }
+      const base=tables[2];
+      for(const patch of [
+        {table_name:'BASE ALTERNATIVE MARKET – Special Purpose Vehicles Segment'},
+        {names:[...names,'code']},
+        {data:[tables[0].data[0]]}
+      ]) reject('session.json',{1:{result:{tables:[...tables.slice(0,2),{...base,...patch}]}}});
+      reject('chart-'+shares[1].symbol,{s:'no_data',t:[start]});
+    }
     const bytes=Buffer.from(JSON.stringify(files));
     record.sha256=hash(bytes);
     inputs[mic+'@'+date]={bytes,record};
