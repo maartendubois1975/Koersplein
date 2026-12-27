@@ -36,3 +36,24 @@ assert.equal(parallel.primaryMic,'XPAR');
 assert.throws(()=>pairedCheck(lines,[...shares,{...parallel,primaryMic:'MTAA'}],move),/TRANSFER_SCOPE/);
 for(const events of [[next],[old,next,next],[old,{...next,isin:shares[1].isin}]])
   assert.throws(()=>pairedCheck(lines,shares,{...move,events}),/TRANSFER_SCOPE/);
+
+const day='2026-12-23';
+const osloItem={...item,market:'XOSL',listing:'XOSL:'+isin};
+const events=[{...old,mic:'XOSL',day,end:'2026-12-17'},
+  {...next,mic:'MERK',day,start:'2026-12-18'}];
+const osloMove=changes([osloItem],events,day)[0];
+const source={...shares[0],primaryMic:'XOSL',currency:'NOK'};
+const tape=['',header,lines[2].replaceAll('2026-12-16',day).replace('MTAA','MERK').replace('EUR','NOK')];
+tape.push(lines[3].replaceAll('2026-12-16',day).replace('EXGM','XOSL').replace('EUR','NOK'));
+const stable={...shares[1],primaryMic:'XOSL',currency:'NOK'};
+const replay=(rows,date=day)=>pairedCheck(tape,[stable,...rows],osloMove,date);
+const check=replay([parallel,source]);
+assert.equal(check.unchanged,2);
+assert.equal(check.afterPairs,2);
+assert.equal(check.beforePairs,1);
+assert.equal(source.primaryMic,'XOSL');
+assert.throws(()=>replay([source,{...source,symbol:'OTHER'}]),/TRANSFER_SCOPE/);
+assert.throws(()=>replay([{...source,currency:'EUR'}]),/TRANSFER_SCOPE/);
+assert.throws(()=>replay([source],'2026-12-22'),/TRANSFER_SCOPE/);
+assert.throws(()=>replay([source],'2026-12-24'),/NOT_CLOSED/);
+assert.throws(()=>replay([source],'2026-12-32'),/SESSION_DATE/);

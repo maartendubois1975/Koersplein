@@ -13,19 +13,20 @@ const read=file=>JSON.parse(readFileSync(file));
 const root='research/admission/2026-12-16/';
 const session='2026-12-16';
 
-export function changes(listings,events){
+export function changes(listings,events,asOf=session){
+  if(!validSessionDate(asOf)) throw Error("SESSION_DATE");
   const grouped=Object.groupBy(events,e=>e.isin);
   const reviews=[];
   for(const row of listings){
     const [mic,isin]=row.listing.split(':');
-    const records=(grouped[isin]??[]).filter(e=>validSessionDate(e.day)&&e.day<=session);
+    const records=(grouped[isin]??[]).filter(e=>validSessionDate(e.day)&&e.day<=asOf);
     const local=records.filter(e=>e.mic===mic);
     if(!local.length) continue;
-    const ends=local.filter(e=>validSessionDate(e.end)&&e.end<=session);
+    const ends=local.filter(e=>validSessionDate(e.end)&&e.end<=asOf);
     const stop=ends.find(e=>e.kind==='TermntdRcrd');
     const next=records.filter(e=>e.kind==='NewRcrd'&&e.requested==='true'&&
       e.mic!==mic&&/^[A-Z0-9]{4}$/.test(e.mic)&&validSessionDate(e.start)&&
-      e.start<=session&&!e.end);
+      e.start<=asOf&&!e.end);
     const move=stop&&stop.requested==='true'&&validLei(stop.lei)&&
       (!row.lei||row.lei===stop.lei)&&local.every(e=>e.lei===stop.lei&&e.end===stop.end)&&
       next.length===1&&next[0].lei===stop.lei&&next[0].start>stop.end;
@@ -36,18 +37,21 @@ export function changes(listings,events){
   return reviews;
 }
 
-export function pairedCheck(lines,shares,change){
+export function pairedCheck(lines,shares,change,asOf=session){
   const [mic,isin]=change.listing.split(':');
-  const verified=Array.isArray(change.events)&&changes([change],change.events)[0];
-  if(change.market!=='XMIL'||mic!=='EXGM'||change.replacement!=='MTAA'||
+  const verified=Array.isArray(change.events)&&changes([change],change.events,asOf)[0];
+  const milan=change.market==='XMIL'&&mic==='EXGM'&&change.replacement==='MTAA';
+  const oslo=change.market==='XOSL'&&mic==='XOSL'&&change.replacement==='MERK';
+  if(!(milan||oslo)||
+    shares.filter(s=>s.isin===isin&&s.primaryMic===mic).length!==1||
     change.status!=='TRANSFER_REVIEW'||change.listing!==mic+':'+isin||
     shares.some(s=>s.isin===isin&&s.primaryMic===change.replacement)||
     verified?.replacement!==change.replacement||
     shares.filter(s=>s.isin===isin&&s.primaryMic===mic&&
-      s.symbol===change.symbol&&s.currency==='EUR'&&
+      s.symbol===change.symbol&&s.currency===(oslo?'NOK':'EUR')&&
       verified.events.some(e=>e.requested==='true'&&!e.end&&e.kind==='NewRcrd'&&e.mic===change.replacement&&validLei(e.lei)&&s.issuerId==='LEI:'+e.lei)).length!==1) throw Error('TRANSFER_SCOPE');
   const projected=shares.map(s=>s.isin===isin&&s.primaryMic===mic?{...s,primaryMic:change.replacement}:s);
-  const run=list=>compare(lines,'XMIL',session,list,[],true);
+  const run=list=>compare(lines,change.market,asOf,list,[],true);
   const before=run(shares),after=run(projected);
   const target=change.replacement+':'+isin;
   const unaffected=r=>r.coverage.filter(c=>c.listing!==change.listing&&c.listing!==target);
