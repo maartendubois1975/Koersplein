@@ -17,7 +17,7 @@
     "NOT_LISTED": 1
   },
   "readOnly": true,
-  "generatedAt": "2026-12-25T18:45:09.745Z",
+  "generatedAt": "2026-12-28T18:44:59.524Z",
   "results": [
     {
       "isin": "IE0000669501",
@@ -179,8 +179,8 @@
         "volume": 7936,
         "kind": "OFFICIAL_CLOSING_VALUE",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
-        "sourceSha256": "a5e3792a21e358cd5bb4a102d4114eb481fdffec1025105a9899c8b7294d914f",
-        "retrievedAt": "2026-12-25T18:45:10.316Z"
+        "sourceSha256": "f19d1d4f47cb2a718e438ea7e23763c27f86d0a45340a6f54df2da039f10db4b",
+        "retrievedAt": "2026-12-28T18:45:00.772Z"
       },
       "reasonCode": "INCOMPLETE_OFFICIAL_DAILY_ROW",
       "evidence": {
@@ -189,7 +189,7 @@
         "isin": "IE00BD64C665",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
-        "retrievedAt": "2026-12-25T18:45:10.316Z",
+        "retrievedAt": "2026-12-28T18:45:00.772Z",
         "lastTradeDate": null,
         "sourceClose": {
           "date": "2026-12-24",
@@ -199,8 +199,8 @@
           "volume": 7936,
           "kind": "OFFICIAL_CLOSING_VALUE",
           "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IE00BD64C665-XESM",
-          "sourceSha256": "a5e3792a21e358cd5bb4a102d4114eb481fdffec1025105a9899c8b7294d914f",
-          "retrievedAt": "2026-12-25T18:45:10.316Z"
+          "sourceSha256": "f19d1d4f47cb2a718e438ea7e23763c27f86d0a45340a6f54df2da039f10db4b",
+          "retrievedAt": "2026-12-28T18:45:00.772Z"
         },
         "status": "SESSION_UNVERIFIED",
         "reasonCode": "INCOMPLETE_OFFICIAL_DAILY_ROW"
@@ -362,7 +362,7 @@
   "recovery": {
     "schemaVersion": 1,
     "policy": "ONE_TARGETED_TRANSIENT_RETRY",
-    "performedAt": "2026-12-25T18:45:09.745Z",
+    "performedAt": "2026-12-28T18:44:59.524Z",
     "reusedConfirmed": 15,
     "initialUnverified": 1,
     "retried": 0,
