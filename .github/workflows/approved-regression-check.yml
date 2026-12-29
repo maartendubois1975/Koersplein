@@ -69,53 +69,17 @@ jobs:
             research/output/test-publication-evidence.json
 
   sample:
-    permissions: {}
-    if: github.event_name == 'push' && github.ref == 'refs/heads/consolidation-20261116' && github.event.before == '26baa5fec1fae026b334f75a0f26cda42be87853' && github.repository == 'maartendubois1975/Koersplein' && github.actor == github.repository_owner && github.run_attempt == '1'
+    permissions:
+      contents: read
+    if: github.event_name == 'push' && github.ref == 'refs/heads/consolidation-20261116' && github.event.before == 'f10186dc7d1c879d1429a77c34dcc344b09f17e5' && github.repository == 'maartendubois1975/Koersplein' && github.actor == github.repository_owner && github.run_attempt == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Check six EOD symbols without persisting responses
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -I scripts/research/test-eod-sample.py
+      - name: Compare samples in memory
         env:
           TOKEN: ${{ secrets.EODHD_API_TOKEN }}
-        shell: python
-        run: |
-          import datetime as dt
-          import json, math, os, urllib.request, urllib.error, urllib.parse
-
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args):
-                  return None
-
-          def valid(x):
-              return type(x) in (float, int) and math.isfinite(x) and x > 0
-
-          def summary(rows):
-              if not isinstance(rows, list) or not rows:
-                  return 'NO_ROWS'
-              dates = [dt.date.fromisoformat(r['date']) for r in rows]
-              if dates != sorted(set(dates)) or dates[-1] > dt.datetime.now(dt.timezone.utc).date():
-                  return 'INVALID_DATES'
-              opens = sum(valid(r.get('open')) for r in rows)
-              closes = sum(valid(r.get('close')) for r in rows)
-              return f'rows={len(rows)} opens={opens} closes={closes} first={dates[0]} last={dates[-1]}'
-
-          token = os.environ.pop('TOKEN', '').strip()
-          if not token or token == 'demo':
-              raise SystemExit('SECRET_UNAVAILABLE')
-          client = urllib.request.build_opener(NoRedirect)
-          query = urllib.parse.urlencode(dict(api_token=token, fmt='json', period='d'))
-          ok = False
-          for symbol in ('PKO.WAR', '4MB.WAR', 'ASML.AS', 'ENI.MI', 'EQNR.OL', 'CEZ.PR'):
-              try:
-                  with client.open('https://eodhd.com/api/eod/' + symbol + '?' + query, timeout=15) as response:
-                      result = summary(json.loads(response.read(4000000)))
-              except urllib.error.HTTPError as error:
-                  result = 'HTTP_' + str(error.code)
-              except Exception:
-                  result = 'REQUEST_OR_FORMAT_ERROR'
-              print('EOD_CHECK', symbol, result)
-              ok |= result.startswith('rows=')
-              if result in ('HTTP_401', 'HTTP_429'):
-                  break
-          if not ok:
-              raise SystemExit('NO_USABLE_RESPONSE')
+        run: python3 -I scripts/research/eod-sample.py
