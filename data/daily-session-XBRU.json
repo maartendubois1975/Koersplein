@@ -1,8 +1,8 @@
 {
   "market": "XBRU",
-  "session": "2026-12-28",
+  "session": "2026-12-29",
   "calendar": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "market": "XBRU",
     "timezone": "Europe/Paris",
     "finalizedAfter": "18:15",
@@ -11,11 +11,11 @@
     "sourceUrl": "https://www.euronext.com/en/trading/trading-hours-holidays"
   },
   "counts": {
-    "TRADED": 99,
-    "NO_TRADES": 6
+    "TRADED": 97,
+    "NO_TRADES": 8
   },
   "readOnly": true,
-  "generatedAt": "2026-12-28T18:44:58.669Z",
+  "generatedAt": "2026-12-29T18:44:46.460Z",
   "results": [
     {
       "isin": "BE0003008019",
@@ -24,13 +24,13 @@
       "name": "Nationale Bank van België SA/NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 304,
-        "high": 304,
-        "low": 299,
-        "close": 303,
+        "date": "2026-12-29",
+        "open": 300,
+        "high": 305,
+        "low": 300,
+        "close": 305,
         "adjustedClose": null,
-        "volume": 163
+        "volume": 170
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003008019-XBRU"
@@ -42,13 +42,13 @@
       "name": "Solvay SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 25.4,
-        "high": 25.58,
-        "low": 25.32,
-        "close": 25.36,
+        "date": "2026-12-29",
+        "open": 25.26,
+        "high": 25.46,
+        "low": 25.26,
+        "close": 25.32,
         "adjustedClose": null,
-        "volume": 277355
+        "volume": 224592
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003470755-XBRU"
@@ -58,8 +58,29 @@
       "mic": "ALXB",
       "symbol": "COBH",
       "name": "Brouwerij Handelsmaatschappij NV",
-      "status": "TRADED",
-      "bar": {
+      "status": "NO_TRADES",
+      "bar": null,
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003519270-ALXB",
+      "evidence": {
+        "date": "2026-12-29",
+        "mic": "ALXB",
+        "isin": "BE0003519270",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003519270-ALXB",
+        "retrievedAt": "2026-12-29T18:44:49.185Z",
+        "lastTradeDate": "2026-12-28",
+        "status": "NO_TRADES",
+        "volume": 0,
+        "referenceClose": 1980,
+        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
+        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0003519270-ALXB",
+        "quoteSha256": "39ed6fc02e0c71d1192d170024997eb2ebebb342298c6851ecd2d53be19ccf3e",
+        "stateObservedAt": "2026-12-29T18:44:49.570Z",
+        "currentTradingState": "CLO",
+        "currentHaltReason": null
+      },
+      "lastConfirmedBar": {
         "date": "2026-12-28",
         "open": 1980,
         "high": 1980,
@@ -67,9 +88,7 @@
         "close": 1980,
         "adjustedClose": null,
         "volume": 5
-      },
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003519270-ALXB"
+      }
     },
     {
       "isin": "BE0003545531",
@@ -78,13 +97,13 @@
       "name": "Solvac SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 84,
-        "high": 84,
+        "high": 84.5,
         "low": 83,
-        "close": 84,
+        "close": 83,
         "adjustedClose": null,
-        "volume": 574
+        "volume": 1713
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003545531-XBRU"
@@ -96,13 +115,13 @@
       "name": "Tessenderlo Group NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 15.52,
-        "high": 15.72,
-        "low": 15.42,
-        "close": 15.64,
+        "date": "2026-12-29",
+        "open": 15.64,
+        "high": 15.9,
+        "low": 15.64,
+        "close": 15.86,
         "adjustedClose": null,
-        "volume": 29197
+        "volume": 59604
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003555639-XBRU"
@@ -114,13 +133,13 @@
       "name": "KBC Group NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 106.8,
-        "high": 107.1,
-        "low": 106.7,
-        "close": 107.05,
+        "date": "2026-12-29",
+        "open": 107.1,
+        "high": 107.8,
+        "low": 106.95,
+        "close": 107.25,
         "adjustedClose": null,
-        "volume": 259752
+        "volume": 292357
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003565737-XBRU"
@@ -132,13 +151,13 @@
       "name": "Compagnie du Bois Sauvage SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 294,
-        "high": 296,
-        "low": 286,
+        "date": "2026-12-29",
+        "open": 289,
+        "high": 292,
+        "low": 288,
         "close": 288,
         "adjustedClose": null,
-        "volume": 565
+        "volume": 484
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003592038-XBRU"
@@ -150,13 +169,13 @@
       "name": "Immobel SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 16.3,
+        "date": "2026-12-29",
+        "open": 16.15,
         "high": 16.45,
         "low": 16.15,
-        "close": 16.45,
+        "close": 16.4,
         "adjustedClose": null,
-        "volume": 7694
+        "volume": 3092
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003599108-XBRU"
@@ -168,13 +187,13 @@
       "name": "Moury Construct SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 624,
-        "high": 628,
-        "low": 624,
-        "close": 628,
+        "date": "2026-12-29",
+        "open": 640,
+        "high": 642,
+        "low": 640,
+        "close": 642,
         "adjustedClose": null,
-        "volume": 208
+        "volume": 383
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003602134-XBRU"
@@ -186,13 +205,13 @@
       "name": "Lotus Bakeries NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 14700,
-        "high": 14780,
+        "date": "2026-12-29",
+        "open": 14660,
+        "high": 14700,
         "low": 14600,
-        "close": 14780,
+        "close": 14700,
         "adjustedClose": null,
-        "volume": 402
+        "volume": 444
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003604155-XBRU"
@@ -204,13 +223,13 @@
       "name": "Recticel SA/NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 12.06,
-        "high": 12.16,
-        "low": 12.06,
-        "close": 12.16,
+        "date": "2026-12-29",
+        "open": 12.14,
+        "high": 12.32,
+        "low": 12.14,
+        "close": 12.32,
         "adjustedClose": null,
-        "volume": 22246
+        "volume": 24061
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003656676-XBRU"
@@ -225,20 +244,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003680916-MLXB",
       "evidence": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "mic": "MLXB",
         "isin": "BE0003680916",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003680916-MLXB",
-        "retrievedAt": "2026-12-28T18:45:03.068Z",
+        "retrievedAt": "2026-12-29T18:44:50.576Z",
         "lastTradeDate": "2026-12-23",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 11,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0003680916-MLXB",
-        "quoteSha256": "30053e7a8e6a3ee17ed0220ef07ae62005cd931c7e777c9ff800b3f6441f5e70",
-        "stateObservedAt": "2026-12-28T18:45:03.492Z",
+        "quoteSha256": "647489db6447b398f369f162744d7843e517e08d57729011bfe0c308621e1512",
+        "stateObservedAt": "2026-12-29T18:44:50.934Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -257,8 +276,29 @@
       "mic": "XBRU",
       "symbol": "ACCB",
       "name": "Accentis NV",
-      "status": "TRADED",
-      "bar": {
+      "status": "NO_TRADES",
+      "bar": null,
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003696102-XBRU",
+      "evidence": {
+        "date": "2026-12-29",
+        "mic": "XBRU",
+        "isin": "BE0003696102",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003696102-XBRU",
+        "retrievedAt": "2026-12-29T18:44:47.303Z",
+        "lastTradeDate": "2026-12-28",
+        "status": "NO_TRADES",
+        "volume": 0,
+        "referenceClose": 0.026,
+        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
+        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0003696102-XBRU",
+        "quoteSha256": "50d93e8e6b54c2ff1363eb993ec332f1e6edbfd5baea5dccca2a89993dee00bd",
+        "stateObservedAt": "2026-12-29T18:44:47.715Z",
+        "currentTradingState": "CLO",
+        "currentHaltReason": null
+      },
+      "lastConfirmedBar": {
         "date": "2026-12-28",
         "open": 0.026,
         "high": 0.026,
@@ -266,9 +306,7 @@
         "close": 0.026,
         "adjustedClose": null,
         "volume": 588411
-      },
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003696102-XBRU"
+      }
     },
     {
       "isin": "BE0003699130",
@@ -277,13 +315,13 @@
       "name": "Gimv NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 52.6,
-        "high": 53.1,
-        "low": 52.2,
-        "close": 53,
+        "date": "2026-12-29",
+        "open": 53.1,
+        "high": 54,
+        "low": 53,
+        "close": 54,
         "adjustedClose": null,
-        "volume": 26918
+        "volume": 26252
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003699130-XBRU"
@@ -295,13 +333,13 @@
       "name": "Sofina SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 291.8,
-        "high": 293.6,
-        "low": 291.4,
-        "close": 291.4,
+        "date": "2026-12-29",
+        "open": 290.4,
+        "high": 295.8,
+        "low": 290,
+        "close": 295.8,
         "adjustedClose": null,
-        "volume": 16091
+        "volume": 16582
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003717312-XBRU"
@@ -313,13 +351,13 @@
       "name": "Retail Estates NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 70.2,
-        "high": 70.3,
-        "low": 70.1,
-        "close": 70.1,
+        "date": "2026-12-29",
+        "open": 70.3,
+        "high": 70.8,
+        "low": 70.2,
+        "close": 70.6,
         "adjustedClose": null,
-        "volume": 4557
+        "volume": 8823
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003720340-XBRU"
@@ -331,13 +369,13 @@
       "name": "Wereldhave Belgium NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 53.2,
-        "high": 53.2,
+        "high": 53.6,
         "low": 53,
         "close": 53.2,
         "adjustedClose": null,
-        "volume": 990
+        "volume": 1421
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003724383-XBRU"
@@ -349,13 +387,13 @@
       "name": "Miko NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 72.5,
-        "high": 74.5,
-        "low": 72.5,
-        "close": 74.5,
+        "date": "2026-12-29",
+        "open": 75,
+        "high": 75,
+        "low": 75,
+        "close": 75,
         "adjustedClose": null,
-        "volume": 522
+        "volume": 299
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003731453-XBRU"
@@ -367,13 +405,13 @@
       "name": "Warehouses Estates Belgium SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 38.2,
-        "high": 38.4,
-        "low": 38.1,
-        "close": 38.4,
+        "date": "2026-12-29",
+        "open": 38.4,
+        "high": 38.5,
+        "low": 38,
+        "close": 38,
         "adjustedClose": null,
-        "volume": 619
+        "volume": 954
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003734481-XBRU"
@@ -385,13 +423,13 @@
       "name": "Orange Belgium SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 22.1,
         "high": 22.5,
         "low": 22.1,
         "close": 22.4,
         "adjustedClose": null,
-        "volume": 2512
+        "volume": 411
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003735496-XBRU"
@@ -403,13 +441,13 @@
       "name": "UCB SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 296.5,
-        "high": 302.6,
-        "low": 296.5,
-        "close": 302.6,
+        "date": "2026-12-29",
+        "open": 298.6,
+        "high": 300,
+        "low": 296.9,
+        "close": 300,
         "adjustedClose": null,
-        "volume": 117293
+        "volume": 163747
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003739530-XBRU"
@@ -421,13 +459,13 @@
       "name": "Roularta Media Group NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 10.8,
-        "high": 10.85,
-        "low": 10.7,
-        "close": 10.75,
+        "date": "2026-12-29",
+        "open": 10.75,
+        "high": 10.8,
+        "low": 10.6,
+        "close": 10.8,
         "adjustedClose": null,
-        "volume": 1832
+        "volume": 756
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003741551-XBRU"
@@ -437,8 +475,29 @@
       "mic": "XBRU",
       "symbol": "FOU",
       "name": "Fountain SA",
-      "status": "TRADED",
-      "bar": {
+      "status": "NO_TRADES",
+      "bar": null,
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003752665-XBRU",
+      "evidence": {
+        "date": "2026-12-29",
+        "mic": "XBRU",
+        "isin": "BE0003752665",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003752665-XBRU",
+        "retrievedAt": "2026-12-29T18:44:53.086Z",
+        "lastTradeDate": "2026-12-28",
+        "status": "NO_TRADES",
+        "volume": 0,
+        "referenceClose": 1.04,
+        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
+        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0003752665-XBRU",
+        "quoteSha256": "c3fceaae0ce32a870a03b780f0ae4992f328d88a49246f936bb72a0ac93b6d90",
+        "stateObservedAt": "2026-12-29T18:44:53.418Z",
+        "currentTradingState": "CLO",
+        "currentHaltReason": null
+      },
+      "lastConfirmedBar": {
         "date": "2026-12-28",
         "open": 1.04,
         "high": 1.04,
@@ -446,9 +505,7 @@
         "close": 1.04,
         "adjustedClose": null,
         "volume": 666
-      },
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003752665-XBRU"
+      }
     },
     {
       "isin": "BE0003754687",
@@ -457,13 +514,13 @@
       "name": "Vastned NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 26.7,
-        "high": 26.95,
-        "low": 26.65,
-        "close": 26.7,
+        "date": "2026-12-29",
+        "open": 26.8,
+        "high": 26.85,
+        "low": 26.55,
+        "close": 26.55,
         "adjustedClose": null,
-        "volume": 2069
+        "volume": 5767
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003754687-XBRU"
@@ -475,13 +532,13 @@
       "name": "Agfa-Gevaert NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 0.307,
-        "high": 0.317,
-        "low": 0.307,
-        "close": 0.31,
+        "date": "2026-12-29",
+        "open": 0.31,
+        "high": 0.3115,
+        "low": 0.3085,
+        "close": 0.3085,
         "adjustedClose": null,
-        "volume": 85956
+        "volume": 130056
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003755692-XBRU"
@@ -493,13 +550,13 @@
       "name": "Ackermans & van Haaren NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 261,
-        "high": 261.8,
-        "low": 260.4,
-        "close": 261.2,
+        "date": "2026-12-29",
+        "open": 261.2,
+        "high": 263.6,
+        "low": 261.2,
+        "close": 263.6,
         "adjustedClose": null,
-        "volume": 14758
+        "volume": 18761
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003764785-XBRU"
@@ -511,13 +568,13 @@
       "name": "Ion Beam Applications SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 14.9,
-        "high": 14.92,
-        "low": 14.78,
-        "close": 14.78,
+        "date": "2026-12-29",
+        "open": 14.78,
+        "high": 15.08,
+        "low": 14.7,
+        "close": 15.08,
         "adjustedClose": null,
-        "volume": 13281
+        "volume": 36345
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003766806-XBRU"
@@ -529,13 +586,13 @@
       "name": "Nextensa NV/SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 44.5,
-        "high": 44.895,
-        "low": 44.25,
-        "close": 44.35,
+        "date": "2026-12-29",
+        "open": 44.35,
+        "high": 44.5,
+        "low": 44.32,
+        "close": 44.5,
         "adjustedClose": null,
-        "volume": 1557
+        "volume": 290
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003770840-XBRU"
@@ -547,13 +604,13 @@
       "name": "Softimat SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 0.69,
+        "date": "2026-12-29",
+        "open": 0.71,
         "high": 0.71,
-        "low": 0.69,
+        "low": 0.71,
         "close": 0.71,
         "adjustedClose": null,
-        "volume": 7240
+        "volume": 10314
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003773877-ALXB"
@@ -565,13 +622,13 @@
       "name": "Deceuninck NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 2.31,
-        "high": 2.345,
-        "low": 2.31,
-        "close": 2.33,
+        "date": "2026-12-29",
+        "open": 2.32,
+        "high": 2.385,
+        "low": 2.32,
+        "close": 2.365,
         "adjustedClose": null,
-        "volume": 81973
+        "volume": 87156
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003789063-XBRU"
@@ -583,13 +640,13 @@
       "name": "Groupe Bruxelles Lambert SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 84.05,
+        "date": "2026-12-29",
+        "open": 84.5,
         "high": 84.75,
-        "low": 84.05,
-        "close": 84.45,
+        "low": 84.35,
+        "close": 84.65,
         "adjustedClose": null,
-        "volume": 65773
+        "volume": 68238
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003797140-XBRU"
@@ -601,13 +658,13 @@
       "name": "Spadel SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 338,
-        "high": 354,
-        "low": 338,
-        "close": 354,
+        "date": "2026-12-29",
+        "open": 352,
+        "high": 352,
+        "low": 348,
+        "close": 348,
         "adjustedClose": null,
-        "volume": 58
+        "volume": 12
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003798155-XBRU"
@@ -619,13 +676,13 @@
       "name": "EXMAR NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 12.4,
+        "date": "2026-12-29",
+        "open": 12.35,
         "high": 12.4,
         "low": 12.35,
-        "close": 12.35,
+        "close": 12.4,
         "adjustedClose": null,
-        "volume": 1340
+        "volume": 10460
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003808251-XBRU"
@@ -637,13 +694,13 @@
       "name": "Proximus SA/NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 7.08,
-        "high": 7.145,
-        "low": 7.08,
-        "close": 7.11,
+        "date": "2026-12-29",
+        "open": 7.06,
+        "high": 7.13,
+        "low": 7.05,
+        "close": 7.1,
         "adjustedClose": null,
-        "volume": 341171
+        "volume": 278174
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003810273-XBRU"
@@ -655,13 +712,13 @@
       "name": "CMB.TECH NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 19.12,
-        "high": 19.48,
-        "low": 19.12,
-        "close": 19.42,
+        "date": "2026-12-29",
+        "open": 19.46,
+        "high": 20.2,
+        "low": 19.46,
+        "close": 20.2,
         "adjustedClose": null,
-        "volume": 121877
+        "volume": 255923
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003816338-XBRU"
@@ -673,13 +730,13 @@
       "name": "EVS Broadcast Equipment SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 15.5,
-        "high": 15.58,
-        "low": 15.34,
-        "close": 15.56,
+        "date": "2026-12-29",
+        "open": 15.62,
+        "high": 15.78,
+        "low": 15.48,
+        "close": 15.7,
         "adjustedClose": null,
-        "volume": 34158
+        "volume": 32576
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003820371-XBRU"
@@ -691,13 +748,13 @@
       "name": "Elia Group SA/NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 144.2,
+        "date": "2026-12-29",
+        "open": 144.6,
         "high": 144.8,
-        "low": 143.7,
+        "low": 143.6,
         "close": 144.8,
         "adjustedClose": null,
-        "volume": 41358
+        "volume": 84203
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003822393-XBRU"
@@ -709,13 +766,13 @@
       "name": "Financière de Tubize SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 242,
-        "high": 246.6,
-        "low": 241,
-        "close": 246.6,
+        "date": "2026-12-29",
+        "open": 244,
+        "high": 246.2,
+        "low": 240.4,
+        "close": 243,
         "adjustedClose": null,
-        "volume": 14571
+        "volume": 9423
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003823409-XBRU"
@@ -727,13 +784,13 @@
       "name": "Campine NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 155,
-        "high": 157.5,
-        "low": 154.5,
+        "date": "2026-12-29",
+        "open": 155.5,
+        "high": 158,
+        "low": 155,
         "close": 156.5,
         "adjustedClose": null,
-        "volume": 665
+        "volume": 235
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003825420-XBRU"
@@ -743,8 +800,29 @@
       "mic": "MLXB",
       "symbol": "NEWT",
       "name": "Newtree SA",
-      "status": "TRADED",
-      "bar": {
+      "status": "NO_TRADES",
+      "bar": null,
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003832491-MLXB",
+      "evidence": {
+        "date": "2026-12-29",
+        "mic": "MLXB",
+        "isin": "BE0003832491",
+        "provider": "euronext-live",
+        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003832491-MLXB",
+        "retrievedAt": "2026-12-29T18:44:55.355Z",
+        "lastTradeDate": "2026-12-28",
+        "status": "NO_TRADES",
+        "volume": 0,
+        "referenceClose": 1.95,
+        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
+        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0003832491-MLXB",
+        "quoteSha256": "12f08cb0bd46dbe71ebc75e5dd342cc7079d43e52b6329eb660193cc186eae84",
+        "stateObservedAt": "2026-12-29T18:44:55.673Z",
+        "currentTradingState": "CLO",
+        "currentHaltReason": null
+      },
+      "lastConfirmedBar": {
         "date": "2026-12-28",
         "open": 1.95,
         "high": 1.95,
@@ -752,9 +830,7 @@
         "close": 1.95,
         "adjustedClose": null,
         "volume": 200
-      },
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003832491-MLXB"
+      }
     },
     {
       "isin": "BE0003837540",
@@ -763,13 +839,13 @@
       "name": "Atenor SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 0.522,
-        "high": 0.54,
-        "low": 0.504,
-        "close": 0.504,
+        "date": "2026-12-29",
+        "open": 0.502,
+        "high": 0.522,
+        "low": 0.49,
+        "close": 0.522,
         "adjustedClose": null,
-        "volume": 61856
+        "volume": 41323
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003837540-XBRU"
@@ -781,13 +857,13 @@
       "name": "Van de Velde NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 29,
+        "date": "2026-12-29",
+        "open": 29.1,
         "high": 29.4,
-        "low": 29,
+        "low": 29.1,
         "close": 29.2,
         "adjustedClose": null,
-        "volume": 2563
+        "volume": 3270
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003839561-XBRU"
@@ -802,20 +878,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003841583-MLXB",
       "evidence": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "mic": "MLXB",
         "isin": "BE0003841583",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003841583-MLXB",
-        "retrievedAt": "2026-12-28T18:45:08.225Z",
+        "retrievedAt": "2026-12-29T18:44:56.657Z",
         "lastTradeDate": "2026-12-08",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 14,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0003841583-MLXB",
-        "quoteSha256": "b3c9a0daf0aa0aa0c3c03b8316725033790f31b2ac52d83f9b344dc867237327",
-        "stateObservedAt": "2026-12-28T18:45:08.559Z",
+        "quoteSha256": "bbc7252110741becfca26bc4af8c27d17e40a08ff305be41a10f562261cb198d",
+        "stateObservedAt": "2026-12-29T18:44:56.969Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -834,37 +910,18 @@
       "mic": "MLXB",
       "symbol": "FLSP",
       "name": "FLOWSPARKS NV",
-      "status": "NO_TRADES",
-      "bar": null,
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003847648-MLXB",
-      "evidence": {
-        "date": "2026-12-28",
-        "mic": "MLXB",
-        "isin": "BE0003847648",
-        "provider": "euronext-live",
-        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003847648-MLXB",
-        "retrievedAt": "2026-12-28T18:45:04.506Z",
-        "lastTradeDate": "2026-12-24",
-        "status": "NO_TRADES",
-        "volume": 0,
-        "referenceClose": 21,
-        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
-        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0003847648-MLXB",
-        "quoteSha256": "68515f19481d4a02cfd7352d1e8b8ac7bec8625d33970df2159faa5f0368d06f",
-        "stateObservedAt": "2026-12-28T18:45:04.909Z",
-        "currentTradingState": "CLO",
-        "currentHaltReason": null
-      },
-      "lastConfirmedBar": {
-        "date": "2026-12-24",
-        "open": 21,
-        "high": 21,
-        "low": 21,
-        "close": 21,
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-12-29",
+        "open": 18.6,
+        "high": 18.6,
+        "low": 18.6,
+        "close": 18.6,
         "adjustedClose": null,
-        "volume": 30
-      }
+        "volume": 2
+      },
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003847648-MLXB"
     },
     {
       "isin": "BE0003851681",
@@ -873,13 +930,13 @@
       "name": "Aedifica NV/SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 67.65,
-        "high": 67.85,
-        "low": 67.4,
-        "close": 67.7,
+        "date": "2026-12-29",
+        "open": 67.7,
+        "high": 67.9,
+        "low": 67.5,
+        "close": 67.9,
         "adjustedClose": null,
-        "volume": 55405
+        "volume": 88177
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003851681-XBRU"
@@ -891,13 +948,13 @@
       "name": "Montea NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 74.1,
-        "high": 74.4,
+        "date": "2026-12-29",
+        "open": 74.2,
+        "high": 74.7,
         "low": 74,
-        "close": 74.4,
+        "close": 74.7,
         "adjustedClose": null,
-        "volume": 21534
+        "volume": 20140
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003853703-XBRU"
@@ -909,13 +966,13 @@
       "name": "Ascencio SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 56.2,
-        "high": 57.1,
-        "low": 56.2,
-        "close": 57,
+        "date": "2026-12-29",
+        "open": 57,
+        "high": 57.8,
+        "low": 56.8,
+        "close": 57.6,
         "adjustedClose": null,
-        "volume": 7957
+        "volume": 3977
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003856730-XBRU"
@@ -927,13 +984,13 @@
       "name": "JENSEN-GROUP NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 78,
-        "high": 79.6,
-        "low": 76.6,
-        "close": 77.4,
+        "date": "2026-12-29",
+        "open": 77.6,
+        "high": 78.6,
+        "low": 77.2,
+        "close": 78.2,
         "adjustedClose": null,
-        "volume": 6541
+        "volume": 2463
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003858751-XBRU"
@@ -945,13 +1002,13 @@
       "name": "KBC Ancora SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 86.6,
-        "high": 86.7,
-        "low": 85.9,
+        "date": "2026-12-29",
+        "open": 86.8,
+        "high": 87.1,
+        "low": 86.1,
         "close": 86.7,
         "adjustedClose": null,
-        "volume": 27795
+        "volume": 32996
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003867844-XBRU"
@@ -963,13 +1020,13 @@
       "name": "Banimmo SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 2.86,
-        "high": 2.86,
+        "date": "2026-12-29",
+        "open": 2.76,
+        "high": 2.78,
         "low": 2.74,
         "close": 2.74,
         "adjustedClose": null,
-        "volume": 7536
+        "volume": 1089
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003870871-XBRU"
@@ -981,13 +1038,13 @@
       "name": "Fagron NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 26.6,
         "high": 26.8,
         "low": 26.55,
-        "close": 26.6,
+        "close": 26.65,
         "adjustedClose": null,
-        "volume": 54952
+        "volume": 75372
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003874915-XBRU"
@@ -999,13 +1056,13 @@
       "name": "VGP NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 65,
-        "high": 65.3,
+        "date": "2026-12-29",
+        "open": 64.7,
+        "high": 64.9,
         "low": 64.2,
         "close": 64.7,
         "adjustedClose": null,
-        "volume": 13751
+        "volume": 24735
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003878957-XBRU"
@@ -1017,13 +1074,13 @@
       "name": "Compagnie d'Entreprises CFE SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 9.4,
-        "high": 10.15,
-        "low": 9.34,
-        "close": 10.15,
+        "date": "2026-12-29",
+        "open": 10.2,
+        "high": 10.45,
+        "low": 9.9,
+        "close": 9.9,
         "adjustedClose": null,
-        "volume": 23551
+        "volume": 14956
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003883031-XBRU"
@@ -1035,13 +1092,13 @@
       "name": "Immo Moury SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 27.4,
-        "high": 27.4,
-        "low": 27.4,
-        "close": 27.4,
+        "date": "2026-12-29",
+        "open": 27.6,
+        "high": 27.6,
+        "low": 27.6,
+        "close": 27.6,
         "adjustedClose": null,
-        "volume": 284
+        "volume": 1
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003893139-XBRU"
@@ -1053,13 +1110,13 @@
       "name": "SIPEF NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 110.2,
-        "high": 111.4,
-        "low": 110.2,
-        "close": 110.2,
+        "date": "2026-12-29",
+        "open": 110,
+        "high": 112.2,
+        "low": 109.4,
+        "close": 112,
         "adjustedClose": null,
-        "volume": 4106
+        "volume": 4251
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0003898187-XBRU"
@@ -1071,13 +1128,13 @@
       "name": "Melexis NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 56.15,
-        "high": 57.15,
-        "low": 56.15,
-        "close": 57.05,
+        "date": "2026-12-29",
+        "open": 57.5,
+        "high": 57.65,
+        "low": 57.2,
+        "close": 57.35,
         "adjustedClose": null,
-        "volume": 20971
+        "volume": 35784
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0165385973-XBRU"
@@ -1089,13 +1146,13 @@
       "name": "Colruyt Group NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 37.36,
-        "high": 37.54,
-        "low": 37.14,
-        "close": 37.14,
+        "date": "2026-12-29",
+        "open": 37.32,
+        "high": 37.58,
+        "low": 37.2,
+        "close": 37.22,
         "adjustedClose": null,
-        "volume": 28988
+        "volume": 41953
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974256852-XBRU"
@@ -1107,13 +1164,13 @@
       "name": "NV Bekaert SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 47.8,
-        "high": 47.8,
-        "low": 47.25,
+        "date": "2026-12-29",
+        "open": 47.7,
+        "high": 48.05,
+        "low": 47.55,
         "close": 47.7,
         "adjustedClose": null,
-        "volume": 18156
+        "volume": 28384
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974258874-XBRU"
@@ -1125,13 +1182,13 @@
       "name": "D'Ieteren Group SA/NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 176,
-        "high": 176.3,
-        "low": 173.8,
-        "close": 175.2,
+        "date": "2026-12-29",
+        "open": 174.3,
+        "high": 175.1,
+        "low": 173.4,
+        "close": 174.8,
         "adjustedClose": null,
-        "volume": 33071
+        "volume": 44752
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974259880-XBRU"
@@ -1143,13 +1200,13 @@
       "name": "Celyad Oncology SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 0.131,
-        "high": 0.135,
-        "low": 0.125,
-        "close": 0.125,
+        "date": "2026-12-29",
+        "open": 0.125,
+        "high": 0.127,
+        "low": 0.11,
+        "close": 0.12,
         "adjustedClose": null,
-        "volume": 68461
+        "volume": 44261
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974260896-XBRU"
@@ -1161,13 +1218,13 @@
       "name": "Texaf SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 37,
-        "high": 37.4,
+        "high": 37,
         "low": 37,
         "close": 37,
         "adjustedClose": null,
-        "volume": 75
+        "volume": 50
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974263924-XBRU"
@@ -1179,13 +1236,13 @@
       "name": "ageas SA/NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 77.15,
-        "high": 77.45,
+        "date": "2026-12-29",
+        "open": 77.1,
+        "high": 77.35,
         "low": 77,
-        "close": 77.05,
+        "close": 77.1,
         "adjustedClose": null,
-        "volume": 119504
+        "volume": 121021
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974264930-XBRU"
@@ -1197,13 +1254,13 @@
       "name": "Fluxys Belgium SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 20,
+        "date": "2026-12-29",
+        "open": 20.2,
         "high": 20.5,
-        "low": 20,
-        "close": 20.2,
+        "low": 20.2,
+        "close": 20.5,
         "adjustedClose": null,
-        "volume": 2796
+        "volume": 2221
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974265945-XBRU"
@@ -1215,13 +1272,13 @@
       "name": "bpost NV/SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 0.8,
-        "high": 0.8,
-        "low": 0.777,
-        "close": 0.798,
+        "date": "2026-12-29",
+        "open": 0.785,
+        "high": 0.804,
+        "low": 0.775,
+        "close": 0.781,
         "adjustedClose": null,
-        "volume": 545123
+        "volume": 309465
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974268972-XBRU"
@@ -1233,13 +1290,13 @@
       "name": "Viohalco SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 13.72,
-        "high": 13.8,
-        "low": 13.42,
-        "close": 13.7,
+        "date": "2026-12-29",
+        "open": 13.7,
+        "high": 14,
+        "low": 13.7,
+        "close": 13.86,
         "adjustedClose": null,
-        "volume": 2002
+        "volume": 1407
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974271034-XBRU"
@@ -1251,13 +1308,13 @@
       "name": "Qrf NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 11.05,
-        "high": 11.05,
-        "low": 11,
-        "close": 11,
+        "high": 11.2,
+        "low": 10.95,
+        "close": 11.2,
         "adjustedClose": null,
-        "volume": 4569
+        "volume": 10046
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974272040-XBRU"
@@ -1269,13 +1326,13 @@
       "name": "Care Property Invest NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 13.7,
-        "high": 13.82,
+        "high": 13.8,
         "low": 13.7,
-        "close": 13.76,
+        "close": 13.8,
         "adjustedClose": null,
-        "volume": 36296
+        "volume": 49298
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974273055-XBRU"
@@ -1287,13 +1344,13 @@
       "name": "Kinepolis Group NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 53.1,
-        "high": 53.4,
+        "date": "2026-12-29",
+        "open": 53,
+        "high": 53.2,
         "low": 52.9,
-        "close": 53,
+        "close": 53.2,
         "adjustedClose": null,
-        "volume": 27092
+        "volume": 24026
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974274061-XBRU"
@@ -1305,13 +1362,13 @@
       "name": "Ontex Group NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 1.238,
-        "high": 1.248,
-        "low": 1.2,
-        "close": 1.244,
+        "date": "2026-12-29",
+        "open": 1.186,
+        "high": 1.27,
+        "low": 1.172,
+        "close": 1.182,
         "adjustedClose": null,
-        "volume": 326110
+        "volume": 207835
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974276082-XBRU"
@@ -1323,13 +1380,13 @@
       "name": "ABO-Group Environment NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 2.02,
-        "high": 2.16,
-        "low": 2.02,
-        "close": 2.06,
+        "date": "2026-12-29",
+        "open": 2.06,
+        "high": 2.08,
+        "low": 2.06,
+        "close": 2.08,
         "adjustedClose": null,
-        "volume": 4010
+        "volume": 2180
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974278104-XBRU"
@@ -1341,13 +1398,13 @@
       "name": "TINC NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 10.9,
-        "high": 10.98,
-        "low": 10.9,
-        "close": 10.92,
+        "date": "2026-12-29",
+        "open": 10.96,
+        "high": 11,
+        "low": 10.88,
+        "close": 10.96,
         "adjustedClose": null,
-        "volume": 17644
+        "volume": 34758
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974282148-XBRU"
@@ -1359,13 +1416,13 @@
       "name": "Xior Student Housing NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 26.35,
-        "high": 26.4,
-        "low": 26.05,
-        "close": 26.35,
+        "date": "2026-12-29",
+        "open": 26.3,
+        "high": 26.6,
+        "low": 26.25,
+        "close": 26.55,
         "adjustedClose": null,
-        "volume": 46275
+        "volume": 70096
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974288202-XBRU"
@@ -1377,13 +1434,13 @@
       "name": "Anheuser-Busch InBev SA/NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 70.48,
-        "high": 70.64,
-        "low": 70.2,
-        "close": 70.3,
+        "date": "2026-12-29",
+        "open": 69.84,
+        "high": 69.96,
+        "low": 69.2,
+        "close": 69.42,
         "adjustedClose": null,
-        "volume": 642095
+        "volume": 1061996
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974293251-XBRU"
@@ -1393,37 +1450,18 @@
       "mic": "ALXB",
       "symbol": "CAND",
       "name": "Candela Invest SA",
-      "status": "NO_TRADES",
-      "bar": null,
-      "provider": "euronext-live",
-      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974298300-ALXB",
-      "evidence": {
-        "date": "2026-12-28",
-        "mic": "ALXB",
-        "isin": "BE0974298300",
-        "provider": "euronext-live",
-        "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974298300-ALXB",
-        "retrievedAt": "2026-12-28T18:45:01.864Z",
-        "lastTradeDate": "2026-12-21",
-        "status": "NO_TRADES",
-        "volume": 0,
-        "referenceClose": 1.28,
-        "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
-        "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0974298300-ALXB",
-        "quoteSha256": "e78c6ea4fc620ef61bf108156c82bccc8cbcc04b6d81c040fcbc6979477236e1",
-        "stateObservedAt": "2026-12-28T18:45:02.261Z",
-        "currentTradingState": "CLO",
-        "currentHaltReason": null
-      },
-      "lastConfirmedBar": {
-        "date": "2026-12-21",
-        "open": 1.28,
-        "high": 1.28,
-        "low": 1.28,
-        "close": 1.28,
+      "status": "TRADED",
+      "bar": {
+        "date": "2026-12-29",
+        "open": 1.94,
+        "high": 1.94,
+        "low": 1.94,
+        "close": 1.94,
         "adjustedClose": null,
-        "volume": 20
-      }
+        "volume": 13
+      },
+      "provider": "euronext-live",
+      "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974298300-ALXB"
     },
     {
       "isin": "BE0974303357",
@@ -1432,13 +1470,13 @@
       "name": "Cenergy Holdings SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 22.2,
-        "high": 22.36,
-        "low": 21.74,
-        "close": 22.06,
+        "date": "2026-12-29",
+        "open": 22.06,
+        "high": 22.4,
+        "low": 21.78,
+        "close": 22.1,
         "adjustedClose": null,
-        "volume": 8224
+        "volume": 4274
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974303357-XBRU"
@@ -1450,13 +1488,13 @@
       "name": "Econocom Group SE",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 1.34,
-        "high": 1.345,
-        "low": 1.33,
-        "close": 1.34,
+        "date": "2026-12-29",
+        "open": 1.33,
+        "high": 1.335,
+        "low": 1.31,
+        "close": 1.32,
         "adjustedClose": null,
-        "volume": 20610
+        "volume": 56721
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974313455-XBRU"
@@ -1468,13 +1506,13 @@
       "name": "Belysse Group NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 0.29,
-        "high": 0.29,
-        "low": 0.282,
-        "close": 0.282,
+        "date": "2026-12-29",
+        "open": 0.28,
+        "high": 0.294,
+        "low": 0.28,
+        "close": 0.294,
         "adjustedClose": null,
-        "volume": 24554
+        "volume": 32791
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974314461-XBRU"
@@ -1486,13 +1524,13 @@
       "name": "Umicore SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 17.95,
-        "high": 18.22,
-        "low": 17.9,
-        "close": 18.18,
+        "date": "2026-12-29",
+        "open": 18.27,
+        "high": 18.42,
+        "low": 18.22,
+        "close": 18.4,
         "adjustedClose": null,
-        "volume": 227996
+        "volume": 244561
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974320526-XBRU"
@@ -1504,13 +1542,13 @@
       "name": "Titan SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 41.98,
-        "high": 41.98,
-        "low": 40.72,
-        "close": 41.36,
+        "date": "2026-12-29",
+        "open": 41.36,
+        "high": 41.6,
+        "low": 41.12,
+        "close": 41.34,
         "adjustedClose": null,
-        "volume": 12005
+        "volume": 6654
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974338700-XBRU"
@@ -1522,13 +1560,13 @@
       "name": "Warehouses De Pauw NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 21.16,
-        "high": 21.22,
-        "low": 21.06,
-        "close": 21.16,
+        "date": "2026-12-29",
+        "open": 21.14,
+        "high": 21.26,
+        "low": 21.1,
+        "close": 21.26,
         "adjustedClose": null,
-        "volume": 255666
+        "volume": 329017
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974349814-XBRU"
@@ -1540,13 +1578,13 @@
       "name": "Nyxoah SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 0.796,
-        "high": 0.799,
-        "low": 0.74,
-        "close": 0.77,
+        "date": "2026-12-29",
+        "open": 0.77,
+        "high": 0.815,
+        "low": 0.745,
+        "close": 0.792,
         "adjustedClose": null,
-        "volume": 248092
+        "volume": 120630
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974358906-XBRU"
@@ -1558,13 +1596,13 @@
       "name": "Barco NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 5.69,
-        "high": 5.715,
-        "low": 5.65,
-        "close": 5.69,
+        "date": "2026-12-29",
+        "open": 5.75,
+        "high": 5.79,
+        "low": 5.74,
+        "close": 5.78,
         "adjustedClose": null,
-        "volume": 133662
+        "volume": 135031
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974362940-XBRU"
@@ -1576,13 +1614,13 @@
       "name": "Hyloris Pharmaceuticals SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 4.6,
-        "high": 4.65,
-        "low": 4.45,
-        "close": 4.65,
+        "date": "2026-12-29",
+        "open": 4.66,
+        "high": 4.68,
+        "low": 4.56,
+        "close": 4.6,
         "adjustedClose": null,
-        "volume": 11052
+        "volume": 5652
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974363955-XBRU"
@@ -1597,20 +1635,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974370026-MLXB",
       "evidence": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "mic": "MLXB",
         "isin": "BE0974370026",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974370026-MLXB",
-        "retrievedAt": "2026-12-28T18:45:02.384Z",
+        "retrievedAt": "2026-12-29T18:44:50.142Z",
         "lastTradeDate": "2026-12-14",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 0.131,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0974370026-MLXB",
-        "quoteSha256": "0cbbd55ed92f1101b03e09c6c4177d84b69026ade21aa5ed82a7d5866f1b2f45",
-        "stateObservedAt": "2026-12-28T18:45:02.714Z",
+        "quoteSha256": "04261f06cb8f71b6a96e102ecc40092c67dcc31f6883c3d712e2c7cc409d3944",
+        "stateObservedAt": "2026-12-29T18:44:50.528Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -1631,13 +1669,13 @@
       "name": "Banqup Group SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 0.486,
-        "high": 0.487,
-        "low": 0.463,
+        "date": "2026-12-29",
+        "open": 0.479,
+        "high": 0.479,
+        "low": 0.456,
         "close": 0.47,
         "adjustedClose": null,
-        "volume": 28205
+        "volume": 24449
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974371032-XBRU"
@@ -1649,13 +1687,13 @@
       "name": "Inclusio SA/NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 16.05,
-        "high": 16.75,
-        "low": 16.05,
-        "close": 16.3,
+        "date": "2026-12-29",
+        "open": 16.7,
+        "high": 17,
+        "low": 16.5,
+        "close": 17,
         "adjustedClose": null,
-        "volume": 2250
+        "volume": 2640
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974374069-XBRU"
@@ -1670,20 +1708,20 @@
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974380124-XBRU",
       "evidence": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "mic": "XBRU",
         "isin": "BE0974380124",
         "provider": "euronext-live",
         "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974380124-XBRU",
-        "retrievedAt": "2026-12-28T18:45:03.350Z",
+        "retrievedAt": "2026-12-29T18:44:51.514Z",
         "lastTradeDate": "2026-12-18",
         "status": "NO_TRADES",
         "volume": 0,
         "referenceClose": 2.61,
         "verification": "OFFICIAL_LAST_EXECUTED_DATE_AND_ZERO_VOLUME_SESSION",
         "quoteSourceUrl": "https://live.euronext.com/en/ajax/getDetailedQuote/BE0974380124-XBRU",
-        "quoteSha256": "672fa48c48e7aefddc70b89d62870d4998142fba83c55e9d10578be39b4c62fd",
-        "stateObservedAt": "2026-12-28T18:45:03.681Z",
+        "quoteSha256": "b021938a1375c870929ca9d066b5f9f98c51d488c323eb9ce1d4d1c5da3c632b",
+        "stateObservedAt": "2026-12-29T18:44:52.023Z",
         "currentTradingState": "CLO",
         "currentHaltReason": null
       },
@@ -1704,13 +1742,13 @@
       "name": "Biotalys NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 1.798,
-        "high": 1.82,
-        "low": 1.744,
-        "close": 1.818,
+        "date": "2026-12-29",
+        "open": 1.818,
+        "high": 1.818,
+        "low": 1.772,
+        "close": 1.79,
         "adjustedClose": null,
-        "volume": 22157
+        "volume": 6519
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974386188-XBRU"
@@ -1722,13 +1760,13 @@
       "name": "Azelis Group NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 11.82,
-        "high": 11.9,
-        "low": 11.75,
-        "close": 11.76,
+        "date": "2026-12-29",
+        "open": 11.7,
+        "high": 12,
+        "low": 11.69,
+        "close": 11.89,
         "adjustedClose": null,
-        "volume": 105978
+        "volume": 152292
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974400328-XBRU"
@@ -1740,13 +1778,13 @@
       "name": "Whitestone Group SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 16.4,
-        "high": 16.4,
-        "low": 16.2,
-        "close": 16.2,
+        "date": "2026-12-29",
+        "open": 16.2,
+        "high": 16.2,
+        "low": 16.1,
+        "close": 16.1,
         "adjustedClose": null,
-        "volume": 419
+        "volume": 397
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974401334-ALXB"
@@ -1758,13 +1796,13 @@
       "name": "Home Invest Belgium SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 18.42,
-        "high": 18.54,
-        "low": 18.42,
-        "close": 18.5,
+        "date": "2026-12-29",
+        "open": 18.6,
+        "high": 18.74,
+        "low": 18.5,
+        "close": 18.72,
         "adjustedClose": null,
-        "volume": 11541
+        "volume": 9880
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974409410-XBRU"
@@ -1776,13 +1814,13 @@
       "name": "DEME Group NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 184,
-        "high": 185.8,
-        "low": 183.2,
-        "close": 185.8,
+        "date": "2026-12-29",
+        "open": 185.8,
+        "high": 188.4,
+        "low": 185.8,
+        "close": 188.4,
         "adjustedClose": null,
-        "volume": 6942
+        "volume": 6055
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974413453-XBRU"
@@ -1794,13 +1832,13 @@
       "name": "Syensqo SA/NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 80,
-        "high": 80.8,
-        "low": 80,
-        "close": 80.1,
+        "high": 80.45,
+        "low": 79.8,
+        "close": 80.45,
         "adjustedClose": null,
-        "volume": 54507
+        "volume": 78204
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974464977-XBRU"
@@ -1812,13 +1850,13 @@
       "name": "Oxurion NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 0.0036,
-        "high": 0.0038,
+        "date": "2026-12-29",
+        "open": 0.004,
+        "high": 0.004,
         "low": 0.0034,
-        "close": 0.0036,
+        "close": 0.004,
         "adjustedClose": null,
-        "volume": 644129
+        "volume": 541917
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974487192-XBRU"
@@ -1830,13 +1868,13 @@
       "name": "Option NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 3.9,
+        "date": "2026-12-29",
+        "open": 3.72,
         "high": 3.9,
-        "low": 3.6,
-        "close": 3.7,
+        "low": 3.72,
+        "close": 3.9,
         "adjustedClose": null,
-        "volume": 8371
+        "volume": 2851
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974496284-XBRU"
@@ -1848,13 +1886,13 @@
       "name": "European Medical Solutions SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 3.46,
-        "high": 3.46,
+        "date": "2026-12-29",
+        "open": 3.42,
+        "high": 3.42,
         "low": 3.42,
         "close": 3.42,
         "adjustedClose": null,
-        "volume": 200
+        "volume": 23
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974497290-ALXB"
@@ -1866,13 +1904,13 @@
       "name": "EnergyVision NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 22.5,
-        "high": 23,
+        "date": "2026-12-29",
+        "open": 22.75,
+        "high": 22.9,
         "low": 22.3,
-        "close": 22.35,
+        "close": 22.3,
         "adjustedClose": null,
-        "volume": 33957
+        "volume": 23674
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974499312-XBRU"
@@ -1884,13 +1922,13 @@
       "name": "Materialise NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 5.95,
+        "date": "2026-12-29",
+        "open": 6,
         "high": 6,
-        "low": 5.95,
+        "low": 6,
         "close": 6,
         "adjustedClose": null,
-        "volume": 1059
+        "volume": 1040
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974501331-XBRU"
@@ -1902,13 +1940,13 @@
       "name": "Floridienne SA",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 53.5,
-        "high": 53.5,
+        "date": "2026-12-29",
+        "open": 53,
+        "high": 53,
         "low": 53,
         "close": 53,
         "adjustedClose": null,
-        "volume": 1223
+        "volume": 525
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974502347-XBRU"
@@ -1920,13 +1958,13 @@
       "name": "Monni NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 8.8,
-        "high": 8.8,
+        "date": "2026-12-29",
+        "open": 8.78,
+        "high": 8.78,
         "low": 8.78,
         "close": 8.78,
         "adjustedClose": null,
-        "volume": 150
+        "volume": 177
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/BE0974503352-ALXB"
@@ -1938,13 +1976,13 @@
       "name": "Hybrid Software Group PLC",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 3.82,
         "high": 3.82,
         "low": 3.82,
         "close": 3.82,
         "adjustedClose": null,
-        "volume": 50
+        "volume": 22
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/GB00BYN5BY03-XBRU"
@@ -1956,13 +1994,13 @@
       "name": "Shurgard Self Storage Ltd",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 25.2,
-        "high": 25.3,
-        "low": 24.9,
-        "close": 25.2,
+        "date": "2026-12-29",
+        "open": 25,
+        "high": 25.15,
+        "low": 24.65,
+        "close": 24.95,
         "adjustedClose": null,
-        "volume": 38080
+        "volume": 60848
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/GG00BQZCBZ44-XBRU"
@@ -1974,13 +2012,13 @@
       "name": "Payton Planar Magnetics Ltd",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 7.15,
-        "high": 7.4,
-        "low": 7.15,
-        "close": 7.4,
+        "high": 7.15,
+        "low": 7.1,
+        "close": 7.1,
         "adjustedClose": null,
-        "volume": 2607
+        "volume": 4047
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/IL0010830391-XBRU"
@@ -1992,13 +2030,13 @@
       "name": "argenx SE",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 1081,
-        "high": 1092.5,
-        "low": 1080,
-        "close": 1090.5,
+        "date": "2026-12-29",
+        "open": 1082.5,
+        "high": 1087,
+        "low": 1074,
+        "close": 1082,
         "adjustedClose": null,
-        "volume": 40380
+        "volume": 70392
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0010832176-XBRU"
@@ -2010,13 +2048,13 @@
       "name": "ONWARD Medical NV",
       "status": "TRADED",
       "bar": {
-        "date": "2026-12-28",
-        "open": 1.992,
-        "high": 2.13,
-        "low": 1.982,
-        "close": 2.13,
+        "date": "2026-12-29",
+        "open": 2.125,
+        "high": 2.415,
+        "low": 2.125,
+        "close": 2.25,
         "adjustedClose": null,
-        "volume": 386448
+        "volume": 499702
       },
       "provider": "euronext-live",
       "sourceUrl": "https://live.euronext.com/en/ajax/getHistoricalPricePopup/NL0015000HT4-XBRU"
@@ -2025,7 +2063,7 @@
   "recovery": {
     "schemaVersion": 1,
     "policy": "ONE_TARGETED_TRANSIENT_RETRY",
-    "performedAt": "2026-12-28T18:44:58.669Z",
+    "performedAt": "2026-12-29T18:44:46.460Z",
     "reusedConfirmed": 0,
     "initialUnverified": 0,
     "retried": 0,
