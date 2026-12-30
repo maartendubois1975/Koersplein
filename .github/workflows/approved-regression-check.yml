@@ -71,7 +71,7 @@ jobs:
   sample:
     permissions:
       contents: read
-    if: github.event_name == 'push' && github.ref == 'refs/heads/consolidation-20261116' && github.event.before == 'f10186dc7d1c879d1429a77c34dcc344b09f17e5' && github.repository == 'maartendubois1975/Koersplein' && github.actor == github.repository_owner && github.run_attempt == '1'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/consolidation-20261116' && github.event.before == '46f0d777dc127040fddae659d8c3df349d32fd00' && github.repository == 'maartendubois1975/Koersplein' && github.actor == github.repository_owner && github.run_attempt == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -79,7 +79,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -I scripts/research/test-eod-sample.py
+      - run: node scripts/research/test-morning.mjs && node scripts/research/test-sample.mjs
       - name: Compare samples in memory
         env:
           TOKEN: ${{ secrets.EODHD_API_TOKEN }}
-        run: python3 -I scripts/research/eod-sample.py
+        run: node scripts/research/sample.mjs
